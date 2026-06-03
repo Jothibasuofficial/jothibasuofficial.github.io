@@ -662,27 +662,6 @@
 
         </div>
     </main>
-
-    <script>
-        async function updateClientIP() {
-            const ipElement = document.getElementById('client-ip');
-            try {
-                // Fetch public IP using the clean, free ipify API 
-                const response = await fetch('https://api.ipify.org?format=json', { timeout: 3000 });
-                if (!response.ok) throw new Error('Network response not ok');
-                
-                const data = await response.json();
-                ipElement.innerText = data.ip;
-            } catch (error) {
-                console.warn('Failed to retrieve public IP, falling back to localhost:', error);
-                // Fallback to local machine address
-                ipElement.innerText = '127.0.0.1 (localhost)';
-            }
-        }
-        updateClientIP();
-    </script>
-
     <script src="app.js"></script>
 </body>
-
 </html>

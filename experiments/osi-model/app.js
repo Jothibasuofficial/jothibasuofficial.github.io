@@ -1,56 +1,56 @@
 const layers = [
-    { 
-        num: 7, 
-        name: "Application Tier", 
-        label: "HTTPS / DNS", 
+    {
+        num: 7,
+        name: "Application Tier",
+        label: "HTTPS / DNS",
         color: "#6366f1",
         desc: "The interface for end-user processes and network services. Orchestrates high-level protocols for seamless application access.",
         examples: "HTTP, HTTPS, DNS, SMTP, FTP, SSH"
     },
-    { 
-        num: 6, 
-        name: "Presentation Tier", 
-        label: "SSL / TLS 1.3", 
+    {
+        num: 6,
+        name: "Presentation Tier",
+        label: "SSL / TLS 1.3",
         color: "#8b5cf6",
         desc: "Ensures data is formatted and encrypted correctly. Handles syntax translation and data compression.",
         examples: "SSL, TLS, JPEG, GIF, MPEG, ASCII"
     },
-    { 
-        num: 5, 
-        name: "Session Tier", 
-        label: "TCP SOCKET", 
+    {
+        num: 5,
+        name: "Session Tier",
+        label: "TCP SOCKET",
         color: "#a855f7",
         desc: "Manages communication sessions between hosts. Establishes, maintains, and terminates logical connections.",
         examples: "NetBIOS, RPC, Sockets, SCP"
     },
-    { 
-        num: 4, 
-        name: "Transport Tier", 
-        label: "TCP / UDP", 
+    {
+        num: 4,
+        name: "Transport Tier",
+        label: "TCP / UDP",
         color: "#d946ef",
         desc: "Provides end-to-end communication services. Handles data segmentation, flow control, and error-correction.",
         examples: "TCP, UDP, SCTP, DCCP"
     },
-    { 
-        num: 3, 
-        name: "Network Tier", 
-        label: "IPv4 / IPv6", 
+    {
+        num: 3,
+        name: "Network Tier",
+        label: "IPv4 / IPv6",
         color: "#ec4899",
         desc: "Facilitates packet routing across diverse networks. Determines optimal logical paths using IP addressing.",
         examples: "IPv4, IPv6, ICMP, IPsec, IGMP"
     },
-    { 
-        num: 2, 
-        name: "Data Link Tier", 
-        label: "ETHERNET / MAC", 
+    {
+        num: 2,
+        name: "Data Link Tier",
+        label: "ETHERNET / MAC",
         color: "#f43f5e",
         desc: "Handles node-to-node data transfer. Manages hardware MAC addressing and frame synchronization.",
         examples: "Ethernet, Switch, Bridge, PPP, L2TP"
     },
-    { 
-        num: 1, 
-        name: "Physical Tier", 
-        label: "FIBER / BITS", 
+    {
+        num: 1,
+        name: "Physical Tier",
+        label: "FIBER / BITS",
         color: "#f59e0b",
         desc: "The hardware foundation of the stack. Transmits raw bitstreams over physical mediums.",
         examples: "Fiber Optics, Hub, Repeater, Cables, Wi-Fi"
@@ -92,12 +92,12 @@ layers.forEach((layer, index) => {
             <div class="text-[10px] font-bold text-slate-600 dark:text-slate-300">${layer.label}</div>
         </div>
     `;
-    
+
     // Add Click Listener for Explanation
     el.addEventListener('click', (e) => {
         showLayerExplanation(layer, e);
     });
-    
+
     stackContainer.appendChild(el);
 
     // Add Arrow between layers (except the last one)
@@ -138,23 +138,23 @@ function showLayerExplanation(layer, event) {
             </div>
         </div>
     `;
-    
-    gsap.set(narrator, { 
+
+    gsap.set(narrator, {
         x: '50%',
         xPercent: -50,
-        y: 20, 
+        y: 20,
         left: '50%',
         right: 'auto',
-        opacity: 0, 
+        opacity: 0,
         scale: 0.95,
         maxWidth: "500px",
         width: "90%"
     });
 
-    gsap.to(narrator, { 
-        opacity: 1, 
-        scale: 1, 
-        duration: 0.4, 
+    gsap.to(narrator, {
+        opacity: 1,
+        scale: 1,
+        duration: 0.4,
         ease: "back.out(1.7)",
         onComplete: () => {
             gsap.to(narrator, { opacity: 0, delay: 30, duration: 0.5 });
@@ -201,7 +201,7 @@ async function runCinematicTrace() {
     gsap.set("#mini-portfolio", { y: "100%", opacity: 0 });
     gsap.set(hostBGlow, { opacity: 0 });
     gsap.set(hostBSuccess, { opacity: 0 });
-    
+
     resetPacketMechanics();
 
     document.querySelectorAll('.osi-stack-item').forEach(el => {
@@ -213,9 +213,9 @@ async function runCinematicTrace() {
     // 1. INPUT PHASE
     masterTl.to("#stage-dimmer", { opacity: 0.6, duration: 0.4 });
     masterTl.to(cursor, { opacity: 1, repeat: 3, yoyo: true, duration: 0.2 });
-    masterTl.to(urlBar, { 
-        text: "jothibasuofficial.github.io", 
-        duration: 1.5, 
+    masterTl.to(urlBar, {
+        text: "jothibasuofficial.github.io",
+        duration: 1.5,
         ease: "none",
         onStart: () => updateConsole("SERVICE_HANDSHAKE_INITIATED", "ESTABLISHING_SESSION_CONTINUITY", "Client agent resolving DNS topology and initializing multi-tier encapsulation.", "#6366f1")
     });
@@ -254,7 +254,7 @@ async function runCinematicTrace() {
 
     // --- LAYER 4 ---
     masterTl.add(() => syncSidebarState(4, "#d946ef", "Decomposing higher-level data structures into discrete transmission segments."));
-    masterTl.to("#mfg-l4-container", { scale: 1.4, gap: 14, duration: 0.4, ease: "back.out(1.5)" }); 
+    masterTl.to("#mfg-l4-container", { scale: 1.4, gap: 14, duration: 0.4, ease: "back.out(1.5)" });
     masterTl.to("#seg-left", { x: -6, duration: 0.2 });
     masterTl.to("#seg-right", { x: 6, duration: 0.2 }, "-=0.2");
     masterTl.to(packetTag, { textContent: "TCP_SEGMENT", backgroundColor: "#d946ef", duration: 0.2 });
@@ -281,49 +281,49 @@ async function runCinematicTrace() {
 
     // 3. FIBER PIPELINE TRANSIT
     masterTl.to("#zone-1-active", { opacity: 0, duration: 0.2 });
-    
+
     // Show Arrow: Zone 1 to Pipe
     masterTl.to("#arrow-z1-pipe", { opacity: 1, y: 10, duration: 0.3, ease: "power2.out" });
-    
-    masterTl.to(packet, { 
-        x: stageRect.width * 0.45, 
-        y: stageRect.height * 0.83, 
-        scale: 0.5, 
-        duration: 0.6, 
+
+    masterTl.to(packet, {
+        x: stageRect.width * 0.45,
+        y: stageRect.height * 0.83,
+        scale: 0.5,
+        duration: 0.6,
         ease: "power2.in",
         onComplete: () => gsap.to("#arrow-z1-pipe", { opacity: 0, duration: 0.2 })
     });
-    
+
     masterTl.add(() => {
         updateConsole("INFRASTRUCTURE_TRAVERSAL", "DATA_PROPAGATION_ACTIVE", "Leveraging high-bandwidth global transit infrastructure for rapid data propagation.", "#f59e0b");
-        
+
         const pulseCount = 40;
-        for(let j=0; j<pulseCount; j++) {
+        for (let j = 0; j < pulseCount; j++) {
             const p = document.createElement('div');
             const isCritical = Math.random() > 0.8;
             p.className = 'laser-pulse';
-            
+
             const height = isCritical ? 3 : 1;
             const opacity = isCritical ? 1 : Math.random() * 0.5 + 0.2;
             const blur = isCritical ? '2px' : '0px';
-            
+
             p.style.height = `${height}px`;
             p.style.opacity = opacity;
             p.style.filter = `blur(${blur})`;
             p.style.top = `${Math.random() * 36}px`;
             p.style.width = `${Math.random() * 150 + 50}px`;
-            
+
             pulsesContainer.appendChild(p);
-            
+
             const duration = Math.random() * 0.3 + 0.25;
             const delay = j * (isCritical ? 0.02 : 0.04);
-            
-            gsap.to(p, { 
-                left: '100%', 
-                duration: duration, 
-                delay: delay, 
-                ease: "power1.in", 
-                onComplete: () => p.remove() 
+
+            gsap.to(p, {
+                left: '100%',
+                duration: duration,
+                delay: delay,
+                ease: "power1.in",
+                onComplete: () => p.remove()
             });
         }
     });
@@ -333,12 +333,12 @@ async function runCinematicTrace() {
     // 4. DECAPSULATION AT DESTINATION SERVER (Up the stack)
     // Show Arrow: Pipe to Zone 2
     masterTl.to("#arrow-pipe-z2", { opacity: 1, y: -10, duration: 0.3, ease: "power2.out" });
-    
-    masterTl.to(packet, { 
-        y: stageRect.height * 0.42, 
-        x: stageRect.width * 0.52, 
-        scale: 1, 
-        duration: 0.6, 
+
+    masterTl.to(packet, {
+        y: stageRect.height * 0.42,
+        x: stageRect.width * 0.52,
+        scale: 1,
+        duration: 0.6,
         ease: "power2.out",
         onStart: () => gsap.to("#arrow-pipe-z2", { opacity: 0, duration: 0.4, delay: 0.2 })
     });
@@ -393,37 +393,37 @@ async function runCinematicTrace() {
     // 5. FIXED DETAILED BACKWARD LATENCY RETURN JOURNEY PHASE
     masterTl.add(() => {
         updateConsole("SERVICE_ACK_RESPONSE", "REVERSE_TRAVERSAL_PATH", "Resource discovery successful. Initiating downstream propagation of requested assets.", "#10b981");
-        
+
         resetPacketMechanics();
-        
+
         packetTag.textContent = "200_OK_SOURCE";
         packetTag.style.backgroundColor = "#10b981";
-        gsap.set("#mfg-l1", { opacity: 0.8 }); 
-        
+        gsap.set("#mfg-l1", { opacity: 0.8 });
+
         gsap.set(packet, { scale: 0.6, opacity: 0, x: hostBRect.left - stageRect.left - 40, y: hostBRect.top - stageRect.top + 120 });
     });
 
     masterTl.to(packet, { opacity: 1, duration: 0.2 });
-    
+
     // Show Arrow: Zone 2 to Pipe (Return)
     masterTl.to("#arrow-z2-pipe", { opacity: 1, y: 10, duration: 0.3, ease: "power2.out" });
-    
-    masterTl.to(packet, { 
-        x: stageRect.width * 0.74, 
-        y: stageRect.height * 0.83, 
-        duration: 0.4, 
+
+    masterTl.to(packet, {
+        x: stageRect.width * 0.74,
+        y: stageRect.height * 0.83,
+        duration: 0.4,
         ease: "power2.in",
         onComplete: () => gsap.to("#arrow-z2-pipe", { opacity: 0, duration: 0.2 })
     });
-    
+
     masterTl.to(packet, { x: hostARect.left - stageRect.left + 140, duration: 1.0, ease: "power1.inOut" });
-    
+
     // Show Arrow: Pipe to Host A (Return)
     masterTl.to("#arrow-pipe-hosta", { opacity: 1, y: -10, duration: 0.3, ease: "power2.out" });
-    
-    masterTl.to(packet, { 
-        opacity: 0, 
-        scale: 0, 
+
+    masterTl.to(packet, {
+        opacity: 0,
+        scale: 0,
         duration: 0.2,
         onStart: () => gsap.to("#arrow-pipe-hosta", { opacity: 0, duration: 0.3, delay: 0.1 })
     });
@@ -431,7 +431,7 @@ async function runCinematicTrace() {
     // 6. CLIENT WEB PORTFOLIO RENDERING
     masterTl.to("#browser-loader", { opacity: 0, duration: 0.2 });
     masterTl.to("#mini-portfolio", { y: 0, opacity: 1, duration: 0.7, ease: "power3.out" });
-    
+
     masterTl.add(() => {
         updateConsole("AUDIT_SUCCESSFUL", "200 OK", "Transmission Lifecycle Complete. 200 OK Status. Enterprise resources successfully delivered via global infrastructure.", "#10b981");
         document.querySelectorAll('.osi-stack-item').forEach(el => el.classList.remove('ring-1', 'ring-emerald-500'));
@@ -463,5 +463,22 @@ function syncDecapState(layerNum, details) {
     const layerName = layers.find(l => l.num === layerNum).name.toUpperCase();
     updateConsole(`L${layerNum}_${layerName}`, "SERVICE_RECONSTITUTION", details, "#10b981");
 }
+
+async function updateClientIP() {
+    const ipElement = document.getElementById('client-ip');
+    try {
+        // Fetch public IP using the clean, free ipify API 
+        const response = await fetch('https://api.ipify.org?format=json', { timeout: 3000 });
+        if (!response.ok) throw new Error('Network response not ok');
+
+        const data = await response.json();
+        ipElement.innerText = data.ip;
+    } catch (error) {
+        console.warn('Failed to retrieve public IP, falling back to localhost:', error);
+        // Fallback to local machine address
+        ipElement.innerText = '127.0.0.1 (localhost)';
+    }
+}
+updateClientIP();
 
 playBtn.addEventListener('click', runCinematicTrace);
