@@ -238,19 +238,19 @@
         }
 
         .theme-toggle-btn .fa-sun {
-            display: none;
+            display: block;
         }
 
         .theme-toggle-btn .fa-moon {
-            display: block;
+            display: none;
         }
 
         :root.dark .theme-toggle-btn .fa-sun {
-            display: block;
+            display: none;
         }
 
         :root.dark .theme-toggle-btn .fa-moon {
-            display: none;
+            display: block;
         }
     </style>
 </head>
@@ -311,12 +311,24 @@
         }
 
         @keyframes bounce {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-10px); }
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
         }
 
         @keyframes ping {
-            75%, 100% { transform: scale(1.5); opacity: 0; }
+
+            75%,
+            100% {
+                transform: scale(1.5);
+                opacity: 0;
+            }
         }
 
         .warning-title {
@@ -369,7 +381,8 @@
         </div>
         <h2 class="warning-title">High-Fidelity Experience Detected</h2>
         <p class="warning-text">
-            This experiment is engineered for precision interaction and cinematic visualization. For the optimal experience, please switch to a <strong>Desktop Environment</strong>.
+            This experiment is engineered for precision interaction and cinematic visualization. For the optimal
+            experience, please switch to a <strong>Desktop Environment</strong>.
         </p>
         <button class="continue-btn" onclick="document.getElementById('mobile-warning').remove()">
             Continue Anyway
@@ -383,8 +396,10 @@
                 <img src="../../2019/img/logo.png" alt="JB Logo" class="h-8 group-hover:scale-105 transition-transform">
             </div>
             <div>
-                <h1 class="text-base font-extrabold tracking-[0.15em] uppercase text-indigo-500 font-sans">OSI Model Explorer</h1>
-                <p class="text-[9px] mono font-bold text-slate-500 uppercase tracking-widest">Infrastructure Visualization Interface</p>
+                <h1 class="text-base font-extrabold tracking-[0.15em] uppercase text-indigo-500 font-sans">OSI Model
+                    Explorer</h1>
+                <p class="text-[9px] mono font-bold text-slate-500 uppercase tracking-widest">Infrastructure
+                    Visualization Interface</p>
             </div>
         </div>
 
@@ -407,18 +422,22 @@
 
     <main class="flex-1 flex overflow-hidden">
 
-        <aside class="w-[320px] border-r border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 flex flex-col z-[100] shadow-2xl shrink-0">
+        <aside
+            class="w-[320px] border-r border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 flex flex-col z-[100] shadow-2xl shrink-0">
             <div class="p-6 border-b border-slate-200 dark:border-slate-800 bg-slate-100/50 dark:bg-slate-900/50">
-                <h3 class="text-[10px] font-black uppercase tracking-[0.3em] text-indigo-500 mb-2">Operations Dashboard</h3>
-                <div id="active-pdu" class="text-[11px] font-bold text-slate-500 dark:text-slate-400">SYSTEM_STATE_AWAITING_INITIALIZATION</div>
+                <h3 class="text-[10px] font-black uppercase tracking-[0.3em] text-indigo-500 mb-2">Operations Dashboard
+                </h3>
+                <div id="active-pdu" class="text-[11px] font-bold text-slate-500 dark:text-slate-400">
+                    SYSTEM_STATE_AWAITING_INITIALIZATION</div>
             </div>
 
             <div id="stack-items" class="flex-1 overflow-y-auto p-4 space-y-2 custom-scrollbar">
-                </div>
+            </div>
 
             <div class="p-6 border-t border-slate-200 dark:border-slate-800 bg-slate-100/30 dark:bg-slate-900/30">
                 <div id="bit-stream"
-                    class="font-mono text-[9px] text-emerald-600 dark:text-emerald-500/50 overflow-hidden whitespace-nowrap h-4"></div>
+                    class="font-mono text-[9px] text-emerald-600 dark:text-emerald-500/50 overflow-hidden whitespace-nowrap h-4">
+                </div>
             </div>
         </aside>
 
@@ -431,20 +450,28 @@
                 <!-- Flow Arrows (Connecting Zones and Pipe) -->
                 <div class="absolute inset-0 pointer-events-none z-0">
                     <!-- Forward: Zone 1 to Pipe -->
-                    <svg id="arrow-z1-pipe" class="absolute left-[33%] top-[55%] w-16 h-24 opacity-0" viewBox="0 0 60 100">
-                        <path d="M30 0 L30 80 M15 65 L30 80 L45 65" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="text-indigo-500/30" />
+                    <svg id="arrow-z1-pipe" class="absolute left-[33%] top-[55%] w-16 h-24 opacity-0"
+                        viewBox="0 0 60 100">
+                        <path d="M30 0 L30 80 M15 65 L30 80 L45 65" fill="none" stroke="currentColor" stroke-width="4"
+                            stroke-linecap="round" stroke-linejoin="round" class="text-indigo-500/30" />
                     </svg>
                     <!-- Forward: Pipe to Zone 2 -->
-                    <svg id="arrow-pipe-z2" class="absolute left-[61%] top-[55%] w-16 h-24 opacity-0" viewBox="0 0 60 100">
-                        <path d="M30 100 L30 20 M15 35 L30 20 L45 35" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="text-rose-500/30" />
+                    <svg id="arrow-pipe-z2" class="absolute left-[61%] top-[55%] w-16 h-24 opacity-0"
+                        viewBox="0 0 60 100">
+                        <path d="M30 100 L30 20 M15 35 L30 20 L45 35" fill="none" stroke="currentColor" stroke-width="4"
+                            stroke-linecap="round" stroke-linejoin="round" class="text-rose-500/30" />
                     </svg>
                     <!-- Return: Zone 2 to Pipe -->
-                    <svg id="arrow-z2-pipe" class="absolute left-[61%] top-[55%] w-16 h-24 opacity-0" viewBox="0 0 60 100">
-                        <path d="M30 0 L30 80 M15 65 L30 80 L45 65" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="text-emerald-500/30" />
+                    <svg id="arrow-z2-pipe" class="absolute left-[61%] top-[55%] w-16 h-24 opacity-0"
+                        viewBox="0 0 60 100">
+                        <path d="M30 0 L30 80 M15 65 L30 80 L45 65" fill="none" stroke="currentColor" stroke-width="4"
+                            stroke-linecap="round" stroke-linejoin="round" class="text-emerald-500/30" />
                     </svg>
                     <!-- Return: Pipe to Host A -->
-                    <svg id="arrow-pipe-hosta" class="absolute left-[18%] top-[55%] w-16 h-24 opacity-0" viewBox="0 0 60 100">
-                        <path d="M30 100 L30 20 M15 35 L30 20 L45 35" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="text-emerald-500/30" />
+                    <svg id="arrow-pipe-hosta" class="absolute left-[18%] top-[55%] w-16 h-24 opacity-0"
+                        viewBox="0 0 60 100">
+                        <path d="M30 100 L30 20 M15 35 L30 20 L45 35" fill="none" stroke="currentColor" stroke-width="4"
+                            stroke-linecap="round" stroke-linejoin="round" class="text-emerald-500/30" />
                     </svg>
                 </div>
 
@@ -459,17 +486,21 @@
                             <div
                                 class="flex-1 ml-4 bg-white dark:bg-slate-950/80 rounded-lg h-6 flex items-center px-3 border border-slate-200 dark:border-white/5">
                                 <i class="fa-solid fa-lock text-[10px] text-emerald-500 mr-2"></i>
-                                <span id="url-bar" class="text-[11px] font-medium text-slate-600 dark:text-slate-400 font-mono"></span>
+                                <span id="url-bar"
+                                    class="text-[11px] font-medium text-slate-600 dark:text-slate-400 font-mono"></span>
                                 <span id="cursor" class="w-0.5 h-3 bg-indigo-500 ml-0.5 opacity-0"></span>
                             </div>
                         </div>
-                        <div class="h-48 bg-white dark:bg-slate-900 relative flex items-center justify-center overflow-hidden">
+                        <div
+                            class="h-48 bg-white dark:bg-slate-900 relative flex items-center justify-center overflow-hidden">
                             <!-- Browser Content -->
                             <div id="browser-loader" class="absolute opacity-0 flex flex-col items-center gap-4">
                                 <div
                                     class="w-10 h-10 border-2 border-indigo-500/20 border-t-indigo-500 rounded-full animate-spin">
                                 </div>
-                                <span class="text-[9px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest">Retrieving Resources...</span>
+                                <span
+                                    class="text-[9px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest">Retrieving
+                                    Resources...</span>
                             </div>
 
                             <!-- Mini Portfolio Mockup -->
@@ -477,8 +508,8 @@
                                 class="absolute inset-0 p-6 bg-white dark:bg-slate-950 flex flex-col justify-center">
                                 <div class="text-[8px] text-indigo-500 font-black uppercase mb-1">&lt;developer&gt;
                                 </div>
-                                <h4 class="text-xl font-black text-slate-900 dark:text-white leading-tight">Jothibasu<br><span
-                                        class="text-indigo-500">Official</span></h4>
+                                <h4 class="text-xl font-black text-slate-900 dark:text-white leading-tight">
+                                    Jothibasu<br><span class="text-indigo-500">Official</span></h4>
                                 <p class="text-[10px] text-slate-500 mt-2 max-w-[180px]">Lead Systems Engineer
                                     specializing in Distributed Architecture & High-Fidelity Infrastructure.</p>
                                 <div class="flex gap-2 mt-4">
@@ -489,14 +520,17 @@
                             </div>
 
                             <!-- Initial View -->
-                            <div id="initial-view" class="absolute flex flex-col items-center text-slate-300 dark:text-slate-700">
+                            <div id="initial-view"
+                                class="absolute flex flex-col items-center text-slate-300 dark:text-slate-700">
                                 <i class="fa-solid fa-earth-americas text-4xl mb-3 opacity-20"></i>
-                                <span class="text-[10px] font-bold uppercase tracking-[0.2em] opacity-30">Standby for Inbound Transaction</span>
+                                <span class="text-[10px] font-bold uppercase tracking-[0.2em] opacity-30">Standby for
+                                    Inbound Transaction</span>
                             </div>
                         </div>
                     </div>
                     <div class="mt-6 flex flex-col items-center">
-                        <span class="text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500">
+                        <span
+                            class="text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500">
                             Client Origin Endpoint: <span id="client-ip">Loading...</span>
                         </span>
                     </div>
@@ -505,13 +539,15 @@
                 <div class="absolute left-1/2 -translate-x-1/2 top-[45%] flex gap-12 pointer-events-none">
                     <div id="zone-1"
                         class="w-64 h-64 border-2 border-dashed border-slate-200 dark:border-slate-800 rounded-[3rem] flex items-center justify-center relative">
-                        <div class="text-[9px] font-black text-slate-400 dark:text-slate-600 absolute -top-8 uppercase tracking-[0.4em]">
+                        <div
+                            class="text-[9px] font-black text-slate-400 dark:text-slate-600 absolute -top-8 uppercase tracking-[0.4em]">
                             Data Abstraction</div>
                         <div id="zone-1-active" class="absolute inset-0 bg-indigo-500/5 rounded-[3rem] opacity-0"></div>
                     </div>
                     <div id="zone-2"
                         class="w-64 h-64 border-2 border-dashed border-slate-200 dark:border-slate-800 rounded-[3rem] flex items-center justify-center relative">
-                        <div class="text-[9px] font-black text-slate-400 dark:text-slate-600 absolute -top-8 uppercase tracking-[0.4em]">
+                        <div
+                            class="text-[9px] font-black text-slate-400 dark:text-slate-600 absolute -top-8 uppercase tracking-[0.4em]">
                             Transactional Logic</div>
                         <div id="zone-2-active" class="absolute inset-0 bg-rose-500/5 rounded-[3rem] opacity-0"></div>
                     </div>
@@ -565,7 +601,9 @@
                             </div>
                         </div>
                         <div class="flex flex-col items-center">
-                            <span class="text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500">Resource Destination Node:
+                            <span
+                                class="text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500">Resource
+                                Destination Node:
                                 199.7.4.3</span>
                         </div>
                     </div>
@@ -652,10 +690,12 @@
                 class="h-20 border-t border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl px-12 flex items-center justify-between z-[100]">
                 <div class="flex items-center gap-6">
                     <div id="status-dot" class="w-3 h-3 rounded-full bg-slate-300 dark:bg-slate-700"></div>
-                    <div id="status-text" class="text-[11px] font-black uppercase tracking-[0.4em] text-slate-400 dark:text-slate-500">
+                    <div id="status-text"
+                        class="text-[11px] font-black uppercase tracking-[0.4em] text-slate-400 dark:text-slate-500">
                         ARCHITECTURE_STABLE</div>
                 </div>
-                <div id="detail-pane" class="text-xs text-slate-500 dark:text-slate-400 font-medium italic max-w-2xl text-right">
+                <div id="detail-pane"
+                    class="text-xs text-slate-500 dark:text-slate-400 font-medium italic max-w-2xl text-right">
                     "Bootstrapping Global Infrastructure Mapping System..."
                 </div>
             </footer>
@@ -664,4 +704,5 @@
     </main>
     <script src="app.js"></script>
 </body>
+
 </html>
