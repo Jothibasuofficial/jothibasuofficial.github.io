@@ -1,11 +1,11 @@
 const layers = [
-    { num: 7, name: "Application", label: "HTTPS / DNS", color: "#6366f1" },
-    { num: 6, name: "Presentation", label: "SSL / TLS 1.3", color: "#8b5cf6" },
-    { num: 5, name: "Session", label: "TCP SOCKET", color: "#a855f7" },
-    { num: 4, name: "Transport", label: "TCP / UDP", color: "#d946ef" },
-    { num: 3, name: "Network", label: "IPv4 / IPv6", color: "#ec4899" },
-    { num: 2, name: "Data Link", label: "ETHERNET / MAC", color: "#f43f5e" },
-    { num: 1, name: "Physical", label: "FIBER / BITS", color: "#f59e0b" }
+    { num: 7, name: "Application Tier", label: "HTTPS / DNS", color: "#6366f1" },
+    { num: 6, name: "Presentation Tier", label: "SSL / TLS 1.3", color: "#8b5cf6" },
+    { num: 5, name: "Session Tier", label: "TCP SOCKET", color: "#a855f7" },
+    { num: 4, name: "Transport Tier", label: "TCP / UDP", color: "#d946ef" },
+    { num: 3, name: "Network Tier", label: "IPv4 / IPv6", color: "#ec4899" },
+    { num: 2, name: "Data Link Tier", label: "ETHERNET / MAC", color: "#f43f5e" },
+    { num: 1, name: "Physical Tier", label: "FIBER / BITS", color: "#f59e0b" }
 ];
 
 const playBtn = document.getElementById('play-btn');
@@ -20,18 +20,25 @@ const detailPane = document.getElementById('detail-pane');
 const activePdu = document.getElementById('active-pdu');
 const hostBGlow = document.getElementById('host-b-glow');
 const hostBSuccess = document.getElementById('host-b-success');
+const themeToggle = document.getElementById('theme-toggle');
+
+// Theme Management
+themeToggle.addEventListener('click', () => {
+    const isDark = document.documentElement.classList.toggle('dark');
+    localStorage.setItem('jb-portfolio-theme', isDark ? 'dark' : 'light');
+});
 
 // Initialize Dashboard Panel Layout Indicators
 stackContainer.innerHTML = '';
 layers.forEach(layer => {
     const el = document.createElement('div');
-    el.className = `p-3 rounded-xl border border-slate-800 bg-slate-900/50 opacity-20 transition-all flex items-center gap-3 osi-stack-item`;
+    el.className = `p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 opacity-20 transition-all flex items-center gap-3 osi-stack-item`;
     el.id = `layer-${layer.num}`;
     el.innerHTML = `
         <div class="w-7 h-7 rounded-lg flex items-center justify-center text-white text-[10px] font-black" style="background: ${layer.color}">L${layer.num}</div>
         <div class="flex-1">
-            <div class="text-[9px] font-black text-slate-500 uppercase">${layer.name}</div>
-            <div class="text-[10px] font-bold text-slate-300">${layer.label}</div>
+            <div class="text-[9px] font-black text-slate-400 dark:text-slate-500 uppercase">${layer.name}</div>
+            <div class="text-[10px] font-bold text-slate-600 dark:text-slate-300">${layer.label}</div>
         </div>
     `;
     stackContainer.appendChild(el);
@@ -92,7 +99,7 @@ async function runCinematicTrace() {
         text: "jothibasuofficial.github.io", 
         duration: 1.5, 
         ease: "none",
-        onStart: () => updateConsole("HTTP_INIT", "CONNECTING", "Browser parsing domain and launching payload packaging pipeline.", "#6366f1")
+        onStart: () => updateConsole("SERVICE_HANDSHAKE_INITIATED", "ESTABLISHING_SESSION_CONTINUITY", "Client agent resolving DNS topology and initializing multi-tier encapsulation.", "#6366f1")
     });
     masterTl.to(urlBar, { backgroundColor: "rgba(16, 185, 129, 0.15)", duration: 0.2, yoyo: true, repeat: 1 });
     masterTl.to("#initial-view", { opacity: 0, duration: 0.2 });
@@ -107,49 +114,49 @@ async function runCinematicTrace() {
     masterTl.to("#zone-1-active", { opacity: 1, duration: 0.3 });
 
     // --- LAYER 7 ---
-    masterTl.add(() => syncSidebarState(7, "#6366f1", "Injecting application Layer headers. Payload labeled as Data."));
+    masterTl.add(() => syncSidebarState(7, "#6366f1", "Executing Layer 7 application-tier synthesis. Data encapsulation confirmed."));
     masterTl.to("#mfg-l7", { opacity: 1, scale: 1, y: -5, duration: 0.4, ease: "back.out(1.7)" });
-    masterTl.to(packetTag, { textContent: "DATA", backgroundColor: "#6366f1", duration: 0.2 });
+    masterTl.to(packetTag, { textContent: "DATA_OBJECT", backgroundColor: "#6366f1", duration: 0.2 });
     masterTl.to({}, { duration: 0.5 });
 
     // --- LAYER 6 ---
-    masterTl.add(() => syncSidebarState(6, "#8b5cf6", "Formatting syntax structures. Clamping cryptographic security shields."));
+    masterTl.add(() => syncSidebarState(6, "#8b5cf6", "Synthesizing structural data representations. Implementing end-to-end TLS encryption protocols."));
     masterTl.to(["#mfg-l6-top", "#mfg-l6-bottom"], { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" });
     masterTl.to("#mfg-l6-lock", { opacity: 1, scale: 1, duration: 0.3, ease: "elastic.out(1, 0.5)" });
     masterTl.to(packetTag, { backgroundColor: "#8b5cf6", duration: 0.2 });
     masterTl.to({}, { duration: 0.5 });
 
     // --- LAYER 5 ---
-    masterTl.add(() => syncSidebarState(5, "#a855f7", "Opening dedicated transmission socket channel tokens."));
+    masterTl.add(() => syncSidebarState(5, "#a855f7", "Orchestrating session lifecycle tokens and stateful socket persistence."));
     masterTl.to("#mfg-l5", { opacity: 1, scale: 1, borderStyle: "solid", borderColor: "#a855f7", duration: 0.4 });
     masterTl.to("#mfg-l5", { rotation: 180, duration: 0.5, ease: "power1.out" }, "-=0.2");
     masterTl.to(packetTag, { backgroundColor: "#a855f7", duration: 0.2 });
     masterTl.to({}, { duration: 0.5 });
 
     // --- LAYER 4 (Fixing Small Box Size Issues) ---
-    masterTl.add(() => syncSidebarState(4, "#d946ef", "Chop parsing payload units down into segmented TCP arrays."));
+    masterTl.add(() => syncSidebarState(4, "#d946ef", "Decomposing higher-level data structures into discrete transmission segments."));
     masterTl.to("#mfg-l4-container", { scale: 1.4, gap: 14, duration: 0.4, ease: "back.out(1.5)" }); // Increases visual presence
     masterTl.to("#seg-left", { x: -6, duration: 0.2 });
     masterTl.to("#seg-right", { x: 6, duration: 0.2 }, "-=0.2");
-    masterTl.to(packetTag, { textContent: "SEGMENT", backgroundColor: "#d946ef", duration: 0.2 });
+    masterTl.to(packetTag, { textContent: "TCP_SEGMENT", backgroundColor: "#d946ef", duration: 0.2 });
     masterTl.to({}, { duration: 0.5 });
 
     // --- LAYER 3 ---
-    masterTl.add(() => syncSidebarState(3, "#ec4899", "Stamping source and destination routing path IPs onto segment core."));
+    masterTl.add(() => syncSidebarState(3, "#ec4899", "Assigning network-tier addressing and strategic routing coordinates."));
     masterTl.to("#mfg-l3", { opacity: 1, scale: 1.1, duration: 0.3, ease: "back.out(1.2)" });
-    masterTl.to(packetTag, { textContent: "PACKET", backgroundColor: "#ec4899", duration: 0.2 });
+    masterTl.to(packetTag, { textContent: "NETWORK_PACKET", backgroundColor: "#ec4899", duration: 0.2 });
     masterTl.to({}, { duration: 0.5 });
 
     // --- LAYER 2 ---
-    masterTl.add(() => syncSidebarState(2, "#f43f5e", "Locking industrial hardware MAC addresses frame boundary components."));
+    masterTl.add(() => syncSidebarState(2, "#f43f5e", "Validating physical-tier hardware signatures and framing logic."));
     masterTl.to("#mfg-l2", { opacity: 1, scale: 1.1, rotation: 90, duration: 0.4, ease: "power2.out" });
-    masterTl.to(packetTag, { textContent: "FRAME", backgroundColor: "#f43f5e", duration: 0.2 });
+    masterTl.to(packetTag, { textContent: "ETHERNET_FRAME", backgroundColor: "#f43f5e", duration: 0.2 });
     masterTl.to({}, { duration: 0.5 });
 
     // --- LAYER 1 ---
-    masterTl.add(() => syncSidebarState(1, "#f59e0b", "De-materializing frame matrices down to pure fiber optic bitstreams."));
+    masterTl.add(() => syncSidebarState(1, "#f59e0b", "Translating data frames into serialized high-frequency physical-tier signals."));
     masterTl.to("#mfg-l1", { opacity: 1, duration: 0.3 });
-    masterTl.to(packetTag, { textContent: "BITS (0101)", backgroundColor: "#f59e0b", duration: 0.2 });
+    masterTl.to(packetTag, { textContent: "SERIALIZED_BITS", backgroundColor: "#f59e0b", duration: 0.2 });
     masterTl.to("#packet-assembler-chassis", { rotation: 10, repeat: 5, yoyo: true, duration: 0.05 });
     masterTl.to({}, { duration: 0.4 });
 
@@ -164,7 +171,7 @@ async function runCinematicTrace() {
     });
     
     masterTl.add(() => {
-        updateConsole("BACKBONE_TRANSIT", "STREAMING", "Data flying through high-velocity underwater fiber lines.", "#f59e0b");
+        updateConsole("INFRASTRUCTURE_TRAVERSAL", "DATA_PROPAGATION_ACTIVE", "Leveraging high-bandwidth global transit infrastructure for rapid data propagation.", "#f59e0b");
         for(let j=0; j<25; j++) {
             const p = document.createElement('div');
             p.className = 'laser-pulse';
@@ -181,40 +188,40 @@ async function runCinematicTrace() {
     masterTl.to(hostBGlow, { opacity: 1, duration: 0.2 });
     masterTl.to("#zone-2-active", { opacity: 1, duration: 0.4 });
 
-    masterTl.add(() => syncDecapState(1, "Parsing raw bitstream sequences back into clean frame containers."));
+    masterTl.add(() => syncDecapState(1, "Reconstituting physical signals into validated data frame structures."));
     masterTl.to("#mfg-l1", { opacity: 0, duration: 0.3 });
-    masterTl.to(packetTag, { textContent: "FRAME", backgroundColor: "#f43f5e", duration: 0.2 });
+    masterTl.to(packetTag, { textContent: "ETHERNET_FRAME", backgroundColor: "#f43f5e", duration: 0.2 });
     masterTl.to({}, { duration: 0.4 });
 
-    masterTl.add(() => syncDecapState(2, "Verifying hardware NIC paths. Ejecting framing components."));
+    masterTl.add(() => syncDecapState(2, "Confirming hardware endpoint integrity and processing data-link overhead."));
     masterTl.to("#mfg-l2", { scale: 1.6, opacity: 0, rotation: 180, duration: 0.4 });
-    masterTl.to(packetTag, { textContent: "PACKET", backgroundColor: "#ec4899", duration: 0.2 });
+    masterTl.to(packetTag, { textContent: "NETWORK_PACKET", backgroundColor: "#ec4899", duration: 0.2 });
     masterTl.to({}, { duration: 0.4 });
 
-    masterTl.add(() => syncDecapState(3, "IP Address signatures confirmed matching. Ejecting route brackets."));
+    masterTl.add(() => syncDecapState(3, "Validating network-tier routing headers and confirming destination alignment."));
     masterTl.to("#mfg-l3", { scale: 0.5, opacity: 0, duration: 0.4 });
-    masterTl.to(packetTag, { textContent: "SEGMENT", backgroundColor: "#d946ef", duration: 0.2 });
+    masterTl.to(packetTag, { textContent: "TCP_SEGMENT", backgroundColor: "#d946ef", duration: 0.2 });
     masterTl.to({}, { duration: 0.4 });
 
-    masterTl.add(() => syncDecapState(4, "Reassembling segmented data offsets. Fusing engine core."));
+    masterTl.add(() => syncDecapState(4, "Aggregating discrete segments into a unified transport stream."));
     masterTl.to("#mfg-l4-container", { gap: 1, scale: 1.2, duration: 0.3 });
     masterTl.to("#seg-left", { x: 0, duration: 0.2 });
     masterTl.to("#seg-right", { x: 0, duration: 0.2 }, "-=0.2");
-    masterTl.to(packetTag, { textContent: "DATA", backgroundColor: "#a855f7", duration: 0.2 });
+    masterTl.to(packetTag, { textContent: "DATA_OBJECT", backgroundColor: "#a855f7", duration: 0.2 });
     masterTl.to({}, { duration: 0.4 });
 
-    masterTl.add(() => syncDecapState(5, "Validating session token socket life cycles. Shutting stabilizers."));
+    masterTl.add(() => syncDecapState(5, "Finalizing session-tier validation and closing stateful tracking mechanisms."));
     masterTl.to("#mfg-l5", { scale: 0.5, opacity: 0, duration: 0.3 });
     masterTl.to(packetTag, { backgroundColor: "#8b5cf6", duration: 0.2 });
     masterTl.to({}, { duration: 0.4 });
 
-    masterTl.add(() => syncDecapState(6, "Decrypting incoming SSL/TLS certificates into plaintext layouts."));
+    masterTl.add(() => syncDecapState(6, "Executing cryptographic decryption algorithms to recover original data syntax."));
     masterTl.to("#mfg-l6-lock", { scale: 0, opacity: 0, duration: 0.2 });
     masterTl.to(["#mfg-l6-top", "#mfg-l6-bottom"], { y: (i) => i === 0 ? -40 : 40, opacity: 0, duration: 0.3 });
     masterTl.to(packetTag, { backgroundColor: "#6366f1", duration: 0.2 });
     masterTl.to({}, { duration: 0.4 });
 
-    masterTl.add(() => syncDecapState(7, "Handing clean HTTP request string payload directly to application server."));
+    masterTl.add(() => syncDecapState(7, "Delivering reconstituted application-tier payload to the target service endpoint."));
     masterTl.to("#mfg-l7", { y: -30, opacity: 0, duration: 0.4 });
     masterTl.to(packet, { opacity: 0, scale: 0, duration: 0.3 });
 
@@ -227,7 +234,7 @@ async function runCinematicTrace() {
     // 5. FIXED DETAILED BACKWARD LATENCY RETURN JOURNEY PHASE
     // =======================================================
     masterTl.add(() => {
-        updateConsole("HTTP_RESPONSE", "ROUTING BACK", "Assets located! Packaging response components for downstream injection.", "#10b981");
+        updateConsole("SERVICE_ACK_RESPONSE", "REVERSE_TRAVERSAL_PATH", "Resource discovery successful. Initiating downstream propagation of requested assets.", "#10b981");
         
         // CRITICAL FIX: Re-initialize the layout parts to make the return core highly visible!
         resetPacketMechanics();
@@ -257,7 +264,7 @@ async function runCinematicTrace() {
     masterTl.to("#mini-portfolio", { y: 0, opacity: 1, duration: 0.7, ease: "power3.out" });
     
     masterTl.add(() => {
-        updateConsole("TRACE_COMPLETE", "200 OK", "HTTP/2 200 OK: Assets fully rendered via jothibasuofficial.github.io infrastructure!", "#10b981");
+        updateConsole("AUDIT_SUCCESSFUL", "200 OK", "Transmission Lifecycle Complete. 200 OK Status. Enterprise resources successfully delivered via global infrastructure.", "#10b981");
         document.querySelectorAll('.osi-stack-item').forEach(el => el.classList.remove('ring-1', 'ring-emerald-500'));
         masterTl.to("#stage-dimmer", { opacity: 0, duration: 0.6 });
         playBtn.disabled = false;
@@ -274,7 +281,7 @@ function syncSidebarState(layerNum, color, details) {
         item.classList.add('ring-1', 'ring-indigo-500');
     }
     const layerName = layers.find(l => l.num === layerNum).name.toUpperCase();
-    updateConsole(`L${layerNum}_${layerName}`, "ENCAPSULATING", details, color);
+    updateConsole(`L${layerNum}_${layerName}`, "ABSTRACTING_SERVICE_LAYERS", details, color);
 }
 
 function syncDecapState(layerNum, details) {
@@ -285,7 +292,7 @@ function syncDecapState(layerNum, details) {
         item.classList.add('ring-1', 'ring-emerald-500');
     }
     const layerName = layers.find(l => l.num === layerNum).name.toUpperCase();
-    updateConsole(`L${layerNum}_${layerName}`, "DECAPSULATION", details, "#10b981");
+    updateConsole(`L${layerNum}_${layerName}`, "SERVICE_RECONSTITUTION", details, "#10b981");
 }
 
 playBtn.addEventListener('click', runCinematicTrace);
