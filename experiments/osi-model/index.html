@@ -325,13 +325,15 @@
                             </div>
                         </div>
                         <div class="h-48 bg-white dark:bg-slate-900 relative flex items-center justify-center overflow-hidden">
-                            <div id="browser-loader" class="opacity-0 flex flex-col items-center gap-4">
+                            <!-- Browser Content -->
+                            <div id="browser-loader" class="absolute opacity-0 flex flex-col items-center gap-4">
                                 <div
                                     class="w-10 h-10 border-2 border-indigo-500/20 border-t-indigo-500 rounded-full animate-spin">
                                 </div>
                                 <span class="text-[9px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest">Retrieving Resources...</span>
                             </div>
 
+                            <!-- Mini Portfolio Mockup -->
                             <div id="mini-portfolio"
                                 class="absolute inset-0 p-6 bg-white dark:bg-slate-950 flex flex-col justify-center">
                                 <div class="text-[8px] text-indigo-500 font-black uppercase mb-1">&lt;developer&gt;
@@ -347,7 +349,8 @@
                                 </div>
                             </div>
 
-                            <div id="initial-view" class="flex flex-col items-center text-slate-300 dark:text-slate-700">
+                            <!-- Initial View -->
+                            <div id="initial-view" class="absolute flex flex-col items-center text-slate-300 dark:text-slate-700">
                                 <i class="fa-solid fa-earth-americas text-4xl mb-3 opacity-20"></i>
                                 <span class="text-[10px] font-bold uppercase tracking-[0.2em] opacity-30">Standby for Inbound Transaction</span>
                             </div>
