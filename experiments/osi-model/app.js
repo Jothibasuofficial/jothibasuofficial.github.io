@@ -105,7 +105,7 @@ layers.forEach((layer, index) => {
         const arrow = document.createElement('div');
         arrow.className = 'flex justify-center my-1 opacity-20 dashboard-arrow';
         arrow.innerHTML = `
-            <svg class="w-4 h-4 text-slate-400 transition-transform duration-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="w-4 h-4 text-slate-400 transition-transform duration-500 ease-in-out style="transform-origin: center;"" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
             </svg>
         `;
@@ -184,7 +184,6 @@ function resetPacketMechanics() {
     gsap.set("#mfg-l1", { opacity: 0 });
     gsap.set("#data-payload", { scale: 1 });
     gsap.set(packet, { scale: 1, rotation: 0 });
-    flipDashboardArrows('up');
 }
 
 async function runCinematicTrace() {
@@ -228,7 +227,8 @@ async function runCinematicTrace() {
     gsap.set(packet, { opacity: 0, x: hostARect.left - stageRect.left + 140, y: hostARect.top - stageRect.top + 120 });
     masterTl.to(packet, { opacity: 1, duration: 0.3 });
 
-    // 2. ENCAPSULATION FACTORY MECHANICS
+    // 2. ENCAPSULATION FACTORY MECHANICS (Down the stack)
+    masterTl.add(() => flipDashboardArrows('down'));
     masterTl.to(packet, { x: stageRect.width * 0.32, y: stageRect.height * 0.42, duration: 0.8, ease: "power2.inOut" });
     masterTl.to("#zone-1-active", { opacity: 1, duration: 0.3 });
 
@@ -252,9 +252,9 @@ async function runCinematicTrace() {
     masterTl.to(packetTag, { backgroundColor: "#a855f7", duration: 0.2 });
     masterTl.to({}, { duration: 0.5 });
 
-    // --- LAYER 4 (Fixing Small Box Size Issues) ---
+    // --- LAYER 4 ---
     masterTl.add(() => syncSidebarState(4, "#d946ef", "Decomposing higher-level data structures into discrete transmission segments."));
-    masterTl.to("#mfg-l4-container", { scale: 1.4, gap: 14, duration: 0.4, ease: "back.out(1.5)" }); // Increases visual presence
+    masterTl.to("#mfg-l4-container", { scale: 1.4, gap: 14, duration: 0.4, ease: "back.out(1.5)" }); 
     masterTl.to("#seg-left", { x: -6, duration: 0.2 });
     masterTl.to("#seg-right", { x: 6, duration: 0.2 }, "-=0.2");
     masterTl.to(packetTag, { textContent: "TCP_SEGMENT", backgroundColor: "#d946ef", duration: 0.2 });
@@ -288,7 +288,7 @@ async function runCinematicTrace() {
     masterTl.to(packet, { 
         x: stageRect.width * 0.45, 
         y: stageRect.height * 0.83, 
-        scale: 0.5, // Increased from 0.4 to prevent it from vanishing visually
+        scale: 0.5, 
         duration: 0.6, 
         ease: "power2.in",
         onComplete: () => gsap.to("#arrow-z1-pipe", { opacity: 0, duration: 0.2 })
@@ -297,14 +297,12 @@ async function runCinematicTrace() {
     masterTl.add(() => {
         updateConsole("INFRASTRUCTURE_TRAVERSAL", "DATA_PROPAGATION_ACTIVE", "Leveraging high-bandwidth global transit infrastructure for rapid data propagation.", "#f59e0b");
         
-        // ENTERPRISE GRADE TRANSIT: Sophisticated multi-layered propagation
         const pulseCount = 40;
         for(let j=0; j<pulseCount; j++) {
             const p = document.createElement('div');
             const isCritical = Math.random() > 0.8;
             p.className = 'laser-pulse';
             
-            // Varied aesthetics for "High-Fidelity" feel
             const height = isCritical ? 3 : 1;
             const opacity = isCritical ? 1 : Math.random() * 0.5 + 0.2;
             const blur = isCritical ? '2px' : '0px';
@@ -317,7 +315,6 @@ async function runCinematicTrace() {
             
             pulsesContainer.appendChild(p);
             
-            // Varied speeds and eases for "Cinematic" flow
             const duration = Math.random() * 0.3 + 0.25;
             const delay = j * (isCritical ? 0.02 : 0.04);
             
@@ -333,7 +330,7 @@ async function runCinematicTrace() {
 
     masterTl.to(packet, { x: stageRect.width * 0.74, duration: 1.2, ease: "slow(0.5, 0.8, false)" });
 
-    // 4. DECAPSULATION AT DESTINATION SERVER
+    // 4. DECAPSULATION AT DESTINATION SERVER (Up the stack)
     // Show Arrow: Pipe to Zone 2
     masterTl.to("#arrow-pipe-z2", { opacity: 1, y: -10, duration: 0.3, ease: "power2.out" });
     
@@ -347,6 +344,9 @@ async function runCinematicTrace() {
     });
     masterTl.to(hostBGlow, { opacity: 1, duration: 0.2 });
     masterTl.to("#zone-2-active", { opacity: 1, duration: 0.4 });
+
+    // Flip arrows UP as data ascends destination server
+    masterTl.add(() => flipDashboardArrows('up'));
 
     masterTl.add(() => syncDecapState(1, "Reconstituting physical signals into validated data frame structures."));
     masterTl.to("#mfg-l1", { opacity: 0, duration: 0.3 });
@@ -390,25 +390,19 @@ async function runCinematicTrace() {
     masterTl.to(hostBSuccess, { opacity: 1, duration: 0.3 });
     masterTl.to("#zone-2-active", { opacity: 0, duration: 0.2 });
 
-    // =======================================================
     // 5. FIXED DETAILED BACKWARD LATENCY RETURN JOURNEY PHASE
-    // =======================================================
     masterTl.add(() => {
         updateConsole("SERVICE_ACK_RESPONSE", "REVERSE_TRAVERSAL_PATH", "Resource discovery successful. Initiating downstream propagation of requested assets.", "#10b981");
         
-        // CRITICAL FIX: Re-initialize the layout parts to make the return core highly visible!
         resetPacketMechanics();
         
-        // Convert appearance into a green glowing high-speed transit node
         packetTag.textContent = "200_OK_SOURCE";
         packetTag.style.backgroundColor = "#10b981";
-        gsap.set("#mfg-l1", { opacity: 0.8 }); // Wrapper bit glow active
+        gsap.set("#mfg-l1", { opacity: 0.8 }); 
         
-        // Coordinate placement smoothly at Host B's output socket position
         gsap.set(packet, { scale: 0.6, opacity: 0, x: hostBRect.left - stageRect.left - 40, y: hostBRect.top - stageRect.top + 120 });
     });
 
-    // Make it visible at Host B and drop it cleanly into the transport pipe
     masterTl.to(packet, { opacity: 1, duration: 0.2 });
     
     // Show Arrow: Zone 2 to Pipe (Return)
@@ -422,13 +416,11 @@ async function runCinematicTrace() {
         onComplete: () => gsap.to("#arrow-z2-pipe", { opacity: 0, duration: 0.2 })
     });
     
-    // Fly back left across the conduit pipeline
     masterTl.to(packet, { x: hostARect.left - stageRect.left + 140, duration: 1.0, ease: "power1.inOut" });
     
     // Show Arrow: Pipe to Host A (Return)
     masterTl.to("#arrow-pipe-hosta", { opacity: 1, y: -10, duration: 0.3, ease: "power2.out" });
     
-    // Absorption fade into Host A's client engine
     masterTl.to(packet, { 
         opacity: 0, 
         scale: 0, 
