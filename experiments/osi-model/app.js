@@ -1,11 +1,60 @@
 const layers = [
-    { num: 7, name: "Application Tier", label: "HTTPS / DNS", color: "#6366f1" },
-    { num: 6, name: "Presentation Tier", label: "SSL / TLS 1.3", color: "#8b5cf6" },
-    { num: 5, name: "Session Tier", label: "TCP SOCKET", color: "#a855f7" },
-    { num: 4, name: "Transport Tier", label: "TCP / UDP", color: "#d946ef" },
-    { num: 3, name: "Network Tier", label: "IPv4 / IPv6", color: "#ec4899" },
-    { num: 2, name: "Data Link Tier", label: "ETHERNET / MAC", color: "#f43f5e" },
-    { num: 1, name: "Physical Tier", label: "FIBER / BITS", color: "#f59e0b" }
+    { 
+        num: 7, 
+        name: "Application Tier", 
+        label: "HTTPS / DNS", 
+        color: "#6366f1",
+        desc: "The interface for end-user processes and network services. Orchestrates high-level protocols for seamless application access.",
+        examples: "HTTP, HTTPS, DNS, SMTP, FTP, SSH"
+    },
+    { 
+        num: 6, 
+        name: "Presentation Tier", 
+        label: "SSL / TLS 1.3", 
+        color: "#8b5cf6",
+        desc: "Ensures data is formatted and encrypted correctly. Handles syntax translation and data compression.",
+        examples: "SSL, TLS, JPEG, GIF, MPEG, ASCII"
+    },
+    { 
+        num: 5, 
+        name: "Session Tier", 
+        label: "TCP SOCKET", 
+        color: "#a855f7",
+        desc: "Manages communication sessions between hosts. Establishes, maintains, and terminates logical connections.",
+        examples: "NetBIOS, RPC, Sockets, SCP"
+    },
+    { 
+        num: 4, 
+        name: "Transport Tier", 
+        label: "TCP / UDP", 
+        color: "#d946ef",
+        desc: "Provides end-to-end communication services. Handles data segmentation, flow control, and error-correction.",
+        examples: "TCP, UDP, SCTP, DCCP"
+    },
+    { 
+        num: 3, 
+        name: "Network Tier", 
+        label: "IPv4 / IPv6", 
+        color: "#ec4899",
+        desc: "Facilitates packet routing across diverse networks. Determines optimal logical paths using IP addressing.",
+        examples: "IPv4, IPv6, ICMP, IPsec, IGMP"
+    },
+    { 
+        num: 2, 
+        name: "Data Link Tier", 
+        label: "ETHERNET / MAC", 
+        color: "#f43f5e",
+        desc: "Handles node-to-node data transfer. Manages hardware MAC addressing and frame synchronization.",
+        examples: "Ethernet, Switch, Bridge, PPP, L2TP"
+    },
+    { 
+        num: 1, 
+        name: "Physical Tier", 
+        label: "FIBER / BITS", 
+        color: "#f59e0b",
+        desc: "The hardware foundation of the stack. Transmits raw bitstreams over physical mediums.",
+        examples: "Fiber Optics, Hub, Repeater, Cables, Wi-Fi"
+    }
 ];
 
 const playBtn = document.getElementById('play-btn');
@@ -21,6 +70,7 @@ const activePdu = document.getElementById('active-pdu');
 const hostBGlow = document.getElementById('host-b-glow');
 const hostBSuccess = document.getElementById('host-b-success');
 const themeToggle = document.getElementById('theme-toggle');
+const narrator = document.getElementById('narrator');
 
 // Theme Management
 themeToggle.addEventListener('click', () => {
@@ -30,19 +80,87 @@ themeToggle.addEventListener('click', () => {
 
 // Initialize Dashboard Panel Layout Indicators
 stackContainer.innerHTML = '';
-layers.forEach(layer => {
+layers.forEach((layer, index) => {
+    // Create Layer Item
     const el = document.createElement('div');
-    el.className = `p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 opacity-20 transition-all flex items-center gap-3 osi-stack-item`;
+    el.className = `p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 opacity-20 transition-all flex items-center gap-3 osi-stack-item cursor-help hover:opacity-100 group`;
     el.id = `layer-${layer.num}`;
     el.innerHTML = `
-        <div class="w-7 h-7 rounded-lg flex items-center justify-center text-white text-[10px] font-black" style="background: ${layer.color}">L${layer.num}</div>
+        <div class="w-7 h-7 rounded-lg flex items-center justify-center text-white text-[10px] font-black group-hover:scale-110 transition-transform" style="background: ${layer.color}">L${layer.num}</div>
         <div class="flex-1">
             <div class="text-[9px] font-black text-slate-400 dark:text-slate-500 uppercase">${layer.name}</div>
             <div class="text-[10px] font-bold text-slate-600 dark:text-slate-300">${layer.label}</div>
         </div>
     `;
+    
+    // Add Click Listener for Explanation
+    el.addEventListener('click', (e) => {
+        showLayerExplanation(layer, e);
+    });
+    
     stackContainer.appendChild(el);
+
+    // Add Arrow between layers (except the last one)
+    if (index < layers.length - 1) {
+        const arrow = document.createElement('div');
+        arrow.className = 'flex justify-center my-1 opacity-20 dashboard-arrow';
+        arrow.innerHTML = `
+            <svg class="w-4 h-4 text-slate-400 transition-transform duration-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+            </svg>
+        `;
+        stackContainer.appendChild(arrow);
+    }
 });
+
+function flipDashboardArrows(direction = 'down') {
+    const arrows = document.querySelectorAll('.dashboard-arrow svg');
+    arrows.forEach(arrow => {
+        if (direction === 'up') {
+            arrow.style.transform = 'rotate(180deg)';
+        } else {
+            arrow.style.transform = 'rotate(0deg)';
+        }
+    });
+}
+
+function showLayerExplanation(layer, event) {
+    narrator.innerHTML = `
+        <div class="flex flex-col gap-2">
+            <div class="flex items-center gap-3 border-b border-indigo-500/20 pb-2 mb-1">
+                <div class="w-6 h-6 rounded bg-indigo-500 flex items-center justify-center text-white text-[10px] font-bold">L${layer.num}</div>
+                <div class="text-indigo-500 uppercase tracking-widest text-[10px] font-black">${layer.name}</div>
+            </div>
+            <div class="text-slate-700 dark:text-slate-300 leading-relaxed text-[11px] font-medium">${layer.desc}</div>
+            <div class="bg-indigo-500/5 p-2 rounded border border-indigo-500/10">
+                <div class="text-[9px] font-black text-indigo-500/60 uppercase mb-1">Industry Examples</div>
+                <div class="text-slate-500 dark:text-slate-400 font-mono text-[9px]">${layer.examples}</div>
+            </div>
+        </div>
+    `;
+    
+    gsap.set(narrator, { 
+        x: '50%',
+        xPercent: -50,
+        y: 20, 
+        left: '50%',
+        right: 'auto',
+        opacity: 0, 
+        scale: 0.95,
+        maxWidth: "500px",
+        width: "90%"
+    });
+
+    gsap.to(narrator, { 
+        opacity: 1, 
+        scale: 1, 
+        duration: 0.4, 
+        ease: "back.out(1.7)",
+        onComplete: () => {
+            gsap.to(narrator, { opacity: 0, delay: 30, duration: 0.5 });
+        }
+    });
+}
 
 function updateConsole(pdu, status, detail, dotColor = "#6366f1") {
     activePdu.textContent = pdu;
@@ -66,6 +184,7 @@ function resetPacketMechanics() {
     gsap.set("#mfg-l1", { opacity: 0 });
     gsap.set("#data-payload", { scale: 1 });
     gsap.set(packet, { scale: 1, rotation: 0 });
+    flipDashboardArrows('up');
 }
 
 async function runCinematicTrace() {
