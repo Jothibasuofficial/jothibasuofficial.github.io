@@ -309,6 +309,26 @@
 
             <div id="stage" class="flex-1 relative">
 
+                <!-- Flow Arrows (Connecting Zones and Pipe) -->
+                <div class="absolute inset-0 pointer-events-none z-0">
+                    <!-- Forward: Zone 1 to Pipe -->
+                    <svg id="arrow-z1-pipe" class="absolute left-[33%] top-[55%] w-16 h-24 opacity-0" viewBox="0 0 60 100">
+                        <path d="M30 0 L30 80 M15 65 L30 80 L45 65" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="text-indigo-500/30" />
+                    </svg>
+                    <!-- Forward: Pipe to Zone 2 -->
+                    <svg id="arrow-pipe-z2" class="absolute left-[61%] top-[55%] w-16 h-24 opacity-0" viewBox="0 0 60 100">
+                        <path d="M30 100 L30 20 M15 35 L30 20 L45 35" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="text-rose-500/30" />
+                    </svg>
+                    <!-- Return: Zone 2 to Pipe -->
+                    <svg id="arrow-z2-pipe" class="absolute left-[61%] top-[55%] w-16 h-24 opacity-0" viewBox="0 0 60 100">
+                        <path d="M30 0 L30 80 M15 65 L30 80 L45 65" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="text-emerald-500/30" />
+                    </svg>
+                    <!-- Return: Pipe to Host A -->
+                    <svg id="arrow-pipe-hosta" class="absolute left-[18%] top-[55%] w-16 h-24 opacity-0" viewBox="0 0 60 100">
+                        <path d="M30 100 L30 20 M15 35 L30 20 L45 35" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="text-emerald-500/30" />
+                    </svg>
+                </div>
+
                 <div id="host-a" class="absolute left-[8%] top-[35%] z-20">
                     <div class="browser-card w-[420px] rounded-2xl overflow-hidden">
                         <div class="h-10 bg-slate-100 dark:bg-slate-800/80 flex items-center px-4 gap-2">
