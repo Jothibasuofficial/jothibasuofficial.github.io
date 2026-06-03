@@ -295,38 +295,63 @@ async function runCinematicTrace() {
     });
 
     masterTl.add(() => {
-        updateConsole("INFRASTRUCTURE_TRAVERSAL", "DATA_PROPAGATION_ACTIVE", "Leveraging high-bandwidth global transit infrastructure for rapid data propagation.", "#f59e0b");
+    updateConsole("INFRASTRUCTURE_TRAVERSAL", "DWDM_PROPAGATION_ACTIVE", "Multiplexing payload across distinct optical wavelengths via high-bandwidth transit pipeline.", "#f59e0b");
 
-        const pulseCount = 40;
-        for (let j = 0; j < pulseCount; j++) {
-            const p = document.createElement('div');
-            const isCritical = Math.random() > 0.8;
-            p.className = 'laser-pulse';
+    const wavelengths = [
+        { color: "#38bdf8", frequency: "193.1THz" }, // Channel A: Cyan
+        { color: "#6366f1", frequency: "193.2THz" }, // Channel B: Indigo
+        { color: "#ec4899", frequency: "193.3THz" }, // Channel C: Pink
+        { color: "#10b981", frequency: "193.4THz" }  // Channel D: Emerald
+    ];
 
-            const height = isCritical ? 3 : 1;
-            const opacity = isCritical ? 1 : Math.random() * 0.5 + 0.2;
-            const blur = isCritical ? '2px' : '0px';
+    const totalBursts = 8; // Number of distinct packet streams
 
-            p.style.height = `${height}px`;
-            p.style.opacity = opacity;
-            p.style.filter = `blur(${blur})`;
-            p.style.top = `${Math.random() * 36}px`;
-            p.style.width = `${Math.random() * 150 + 50}px`;
+    for (let b = 0; b < totalBursts; b++) {
+        // Pick a precise ITU grid wavelength channel
+        const channel = wavelengths[b % wavelengths.length];
+        
+        // Map to a strict physical layout lane inside the pipe core (4px to 26px)
+        const pipeLaneY = 5 + ((b * 3.7) % 22); 
+        
+        // Stagger the transmission windows (Burst Interleaving)
+        const windowTransmissionDelay = b * 0.07;
+        
+        // Generate a train of standard and Jumbo Frames (MTU 1500 - 9000)
+        const packetTrainLength = Math.floor(Math.random() * 5) + 6; 
 
-            pulsesContainer.appendChild(p);
+        for (let pIdx = 0; pIdx < packetTrainLength; pIdx++) {
+            const pulse = document.createElement('div');
+            pulse.className = 'laser-pulse';
+            
+            // Apply physical network properties
+            pulse.style.setProperty('--wavelength-color', channel.color);
+            pulse.style.top = `${pipeLaneY}px`;
+            
+            // Frame length mimics variable MTU payload sizing
+            const frameSize = Math.random() > 0.7 ? 140 : 60; 
+            pulse.style.width = `${frameSize}px`;
+            
+            // Adjust optical thickness based on signal intensity
+            pulse.style.height = frameSize > 100 ? '2.5px' : '1.2px';
 
-            const duration = Math.random() * 0.3 + 0.25;
-            const delay = j * (isCritical ? 0.02 : 0.04);
+            pulsesContainer.appendChild(pulse);
 
-            gsap.to(p, {
-                left: '100%',
-                duration: duration,
-                delay: delay,
-                ease: "power1.in",
-                onComplete: () => p.remove()
+            // Serialization Delay: High-frequency spacing within the identical channel
+            const serializationDelay = windowTransmissionDelay + (pIdx * 0.022);
+            
+            // High velocity propagation speed through glass core
+            const propagationVelocity = 0.38 + (Math.random() * 0.05);
+
+            gsap.to(pulse, {
+                left: '105%',
+                duration: propagationVelocity,
+                delay: serializationDelay,
+                ease: "sine.in", // Natural physical acceleration profile
+                onComplete: () => pulse.remove()
             });
         }
-    });
+    }
+});
 
     masterTl.to(packet, { x: stageRect.width * 0.74, duration: 1.2, ease: "slow(0.5, 0.8, false)" });
 
