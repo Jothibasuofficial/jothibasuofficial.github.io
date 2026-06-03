@@ -158,6 +158,125 @@
 
 <body class="h-screen flex flex-col overflow-hidden antialiased">
 
+    <!-- Desktop Recommended Overlay -->
+    <style>
+        #mobile-warning {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            background-color: #020617;
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        @media (max-width: 1023px) {
+            #mobile-warning {
+                display: flex;
+            }
+        }
+
+        .desktop-icon-container {
+            position: relative;
+            margin-bottom: 2rem;
+        }
+
+        .desktop-icon {
+            width: 80px;
+            height: 80px;
+            border: 4px solid #10b981;
+            border-radius: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: bounce 2s infinite ease-in-out;
+            background: rgba(16, 185, 129, 0.1);
+        }
+
+        .desktop-icon i {
+            font-size: 2.5rem;
+            color: #34d399;
+        }
+
+        .pulse-ring {
+            position: absolute;
+            inset: -8px;
+            border: 4px solid rgba(16, 185, 129, 0.2);
+            border-radius: 2rem;
+            animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes ping {
+            75%, 100% { transform: scale(1.5); opacity: 0; }
+        }
+
+        .warning-title {
+            font-size: 1.5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -0.025em;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, #34d399, #6366f1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .warning-text {
+            color: #94a3b8;
+            font-weight: 500;
+            max-width: 20rem;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+            font-size: 0.875rem;
+        }
+
+        .continue-btn {
+            padding: 0.75rem 2rem;
+            border-radius: 9999px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .continue-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: scale(1.05);
+        }
+    </style>
+
+    <div id="mobile-warning">
+        <div class="desktop-icon-container">
+            <div class="desktop-icon">
+                <i class="fa-solid fa-desktop"></i>
+            </div>
+            <div class="pulse-ring"></div>
+        </div>
+        <h2 class="warning-title">High-Fidelity Experience Detected</h2>
+        <p class="warning-text">
+            This database architect tool is engineered for precision interaction and cinematic visualization. For the optimal experience, please switch to a <strong>Desktop Environment</strong>.
+        </p>
+        <button class="continue-btn" onclick="document.getElementById('mobile-warning').remove()">
+            Continue Anyway
+        </button>
+    </div>
+
   <div id="tooltip" class="tooltip-box"></div>
 
   <header class="h-16 border-b flex items-center justify-between px-6 shrink-0 z-20 shadow-md"
