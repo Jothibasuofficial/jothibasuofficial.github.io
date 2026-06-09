@@ -1,6 +1,6 @@
 /**
  * DevOps Load Simulator & Traffic Tycoon
- * Production Refactor - Targeted Control & Portfolio Integration
+ * Final SRE Edition (Stability & Victory State)
  */
 
 class RegionalNode {
@@ -20,7 +20,7 @@ class RegionalNode {
 
     update(incomingTraffic) {
         let adjustedTraffic = incomingTraffic * this.peakMultiplier;
-        if (this.cachingActive) adjustedTraffic *= 0.7;
+        if (this.cachingActive) adjustedTraffic *= 0.6; // Improved caching
 
         this.activeRequests = adjustedTraffic;
         this.load = (this.activeRequests / this.capacity) * 100;
@@ -43,7 +43,7 @@ class RegionalNode {
     }
 
     scaleUp() {
-        this.capacity *= 1.2;
+        this.capacity *= 1.3; // Buffed scaling
     }
 }
 
@@ -56,7 +56,7 @@ class GameEngine {
                 capacity: 1000, peakMultiplier: 2.0, recoveryRate: 1.5 
             }),
             new RegionalNode('in-dharmapuri', 'IN-Dharmapuri (DR Vault)', { 
-                capacity: 3000, isDRVault: true, peakMultiplier: 0.5 
+                capacity: 4000, isDRVault: true, peakMultiplier: 0.5 
             })
         ];
 
@@ -68,19 +68,21 @@ class GameEngine {
         this.totalDropped = 0;
         this.tickCount = 0;
         this.isGameOver = false;
+        this.isStarted = false;
         this.isRoutingToVault = false;
         this.aiBalancerActive = false;
         
-        this.cooldowns = { flush: 0 };
         this.history = { traffic: [], dropped: [] };
+        this.adviceGiven = new Set();
 
         this.initUI();
-        this.startLoop();
+        this.loadHighScores();
         this.setupThemeIntegration();
     }
 
     initUI() {
         const container = document.getElementById('nodes-container');
+        container.innerHTML = '';
         this.nodes.forEach(node => {
             const card = document.createElement('div');
             card.id = `node-card-${node.id}`;
@@ -104,7 +106,6 @@ class GameEngine {
                     </div>
                 </div>
 
-                <!-- Telemetry Block (Revealed on Hover) -->
                 <div id="telemetry-${node.id}" class="mt-4 pt-4 border-t border-base opacity-0 max-h-0 transition-all duration-300 ease-in-out font-mono text-[9px] space-y-1 group-hover:opacity-100 group-hover:max-h-24">
                     <div class="flex justify-between">
                         <span class="text-muted">INGRESS PACKETS</span>
@@ -114,17 +115,8 @@ class GameEngine {
                         <span class="text-muted">LOCAL DROPPED</span>
                         <span id="tel-dropped-${node.id}" class="text-red-500">0</span>
                     </div>
-                    <div class="flex justify-between">
-                        <span class="text-muted">RECOVERY DAMPING</span>
-                        <span class="text-emerald-500">x${node.recoveryRate.toFixed(1)}</span>
-                    </div>
-                    <div class="flex justify-between">
-                        <span class="text-muted">PEAK MULTIPLIER</span>
-                        <span class="text-amber-500">x${node.peakMultiplier.toFixed(1)}</span>
-                    </div>
                 </div>
             `;
-
             card.onclick = () => this.selectNode(node.id);
             container.appendChild(card);
         });
@@ -135,12 +127,33 @@ class GameEngine {
         window.addEventListener('resize', () => this.resizeCanvas());
     }
 
+    startGame() {
+        this.isStarted = true;
+        document.getElementById('intro-modal').classList.add('opacity-0', 'pointer-events-none');
+        this.startLoop();
+    }
+
+    showHint(id, msg) {
+        if (this.adviceGiven.has(id)) return;
+        this.adviceGiven.add(id);
+
+        const panel = document.getElementById('hint-panel');
+        const text = document.getElementById('hint-text');
+        text.innerText = msg;
+        panel.classList.remove('opacity-0', 'translate-y-8', 'pointer-events-none');
+        panel.classList.add('opacity-100', 'translate-y-0');
+        
+        this.log(`HQ COMMS: ${msg}`, 'text-indigo-400 font-bold');
+    }
+
+    dismissHint() {
+        const panel = document.getElementById('hint-panel');
+        panel.classList.add('opacity-0', 'translate-y-8', 'pointer-events-none');
+        panel.classList.remove('opacity-100', 'translate-y-0');
+    }
+
     selectNode(id) {
-        if (this.activeNodeId === id) {
-            this.activeNodeId = null; // Deselect
-        } else {
-            this.activeNodeId = id;
-        }
+        this.activeNodeId = (this.activeNodeId === id) ? null : id;
         this.updateTargetingUI();
     }
 
@@ -148,190 +161,134 @@ class GameEngine {
         this.nodes.forEach(node => {
             const card = document.getElementById(`node-card-${node.id}`);
             if (node.id === this.activeNodeId) {
-                card.classList.remove('border-base');
-                card.classList.add('border-blue-500', 'shadow-[0_0_12px_rgba(59,130,246,0.15)]', 'bg-blue-500/[0.02]');
+                card.classList.add('border-blue-500', 'shadow-[0_0_12px_rgba(59,130,246,0.15)]');
             } else {
-                card.classList.remove('border-blue-500', 'shadow-[0_0_12px_rgba(59,130,246,0.15)]', 'bg-blue-500/[0.02]');
-                card.classList.add('border-base');
+                card.classList.remove('border-blue-500', 'shadow-[0_0_12px_rgba(59,130,246,0.15)]');
             }
         });
-
         const label = document.getElementById('active-target-label');
-        const hint = document.getElementById('command-mode-hint');
         if (this.activeNodeId) {
-            const node = this.nodes.find(n => n.id === this.activeNodeId);
-            label.innerText = `TARGET: ${node.id.toUpperCase()}`;
+            label.innerText = `TARGET: ${this.activeNodeId.toUpperCase()}`;
             label.classList.remove('hidden');
-            hint.innerText = "Commands will target selected node";
         } else {
             label.classList.add('hidden');
-            hint.innerText = "Target a node for local actions";
         }
-    }
-
-    setupThemeIntegration() {
-        const toggleBtn = document.getElementById('theme-toggle-btn');
-        const logo = document.getElementById('nav-logo');
-        
-        const applyTheme = (theme) => {
-            if (theme === 'dark') {
-                document.documentElement.classList.add('dark');
-                logo.style.filter = 'invert(1) brightness(2)';
-            } else {
-                document.documentElement.classList.remove('dark');
-                logo.style.filter = 'none';
-            }
-            localStorage.setItem('jb-portfolio-theme', theme);
-            setTimeout(() => this.resizeCanvas(), 50); // Refresh chart colors
-        };
-
-        toggleBtn.onclick = () => {
-            const isDark = document.documentElement.classList.contains('dark');
-            applyTheme(isDark ? 'light' : 'dark');
-        };
-
-        // Initial Sync
-        applyTheme(localStorage.getItem('jb-portfolio-theme') || 'light');
     }
 
     triggerAction(type) {
-        const costs = { autoScale: 400, caching: 250, flush: 100, routeDharmapuri: 600, aiBalancer: 800 };
-        if (this.budget < costs[type]) {
-            this.log('INSUFFICIENT FUNDS: Command rejected.', 'text-amber-500');
+        if (!this.isStarted || this.isGameOver) return;
+
+        const costs = { autoScale: 400, caching: 250, flush: 100, routeDharmapuri: 600, aiBalancer: 800, processJobs: 0 };
+        if (type !== 'processJobs' && this.budget < costs[type]) {
+            this.log('INSUFFICIENT FUNDS.', 'text-amber-500');
             return;
         }
 
-        // Target check
-        const targetNode = this.activeNodeId ? this.nodes.find(n => n.id === this.activeNodeId) : null;
-        
-        if (['autoScale', 'caching', 'flush'].includes(type) && !targetNode) {
-            this.log('ERROR: No target node selected for local command.', 'text-red-400');
+        const targetNode = this.nodes.find(n => n.id === this.activeNodeId);
+        if (['autoScale', 'caching', 'flush', 'processJobs'].includes(type) && !targetNode) {
+            this.log('ERROR: Select a target node.', 'text-red-400');
             return;
         }
 
-        // Cooldown check for flush
-        if (type === 'flush' && this.cooldowns.flush > 0) {
-            this.log('ERROR: Flush buffer cooling down.', 'text-amber-400');
-            return;
-        }
-
-        this.budget -= costs[type];
-        this.updateBudgetUI();
+        if (type !== 'processJobs') this.budget -= costs[type];
 
         switch(type) {
+            case 'processJobs':
+                this.budget += 150;
+                targetNode.activeRequests += 300;
+                this.log(`[REVENUE] $150 earned via ${targetNode.name}.`, 'text-emerald-400');
+                break;
             case 'autoScale':
                 targetNode.scaleUp();
-                this.log(`[PROVISION] ${targetNode.name} expanded. New capacity: ${Math.round(targetNode.capacity)} req/s`, 'text-blue-400');
+                this.log(`[PROVISION] ${targetNode.name} capacity buffed.`, 'text-blue-400');
                 break;
             case 'caching':
                 targetNode.cachingActive = true;
-                this.log(`[EDGE] Caching layer deployed to ${targetNode.name}.`, 'text-emerald-400');
-                setTimeout(() => {
-                    targetNode.cachingActive = false;
-                    this.log(`[INFO] Caching expired for ${targetNode.name}.`, 'text-muted');
-                }, 30000);
+                setTimeout(() => targetNode.cachingActive = false, 25000);
+                this.log(`[EDGE] Caching layer hot on ${targetNode.name}.`, 'text-emerald-400');
                 break;
             case 'flush':
                 targetNode.flush();
-                this.startCooldown('flush', 20000);
-                this.log(`[MAINTENANCE] Emergency buffer flush on ${targetNode.name}.`, 'text-amber-400');
+                this.log(`[MAINTENANCE] Buffers purged on ${targetNode.name}.`, 'text-amber-400');
                 break;
             case 'routeDharmapuri':
                 this.isRoutingToVault = true;
-                this.log('[GLOBAL] Routing overflow traffic to IN-Dharmapuri DR Vault.', 'text-purple-400');
-                setTimeout(() => {
-                    this.isRoutingToVault = false;
-                    this.log('[INFO] DR Vault overflow routing normalized.', 'text-muted');
-                }, 15000);
+                setTimeout(() => this.isRoutingToVault = false, 15000);
+                this.log('[GLOBAL] DR Vault absorbing overflow.', 'text-purple-400');
                 break;
             case 'aiBalancer':
                 this.aiBalancerActive = true;
-                this.log('[SYSTEM] Predictive AI Load Balancer engaged. Optimizing global routes.', 'text-indigo-400');
-                setTimeout(() => {
-                    this.aiBalancerActive = false;
-                    this.log('[INFO] AI Load Balancer session ended.', 'text-muted');
-                }, 45000);
+                setTimeout(() => this.aiBalancerActive = false, 40000);
+                this.log('[SYSTEM] Predictive AI Balancer Online.', 'text-indigo-400');
                 break;
         }
-    }
-
-    startCooldown(type, ms) {
-        this.cooldowns[type] = ms;
-        const btn = document.getElementById(`${type}-btn`);
-        const bar = document.getElementById(`${type}-cooldown-bar`);
-        
-        btn.classList.add('opacity-50', 'cursor-not-allowed');
-        
-        const start = Date.now();
-        const interval = setInterval(() => {
-            const elapsed = Date.now() - start;
-            const progress = (elapsed / ms) * 100;
-            bar.style.width = `${100 - progress}%`;
-
-            if (elapsed >= ms) {
-                clearInterval(interval);
-                this.cooldowns[type] = 0;
-                bar.style.width = '0%';
-                btn.classList.remove('opacity-50', 'cursor-not-allowed');
-            }
-        }, 100);
+        this.updateBudgetUI();
     }
 
     update() {
+        if (!this.isStarted || this.isGameOver) return;
+
         this.tickCount++;
-        const baseTraffic = 2000 + (this.uptime * 5);
-        const variance = Math.sin(this.tickCount / 50) * 1000;
+
+        // HQ TACTICAL HINTS
+        if (this.uptime === 5) this.showHint('h1', "SRE: We need capital. Target a node and 'Process Enterprise Batch' to earn $150 credits.");
+        if (this.uptime === 12) this.showHint('h2', "SPIKE ALERT: Target IN-Chennai and 'Auto-Scale' immediately. Its 2x peak will crush us otherwise.");
+        if (this.uptime === 32) this.showHint('h3', "PEAK CREST: Traffic hitting critical mass. Engage the 'Predictive AI Balancer' to save EU-West and US-East.");
+        if (this.uptime === 60) this.showHint('h4', "MID-GAME STABILITY: Good work. Keep generating revenue. If health drops below 90%, use 'Flush Buffers' on your red nodes.");
+        if (this.uptime === 100) this.showHint('h5', "FINAL STRETCH: 20 seconds to system stability. Don't let the matrix collapse now!");
+
+        // WIN CONDITION
+        if (this.uptime >= 120) this.winGame();
+
+        const baseTraffic = 2000 + (this.uptime * 10); // Slightly harder
+        const variance = Math.sin(this.tickCount / 50) * 1200;
         this.globalTraffic = Math.max(0, baseTraffic + variance + (Math.random() * 500));
 
         let currentDropped = 0;
         const activeNodes = this.nodes.filter(n => !n.isDRVault);
         
-        // Traffic Distribution Logic
         let distribution = activeNodes.map(() => 1 / activeNodes.length);
-
         if (this.aiBalancerActive) {
-            // Smart Distribution: Give more traffic to nodes with higher available headroom
             const headrooms = activeNodes.map(n => Math.max(0, n.capacity - n.activeRequests));
             const totalHeadroom = headrooms.reduce((a, b) => a + b, 0) || 1;
             distribution = headrooms.map(h => h / totalHeadroom);
         }
 
-        this.nodes.forEach((node, idx) => {
+        this.nodes.forEach((node) => {
             let nodeTraffic = 0;
             if (!node.isDRVault) {
                 const activeIdx = activeNodes.indexOf(node);
                 nodeTraffic = this.globalTraffic * distribution[activeIdx];
             }
-
             if (this.isRoutingToVault && node.isDRVault) {
-                nodeTraffic = this.totalDropped * 0.9;
+                nodeTraffic = this.totalDropped * 0.95;
             }
             const stats = node.update(nodeTraffic);
             currentDropped += stats.dropped;
         });
 
         this.totalDropped = currentDropped;
-        
-        if (this.totalDropped > 500) this.systemHealth -= 0.05;
-        else if (this.systemHealth < 100) this.systemHealth += 0.01;
+        if (this.totalDropped > 500) this.systemHealth -= 0.08;
+        else if (this.systemHealth < 100) this.systemHealth += 0.02;
 
-        if (this.systemHealth <= 0) this.gameOver();
-
+        // PUSH TO HISTORY (Fixes Graph)
         this.history.traffic.push(this.globalTraffic);
         this.history.dropped.push(this.totalDropped);
         if (this.history.traffic.length > 100) {
             this.history.traffic.shift();
             this.history.dropped.shift();
         }
+
+        if (this.systemHealth <= 0) this.gameOver();
     }
 
     render() {
+        if (!this.isStarted || this.isGameOver) return;
+
         this.nodes.forEach(node => {
             const loadBar = document.getElementById(`load-bar-${node.id}`);
             const loadVal = document.getElementById(`load-val-${node.id}`);
             const statusDot = document.getElementById(`status-dot-${node.id}`);
-            
-            // Update Telemetry (Hover)
             document.getElementById(`tel-ingress-${node.id}`).innerText = Math.round(node.activeRequests);
             document.getElementById(`tel-dropped-${node.id}`).innerText = Math.round(node.droppedRequests);
 
@@ -342,11 +299,8 @@ class GameEngine {
             let color = '#22c55e';
             if (loadPercent > 70) color = '#f59e0b';
             if (loadPercent > 90) color = '#ef4444';
-            
             loadBar.style.backgroundColor = color;
             statusDot.style.backgroundColor = color;
-            if (loadPercent > 90) statusDot.classList.add('pulse-active');
-            else statusDot.classList.remove('pulse-active');
         });
 
         document.getElementById('uptime-display').innerText = this.formatTime(this.uptime);
@@ -354,8 +308,7 @@ class GameEngine {
         document.getElementById('health-percent').innerText = `${Math.round(this.systemHealth)}%`;
         document.getElementById('req-per-sec').innerText = Math.round(this.globalTraffic).toLocaleString();
         document.getElementById('packet-loss').innerText = `${((this.totalDropped / (this.globalTraffic || 1)) * 100).toFixed(1)}%`;
-        document.getElementById('global-load').innerText = `${Math.round(this.nodes.reduce((a, b) => a + b.load, 0) / this.nodes.length)}%`;
-
+        
         this.drawChart();
     }
 
@@ -363,31 +316,27 @@ class GameEngine {
         const { ctx, canvas, history } = this;
         ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-        const styles = window.getComputedStyle(document.documentElement);
-        const borderColor = styles.getPropertyValue('--border-color').trim();
-        const blue = '#3b82f6';
-        const red = '#ef4444';
-
         const padding = 40;
         const width = canvas.width - padding * 2;
         const height = canvas.height - padding * 2;
         const maxVal = 6000;
 
-        ctx.strokeStyle = borderColor;
+        // Grid Lines
+        ctx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue('--border-color');
         ctx.lineWidth = 1;
         ctx.beginPath();
         for (let i = 0; i <= 4; i++) {
             const y = padding + (height / 4) * i;
-            ctx.moveTo(padding, y);
-            ctx.lineTo(canvas.width - padding, y);
+            ctx.moveTo(padding, y); ctx.lineTo(canvas.width - padding, y);
         }
         ctx.stroke();
 
-        this.drawLine(history.traffic, blue, maxVal);
-        this.drawLine(history.dropped, red, maxVal);
+        this.drawLine(history.traffic, '#3b82f6', maxVal);
+        this.drawLine(history.dropped, '#ef4444', maxVal);
     }
 
     drawLine(data, color, maxVal) {
+        if (data.length < 2) return;
         const { ctx, canvas } = this;
         const padding = 40;
         const width = canvas.width - padding * 2;
@@ -396,22 +345,103 @@ class GameEngine {
         ctx.strokeStyle = color;
         ctx.lineWidth = 2;
         ctx.beginPath();
-
         data.forEach((val, i) => {
             const x = padding + (width / 100) * i;
             const y = canvas.height - padding - (val / maxVal) * height;
-            if (i === 0) ctx.moveTo(x, y);
-            else ctx.lineTo(x, y);
+            if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
         });
         ctx.stroke();
     }
 
-    resizeCanvas() {
+    winGame() {
+        this.isGameOver = true;
+        this.saveScore();
+        this.showFinalStatus(true, "VICTORY: SYSTEM STABLE", "The global matrix has stabilized. You have successfully navigated the peak surge with zero critical failures. Stability achieved.");
+    }
+
+    gameOver() {
+        this.isGameOver = true;
+        this.saveScore();
+        this.showFinalStatus(false, "OUTAGE: CRITICAL FAILURE", `System backbone collapsed at ${this.formatTime(this.uptime)}. Distributed nodes have entered safe-mode lockdown.`);
+    }
+
+    showFinalStatus(isWin, title, body) {
+        const overlay = document.getElementById('status-overlay');
+        const card = document.getElementById('status-card');
+        const icon = document.getElementById('status-icon');
+        
+        document.getElementById('status-title').innerText = title;
+        document.getElementById('status-body').innerText = body;
+        
+        if (isWin) {
+            card.className = "bg-card border border-emerald-500/30 max-w-md w-full p-8 rounded-2xl shadow-2xl text-center";
+            icon.className = "w-16 h-16 rounded-2xl bg-emerald-500/20 flex items-center justify-center text-emerald-500 text-3xl mb-6 mx-auto";
+            icon.innerHTML = '<i class="fas fa-check-circle"></i>';
+        } else {
+            card.className = "bg-card border border-red-500/30 max-w-md w-full p-8 rounded-2xl shadow-2xl text-center";
+            icon.className = "w-16 h-16 rounded-2xl bg-red-500/20 flex items-center justify-center text-red-500 text-3xl mb-6 mx-auto";
+            icon.innerHTML = '<i class="fas fa-times-circle"></i>';
+        }
+        
+        overlay.classList.remove('opacity-0', 'pointer-events-none');
+        overlay.classList.add('opacity-100');
+    }
+
+    saveScore() {
+        const scores = JSON.parse(localStorage.getItem('devops-tycoon-scores') || '[]');
+        scores.push({ uptime: this.uptime, date: new Date().toLocaleDateString() });
+        scores.sort((a, b) => b.uptime - a.uptime);
+        localStorage.setItem('devops-tycoon-scores', JSON.stringify(scores.slice(0, 5)));
+        this.loadHighScores();
+    }
+
+    loadHighScores() {
+        const scores = JSON.parse(localStorage.getItem('devops-tycoon-scores') || '[]');
+        if (scores.length > 0) document.getElementById('best-uptime-display').innerText = this.formatTime(scores[0].uptime);
+    }
+
+    showLeaderboard() {
+        const scores = JSON.parse(localStorage.getItem('devops-tycoon-scores') || '[]');
+        const list = document.getElementById('leaderboard-list');
+        list.innerHTML = scores.map((s, i) => `
+            <div class="flex justify-between items-center p-3 bg-slate-100 dark:bg-slate-800 rounded-lg">
+                <span class="font-bold text-blue-500">#${i+1}</span>
+                <span class="font-mono">${this.formatTime(s.uptime)}</span>
+                <span class="text-[10px] text-muted">${s.date}</span>
+            </div>
+        `).join('') || '<div class="text-center text-muted text-xs">No archives found.</div>';
+        document.getElementById('leaderboard-modal').classList.remove('opacity-0', 'pointer-events-none');
+        document.getElementById('leaderboard-modal').classList.add('opacity-100');
+    }
+
+    formatTime(s) {
+        const m = Math.floor(s / 60).toString().padStart(2, '0');
+        const sc = (s % 60).toString().padStart(2, '0');
+        return `00:${m}:${sc}`;
+    }
+
+    startLoop() {
+        const tick = () => {
+            this.update();
+            this.render();
+            requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+        setInterval(() => {
+            if (this.isStarted && !this.isGameOver) {
+                this.uptime++;
+                this.budget += 20;
+                this.updateBudgetUI();
+            }
+        }, 1000);
+    }
+
+    updateBudgetUI() { document.getElementById('budget-display').innerText = `$${Math.floor(this.budget).toLocaleString()}`; }
+    resizeCanvas() { 
         const rect = this.canvas.parentElement.getBoundingClientRect();
         this.canvas.width = rect.width;
         this.canvas.height = rect.height;
     }
-
     log(msg, colorClass = 'text-green-500') {
         const console = document.getElementById('console-output');
         const div = document.createElement('div');
@@ -421,38 +451,14 @@ class GameEngine {
         console.scrollTop = console.scrollHeight;
     }
 
-    updateBudgetUI() {
-        document.getElementById('budget-display').innerText = `$${Math.floor(this.budget).toLocaleString()}`;
-    }
-
-    formatTime(s) {
-        const h = Math.floor(s / 3600).toString().padStart(2, '0');
-        const m = Math.floor((s % 3600) / 60).toString().padStart(2, '0');
-        const sc = (s % 60).toString().padStart(2, '0');
-        return `${h}:${m}:${sc}`;
-    }
-
-    startLoop() {
-        const tick = () => {
-            if (this.isGameOver) return;
-            this.update();
-            this.render();
-            requestAnimationFrame(tick);
+    setupThemeIntegration() {
+        const toggleBtn = document.getElementById('theme-toggle-btn');
+        const applyTheme = (theme) => {
+            document.documentElement.classList.toggle('dark', theme === 'dark');
+            localStorage.setItem('jb-portfolio-theme', theme);
         };
-        requestAnimationFrame(tick);
-        setInterval(() => {
-            if (this.isGameOver) return;
-            this.uptime++;
-            this.budget += 15;
-            this.updateBudgetUI();
-        }, 1000);
-    }
-
-    gameOver() {
-        this.isGameOver = true;
-        this.log('CRITICAL: TOTAL SYSTEM COLLAPSE.', 'text-red-600 font-bold');
-        alert('System Outage! Final Uptime: ' + this.formatTime(this.uptime));
-        location.reload();
+        toggleBtn.onclick = () => applyTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark');
+        applyTheme(localStorage.getItem('jb-portfolio-theme') || 'light');
     }
 }
 

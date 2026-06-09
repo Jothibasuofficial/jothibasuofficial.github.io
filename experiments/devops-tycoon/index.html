@@ -131,6 +131,11 @@
         </div>
 
         <div class="flex items-center gap-8 font-mono">
+            <!-- Leaderboard Trigger -->
+            <div class="flex flex-col items-end cursor-pointer group" onclick="game.showLeaderboard()">
+                <span class="text-[10px] text-muted uppercase group-hover:text-blue-500 transition-colors">Personal Best</span>
+                <span id="best-uptime-display" class="text-xs font-bold text-amber-500">00:00:00</span>
+            </div>
             <div class="flex flex-col items-end">
                 <span class="text-[10px] text-muted uppercase">System Uptime</span>
                 <span id="uptime-display">00:00:00</span>
@@ -183,8 +188,21 @@
                     <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-red-500"></span> Dropped</span>
                 </div>
             </div>
-            <div class="flex-1 relative p-6">
-                <canvas id="traffic-chart" class="w-full h-full"></canvas>
+            <div class="flex-1 relative p-6 flex flex-col">
+                <!-- Proactive Advisor Toast -->
+                <div id="advisor-toast" class="absolute top-8 left-1/2 -translate-x-1/2 w-80 bg-slate-900 border border-indigo-500 shadow-[0_0_20px_rgba(99,102,241,0.3)] rounded-lg p-3 z-20 opacity-0 pointer-events-none transition-all duration-500 transform -translate-y-4">
+                    <div class="flex items-start gap-3">
+                        <div class="w-8 h-8 rounded-full bg-indigo-500/20 flex items-center justify-center text-indigo-400 shrink-0 animate-pulse">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="text-[10px] font-bold text-indigo-400 uppercase tracking-tighter">SRE Advisor Recommendation</div>
+                            <div id="advisor-msg" class="text-[11px] text-white font-medium leading-snug mt-1">Increasing traffic detected. Consider provisioning US-East capacity now.</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <canvas id="traffic-chart" class="w-full flex-1"></canvas>
             </div>
             <div class="h-32 border-t border-base bg-card p-4 grid grid-cols-4 gap-4">
                 <div class="flex flex-col justify-center">
@@ -227,10 +245,26 @@
             </div>
 
             <!-- Infrastructure Controls -->
-            <div class="h-1/2 border-t border-base bg-card p-4 flex flex-col gap-3">
+            <div class="h-1/2 border-t border-base bg-card p-4 flex flex-col gap-3 overflow-y-auto">
+                <div class="mb-2">
+                    <h3 class="text-xs font-bold text-muted uppercase tracking-wider mb-2">Revenue Operations</h3>
+                    <button onclick="game.triggerAction('processJobs')" class="w-full p-2 rounded-lg border border-emerald-500/20 bg-emerald-500/5 hover:bg-emerald-500/10 transition-all text-left flex items-center justify-between group">
+                        <div class="flex items-center gap-3">
+                            <div class="w-6 h-6 rounded bg-emerald-500/20 flex items-center justify-center text-emerald-500 text-[10px]">
+                                <i class="fas fa-coins"></i>
+                            </div>
+                            <div>
+                                <div class="text-[11px] font-bold">Process Enterprise Batch</div>
+                                <div class="text-[9px] text-muted">Generate credits (+ Load)</div>
+                            </div>
+                        </div>
+                        <span class="text-[10px] font-mono font-bold text-emerald-500">+$150</span>
+                    </button>
+                </div>
+
                 <div class="flex justify-between items-center mb-1">
                     <h3 class="text-xs font-bold text-muted uppercase tracking-wider">Infrastructure Command</h3>
-                    <span id="command-mode-hint" class="text-[9px] font-mono text-blue-500 italic">Target a node for local actions</span>
+                    <span id="command-mode-hint" class="text-[9px] font-mono text-blue-500 italic">Target a node</span>
                 </div>
                 
                 <button onclick="game.triggerAction('autoScale')" class="w-full p-3 rounded-lg border border-blue-500/20 bg-blue-500/10 hover:bg-blue-500/20 transition-all text-left flex items-center justify-between group relative overflow-hidden">
@@ -302,6 +336,83 @@
             </div>
         </aside>
     </main>
+
+    <!-- Overlay System -->
+    <!-- 1. Intro Briefing Modal (Initial) -->
+    <div id="intro-modal" class="fixed inset-0 bg-slate-950/95 backdrop-blur-md z-[200] flex items-center justify-center transition-all duration-500">
+        <div class="bg-card border border-blue-500/30 max-w-lg w-full p-10 rounded-2xl shadow-2xl">
+            <div class="flex items-center gap-4 mb-8">
+                <div class="w-12 h-12 bg-blue-600 rounded-xl flex items-center justify-center text-white text-xl">
+                    <i class="fas fa-satellite-dish"></i>
+                </div>
+                <div>
+                    <h2 class="text-2xl font-bold">SRE Command Briefing</h2>
+                    <p class="text-[10px] text-muted font-mono uppercase">Incident Response Protocol</p>
+                </div>
+            </div>
+            
+            <div class="space-y-4 text-sm text-muted leading-relaxed mb-8">
+                <p>Welcome, Lead Architect. You are assuming control of our global infrastructure matrix. Our systems are facing unprecedented sine-wave traffic surges.</p>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="p-3 bg-slate-100 dark:bg-slate-800 rounded-lg border border-base">
+                        <div class="font-bold text-blue-500 mb-1">THE GOAL</div>
+                        <p class="text-[11px]">Survive 120 seconds of peak traffic to achieve "System Stability".</p>
+                    </div>
+                    <div class="p-3 bg-slate-100 dark:bg-slate-800 rounded-lg border border-base">
+                        <div class="font-bold text-emerald-500 mb-1">REVENUE</div>
+                        <p class="text-[11px]">Select nodes to process batch jobs for credits. Use them wisely.</p>
+                    </div>
+                </div>
+                <p class="italic text-[11px] border-l-2 border-amber-500 pl-3">Hint: Watch the SRE Comms on the right. Following HQ's tactical prompts is the only guaranteed path to stability.</p>
+            </div>
+
+            <button onclick="game.startGame()" class="w-full py-4 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl shadow-lg shadow-blue-500/20 transition-all active:scale-95">
+                INITIALIZE COMMAND CENTER
+            </button>
+        </div>
+    </div>
+
+    <!-- 2. Non-blocking SRE Comms (Hints) -->
+    <div id="hint-panel" class="fixed bottom-8 right-8 w-80 z-[150] pointer-events-none transition-all duration-500 opacity-0 translate-y-8">
+        <div class="bg-slate-900 border border-indigo-500 shadow-[0_0_30px_rgba(99,102,241,0.2)] rounded-xl p-5 pointer-events-auto">
+            <div class="flex items-center gap-3 mb-3">
+                <div class="w-8 h-8 rounded-full bg-indigo-500/20 flex items-center justify-center text-indigo-400 animate-pulse">
+                    <i class="fas fa-headset"></i>
+                </div>
+                <div class="text-[10px] font-bold text-indigo-400 uppercase tracking-widest">HQ COMMS LINK</div>
+            </div>
+            <p id="hint-text" class="text-xs text-white leading-relaxed mb-4">Instructions inbound...</p>
+            <button onclick="game.dismissHint()" class="text-[10px] font-bold text-indigo-400 hover:text-indigo-300 transition-colors uppercase tracking-widest">Acknowledge Command</button>
+        </div>
+    </div>
+
+    <!-- 3. Victory/Failure Overlay (Blocking) -->
+    <div id="status-overlay" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-[210] flex items-center justify-center opacity-0 pointer-events-none transition-all duration-500">
+        <div id="status-card" class="bg-card border border-blue-500/30 max-w-md w-full p-8 rounded-2xl shadow-2xl text-center">
+            <div id="status-icon" class="w-16 h-16 rounded-2xl flex items-center justify-center text-3xl mb-6 mx-auto">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2 id="status-title" class="text-2xl font-bold mb-4">SYSTEM STABLE</h2>
+            <p id="status-body" class="text-sm text-muted leading-relaxed mb-8">Stability achieved.</p>
+            <button onclick="location.reload()" class="w-full py-4 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl transition-all">
+                REBOOT MATRIX
+            </button>
+        </div>
+    </div>
+
+    <div id="leaderboard-modal" class="fixed inset-0 bg-slate-950/90 backdrop-blur-md z-[220] flex items-center justify-center opacity-0 pointer-events-none transition-all duration-500">
+        <div class="bg-card border border-amber-500/30 max-w-md w-full p-8 rounded-2xl shadow-2xl">
+            <h2 class="text-2xl font-bold text-amber-500 mb-6 flex items-center gap-3">
+                <i class="fas fa-trophy"></i> SRE Leaderboard
+            </h2>
+            <div id="leaderboard-list" class="space-y-3 mb-8">
+                <!-- Scores injected here -->
+            </div>
+            <button onclick="document.getElementById('leaderboard-modal').classList.add('opacity-0', 'pointer-events-none')" class="w-full py-3 border border-base hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl font-bold transition-all">
+                CLOSE ARCHIVES
+            </button>
+        </div>
+    </div>
 
     <script src="app.js"></script>
 </body>
