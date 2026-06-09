@@ -29,7 +29,7 @@ const experiments = [
         icon: 'fa-cubes',
         link: 'stack-vs-heap/index.html',
         btnText: 'Launch Memory Visualizer',
-        color: 'indigo',
+        color: 'red',
         accentColor: 'indigo',
         isLive: true
     },
@@ -103,7 +103,12 @@ const colorMap = {
     indigo: 'from-indigo-500/10',
     blue: 'from-blue-500/10',
     orange: 'from-orange-500/5',
-    purple: 'from-purple-500/5'
+    purple: 'from-purple-500/5',
+    rose: 'from-rose-500/5',
+    cyan: 'from-cyan-500/10',
+    violet: 'from-violet-500/5',
+    teal: 'from-teal-500/5',
+    red: 'from-red-500/10'
 };
 
 const iconColorMap = {
@@ -113,7 +118,12 @@ const iconColorMap = {
     indigo: 'text-indigo-600 dark:text-indigo-400 bg-indigo-500/10 border-indigo-500/20',
     blue: 'text-blue-500 bg-blue-500/10 border-blue-500/20',
     orange: 'text-orange-600 dark:text-orange-400 bg-orange-500/10 border-orange-500/20',
-    purple: 'text-purple-600 dark:text-purple-400 bg-purple-500/10 border-purple-500/20'
+    purple: 'text-purple-600 dark:text-purple-400 bg-purple-500/10 border-purple-500/20',
+    rose: 'text-rose-500 bg-rose-500/10 border-rose-500/20',
+    cyan: 'text-cyan-600 dark:text-cyan-400 bg-cyan-500/10 border-cyan-500/20',
+    violet: 'text-violet-600 dark:text-violet-400 bg-violet-500/10 border-violet-500/20',
+    teal: 'text-teal-600 dark:text-teal-400 bg-teal-500/10 border-teal-500/20',
+    red: 'text-red-600 dark:text-red-400 bg-red-500/10 border-red-500/20'
 };
 
 const titleHoverMap = {
@@ -123,7 +133,12 @@ const titleHoverMap = {
     indigo: 'group-hover:text-indigo-600 dark:group-hover:text-indigo-400',
     blue: 'group-hover:text-blue-600 dark:group-hover:text-blue-400',
     orange: 'group-hover:text-orange-600 dark:group-hover:text-orange-400',
-    purple: 'group-hover:text-purple-600 dark:group-hover:text-purple-400'
+    purple: 'group-hover:text-purple-600 dark:group-hover:text-purple-400',
+    rose: 'group-hover:text-rose-600 dark:group-hover:text-rose-400',
+    cyan: 'group-hover:text-cyan-600 dark:group-hover:text-cyan-400',
+    violet: 'group-hover:text-violet-600 dark:group-hover:text-violet-400',
+    teal: 'group-hover:text-teal-600 dark:group-hover:text-teal-400',
+    red: 'group-hover:text-red-600 dark:group-hover:text-red-400'
 };
 
 const btnGradientMap = {
@@ -133,7 +148,12 @@ const btnGradientMap = {
     indigo: 'from-indigo-600 to-indigo-800 hover:from-indigo-500 hover:to-indigo-700',
     blue: 'from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500',
     orange: 'from-orange-600 to-rose-600 hover:from-orange-500 hover:to-rose-500',
-    purple: 'from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500'
+    purple: 'from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500',
+    rose: 'from-rose-600 to-orange-500 hover:from-rose-500 hover:to-orange-400',
+    cyan: 'from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500',
+    violet: 'from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500',
+    teal: 'from-teal-600 to-emerald-600 hover:from-teal-500 hover:to-emerald-500',
+    red: 'from-red-600 to-rose-700 hover:from-red-500 hover:to-rose-600'
 };
 
 function renderCards() {
