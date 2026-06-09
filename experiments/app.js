@@ -204,10 +204,7 @@ function renderCards() {
     }).join('');
 }
 
-const htmlEl = document.documentElement;
-const themeToggleBtn = document.getElementById('theme-toggle-btn');
-const toggleThumb = document.getElementById('toggle-thumb');
-const themeIcon = document.getElementById('theme-icon');
+// DOM Elements for Theme Toggle managed in shared.js
 
 document.addEventListener("DOMContentLoaded", () => {
     renderCards();
@@ -253,25 +250,4 @@ brandContainer.addEventListener('mouseleave', () => {
     brandChars.forEach((char) => { char.style.color = ''; });
 });
 
-themeToggleBtn.addEventListener('click', () => {
-    const currentTheme = htmlEl.classList.contains('dark') ? 'dark' : 'light';
-    syncThemeToggleUI(currentTheme === 'dark' ? 'light' : 'dark');
-});
-
-function syncThemeToggleUI(mode) {
-    if (mode === 'dark') {
-        toggleThumb.style.transform = 'translateX(24px)';
-        themeIcon.className = 'fa-solid fa-moon text-indigo-400 scale-110';
-        htmlEl.classList.add('dark');
-    } else {
-        toggleThumb.style.transform = 'translateX(0px)';
-        themeIcon.className = 'fa-solid fa-sun text-amber-500 scale-100';
-        htmlEl.classList.remove('dark');
-    }
-    localStorage.setItem('jb-portfolio-theme', mode);
-    if (typeof brandChars !== 'undefined') {
-        brandChars.forEach(char => char.style.color = '');
-    }
-}
-
-syncThemeToggleUI(localStorage.getItem('jb-portfolio-theme') || 'light');
+// Theme logic moved to shared.js

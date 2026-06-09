@@ -77,7 +77,6 @@ class GameEngine {
 
         this.initUI();
         this.loadHighScores();
-        this.setupThemeIntegration();
     }
 
     initUI() {
@@ -456,16 +455,6 @@ class GameEngine {
         div.innerText = `[${this.formatTime(this.uptime)}] ${msg}`;
         console.appendChild(div);
         console.scrollTop = console.scrollHeight;
-    }
-
-    setupThemeIntegration() {
-        const toggleBtn = document.getElementById('theme-toggle-btn');
-        const applyTheme = (theme) => {
-            document.documentElement.classList.toggle('dark', theme === 'dark');
-            localStorage.setItem('jb-portfolio-theme', theme);
-        };
-        toggleBtn.onclick = () => applyTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark');
-        applyTheme(localStorage.getItem('jb-portfolio-theme') || 'light');
     }
 }
 

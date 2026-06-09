@@ -25,6 +25,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/MotionPathPlugin.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/TextPlugin.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../shared.css">
 
     <script>
         tailwind.config = {
@@ -409,7 +410,7 @@
         class="h-16 border-b shrink-0 flex items-center justify-between px-8 z-[100] bg-white/80 dark:bg-slate-950/80 backdrop-blur-md border-slate-200 dark:border-slate-800">
         <div class="flex items-center gap-6">
             <div class="cursor-pointer group" onclick="location.href='../index.html'">
-                <img src="../../2019/img/logo.png" alt="JB Logo" class="h-8 group-hover:scale-105 transition-transform">
+                <img src="../../2019/img/logo.png" alt="Jothibasu Logo" class="nav-logo" id="nav-logo">
             </div>
             <div>
                 <h1 class="text-base font-extrabold tracking-[0.15em] uppercase text-indigo-500 font-sans">OSI Model
@@ -420,9 +421,8 @@
         </div>
 
         <div class="flex items-center gap-4">
-            <button id="theme-toggle" class="theme-toggle-btn" title="Toggle Theme">
-                <i class="fa-solid fa-sun"></i>
-                <i class="fa-solid fa-moon"></i>
+            <button id="theme-toggle-btn" class="magnetic-wrap" aria-label="Toggle Theme Mode">
+                <i id="theme-icon" class="fa-solid fa-sun text-amber-500 transition-all"></i>
             </button>
             <div
                 class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-[9px] font-black uppercase tracking-widest">
@@ -718,6 +718,7 @@
 
         </div>
     </main>
+    <script src="../shared.js"></script>
     <script src="app.js"></script>
 </body>
 

@@ -77,10 +77,11 @@ const PRESETS = {
 };
 
 require(['vs/editor/editor.main'], function () {
+  const isDark = document.documentElement.classList.contains('dark');
   editor = monaco.editor.create(document.getElementById('editor-container'), {
     value: PRESETS.primitives,
     language: 'javascript',
-    theme: 'vs-dark',
+    theme: isDark ? 'vs-dark' : 'vs',
     automaticLayout: true,
     fontSize: 13,
     lineHeight: 19,
@@ -91,6 +92,16 @@ require(['vs/editor/editor.main'], function () {
   populateDropdownList('en');
   translateUILabels('en');
   resetVisualizerState();
+});
+
+// Sync Monaco theme when global theme changes
+document.addEventListener('click', (e) => {
+    if (e.target.closest('#theme-toggle-btn')) {
+        setTimeout(() => {
+            const isDark = document.documentElement.classList.contains('dark');
+            if (window.monaco) monaco.editor.setTheme(isDark ? 'vs-dark' : 'vs');
+        }, 50);
+    }
 });
 
 function populateDropdownList(lang) {
@@ -117,35 +128,6 @@ document.getElementById('lang-select').addEventListener('change', (e) => {
   translateUILabels(currentLanguage);
   if (timeline.length > 0) renderTimelineStep(currentStep);
 });
-
-document.getElementById('theme-toggle').addEventListener('click', () => {
-  const current = localStorage.getItem('jb-portfolio-theme') || 'light';
-  const mode = current === 'dark' ? 'light' : 'dark';
-  syncThemeUI(mode);
-});
-
-function syncThemeUI(mode) {
-  const root = document.documentElement;
-  const isDark = mode === 'dark';
-  if (isDark) {
-    root.classList.add('dark'); root.classList.remove('light');
-    if (window.monaco) monaco.editor.setTheme('vs-dark');
-  } else {
-    root.classList.add('light'); root.classList.remove('dark');
-    if (window.monaco) monaco.editor.setTheme('vs');
-  }
-  const icon = document.getElementById('theme-toggle-icon');
-  if (icon) {
-    icon.className = isDark ? 'fa-solid fa-moon text-indigo-400' : 'fa-solid fa-sun text-amber-500';
-  }
-  localStorage.setItem('jb-portfolio-theme', mode);
-}
-
-// Initial theme application
-(function initTheme() {
-  const theme = localStorage.getItem('jb-portfolio-theme') || 'light';
-  syncThemeUI(theme);
-})();
 
 const modal = document.getElementById('decision-modal');
 document.getElementById('visualize-trigger-btn').addEventListener('click', () => {

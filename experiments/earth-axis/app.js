@@ -2,7 +2,6 @@ let globe;
 let isRotationActive = true;
 let isAtmosphereActive = true;
 let countriesData = [];
-let currentTheme = localStorage.getItem('jb-theme-preference') || 'light';
 
 const factBox = document.getElementById('fact-box');
 const coordIndicator = document.getElementById('coord-indicator');
@@ -10,7 +9,6 @@ const countryIntel = document.getElementById('country-intel');
 const countryData = document.getElementById('country-data');
 const searchInput = document.getElementById('country-search');
 const searchResults = document.getElementById('search-results');
-const themeIcon = document.getElementById('theme-toggle-icon');
 
 // Metric Elements
 const metricDistN = document.getElementById('metric-dist-n');
@@ -51,10 +49,11 @@ const POLES_DATA = [
 
 function initGlobe() {
   const container = document.getElementById('globe-viz');
+  const isDark = document.documentElement.classList.contains('dark');
   
   globe = Globe()
     (container)
-    .globeImageUrl(currentTheme === 'dark' 
+    .globeImageUrl(isDark 
        ? 'https://unpkg.com/three-globe/example/img/earth-night.jpg' 
        : 'https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg')
     .bumpImageUrl('https://unpkg.com/three-globe/example/img/earth-topology.png')
@@ -96,7 +95,6 @@ function initGlobe() {
     });
 
   globe.showAtmosphere(isAtmosphereActive);
-  updateThemeUI();
 
   // Load Optimized GeoJSON
   fetch('https://raw.githubusercontent.com/vasturiano/globe.gl/master/example/datasets/ne_110m_admin_0_countries.geojson')
@@ -223,33 +221,6 @@ document.getElementById('atmosphere-toggle').addEventListener('click', function(
   isAtmosphereActive = !isAtmosphereActive;
   if (globe) globe.showAtmosphere(isAtmosphereActive);
 });
-
-document.getElementById('theme-toggle').addEventListener('click', () => {
-  currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
-  localStorage.setItem('jb-portfolio-theme', currentTheme);
-  updateThemeUI();
-  
-  if (globe) {
-    globe.globeImageUrl(currentTheme === 'dark' 
-      ? 'https://unpkg.com/three-globe/example/img/earth-night.jpg' 
-      : 'https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg');
-  }
-});
-
-function updateThemeUI() {
-  const isDark = currentTheme === 'dark';
-  document.documentElement.classList.toggle('dark', isDark);
-  document.documentElement.classList.toggle('light', !isDark);
-  if (themeIcon) {
-    themeIcon.className = isDark ? 'fa-solid fa-moon text-indigo-400' : 'fa-solid fa-sun text-amber-500';
-  }
-}
-
-// Initial theme application
-(function initTheme() {
-  currentTheme = localStorage.getItem('jb-portfolio-theme') || 'light';
-  updateThemeUI();
-})();
 
 document.addEventListener('click', (e) => {
   if (!searchInput.contains(e.target) && !searchResults.contains(e.target)) {

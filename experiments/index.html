@@ -22,6 +22,7 @@
     href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="shared.css">
 
   <style>
     /* SYSTEM CONTRAST MATRIX */
@@ -261,8 +262,7 @@
   <header
     class="h-16 w-full border-b theme-header flex items-center justify-between px-6 md:px-12 z-50 shrink-0 backdrop-blur-md sticky top-0 transition-colors duration-300">
     <div class="flex items-center cursor-pointer magnetic-wrap" onclick="location.href='../index.html'">
-      <img src="../2019/img/logo.png" alt="Jothibasu Logo" class="nav-logo dark:hidden">
-      <img src="../2019/img/logo.png" alt="Jothibasu Logo" class="nav-logo hidden dark:block">
+      <img src="../2019/img/logo.png" alt="Jothibasu Logo" class="nav-logo" id="nav-logo">
     </div>
 
     <div class="flex items-center space-x-6">
@@ -272,13 +272,8 @@
         <span class="text-slate-900 dark:text-slate-300 font-extrabold">Environment Node Live</span>
       </div>
 
-      <button id="theme-toggle-btn"
-        class="relative inline-flex h-8 w-14 items-center rounded-full bg-slate-200 dark:bg-slate-800 transition-all duration-300 cursor-pointer focus:outline-none border border-slate-400/40 dark:border-slate-700/50 shadow-inner hover:scale-105 active:scale-95"
-        aria-label="Toggle Theme Mode">
-        <span id="toggle-thumb"
-          class="inline-block h-6 w-6 transform rounded-full bg-white dark:bg-slate-950 shadow-md transition-transform duration-300 flex items-center justify-center text-[11px]">
-          <i id="theme-icon" class="fa-solid fa-sun text-amber-500 transition-all"></i>
-        </span>
+      <button id="theme-toggle-btn" class="magnetic-wrap" aria-label="Toggle Theme Mode">
+        <i id="theme-icon" class="fa-solid fa-sun text-amber-500 transition-all"></i>
       </button>
     </div>
   </header>
@@ -340,6 +335,7 @@
           class="font-bold text-indigo-600 dark:text-indigo-400">B</span> experiments. All rights reserved.</span>
     </div>
   </footer>
+  <script src="shared.js"></script>
   <script src="app.js"></script>
 </body>
 

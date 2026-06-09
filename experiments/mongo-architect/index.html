@@ -25,6 +25,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../shared.css">
 
   <script>
     tailwind.config = {
@@ -282,8 +283,7 @@
   <header class="h-16 border-b flex items-center justify-between px-6 shrink-0 z-20 shadow-md"
     style="background:var(--bg-alt); border-color:var(--border);">
     <div class="flex items-center cursor-pointer magnetic-wrap" onclick="location.href='../index.html'">
-      <img src="../../2019/img/logo.png" alt="Jothibasu Logo" class="nav-logo dark:hidden">
-      <img src="../../2019/img/logo.png" alt="Jothibasu Logo" class="nav-logo hidden dark:block">
+      <img src="../../2019/img/logo.png" alt="Jothibasu Logo" class="nav-logo" id="nav-logo">
     </div>
 
     <div class="flex items-center gap-3">
@@ -297,8 +297,8 @@
         <option value="compound_index">🔵 Compound Index (Advanced Multi-Field Strategy)</option>
       </select>
 
-      <button id="theme-toggle" class="p-2 rounded-lg bg-vpBg border-2 border-vpBorder text-vpText hover:border-brandPrimary transition-all shadow-sm">
-        <i id="theme-toggle-icon" class="fa-solid fa-sun text-amber-500"></i>
+      <button id="theme-toggle-btn" class="magnetic-wrap" aria-label="Toggle Theme Mode">
+        <i id="theme-icon" class="fa-solid fa-sun text-amber-500 transition-all"></i>
       </button>
 
       <button id="run-btn"
@@ -433,6 +433,7 @@
     </div>
   </main>
 
+  <script src="../shared.js"></script>
   <script src="app.js"></script>
 </body>
 

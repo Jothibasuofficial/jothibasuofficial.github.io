@@ -6,13 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" href="../../2019/img/favicon.png" type="image/png">
   <title>MERN Lifecycle Map — Cinematic Architect Trace</title>
-
-  <script>
-    (function() {
-      const theme = localStorage.getItem('jb-portfolio-theme') || 'light';
-      document.documentElement.classList.toggle('dark', theme === 'dark');
-    })();
-  </script>
+  <link rel="stylesheet" href="../shared.css">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -245,7 +239,7 @@
     style="border-color:var(--border);">
     <div class="flex items-center gap-6">
       <div class="cursor-pointer group" onclick="location.href='../index.html'">
-        <img src="../../2019/img/logo.png" alt="JB Logo" class="h-8 group-hover:scale-105 transition-transform">
+        <img src="../../2019/img/logo.png" alt="Jothibasu Logo" class="nav-logo" id="nav-logo">
       </div>
       <div>
         <h1 class="text-sm font-black tracking-tighter uppercase brand-text">Lifecycle Cinema</h1>
@@ -259,8 +253,8 @@
         <option value="registration">🎬 Scenario: User Registration Pipeline</option>
       </select>
 
-      <button id="theme-toggle" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 hover:scale-105 active:scale-95 transition-all">
-        <i id="theme-icon" class="fa-solid fa-sun text-amber-500"></i>
+      <button id="theme-toggle-btn" class="magnetic-wrap" aria-label="Toggle Theme Mode">
+        <i id="theme-icon" class="fa-solid fa-sun text-amber-500 transition-all"></i>
       </button>
 
       <button id="play-trigger" class="bg-indigo-600 text-white text-[10px] font-black px-6 py-2.5 rounded-xl shadow-lg shadow-indigo-500/20 hover:bg-indigo-500 active:scale-95 transition-all uppercase tracking-widest flex items-center gap-2">
@@ -343,6 +337,7 @@
     </div>
   </main>
 
+  <script src="../shared.js"></script>
   <script src="app.js"></script>
 </body>
 

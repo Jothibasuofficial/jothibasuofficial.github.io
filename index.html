@@ -171,7 +171,11 @@
 
     .nav-logo {
       height: 2rem;
-      transition: transform 0.3s ease;
+      transition: transform 0.3s ease, filter 0.3s ease;
+    }
+
+    .dark .nav-logo {
+      filter: invert(1) brightness(100);
     }
 
     .testimonial-card {
@@ -367,8 +371,7 @@
   <header class="fixed top-0 w-full h-20 z-50 backdrop-blur-xl border-b" style="background-color: var(--header-bg); border-color: var(--border-color);">
     <div class="max-w-7xl mx-auto h-full px-6 flex items-center justify-between">
       <div class="flex items-center cursor-pointer magnetic-wrap" onclick="window.scrollTo(0,0)">
-        <img src="2019/img/logo.png" alt="Jothibasu Logo" class="nav-logo dark:hidden">
-        <img src="2019/img/logo.png" alt="Jothibasu Logo" class="nav-logo hidden dark:block">
+        <img src="2019/img/logo.png" alt="Jothibasu Logo" class="nav-logo" id="nav-logo">
       </div>
 
       <nav class="hidden lg:flex items-center space-x-10 text-[10px] font-black uppercase tracking-[0.25em] text-slate-400">

@@ -20,6 +20,8 @@
   
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.39.0/min/vs/loader.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../shared.css">
   
   <script>
     tailwind.config = {
@@ -211,15 +213,14 @@
 
   <header class="h-14 border-b-2 border-vpBorder flex items-center justify-between px-4 bg-vpBgAlt z-10 shrink-0 shadow-sm">
     <div class="flex items-center cursor-pointer magnetic-wrap" onclick="location.href='../index.html'">
-      <img src="../../2019/img/logo.png" alt="Jothibasu Logo" class="nav-logo dark:hidden">
-      <img src="../../2019/img/logo.png" alt="Jothibasu Logo" class="nav-logo hidden dark:block">
+      <img src="../../2019/img/logo.png" alt="Jothibasu Logo" class="nav-logo" id="nav-logo">
     </div>
     
     <div class="flex items-center gap-3 flex-wrap">
       <select id="preset-select" class="bg-vpBg border-2 border-vpBorder text-vpText rounded-lg font-bold px-3 py-1.5 text-xs focus:outline-none focus:border-brandIndigo max-w-[200px] shadow-sm cursor-pointer"></select>
       
-      <button id="theme-toggle" class="p-2 rounded-lg bg-vpBg border-2 border-vpBorder text-vpText hover:border-brandIndigo transition-all shadow-sm">
-        <i id="theme-toggle-icon" class="fa-solid fa-sun text-amber-500"></i>
+      <button id="theme-toggle-btn" class="magnetic-wrap" aria-label="Toggle Theme Mode">
+        <i id="theme-icon" class="fa-solid fa-sun text-amber-500 transition-all"></i>
       </button>
       
       <button id="visualize-trigger-btn" class="brand-gradient-bg text-white text-xs font-black px-6 py-2 rounded-lg transition-all shadow-md hover:opacity-90 active:scale-95 tracking-wide uppercase">
@@ -287,6 +288,7 @@
   <!-- Global Tooltip Component -->
   <div id="tooltip" class="fixed pointer-events-none z-[100] opacity-0 transition-opacity duration-200 bg-vpBg border border-brandIndigo p-2 rounded shadow-xl text-[10px] font-mono text-vpText"></div>
 
+  <script src="../shared.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

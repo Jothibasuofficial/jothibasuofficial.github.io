@@ -267,13 +267,6 @@ router.post('/register', async (req, res) => {
         document.getElementById('log-terminal').innerHTML = '<div class="opacity-40">> CPU Thread Pool Initialized</div><div class="opacity-40">> MERN Sandbox Listening...</div>';
     });
 
-    document.getElementById('theme-toggle').addEventListener('click', () => {
-        const isDark = document.documentElement.classList.toggle('dark');
-        localStorage.setItem('jb-portfolio-theme', isDark ? 'dark' : 'light');
-        document.getElementById('theme-icon').className = isDark ? 'fa-solid fa-moon text-indigo-400' : 'fa-solid fa-sun text-amber-500';
-        renderMap(currentScenario);
-    });
-
     // Initial Load
     renderMap(currentScenario);
 });

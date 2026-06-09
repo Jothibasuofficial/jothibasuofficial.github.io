@@ -69,14 +69,7 @@ const detailPane = document.getElementById('detail-pane');
 const activePdu = document.getElementById('active-pdu');
 const hostBGlow = document.getElementById('host-b-glow');
 const hostBSuccess = document.getElementById('host-b-success');
-const themeToggle = document.getElementById('theme-toggle');
 const narrator = document.getElementById('narrator');
-
-// Theme Management
-themeToggle.addEventListener('click', () => {
-    const isDark = document.documentElement.classList.toggle('dark');
-    localStorage.setItem('jb-portfolio-theme', isDark ? 'dark' : 'light');
-});
 
 // Initialize Dashboard Panel Layout Indicators
 stackContainer.innerHTML = '';
