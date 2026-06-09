@@ -88,6 +88,10 @@ class GameEngine {
             card.id = `node-card-${node.id}`;
             card.className = 'bg-card border border-base rounded-xl p-4 cursor-pointer transition-all duration-300 hover:shadow-lg group relative overflow-hidden';
             card.innerHTML = `
+                <!-- Target Indicator Badge -->
+                <div id="target-badge-${node.id}" class="absolute top-0 right-0 bg-blue-600 text-white text-[8px] font-bold px-2 py-0.5 rounded-bl-lg transform translate-x-full transition-transform duration-300 z-10">
+                    TARGETED
+                </div>
                 <div class="flex justify-between items-start mb-3">
                     <div>
                         <h4 class="text-sm font-bold group-hover:text-blue-500 transition-colors">${node.name}</h4>
@@ -160,10 +164,13 @@ class GameEngine {
     updateTargetingUI() {
         this.nodes.forEach(node => {
             const card = document.getElementById(`node-card-${node.id}`);
+            const badge = document.getElementById(`target-badge-${node.id}`);
             if (node.id === this.activeNodeId) {
-                card.classList.add('border-blue-500', 'shadow-[0_0_12px_rgba(59,130,246,0.15)]');
+                card.classList.add('node-selected');
+                badge.classList.remove('translate-x-full');
             } else {
-                card.classList.remove('border-blue-500', 'shadow-[0_0_12px_rgba(59,130,246,0.15)]');
+                card.classList.remove('node-selected');
+                badge.classList.add('translate-x-full');
             }
         });
         const label = document.getElementById('active-target-label');
