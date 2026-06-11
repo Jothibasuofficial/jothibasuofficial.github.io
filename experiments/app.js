@@ -249,5 +249,3 @@ window.addEventListener('mousemove', (e) => {
 brandContainer.addEventListener('mouseleave', () => {
     brandChars.forEach((char) => { char.style.color = ''; });
 });
-
-// Theme logic moved to shared.js
