@@ -96,6 +96,47 @@ const experiments = [
     }
 ];
 
+const AIExperiments = [
+    {
+        id: 'convnet-matrix',
+        title: 'ConvNet Layer Matrix',
+        description: 'A hardware-accelerated WebGL playground mapping Convolutional Neural Networks. Draw a digit to watch real-time kernel filtering, max-pooling extractions, and dense layer activations.',
+        icon: 'fa-brain',
+        link: 'convnet-matrix/index.html',
+        btnText: 'Inspect Hidden Layers',
+        color: 'cyan',
+        accentColor: 'indigo',
+        isLive: false,
+        status: 'Coming Soon'
+    },
+    {
+        id: 'attention-sandbox',
+        title: 'Transformer Attention Map',
+        description: 'A granular tokenization and attention-weight visualizer. Watch input text split into tokens, map to a high-dimensional vector space, and compute self-attention vectors in real time.',
+        icon: 'fa-bolt',
+        link: 'attention-sandbox/index.html',
+        btnText: 'Deconstruct Prompt Tokens',
+        color: 'violet',
+        accentColor: 'rose',
+        isLive: true,
+        isNew: false
+    },
+    {
+        id: 'agentic-swarm',
+        title: 'Agent Swarm Simulator',
+        description: 'An interactive state-machine sandbox demonstrating multi-agent orchestration. Dispatch autonomous Critic, Coder, and Tester agents to solve concurrent debugging loops inside a visual matrix.',
+        icon: 'fa-network-wired',
+        link: 'agentic-swarm/index.html',
+        btnText: 'Launch Agent Orchestrator',
+        color: 'teal',
+        accentColor: 'emerald',
+        isLive: false,
+        status: 'Coming Soon'
+    }
+];
+
+experiments.push(...AIExperiments);
+
 const colorMap = {
     amber: 'from-amber-500/10',
     emerald: 'from-emerald-500/5',
