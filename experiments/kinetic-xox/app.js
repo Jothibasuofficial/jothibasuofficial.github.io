@@ -5,61 +5,90 @@ class AudioEngine {
         this.masterGain = null;
         this.logEl = null;
         this.panelEl = null;
+
+        this.currentTrackIndex = 0;
+        this.speedMultiplier = 1.0;
+        this.nextPhraseTimeoutId = null;
+        this.nextPhraseStartTime = 0;
+
+        this.noteTimeouts = [];
+
+        // Expose current instantiation explicitly to the top-level global window context
+        window.audioEngineInstance = this;
     }
 
     init() {
         if (this.isInitialized) return;
         this.ctx = new (window.AudioContext || window.webkitAudioContext)();
         this.masterGain = this.ctx.createGain();
-        
+
         this.masterGain.gain.setValueAtTime(0.25, this.ctx.currentTime);
         this.masterGain.connect(this.ctx.destination);
-        
+
         this.logEl = document.getElementById('synthesis-log');
         this.panelEl = document.getElementById('synthesis-panel');
         if (this.panelEl) this.panelEl.classList.remove('opacity-0');
 
         this.startRevengeSequence();
-        
+
         this.isInitialized = true;
         document.getElementById('audio-status').innerText = 'AUDIO_SYNC: ONLINE';
     }
 
-    // ENHANCED GRAPHICS MATRIX INTERCEPTOR
+    // Global Event Handlers that bypass DOM listener blocking entirely
+    handleTrackChange(val) {
+        this.currentTrackIndex = parseInt(val, 10);
+        this.resetSequencerClock();
+    }
+
+    handleSpeedChange(val) {
+        this.speedMultiplier = parseFloat(val);
+        const speedValDisplay = document.getElementById('ui-speed-val');
+        if (speedValDisplay) speedValDisplay.innerText = `${this.speedMultiplier.toFixed(1)}x`;
+        this.resetSequencerClock();
+    }
+
+    resetSequencerClock() {
+        if (this.nextPhraseTimeoutId) {
+            clearTimeout(this.nextPhraseTimeoutId);
+            this.nextPhraseTimeoutId = null;
+        }
+
+        this.noteTimeouts.forEach(clearTimeout);
+        this.noteTimeouts.length = 0;
+
+        if (this.ctx) {
+            this.nextPhraseStartTime = this.ctx.currentTime + 0.05;
+            this.executeSequenceLoop(this.nextPhraseStartTime);
+        }
+    }
+
     updateUILog(message, mode = 'default') {
         const modeIndicator = document.getElementById('ui-current-mode');
         const laserBeam = document.getElementById('ui-laser-beam');
-        const swaraStream = document.getElementById('ui-swara-stream');
-        
         if (!modeIndicator || !laserBeam) return;
 
         if (mode === 'hover') {
-            modeIndicator.innerText = "COMPILER: FX_HOVER_MOD";
+            modeIndicator.innerText = "COMPILER: FX_HOVER";
             modeIndicator.className = "text-[9px] text-pink-400 font-bold";
             laserBeam.setAttribute('stroke-width', '3');
-            
-            // Instantly eject a floating micro frequency tag into the stream
             this.injectFloatingSwara("X", "bg-pink-500/20 text-pink-400 border-pink-400/40");
-            
         } else if (mode === 'impact') {
-            modeIndicator.innerText = "COMPILER: MAT_IMPACT_SA";
+            modeIndicator.innerText = "COMPILER: FX_IMPACT";
             modeIndicator.className = "text-[9px] text-emerald-400 font-bold";
             laserBeam.setAttribute('stroke-width', '5');
-            
             this.injectFloatingSwara("SA", "bg-emerald-500/30 text-emerald-300 border-emerald-400/50 scale-125 font-black");
-
             if (this.panelEl) {
                 this.panelEl.style.borderColor = 'rgb(16, 185, 129)';
                 setTimeout(() => this.panelEl.style.borderColor = 'rgba(99, 102, 241, 0.3)', 150);
             }
         } else {
-            modeIndicator.innerText = "COMPILER: BGM_LOOP";
+            modeIndicator.innerText = "COMPILER: STEADY_BGM";
             modeIndicator.className = "text-[9px] text-indigo-400 font-bold";
             laserBeam.setAttribute('stroke-width', '1.5');
         }
     }
 
-    // Dynamic Element Injection Loop Engine
     injectFloatingSwara(swaraText, classStyles) {
         const swaraStream = document.getElementById('ui-swara-stream');
         if (!swaraStream) return;
@@ -67,142 +96,191 @@ class AudioEngine {
         const swaraEl = document.createElement('div');
         swaraEl.className = `px-2 py-0.5 rounded text-[9px] font-mono border backdrop-blur-[2px] transform transition-all duration-1000 absolute right-0 opacity-100 translate-x-10 ${classStyles}`;
         swaraEl.innerText = swaraText;
-        
-        // Randomize height assignment to mimic multi-frequency wave heights
         swaraEl.style.top = `${Math.floor(Math.random() * 60) + 15}%`;
         swaraStream.appendChild(swaraEl);
 
-        // Execute moving velocity shift across the wave arena
         setTimeout(() => {
             swaraEl.style.transform = 'translateX(-320px)';
             swaraEl.style.opacity = '0';
         }, 50);
 
-        // Clean memory footprints immediately post-render loop execution
         setTimeout(() => swaraEl.remove(), 1050);
     }
 
     startRevengeSequence() {
-        const FREQ = {
-            A4: 440.00, AS4: 466.16, C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99
+        this.phraseIndex = 0;
+        if (this.ctx) {
+            this.nextPhraseStartTime = this.ctx.currentTime + 0.1;
+            this.executeSequenceLoop(this.nextPhraseStartTime);
+        }
+    }
+
+    executeSequenceLoop(startTime) {
+        const F = {
+            A3: 220.00, C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00, AS4: 466.16,
+            B4: 493.88, C5: 523.25, CS5: 554.37, D5: 587.33, E5: 659.25, F5: 698.46, FS5: 739.99, G5: 783.99, GS5: 830.61, A5: 880.00,
+            B5: 987.77, C6: 1046.50, D6: 1174.66, E6: 1318.51
         };
 
-        const sequenceBlueprint = [
-            { label: "1. Pa Dha Ni Ga Re Sa", swaras: ["PA","DHA","NI","GA","RE","SA","RE","NI","SA"], notes: [FREQ.A4, FREQ.AS4, FREQ.C5, FREQ.F5, FREQ.E5, FREQ.D5, FREQ.E5, FREQ.C5, FREQ.D5], speed: 0.26 }, 
-            { label: "2. The Escalation Phrasing", swaras: ["PA","DHA","NI","GA","RE","SA","RE","SA","RE"], notes: [FREQ.A4, FREQ.AS4, FREQ.C5, FREQ.F5, FREQ.E5, FREQ.D5, FREQ.E5, FREQ.D5, FREQ.E5], speed: 0.26 }, 
-            { label: "3. The Tonal Drop", swaras: ["PA","DHA","NI","GA","RE","SA","RE","NI"], notes: [FREQ.A4, FREQ.AS4, FREQ.C5, FREQ.F5, FREQ.E5, FREQ.D5, FREQ.E5, FREQ.C5],           speed: 0.26 }, 
-            { label: "4. Staccato Ma Ma Ma", swaras: ["MA","MA","MA","RE","RE","SA"], notes: [FREQ.G5, FREQ.G5, FREQ.G5, FREQ.E5, FREQ.E5, FREQ.D5],                             speed: 0.22 }, 
-            { label: "5. Cascading Descent", swaras: ["NI","GA","RE","SA","NI","DHA","PA"], notes: [FREQ.C5, FREQ.F5, FREQ.E5, FREQ.D5, FREQ.C5, FREQ.AS4, FREQ.A4],                    speed: 0.28 }  
+        const playlistBlueprint = [
+            // TRACK 0: Raga of Revenge
+            [
+                { swaras: ["PA", "DHA", "NI", "GA", "RE", "SA", "RE", "NI", "SA"], notes: [F.A4, F.AS4, F.C5, F.F5, F.E5, F.D5, F.E5, F.C5, F.D5], speed: 0.26 },
+                { swaras: ["PA", "DHA", "NI", "GA", "RE", "SA", "RE", "SA", "RE"], notes: [F.A4, F.AS4, F.C5, F.F5, F.E5, F.D5, F.E5, F.D5, F.E5], speed: 0.26 },
+                { swaras: ["MA", "MA", "MA", "RE", "RE", "SA"], notes: [F.G5, F.G5, F.G5, F.E5, F.E5, F.D5], speed: 0.22 },
+                { swaras: ["NI", "GA", "RE", "SA", "NI", "DHA", "PA"], notes: [F.C5, F.F5, F.E5, F.D5, F.C5, F.AS4, F.A4], speed: 0.28 }
+            ],
+
+            // TRACK 1: Hero Whistle
+            [
+                { swaras: ["SA", "GA", "PA", "SA↑", "PA", "GA", "SA"], notes: [F.C5, F.E5, F.G5, F.C6, F.G5, F.E5, F.C5], speed: 0.22 },
+                { swaras: ["GA", "PA", "DHA", "PA", "GA", "RE"], notes: [F.E5, F.G5, F.A5, F.G5, F.E5, F.D5], speed: 0.22 },
+                { swaras: ["SA", "RE", "GA", "PA", "DHA", "PA"], notes: [F.C5, F.D5, F.E5, F.G5, F.A5, F.G5], speed: 0.22 },
+                { swaras: ["PA", "GA", "RE", "SA"], notes: [F.G5, F.E5, F.D5, F.C5], speed: 0.25 }
+            ],
+
+            // TRACK 2: Arena Anthem
+            [
+                { swaras: ["SA", "SA", "PA", "PA", "DHA", "PA", "GA"], notes: [F.C5, F.C5, F.G5, F.G5, F.A5, F.G5, F.E5], speed: 0.23 },
+                { swaras: ["GA", "GA", "PA", "DHA", "SA↑", "DHA", "PA"], notes: [F.E5, F.E5, F.G5, F.A5, F.C6, F.A5, F.G5], speed: 0.23 },
+                { swaras: ["SA↑", "DHA", "PA", "GA", "PA", "DHA"], notes: [F.C6, F.A5, F.G5, F.E5, F.G5, F.A5], speed: 0.23 },
+                { swaras: ["PA", "GA", "RE", "SA"], notes: [F.G5, F.E5, F.D5, F.C5], speed: 0.25 }
+            ],
+
+            // TRACK 3: Dark Pulse
+            [
+                { swaras: ["SA", "---", "SA", "---", "PA", "---", "GA"], notes: [F.C4, F.C4, F.G4, F.E4, F.D4, F.C4, F.B4], speed: 0.35 },
+                { swaras: ["RE", "GA", "RE", "SA"], notes: [F.D5, F.E5, F.D5, F.C5], speed: 0.28 },
+                { swaras: ["PA", "GA", "RE", "SA"], notes: [F.G4, F.E4, F.D4, F.C4], speed: 0.30 },
+                { swaras: ["SA", "PA", "SA"], notes: [F.C4, F.G4, F.C4], speed: 0.40 }
+            ]
         ];
 
-        let currentSequenceIndex = 0;
+        const currentActiveTrack = playlistBlueprint[this.currentTrackIndex];
 
-        const schedulePhrase = (startTime) => {
-            const currentPhrase = sequenceBlueprint[currentSequenceIndex];
-            const activeNotes = currentPhrase.notes;
-            const activeSwaras = currentPhrase.swaras;
-            const noteDuration = currentPhrase.speed;
-            const phraseLengthTime = activeNotes.length * noteDuration;
-            const isStaccatoPhrase = currentSequenceIndex === 3;
+        if (this.phraseIndex >= currentActiveTrack.length) {
+            this.phraseIndex = 0;
+        }
 
-            this.updateUILog(null, 'default');
+        const currentPhrase = currentActiveTrack[this.phraseIndex];
+        const activeNotes = currentPhrase.notes;
+        const activeSwaras = currentPhrase.swaras;
 
-            // 1. LEAD MOTIF SEQUENCER + GRAPHICAL DATA INJECTION
-            activeNotes.forEach((freq, idx) => {
-                const noteTime = startTime + (idx * noteDuration);
-                const osc = this.ctx.createOscillator();
-                const gain = this.ctx.createGain();
-                const filter = this.ctx.createBiquadFilter();
+        const noteDuration = currentPhrase.speed / this.speedMultiplier;
+        const phraseLengthTime = activeNotes.length * noteDuration;
 
+        this.updateUILog(null, 'default');
+
+        activeNotes.forEach((freq, idx) => {
+            const noteTime = startTime + (idx * noteDuration);
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            const filter = this.ctx.createBiquadFilter();
+
+            if (this.currentTrackIndex === 0) {
                 osc.type = 'sine';
-                osc.frequency.setValueAtTime(freq, noteTime);
-                filter.type = 'lowpass';
-                filter.frequency.setValueAtTime(isStaccatoPhrase ? 1800 : 1200, noteTime);
+                filter.frequency.setValueAtTime(1200, noteTime);
+            }
 
-                gain.gain.setValueAtTime(0, noteTime);
-                gain.gain.linearRampToValueAtTime(0.04, noteTime + 0.02);
-                
-                if (isStaccatoPhrase) {
-                    gain.gain.exponentialRampToValueAtTime(0.0001, noteTime + (noteDuration * 0.85));
-                } else {
-                    gain.gain.exponentialRampToValueAtTime(0.0001, noteTime + 0.45);
-                }
+            if (this.currentTrackIndex === 1) {
+                osc.type = 'sine'; // whistle feel
+                filter.frequency.setValueAtTime(3500, noteTime);
+                filter.Q.value = 10;
+            }
 
-                osc.connect(filter);
-                filter.connect(gain);
-                gain.connect(this.masterGain);
+            if (this.currentTrackIndex === 2) {
+                osc.type = 'sawtooth'; // anthem power
+                filter.frequency.setValueAtTime(900, noteTime);
+                filter.Q.value = 6;
+            }
 
-                osc.start(noteTime);
-                osc.stop(noteTime + 0.5);
+            if (this.currentTrackIndex === 3) {
+                osc.type = 'triangle'; // dark pulse
+                filter.frequency.setValueAtTime(600, noteTime);
+                filter.Q.value = 8;
+            }
 
-                // Dynamically cascade flowing visual notes exactly as the sequence clock triggers them
-                const delayMs = (noteTime - this.ctx.currentTime) * 1000;
-                if (delayMs >= 0) {
-                    setTimeout(() => {
-                        this.injectFloatingSwara(
-                            activeSwaras[idx], 
-                            isStaccatoPhrase ? "bg-pink-500/10 text-pink-400 border-pink-500/30" : "bg-indigo-500/10 text-indigo-300 border-indigo-500/30"
-                        );
-                    }, delayMs);
-                }
-            });
+            osc.frequency.setValueAtTime(freq, noteTime);
+            filter.type = 'lowpass';
 
-            // 2. ROOT DRONE ATMOSPHERE
-            const padNotes = [FREQ.A4 / 2, FREQ.D5 / 2]; 
-            padNotes.forEach((freq) => {
-                const padOsc = this.ctx.createOscillator();
-                const padGain = this.ctx.createGain();
-                const padFilter = this.ctx.createBiquadFilter();
+            gain.gain.setValueAtTime(0, noteTime);
+            gain.gain.linearRampToValueAtTime(0.04, noteTime + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0001, noteTime + (noteDuration * 0.9));
 
-                padOsc.type = 'triangle';
-                padOsc.frequency.setValueAtTime(freq, startTime);
-                padFilter.type = 'lowpass';
-                padFilter.frequency.setValueAtTime(200, startTime);
+            osc.connect(filter);
+            filter.connect(gain);
+            gain.connect(this.masterGain);
 
-                padGain.gain.setValueAtTime(0, startTime);
-                padGain.gain.linearRampToValueAtTime(0.025, startTime + 0.8);
-                padGain.gain.setValueAtTime(0.025, startTime + phraseLengthTime - 0.4);
-                padGain.gain.linearRampToValueAtTime(0, startTime + phraseLengthTime + 0.1);
+            osc.start(noteTime);
+            osc.stop(noteTime + noteDuration + 0.1);
 
-                padOsc.connect(padFilter);
-                padFilter.connect(padGain);
-                padGain.connect(this.masterGain);
+            const delayMs = (noteTime - this.ctx.currentTime) * 1000;
+            if (delayMs >= 0) {
+                const timeoutId = setTimeout(() => {
+                    let dynamicBorderColor = "bg-indigo-500/10 text-indigo-300 border-indigo-500/30";
 
-                padOsc.start(startTime);
-                padOsc.stop(startTime + phraseLengthTime + 0.1);
-            });
+                    if (this.currentTrackIndex === 1)
+                        dynamicBorderColor = "bg-pink-500/10 text-pink-300 border-pink-500/30";
 
-            currentSequenceIndex = (currentSequenceIndex + 1) % sequenceBlueprint.length;
+                    if (this.currentTrackIndex === 2)
+                        dynamicBorderColor = "bg-emerald-500/10 text-emerald-300 border-emerald-500/30";
 
-            setTimeout(() => {
-                if (this.ctx && this.ctx.state !== 'suspended') {
-                    schedulePhrase(startTime + phraseLengthTime);
-                }
-            }, (phraseLengthTime * 1000) - 150);
-        };
+                    this.injectFloatingSwara(activeSwaras[idx], dynamicBorderColor);
+                }, delayMs);
 
-        schedulePhrase(this.ctx.currentTime + 0.1);
+                this.noteTimeouts.push(timeoutId);
+            }
+        });
+
+        const droneNotes = [activeNotes[0] / 2, activeNotes[activeNotes.length - 1] / 2];
+        droneNotes.forEach((freq) => {
+            if (isNaN(freq)) return;
+            const padOsc = this.ctx.createOscillator();
+            const padGain = this.ctx.createGain();
+            const padFilter = this.ctx.createBiquadFilter();
+
+            padOsc.type = 'sine';
+            padOsc.frequency.setValueAtTime(freq, startTime);
+            padFilter.type = 'lowpass';
+            padFilter.frequency.setValueAtTime(150, startTime);
+
+            padGain.gain.setValueAtTime(0, startTime);
+            padGain.gain.linearRampToValueAtTime(0.02, startTime + 0.4);
+            padGain.gain.setValueAtTime(0.02, startTime + phraseLengthTime - 0.2);
+            padGain.gain.linearRampToValueAtTime(0, startTime + phraseLengthTime + 0.05);
+
+            padOsc.connect(padFilter);
+            padFilter.connect(padGain);
+            padGain.connect(this.masterGain); // FIXED: Correct node target assigned
+
+            padOsc.start(startTime);
+            padOsc.stop(startTime + phraseLengthTime + 0.1);
+        });
+
+        this.phraseIndex++;
+        this.nextPhraseStartTime = startTime + phraseLengthTime;
+
+        this.nextPhraseTimeoutId = setTimeout(() => {
+            if (this.ctx && this.ctx.state !== 'suspended') {
+                this.executeSequenceLoop(this.nextPhraseStartTime);
+            }
+        }, (phraseLengthTime * 1000) - 150);
     }
 
     triggerHover(velocity) {
         if (!this.isInitialized) return;
         const osc = this.ctx.createOscillator();
         const gain = this.ctx.createGain();
-        
         osc.type = 'sine';
-        const baseFreq = 700 + (velocity * 0.6); 
+        const baseFreq = 700 + (velocity * 0.6);
         osc.frequency.setValueAtTime(baseFreq, this.ctx.currentTime);
         osc.frequency.exponentialRampToValueAtTime(baseFreq * 0.8, this.ctx.currentTime + 0.14);
-        
         gain.gain.setValueAtTime(0.012, this.ctx.currentTime);
         gain.gain.exponentialRampToValueAtTime(0.0001, this.ctx.currentTime + 0.14);
-        
         osc.connect(gain);
         gain.connect(this.masterGain);
-        
         osc.start();
         osc.stop(this.ctx.currentTime + 0.14);
-
         this.updateUILog(null, 'hover');
     }
 
@@ -210,24 +288,18 @@ class AudioEngine {
         if (!this.isInitialized) return;
         const osc = this.ctx.createOscillator();
         const gain = this.ctx.createGain();
-        
         osc.type = 'triangle';
-        osc.frequency.setValueAtTime(146.83, this.ctx.currentTime); 
+        osc.frequency.setValueAtTime(146.83, this.ctx.currentTime);
         osc.frequency.linearRampToValueAtTime(40, this.ctx.currentTime + 0.45);
-        
         gain.gain.setValueAtTime(0.3, this.ctx.currentTime);
         gain.gain.exponentialRampToValueAtTime(0.0001, this.ctx.currentTime + 0.45);
-        
         osc.connect(gain);
         gain.connect(this.masterGain);
-        
         osc.start();
         osc.stop(this.ctx.currentTime + 0.45);
-
         this.updateUILog(null, 'impact');
     }
 }
-
 class Point {
     constructor(x, y) {
         this.x = x;
@@ -242,7 +314,7 @@ class Point {
         const dx = mouse.x - this.x;
         const dy = mouse.y - this.y;
         const dist = Math.sqrt(dx * dx + dy * dy);
-        
+
         if (dist < 160) {
             const angle = Math.atan2(dy, dx);
             const force = (160 - dist) / 160;
@@ -252,10 +324,10 @@ class Point {
 
         this.vx += (this.ox - this.x) * spring;
         this.vy += (this.oy - this.y) * spring;
-        
+
         this.vx *= friction;
         this.vy *= friction;
-        
+
         this.x += this.vx;
         this.y += this.vy;
     }
@@ -275,6 +347,7 @@ class Engine {
         this.winner = null;
         this.lastTime = 0;
         this.screenShake = 0;
+        this.lastHoverSound = 0;
 
         this.init();
     }
@@ -284,14 +357,21 @@ class Engine {
         window.addEventListener('resize', () => this.resize());
         window.addEventListener('mousemove', (e) => {
             this.mouse.x = e.clientX;
-            this.mouse.y = e.clientY - 64; 
+            this.mouse.y = e.clientY - 64;
             this.mouse.vx = this.mouse.x - this.mouse.px;
             this.mouse.vy = this.mouse.y - this.mouse.py;
             this.mouse.px = this.mouse.x;
             this.mouse.py = this.mouse.y;
-            
+
             const velocity = Math.sqrt(this.mouse.vx ** 2 + this.mouse.vy ** 2);
-            if (velocity > 8) this.audio.triggerHover(velocity);
+
+            if (
+                velocity > 8 &&
+                performance.now() - this.lastHoverSound > 50
+            ) {
+                this.lastHoverSound = performance.now();
+                this.audio.triggerHover(velocity);
+            }
         });
 
         this.canvas.addEventListener('mousedown', () => this.handleClick());
@@ -303,6 +383,15 @@ class Engine {
         });
 
         this.createGrid();
+        document.addEventListener('visibilitychange', async () => {
+            if (
+                document.visibilityState === 'visible' &&
+                this.ctx &&
+                this.ctx.state === 'suspended'
+            ) {
+                await this.ctx.resume();
+            }
+        });
         requestAnimationFrame((t) => this.loop(t));
     }
 
@@ -348,7 +437,10 @@ class Engine {
                     this.audio.triggerImpact();
                     this.screenShake = 25;
                     this.checkWinner();
-                    this.turn = this.turn === 'X' ? 'O' : 'X';
+
+                    if (!this.winner) {
+                        this.turn = this.turn === 'X' ? 'O' : 'X';
+                    }
                 }
                 break;
             }
@@ -397,16 +489,25 @@ class Engine {
     loop(time) {
         const dt = (time - this.lastTime) / 16.67;
         this.lastTime = time;
+        this.mouse.vx *= 0.92;
+        this.mouse.vy *= 0.92;
 
         const isDark = document.documentElement.classList.contains('dark');
-        this.ctx.fillStyle = isDark ? 'rgba(5, 5, 5, 0.3)' : 'rgba(248, 250, 252, 0.3)';
+        this.ctx.fillStyle = isDark
+            ? 'rgba(5, 5, 5, 0.15)'
+            : 'rgba(248, 250, 252, 0.15)';
         this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
 
-        if (this.screenShake > 0) {
+        const shaking = this.screenShake > 0;
+
+        if (shaking) {
             this.ctx.save();
+
             const shakeX = (Math.random() - 0.5) * this.screenShake;
             const shakeY = (Math.random() - 0.5) * this.screenShake;
+
             this.ctx.translate(shakeX, shakeY);
+
             this.screenShake *= 0.9;
         }
 
@@ -442,22 +543,22 @@ class Engine {
             if (!cell) return;
             const row = Math.floor(i / 3);
             const col = i % 3;
-            
+
             const p1 = this.points[row * 4 + col];
             const p2 = this.points[row * 4 + col + 1];
             const p3 = this.points[(row + 1) * 4 + col];
             const p4 = this.points[(row + 1) * 4 + col + 1];
-            
+
             const cx = (p1.x + p2.x + p3.x + p4.x) / 4;
             const cy = (p1.y + p2.y + p3.y + p4.y) / 4;
-            
+
             this.ctx.strokeStyle = cell === 'X' ? '#ec4899' : '#4f46e5';
             this.ctx.shadowBlur = 20;
             this.ctx.shadowColor = this.ctx.strokeStyle;
-            
+
             if (cell === 'X') this.drawX(cx, cy, this.spacing * 0.28);
             else this.drawO(cx, cy, this.spacing * 0.28);
-            
+
             this.ctx.shadowBlur = 0;
         });
 
@@ -471,14 +572,15 @@ class Engine {
             this.ctx.fillText('CLICK TO RESET ARENA', this.canvas.width / 2, this.canvas.height * 0.2);
         }
 
-        if (this.screenShake > 0) this.ctx.restore();
+        if (shaking)
+            this.ctx.restore();
 
         // Screen Chromatic Aberration Artifacting
         if (this.mouse.vx > 15 || this.mouse.vy > 15) {
             this.ctx.globalCompositeOperation = 'screen';
-            this.ctx.fillStyle = 'rgba(236, 72, 153, 0.1)'; 
+            this.ctx.fillStyle = 'rgba(236, 72, 153, 0.1)';
             this.ctx.fillRect(4, 0, this.canvas.width, this.canvas.height);
-            this.ctx.fillStyle = 'rgba(79, 70, 229, 0.1)'; 
+            this.ctx.fillStyle = 'rgba(79, 70, 229, 0.1)';
             this.ctx.fillRect(-4, 0, this.canvas.width, this.canvas.height);
             this.ctx.globalCompositeOperation = 'source-over';
         }
