@@ -196,14 +196,54 @@
             <div class="status-node">CORE_ENGINE: ACTIVE</div>
             <div class="status-node" id="audio-status">AUDIO_SYNC: WAITING</div>
             <div class="status-node">VERLET_PHYSICS: 120HZ</div>
-            <div id="synthesis-panel"
-                class="mt-4 p-3 rounded border border-slate-500/20 bg-slate-500/5 backdrop-blur-sm max-w-xs transition-all duration-300 opacity-0">
-                <div class="text-[10px] font-bold text-indigo-400 tracking-wider uppercase mb-1">// Real-time Node
-                    Compiler</div>
-                <div id="synthesis-log" class="text-[9px] text-slate-400 font-mono leading-relaxed lowercase">
-                    awaiting canvas interaction...
-                </div>
+            <div id="synthesis-panel" class="mt-4 p-4 rounded-xl border border-indigo-500/30 bg-slate-950/80 backdrop-blur-md max-w-sm transition-all duration-500 opacity-0 shadow-[0_0_25px_rgba(79,70,229,0.2)] font-mono overflow-hidden relative">
+    
+    <div class="flex items-center justify-between border-b border-slate-800/80 pb-2 mb-3 relative z-10">
+        <div class="text-[10px] font-black text-indigo-400 tracking-widest uppercase flex items-center gap-2">
+            <span class="relative flex h-2 w-2">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+            </span>
+            // LIVE OSCILLOSCOPE GRAPH
+        </div>
+        <div class="text-[9px] text-slate-500 font-bold" id="ui-current-mode">SYS_STATUS: IDLE</div>
+    </div>
+
+    <div class="w-full h-24 bg-slate-900/60 rounded-lg border border-slate-800/50 relative overflow-hidden mb-3">
+        
+        <div class="absolute inset-0 pointer-events-none z-20 flex items-center justify-around overflow-hidden" id="ui-swara-stream">
             </div>
+
+        <div class="absolute inset-x-0 top-1/2 h-[1px] bg-indigo-500/10 pointer-events-none"></div>
+
+        <svg class="w-full h-full absolute inset-0 pointer-events-none z-10" viewBox="0 0 400 100" preserveAspectRatio="none">
+            <path d="M 0 50 Q 50 15, 100 50 T 200 50 T 300 50 T 400 50" 
+                  fill="none" stroke="rgba(16, 185, 129, 0.25)" stroke-width="1"
+                  class="animate-[pulse_1.8s_infinite_ease-in-out]">
+            </path>
+            <path d="M 0 50 Q 25 80, 50 50 T 100 50 T 150 50 T 200 50 T 250 50 T 300 50 T 350 50 T 400 50" 
+                  fill="none" stroke="url(#laserGradient)" stroke-width="2" id="ui-laser-beam">
+                <animate attributeName="d" 
+                         values="M 0 50 Q 25 80, 50 50 T 100 50 T 150 50 T 200 50 T 250 50 T 300 50 T 350 50 T 400 50;
+                                 M 0 50 Q 25 20, 50 50 T 100 50 T 150 50 T 200 50 T 250 50 T 300 50 T 350 50 T 400 50;
+                                 M 0 50 Q 25 80, 50 50 T 100 50 T 150 50 T 200 50 T 250 50 T 300 50 T 350 50 T 400 50" 
+                         dur="0.6s" repeatCount="indefinite" />
+            </path>
+            <defs>
+                <linearGradient id="laserGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#6366f1" />
+                    <stop offset="50%" stop-color="#ec4899" />
+                    <stop offset="100%" stop-color="#10b981" />
+                </linearGradient>
+            </defs>
+        </svg>
+    </div>
+    
+    <div id="synthesis-log" class="hidden"></div> <div class="flex items-center justify-between text-[8px] text-slate-500 border-t border-slate-900 pt-2 font-mono uppercase tracking-wider">
+        <div>clock_sync: lookahead_150ms</div>
+        <div class="text-indigo-400/80 animate-pulse">web_audio_api_v2</div>
+    </div>
+</div>
         </div>
 
         <div class="scanline"></div>

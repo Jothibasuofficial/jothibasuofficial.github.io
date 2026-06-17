@@ -1,4 +1,3 @@
-
 class AudioEngine {
     constructor() {
         this.ctx = null;
@@ -16,7 +15,6 @@ class AudioEngine {
         this.masterGain.gain.setValueAtTime(0.25, this.ctx.currentTime);
         this.masterGain.connect(this.ctx.destination);
         
-        // Target the UI elements
         this.logEl = document.getElementById('synthesis-log');
         this.panelEl = document.getElementById('synthesis-panel');
         if (this.panelEl) this.panelEl.classList.remove('opacity-0');
@@ -27,29 +25,74 @@ class AudioEngine {
         document.getElementById('audio-status').innerText = 'AUDIO_SYNC: ONLINE';
     }
 
-    updateUILog(message) {
-        if (this.logEl) {
-            this.logEl.innerHTML = message;
+    // ENHANCED GRAPHICS MATRIX INTERCEPTOR
+    updateUILog(message, mode = 'default') {
+        const modeIndicator = document.getElementById('ui-current-mode');
+        const laserBeam = document.getElementById('ui-laser-beam');
+        const swaraStream = document.getElementById('ui-swara-stream');
+        
+        if (!modeIndicator || !laserBeam) return;
+
+        if (mode === 'hover') {
+            modeIndicator.innerText = "COMPILER: FX_HOVER_MOD";
+            modeIndicator.className = "text-[9px] text-pink-400 font-bold";
+            laserBeam.setAttribute('stroke-width', '3');
+            
+            // Instantly eject a floating micro frequency tag into the stream
+            this.injectFloatingSwara("X", "bg-pink-500/20 text-pink-400 border-pink-400/40");
+            
+        } else if (mode === 'impact') {
+            modeIndicator.innerText = "COMPILER: MAT_IMPACT_SA";
+            modeIndicator.className = "text-[9px] text-emerald-400 font-bold";
+            laserBeam.setAttribute('stroke-width', '5');
+            
+            this.injectFloatingSwara("SA", "bg-emerald-500/30 text-emerald-300 border-emerald-400/50 scale-125 font-black");
+
+            if (this.panelEl) {
+                this.panelEl.style.borderColor = 'rgb(16, 185, 129)';
+                setTimeout(() => this.panelEl.style.borderColor = 'rgba(99, 102, 241, 0.3)', 150);
+            }
+        } else {
+            modeIndicator.innerText = "COMPILER: BGM_LOOP";
+            modeIndicator.className = "text-[9px] text-indigo-400 font-bold";
+            laserBeam.setAttribute('stroke-width', '1.5');
         }
+    }
+
+    // Dynamic Element Injection Loop Engine
+    injectFloatingSwara(swaraText, classStyles) {
+        const swaraStream = document.getElementById('ui-swara-stream');
+        if (!swaraStream) return;
+
+        const swaraEl = document.createElement('div');
+        swaraEl.className = `px-2 py-0.5 rounded text-[9px] font-mono border backdrop-blur-[2px] transform transition-all duration-1000 absolute right-0 opacity-100 translate-x-10 ${classStyles}`;
+        swaraEl.innerText = swaraText;
+        
+        // Randomize height assignment to mimic multi-frequency wave heights
+        swaraEl.style.top = `${Math.floor(Math.random() * 60) + 15}%`;
+        swaraStream.appendChild(swaraEl);
+
+        // Execute moving velocity shift across the wave arena
+        setTimeout(() => {
+            swaraEl.style.transform = 'translateX(-320px)';
+            swaraEl.style.opacity = '0';
+        }, 50);
+
+        // Clean memory footprints immediately post-render loop execution
+        setTimeout(() => swaraEl.remove(), 1050);
     }
 
     startRevengeSequence() {
         const FREQ = {
-            A4: 440.00,
-            AS4: 466.16,
-            C5: 523.25,
-            D5: 587.33,
-            E5: 659.25,
-            F5: 698.46,
-            G5: 783.99
+            A4: 440.00, AS4: 466.16, C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99
         };
 
         const sequenceBlueprint = [
-            { label: "1. Pa Dha Ni Ga Re Sa", notes: [FREQ.A4, FREQ.AS4, FREQ.C5, FREQ.F5, FREQ.E5, FREQ.D5, FREQ.E5, FREQ.C5, FREQ.D5], speed: 0.26 }, 
-            { label: "2. The Escalation Phrasing", notes: [FREQ.A4, FREQ.AS4, FREQ.C5, FREQ.F5, FREQ.E5, FREQ.D5, FREQ.E5, FREQ.D5, FREQ.E5], speed: 0.26 }, 
-            { label: "3. The Tonal Drop", notes: [FREQ.A4, FREQ.AS4, FREQ.C5, FREQ.F5, FREQ.E5, FREQ.D5, FREQ.E5, FREQ.C5],           speed: 0.26 }, 
-            { label: "4. Staccato Ma Ma Ma", notes: [FREQ.G5, FREQ.G5, FREQ.G5, FREQ.E5, FREQ.E5, FREQ.D5],                             speed: 0.22 }, 
-            { label: "5. Cascading Descent", notes: [FREQ.C5, FREQ.F5, FREQ.E5, FREQ.D5, FREQ.C5, FREQ.AS4, FREQ.A4],                    speed: 0.28 }  
+            { label: "1. Pa Dha Ni Ga Re Sa", swaras: ["PA","DHA","NI","GA","RE","SA","RE","NI","SA"], notes: [FREQ.A4, FREQ.AS4, FREQ.C5, FREQ.F5, FREQ.E5, FREQ.D5, FREQ.E5, FREQ.C5, FREQ.D5], speed: 0.26 }, 
+            { label: "2. The Escalation Phrasing", swaras: ["PA","DHA","NI","GA","RE","SA","RE","SA","RE"], notes: [FREQ.A4, FREQ.AS4, FREQ.C5, FREQ.F5, FREQ.E5, FREQ.D5, FREQ.E5, FREQ.D5, FREQ.E5], speed: 0.26 }, 
+            { label: "3. The Tonal Drop", swaras: ["PA","DHA","NI","GA","RE","SA","RE","NI"], notes: [FREQ.A4, FREQ.AS4, FREQ.C5, FREQ.F5, FREQ.E5, FREQ.D5, FREQ.E5, FREQ.C5],           speed: 0.26 }, 
+            { label: "4. Staccato Ma Ma Ma", swaras: ["MA","MA","MA","RE","RE","SA"], notes: [FREQ.G5, FREQ.G5, FREQ.G5, FREQ.E5, FREQ.E5, FREQ.D5],                             speed: 0.22 }, 
+            { label: "5. Cascading Descent", swaras: ["NI","GA","RE","SA","NI","DHA","PA"], notes: [FREQ.C5, FREQ.F5, FREQ.E5, FREQ.D5, FREQ.C5, FREQ.AS4, FREQ.A4],                    speed: 0.28 }  
         ];
 
         let currentSequenceIndex = 0;
@@ -57,17 +100,14 @@ class AudioEngine {
         const schedulePhrase = (startTime) => {
             const currentPhrase = sequenceBlueprint[currentSequenceIndex];
             const activeNotes = currentPhrase.notes;
+            const activeSwaras = currentPhrase.swaras;
             const noteDuration = currentPhrase.speed;
             const phraseLengthTime = activeNotes.length * noteDuration;
             const isStaccatoPhrase = currentSequenceIndex === 3;
 
-            // Log the background scheduling to the UI panel
-            this.updateUILog(
-                `<span class="text-indigo-400">bgm loop:</span> playing phrase ${currentPhrase.label}<br>` +
-                `scheduling ${activeNotes.length} pure sine oscillators via custom audio clock node...`
-            );
+            this.updateUILog(null, 'default');
 
-            // 1. LEAD MOTIF SEQUENCER
+            // 1. LEAD MOTIF SEQUENCER + GRAPHICAL DATA INJECTION
             activeNotes.forEach((freq, idx) => {
                 const noteTime = startTime + (idx * noteDuration);
                 const osc = this.ctx.createOscillator();
@@ -94,6 +134,17 @@ class AudioEngine {
 
                 osc.start(noteTime);
                 osc.stop(noteTime + 0.5);
+
+                // Dynamically cascade flowing visual notes exactly as the sequence clock triggers them
+                const delayMs = (noteTime - this.ctx.currentTime) * 1000;
+                if (delayMs >= 0) {
+                    setTimeout(() => {
+                        this.injectFloatingSwara(
+                            activeSwaras[idx], 
+                            isStaccatoPhrase ? "bg-pink-500/10 text-pink-400 border-pink-500/30" : "bg-indigo-500/10 text-indigo-300 border-indigo-500/30"
+                        );
+                    }, delayMs);
+                }
             });
 
             // 2. ROOT DRONE ATMOSPHERE
@@ -152,12 +203,7 @@ class AudioEngine {
         osc.start();
         osc.stop(this.ctx.currentTime + 0.14);
 
-        // Update explanation log on hover
-        this.updateUILog(
-            `<span class="text-pink-400">interaction node:</span> hover event detected.<br>` +
-            `calculating mouse velocity: ${Math.round(velocity)}px/f.<br>` +
-            `modulating sine frequency array to ${Math.round(baseFreq)}hz.`
-        );
+        this.updateUILog(null, 'hover');
     }
 
     triggerImpact() {
@@ -178,11 +224,7 @@ class AudioEngine {
         osc.start();
         osc.stop(this.ctx.currentTime + 0.45);
 
-        // Update explanation log on node click
-        this.updateUILog(
-            `<span class="text-emerald-400">matrix action:</span> cell initialized.<br>` +
-            `synthesizing low-impact cinematic strike via fundamental carnatic root frequency (sa) at 146.83hz.`
-        );
+        this.updateUILog(null, 'impact');
     }
 }
 
