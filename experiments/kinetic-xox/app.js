@@ -10,6 +10,8 @@ class AudioEngine {
         this.speedMultiplier = 1.0;
         this.nextPhraseTimeoutId = null;
         this.nextPhraseStartTime = 0;
+        this.baseTempo = 1.0;
+        this.tempoMultiplier = 1.0;
 
         this.noteTimeouts = [];
 
@@ -43,8 +45,13 @@ class AudioEngine {
 
     handleSpeedChange(val) {
         this.speedMultiplier = parseFloat(val);
+        this.tempoMultiplier = this.speedMultiplier;
+
         const speedValDisplay = document.getElementById('ui-speed-val');
-        if (speedValDisplay) speedValDisplay.innerText = `${this.speedMultiplier.toFixed(1)}x`;
+        if (speedValDisplay) {
+            speedValDisplay.innerText = `${this.speedMultiplier.toFixed(1)}x`;
+        }
+
         this.resetSequencerClock();
     }
 
@@ -67,6 +74,15 @@ class AudioEngine {
         const modeIndicator = document.getElementById('ui-current-mode');
         const laserBeam = document.getElementById('ui-laser-beam');
         if (!modeIndicator || !laserBeam) return;
+
+        const wave = document.getElementById('ui-laser-beam');
+        if (wave) {
+            const dur = 1.6 / this.speedMultiplier;
+            wave.querySelectorAll?.('animate');
+
+            const anim = wave.querySelector('animate');
+            if (anim) anim.setAttribute('dur', `${dur}s`);
+        }
 
         if (mode === 'hover') {
             modeIndicator.innerText = "COMPILER: FX_HOVER";
@@ -166,7 +182,9 @@ class AudioEngine {
         const activeNotes = currentPhrase.notes;
         const activeSwaras = currentPhrase.swaras;
 
-        const noteDuration = currentPhrase.speed / this.speedMultiplier;
+        const tempo = this.tempoMultiplier;
+
+        const noteDuration = currentPhrase.speed * tempo;
         const phraseLengthTime = activeNotes.length * noteDuration;
 
         this.updateUILog(null, 'default');
@@ -260,11 +278,13 @@ class AudioEngine {
         this.phraseIndex++;
         this.nextPhraseStartTime = startTime + phraseLengthTime;
 
+        const delay = Math.max(0, (phraseLengthTime / this.speedMultiplier) * 1000 - 50);
+
         this.nextPhraseTimeoutId = setTimeout(() => {
             if (this.ctx && this.ctx.state !== 'suspended') {
                 this.executeSequenceLoop(this.nextPhraseStartTime);
             }
-        }, (phraseLengthTime * 1000) - 150);
+        }, delay);
     }
 
     triggerHover(velocity) {
