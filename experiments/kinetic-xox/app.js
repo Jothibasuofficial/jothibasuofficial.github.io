@@ -1,3 +1,4 @@
+
 class AudioEngine {
     constructor() {
         this.ctx = null;
@@ -10,98 +11,109 @@ class AudioEngine {
         this.ctx = new (window.AudioContext || window.webkitAudioContext)();
         this.masterGain = this.ctx.createGain();
         
-        this.masterGain.gain.setValueAtTime(0.3, this.ctx.currentTime);
+        // Balanced master volume headroom 
+        this.masterGain.gain.setValueAtTime(0.25, this.ctx.currentTime);
         this.masterGain.connect(this.ctx.destination);
         
-        this.startMotivationalBGM();
+        // Start the continuous looping sequence of the complete motif
+        this.startRevengeSequence();
         
         this.isInitialized = true;
         document.getElementById('audio-status').innerText = 'AUDIO_SYNC: ONLINE';
     }
 
-    startMotivationalBGM() {
-        const scheduleNextMeasure = (startTime) => {
-            
-            const progressions = [
-                [220.00, 261.63, 329.63], // A3, C4, E4 (Inspirational minor opening)
-                [174.61, 261.63, 349.23], // F3, C4, F4 (Uplifting shift)
-                [261.63, 329.63, 392.00], // C4, E4, G4 (Triumphant resolution)
-                [196.00, 293.66, 392.00]  // G3, D4, G4 (Driving energy)
-            ];
-            
-            const measureLength = 6.0; 
-            const currentChordIdx = Math.floor(startTime / measureLength) % progressions.length;
-            const chord = progressions[currentChordIdx];
+    startRevengeSequence() {
+        const FREQ = {
+            A4: 440.00,
+            AS4: 466.16,
+            C5: 523.25,
+            D5: 587.33,
+            E5: 659.25,
+            F5: 698.46,
+            G5: 783.99
+        };
 
-            chord.forEach((freq) => {
+        const sequenceBlueprint = [
+            { notes: [FREQ.A4, FREQ.AS4, FREQ.C5, FREQ.F5, FREQ.E5, FREQ.D5, FREQ.E5, FREQ.C5, FREQ.D5], speed: 0.26 }, 
+            { notes: [FREQ.A4, FREQ.AS4, FREQ.C5, FREQ.F5, FREQ.E5, FREQ.D5, FREQ.E5, FREQ.D5, FREQ.E5], speed: 0.26 }, 
+            { notes: [FREQ.A4, FREQ.AS4, FREQ.C5, FREQ.F5, FREQ.E5, FREQ.D5, FREQ.E5, FREQ.C5],           speed: 0.26 }, 
+            { notes: [FREQ.G5, FREQ.G5, FREQ.G5, FREQ.E5, FREQ.E5, FREQ.D5],                             speed: 0.22 }, 
+            { notes: [FREQ.C5, FREQ.F5, FREQ.E5, FREQ.D5, FREQ.C5, FREQ.AS4, FREQ.A4],                    speed: 0.28 }  
+        ];
+
+        let currentSequenceIndex = 0;
+
+        const schedulePhrase = (startTime) => {
+            const currentPhrase = sequenceBlueprint[currentSequenceIndex];
+            const activeNotes = currentPhrase.notes;
+            const noteDuration = currentPhrase.speed;
+            const phraseLengthTime = activeNotes.length * noteDuration;
+            const isStaccatoPhrase = currentSequenceIndex === 3;
+
+            // 1. LEAD MOTIF SEQUENCER
+            activeNotes.forEach((freq, idx) => {
+                const noteTime = startTime + (idx * noteDuration);
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                const filter = this.ctx.createBiquadFilter();
+
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, noteTime);
+                filter.type = 'lowpass';
+                filter.frequency.setValueAtTime(isStaccatoPhrase ? 1800 : 1200, noteTime);
+
+                gain.gain.setValueAtTime(0, noteTime);
+                gain.gain.linearRampToValueAtTime(0.04, noteTime + 0.02);
+                
+                if (isStaccatoPhrase) {
+                    gain.gain.exponentialRampToValueAtTime(0.0001, noteTime + (noteDuration * 0.85));
+                } else {
+                    gain.gain.exponentialRampToValueAtTime(0.0001, noteTime + 0.45);
+                }
+
+                osc.connect(filter);
+                filter.connect(gain);
+                gain.connect(this.masterGain);
+
+                osc.start(noteTime);
+                osc.stop(noteTime + 0.5);
+            });
+
+            // 2. ROOT DRONE ATMOSPHERE
+            const padNotes = [FREQ.A4 / 2, FREQ.D5 / 2]; 
+            padNotes.forEach((freq) => {
                 const padOsc = this.ctx.createOscillator();
                 const padGain = this.ctx.createGain();
                 const padFilter = this.ctx.createBiquadFilter();
 
-                padOsc.type = 'triangle'; // Pure, warm tone
+                padOsc.type = 'triangle';
                 padOsc.frequency.setValueAtTime(freq, startTime);
-
                 padFilter.type = 'lowpass';
-                padFilter.frequency.setValueAtTime(500, startTime);
+                padFilter.frequency.setValueAtTime(200, startTime);
 
-                
                 padGain.gain.setValueAtTime(0, startTime);
-                padGain.gain.linearRampToValueAtTime(0.04, startTime + 1.5);
-                padGain.gain.setValueAtTime(0.04, startTime + measureLength - 1.5);
-                padGain.gain.linearRampToValueAtTime(0, startTime + measureLength);
+                padGain.gain.linearRampToValueAtTime(0.025, startTime + 0.8);
+                padGain.gain.setValueAtTime(0.025, startTime + phraseLengthTime - 0.4);
+                padGain.gain.linearRampToValueAtTime(0, startTime + phraseLengthTime + 0.1);
 
                 padOsc.connect(padFilter);
                 padFilter.connect(padGain);
-                padGain.connect(this.masterGain);
+                padGain.connect(this.masterGain); // Fixed reference target here!
 
                 padOsc.start(startTime);
-                padOsc.stop(startTime + measureLength);
+                padOsc.stop(startTime + phraseLengthTime + 0.1);
             });
 
-            
-            const notePattern = [0, 1, 2, 1, 2, 0, 1, 2]; 
-            const noteSpeed = 0.375; 
+            currentSequenceIndex = (currentSequenceIndex + 1) % sequenceBlueprint.length;
 
-            for (let i = 0; i < 16; i++) {
-                const noteTime = startTime + (i * noteSpeed);
-                const chordTone = chord[notePattern[i % notePattern.length]];
-                
-                
-                const octaveMultiplier = i >= 8 ? 2 : 1; 
-                const targetFreq = chordTone * octaveMultiplier;
-
-                const arpOsc = this.ctx.createOscillator();
-                const arpGain = this.ctx.createGain();
-                const arpFilter = this.ctx.createBiquadFilter();
-
-                arpOsc.type = 'sine'; // Glassy, clean bell-like sound
-                arpOsc.frequency.setValueAtTime(targetFreq, noteTime);
-
-                arpFilter.type = 'lowpass';
-                arpFilter.frequency.setValueAtTime(800, noteTime);
-
-                
-                arpGain.gain.setValueAtTime(0, noteTime);
-                arpGain.gain.linearRampToValueAtTime(0.025, noteTime + 0.05);
-                arpGain.gain.exponentialRampToValueAtTime(0.0001, noteTime + 0.35);
-
-                arpOsc.connect(arpFilter);
-                arpFilter.connect(arpGain);
-                arpGain.connect(this.masterGain);
-
-                arpOsc.start(noteTime);
-                arpOsc.stop(noteTime + 0.4);
-            }
-
-            
             setTimeout(() => {
                 if (this.ctx && this.ctx.state !== 'suspended') {
-                    scheduleNextMeasure(startTime + measureLength);
+                    schedulePhrase(startTime + phraseLengthTime);
                 }
-            }, (measureLength * 1000) - 200);
+            }, (phraseLengthTime * 1000) - 150);
         };
 
-        scheduleNextMeasure(this.ctx.currentTime + 0.1);
+        schedulePhrase(this.ctx.currentTime + 0.1);
     }
 
     triggerHover(velocity) {
@@ -110,18 +122,18 @@ class AudioEngine {
         const gain = this.ctx.createGain();
         
         osc.type = 'sine';
-        const freq = 440 + (velocity * 0.8);
-        osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(freq * 1.1, this.ctx.currentTime + 0.2);
+        const baseFreq = 700 + (velocity * 0.6); 
+        osc.frequency.setValueAtTime(baseFreq, this.ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(baseFreq * 0.8, this.ctx.currentTime + 0.14);
         
-        gain.gain.setValueAtTime(0.02, this.ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.2);
+        gain.gain.setValueAtTime(0.012, this.ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, this.ctx.currentTime + 0.14);
         
         osc.connect(gain);
         gain.connect(this.masterGain);
         
         osc.start();
-        osc.stop(this.ctx.currentTime + 0.2);
+        osc.stop(this.ctx.currentTime + 0.14);
     }
 
     triggerImpact() {
@@ -129,18 +141,19 @@ class AudioEngine {
         const osc = this.ctx.createOscillator();
         const gain = this.ctx.createGain();
         
+        // Smooth, solid low-impact cinematic strike (No harsh sub-bass shaking)
         osc.type = 'triangle';
-        osc.frequency.setValueAtTime(120, this.ctx.currentTime);
-        osc.frequency.linearRampToValueAtTime(45, this.ctx.currentTime + 0.4);
+        osc.frequency.setValueAtTime(146.83, this.ctx.currentTime); // D3 Root (Sa)
+        osc.frequency.linearRampToValueAtTime(40, this.ctx.currentTime + 0.45);
         
         gain.gain.setValueAtTime(0.3, this.ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.4);
+        gain.gain.exponentialRampToValueAtTime(0.0001, this.ctx.currentTime + 0.45);
         
         osc.connect(gain);
         gain.connect(this.masterGain);
         
         osc.start();
-        osc.stop(this.ctx.currentTime + 0.4);
+        osc.stop(this.ctx.currentTime + 0.45);
     }
 }
 
@@ -200,7 +213,7 @@ class Engine {
         window.addEventListener('resize', () => this.resize());
         window.addEventListener('mousemove', (e) => {
             this.mouse.x = e.clientX;
-            this.mouse.y = e.clientY - 64; // Adjust for header
+            this.mouse.y = e.clientY - 64; 
             this.mouse.vx = this.mouse.x - this.mouse.px;
             this.mouse.vy = this.mouse.y - this.mouse.py;
             this.mouse.px = this.mouse.x;
@@ -326,10 +339,10 @@ class Engine {
             this.screenShake *= 0.9;
         }
 
-        // Update Physics
+        // Physics Updates
         this.points.forEach(p => p.update(this.mouse));
 
-        // Draw Grid Lines
+        // Draw Matrix Layout
         this.ctx.strokeStyle = isDark ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.08)';
         this.ctx.lineWidth = 1.5;
 
@@ -349,7 +362,7 @@ class Engine {
             this.ctx.stroke();
         }
 
-        // Draw Markers
+        // Active Player Markers
         this.ctx.lineWidth = 10;
         this.ctx.lineCap = 'round';
         this.ctx.lineJoin = 'round';
@@ -377,7 +390,7 @@ class Engine {
             this.ctx.shadowBlur = 0;
         });
 
-        // UI State
+        // Endgame UI Elements
         if (this.winner) {
             this.ctx.fillStyle = isDark ? 'white' : '#0f172a';
             this.ctx.font = '900 5rem JetBrains Mono';
@@ -389,12 +402,12 @@ class Engine {
 
         if (this.screenShake > 0) this.ctx.restore();
 
-        // Chromatic Aberration
+        // Screen Chromatic Aberration Artifacting
         if (this.mouse.vx > 15 || this.mouse.vy > 15) {
             this.ctx.globalCompositeOperation = 'screen';
-            this.ctx.fillStyle = 'rgba(236, 72, 153, 0.1)'; // Pink
+            this.ctx.fillStyle = 'rgba(236, 72, 153, 0.1)'; 
             this.ctx.fillRect(4, 0, this.canvas.width, this.canvas.height);
-            this.ctx.fillStyle = 'rgba(79, 70, 229, 0.1)'; // Indigo
+            this.ctx.fillStyle = 'rgba(79, 70, 229, 0.1)'; 
             this.ctx.fillRect(-4, 0, this.canvas.width, this.canvas.height);
             this.ctx.globalCompositeOperation = 'source-over';
         }
@@ -403,4 +416,5 @@ class Engine {
     }
 }
 
+// Fire Canvas App Engine
 new Engine();
