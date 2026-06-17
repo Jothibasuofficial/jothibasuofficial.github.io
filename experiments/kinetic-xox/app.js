@@ -4,6 +4,8 @@ class AudioEngine {
         this.ctx = null;
         this.isInitialized = false;
         this.masterGain = null;
+        this.logEl = null;
+        this.panelEl = null;
     }
 
     init() {
@@ -11,15 +13,24 @@ class AudioEngine {
         this.ctx = new (window.AudioContext || window.webkitAudioContext)();
         this.masterGain = this.ctx.createGain();
         
-        // Balanced master volume headroom 
         this.masterGain.gain.setValueAtTime(0.25, this.ctx.currentTime);
         this.masterGain.connect(this.ctx.destination);
         
-        // Start the continuous looping sequence of the complete motif
+        // Target the UI elements
+        this.logEl = document.getElementById('synthesis-log');
+        this.panelEl = document.getElementById('synthesis-panel');
+        if (this.panelEl) this.panelEl.classList.remove('opacity-0');
+
         this.startRevengeSequence();
         
         this.isInitialized = true;
         document.getElementById('audio-status').innerText = 'AUDIO_SYNC: ONLINE';
+    }
+
+    updateUILog(message) {
+        if (this.logEl) {
+            this.logEl.innerHTML = message;
+        }
     }
 
     startRevengeSequence() {
@@ -34,11 +45,11 @@ class AudioEngine {
         };
 
         const sequenceBlueprint = [
-            { notes: [FREQ.A4, FREQ.AS4, FREQ.C5, FREQ.F5, FREQ.E5, FREQ.D5, FREQ.E5, FREQ.C5, FREQ.D5], speed: 0.26 }, 
-            { notes: [FREQ.A4, FREQ.AS4, FREQ.C5, FREQ.F5, FREQ.E5, FREQ.D5, FREQ.E5, FREQ.D5, FREQ.E5], speed: 0.26 }, 
-            { notes: [FREQ.A4, FREQ.AS4, FREQ.C5, FREQ.F5, FREQ.E5, FREQ.D5, FREQ.E5, FREQ.C5],           speed: 0.26 }, 
-            { notes: [FREQ.G5, FREQ.G5, FREQ.G5, FREQ.E5, FREQ.E5, FREQ.D5],                             speed: 0.22 }, 
-            { notes: [FREQ.C5, FREQ.F5, FREQ.E5, FREQ.D5, FREQ.C5, FREQ.AS4, FREQ.A4],                    speed: 0.28 }  
+            { label: "1. Pa Dha Ni Ga Re Sa", notes: [FREQ.A4, FREQ.AS4, FREQ.C5, FREQ.F5, FREQ.E5, FREQ.D5, FREQ.E5, FREQ.C5, FREQ.D5], speed: 0.26 }, 
+            { label: "2. The Escalation Phrasing", notes: [FREQ.A4, FREQ.AS4, FREQ.C5, FREQ.F5, FREQ.E5, FREQ.D5, FREQ.E5, FREQ.D5, FREQ.E5], speed: 0.26 }, 
+            { label: "3. The Tonal Drop", notes: [FREQ.A4, FREQ.AS4, FREQ.C5, FREQ.F5, FREQ.E5, FREQ.D5, FREQ.E5, FREQ.C5],           speed: 0.26 }, 
+            { label: "4. Staccato Ma Ma Ma", notes: [FREQ.G5, FREQ.G5, FREQ.G5, FREQ.E5, FREQ.E5, FREQ.D5],                             speed: 0.22 }, 
+            { label: "5. Cascading Descent", notes: [FREQ.C5, FREQ.F5, FREQ.E5, FREQ.D5, FREQ.C5, FREQ.AS4, FREQ.A4],                    speed: 0.28 }  
         ];
 
         let currentSequenceIndex = 0;
@@ -49,6 +60,12 @@ class AudioEngine {
             const noteDuration = currentPhrase.speed;
             const phraseLengthTime = activeNotes.length * noteDuration;
             const isStaccatoPhrase = currentSequenceIndex === 3;
+
+            // Log the background scheduling to the UI panel
+            this.updateUILog(
+                `<span class="text-indigo-400">bgm loop:</span> playing phrase ${currentPhrase.label}<br>` +
+                `scheduling ${activeNotes.length} pure sine oscillators via custom audio clock node...`
+            );
 
             // 1. LEAD MOTIF SEQUENCER
             activeNotes.forEach((freq, idx) => {
@@ -98,7 +115,7 @@ class AudioEngine {
 
                 padOsc.connect(padFilter);
                 padFilter.connect(padGain);
-                padGain.connect(this.masterGain); // Fixed reference target here!
+                padGain.connect(this.masterGain);
 
                 padOsc.start(startTime);
                 padOsc.stop(startTime + phraseLengthTime + 0.1);
@@ -134,6 +151,13 @@ class AudioEngine {
         
         osc.start();
         osc.stop(this.ctx.currentTime + 0.14);
+
+        // Update explanation log on hover
+        this.updateUILog(
+            `<span class="text-pink-400">interaction node:</span> hover event detected.<br>` +
+            `calculating mouse velocity: ${Math.round(velocity)}px/f.<br>` +
+            `modulating sine frequency array to ${Math.round(baseFreq)}hz.`
+        );
     }
 
     triggerImpact() {
@@ -141,9 +165,8 @@ class AudioEngine {
         const osc = this.ctx.createOscillator();
         const gain = this.ctx.createGain();
         
-        // Smooth, solid low-impact cinematic strike (No harsh sub-bass shaking)
         osc.type = 'triangle';
-        osc.frequency.setValueAtTime(146.83, this.ctx.currentTime); // D3 Root (Sa)
+        osc.frequency.setValueAtTime(146.83, this.ctx.currentTime); 
         osc.frequency.linearRampToValueAtTime(40, this.ctx.currentTime + 0.45);
         
         gain.gain.setValueAtTime(0.3, this.ctx.currentTime);
@@ -154,6 +177,12 @@ class AudioEngine {
         
         osc.start();
         osc.stop(this.ctx.currentTime + 0.45);
+
+        // Update explanation log on node click
+        this.updateUILog(
+            `<span class="text-emerald-400">matrix action:</span> cell initialized.<br>` +
+            `synthesizing low-impact cinematic strike via fundamental carnatic root frequency (sa) at 146.83hz.`
+        );
     }
 }
 
