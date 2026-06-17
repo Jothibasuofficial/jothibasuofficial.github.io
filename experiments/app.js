@@ -75,7 +75,7 @@ const experiments = [
         btnText: 'Enter Command Center',
         color: 'amber',
         accentColor: 'emerald',
-        isNew: true,
+        isNew: false,
         isLive: true
     },
     {
@@ -93,6 +93,18 @@ const experiments = [
         icon: 'fa-sitemap',
         isLive: false,
         status: 'Planning'
+    },
+    {
+        id: 'kinetic-xox',
+        title: 'Kinetic XOX Arena',
+        description: 'A high-fidelity interaction study. Features a spring-physics grid that warps under cursor magnetic fields, procedurally rendered vector markers, and a custom Web Audio synth engine.',
+        icon: 'fa-xmarks-lines',
+        link: 'kinetic-xox/index.html',
+        btnText: 'Enter Kinetic Arena',
+        color: 'teal',
+        accentColor: 'pink',
+        isLive: true,
+        isNew: false
     }
 ];
 
