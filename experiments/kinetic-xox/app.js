@@ -9,85 +9,99 @@ class AudioEngine {
         if (this.isInitialized) return;
         this.ctx = new (window.AudioContext || window.webkitAudioContext)();
         this.masterGain = this.ctx.createGain();
-        this.masterGain.gain.setValueAtTime(0.4, this.ctx.currentTime);
+        
+        this.masterGain.gain.setValueAtTime(0.3, this.ctx.currentTime);
         this.masterGain.connect(this.ctx.destination);
         
-        this.startAmbient();
-        this.startMotivatedMusic();
+        this.startMotivationalBGM();
         
         this.isInitialized = true;
         document.getElementById('audio-status').innerText = 'AUDIO_SYNC: ONLINE';
     }
 
-    startAmbient() {
-        const ambientOsc = this.ctx.createOscillator();
-        const ambientFilter = this.ctx.createBiquadFilter();
-        const ambientGain = this.ctx.createGain();
-        
-        ambientOsc.type = 'sawtooth';
-        ambientOsc.frequency.setValueAtTime(55, this.ctx.currentTime);
-        
-        ambientFilter.type = 'lowpass';
-        ambientFilter.frequency.setValueAtTime(200, this.ctx.currentTime);
-        ambientFilter.Q.setValueAtTime(10, this.ctx.currentTime);
-        
-        ambientGain.gain.setValueAtTime(0.02, this.ctx.currentTime);
-        
-        ambientOsc.connect(ambientFilter);
-        ambientFilter.connect(ambientGain);
-        ambientGain.connect(this.masterGain);
-        
-        ambientOsc.start();
-    }
+    startMotivationalBGM() {
+        const scheduleNextMeasure = (startTime) => {
+            
+            const progressions = [
+                [220.00, 261.63, 329.63], // A3, C4, E4 (Inspirational minor opening)
+                [174.61, 261.63, 349.23], // F3, C4, F4 (Uplifting shift)
+                [261.63, 329.63, 392.00], // C4, E4, G4 (Triumphant resolution)
+                [196.00, 293.66, 392.00]  // G3, D4, G4 (Driving energy)
+            ];
+            
+            const measureLength = 6.0; 
+            const currentChordIdx = Math.floor(startTime / measureLength) % progressions.length;
+            const chord = progressions[currentChordIdx];
 
-    startMotivatedMusic() {
-        // 1. Deep Pulse Bass
-        const bassLoop = () => {
-            const osc = this.ctx.createOscillator();
-            const gain = this.ctx.createGain();
-            osc.frequency.setValueAtTime(41.2, this.ctx.currentTime); // E1
-            gain.gain.setValueAtTime(0, this.ctx.currentTime);
-            gain.gain.linearRampToValueAtTime(0.08, this.ctx.currentTime + 1);
-            gain.gain.linearRampToValueAtTime(0, this.ctx.currentTime + 4);
-            osc.connect(gain);
-            gain.connect(this.masterGain);
-            osc.start();
-            osc.stop(this.ctx.currentTime + 4);
-            setTimeout(bassLoop, 4000);
-        };
+            chord.forEach((freq) => {
+                const padOsc = this.ctx.createOscillator();
+                const padGain = this.ctx.createGain();
+                const padFilter = this.ctx.createBiquadFilter();
 
-        // 2. Rhythmic Tech Texture
-        const rhythmicLoop = () => {
-            const time = this.ctx.currentTime;
-            for(let i = 0; i < 8; i++) {
-                const stepTime = time + i * 0.25;
-                const osc = this.ctx.createOscillator();
-                const gain = this.ctx.createGain();
-                const filter = this.ctx.createBiquadFilter();
+                padOsc.type = 'triangle'; // Pure, warm tone
+                padOsc.frequency.setValueAtTime(freq, startTime);
 
-                osc.type = 'square';
-                osc.frequency.setValueAtTime(i % 2 === 0 ? 110 : 82.4, stepTime);
+                padFilter.type = 'lowpass';
+                padFilter.frequency.setValueAtTime(500, startTime);
+
                 
-                filter.type = 'bandpass';
-                filter.frequency.setValueAtTime(1200, stepTime);
-                filter.Q.setValueAtTime(20, stepTime);
+                padGain.gain.setValueAtTime(0, startTime);
+                padGain.gain.linearRampToValueAtTime(0.04, startTime + 1.5);
+                padGain.gain.setValueAtTime(0.04, startTime + measureLength - 1.5);
+                padGain.gain.linearRampToValueAtTime(0, startTime + measureLength);
 
-                gain.gain.setValueAtTime(0, stepTime);
-                gain.gain.exponentialRampToValueAtTime(0.02, stepTime + 0.01);
-                gain.gain.exponentialRampToValueAtTime(0.001, stepTime + 0.1);
+                padOsc.connect(padFilter);
+                padFilter.connect(padGain);
+                padGain.connect(this.masterGain);
 
-                osc.connect(filter);
-                filter.connect(gain);
-                gain.connect(this.masterGain);
+                padOsc.start(startTime);
+                padOsc.stop(startTime + measureLength);
+            });
+
+            
+            const notePattern = [0, 1, 2, 1, 2, 0, 1, 2]; 
+            const noteSpeed = 0.375; 
+
+            for (let i = 0; i < 16; i++) {
+                const noteTime = startTime + (i * noteSpeed);
+                const chordTone = chord[notePattern[i % notePattern.length]];
                 
-                osc.start(stepTime);
-                osc.stop(stepTime + 0.15);
+                
+                const octaveMultiplier = i >= 8 ? 2 : 1; 
+                const targetFreq = chordTone * octaveMultiplier;
+
+                const arpOsc = this.ctx.createOscillator();
+                const arpGain = this.ctx.createGain();
+                const arpFilter = this.ctx.createBiquadFilter();
+
+                arpOsc.type = 'sine'; // Glassy, clean bell-like sound
+                arpOsc.frequency.setValueAtTime(targetFreq, noteTime);
+
+                arpFilter.type = 'lowpass';
+                arpFilter.frequency.setValueAtTime(800, noteTime);
+
+                
+                arpGain.gain.setValueAtTime(0, noteTime);
+                arpGain.gain.linearRampToValueAtTime(0.025, noteTime + 0.05);
+                arpGain.gain.exponentialRampToValueAtTime(0.0001, noteTime + 0.35);
+
+                arpOsc.connect(arpFilter);
+                arpFilter.connect(arpGain);
+                arpGain.connect(this.masterGain);
+
+                arpOsc.start(noteTime);
+                arpOsc.stop(noteTime + 0.4);
             }
-            setTimeout(rhythmicLoop, 2000);
+
+            
+            setTimeout(() => {
+                if (this.ctx && this.ctx.state !== 'suspended') {
+                    scheduleNextMeasure(startTime + measureLength);
+                }
+            }, (measureLength * 1000) - 200);
         };
 
-        bassLoop();
-        rhythmicLoop();
+        scheduleNextMeasure(this.ctx.currentTime + 0.1);
     }
 
     triggerHover(velocity) {
@@ -96,18 +110,18 @@ class AudioEngine {
         const gain = this.ctx.createGain();
         
         osc.type = 'sine';
-        const freq = 440 + (velocity * 2);
+        const freq = 440 + (velocity * 0.8);
         osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(freq * 1.5, this.ctx.currentTime + 0.1);
+        osc.frequency.exponentialRampToValueAtTime(freq * 1.1, this.ctx.currentTime + 0.2);
         
-        gain.gain.setValueAtTime(0.05, this.ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.1);
+        gain.gain.setValueAtTime(0.02, this.ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.2);
         
         osc.connect(gain);
         gain.connect(this.masterGain);
         
         osc.start();
-        osc.stop(this.ctx.currentTime + 0.1);
+        osc.stop(this.ctx.currentTime + 0.2);
     }
 
     triggerImpact() {
@@ -115,18 +129,18 @@ class AudioEngine {
         const osc = this.ctx.createOscillator();
         const gain = this.ctx.createGain();
         
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(100, this.ctx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(20, this.ctx.currentTime + 0.5);
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(120, this.ctx.currentTime);
+        osc.frequency.linearRampToValueAtTime(45, this.ctx.currentTime + 0.4);
         
-        gain.gain.setValueAtTime(0.4, this.ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.5);
+        gain.gain.setValueAtTime(0.3, this.ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.4);
         
         osc.connect(gain);
         gain.connect(this.masterGain);
         
         osc.start();
-        osc.stop(this.ctx.currentTime + 0.5);
+        osc.stop(this.ctx.currentTime + 0.4);
     }
 }
 
