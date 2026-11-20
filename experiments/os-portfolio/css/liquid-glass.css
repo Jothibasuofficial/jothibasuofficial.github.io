@@ -1,0 +1,20 @@
+/* ===== LIQUID GLASS & CONCENTRIC GEOMETRY ===== */
+.liquid-glass {
+  background: var(--bg-glass);
+  backdrop-filter: blur(48px) saturate(1.8);
+  -webkit-backdrop-filter: blur(48px) saturate(1.8);
+  border: 1px solid var(--border-strong);
+}
+
+.specular-highlight {
+  position: relative;
+}
+
+.specular-highlight::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, var(--specular-top) 0%, transparent 50%);
+  pointer-events: none;
+  border-radius: inherit;
+}

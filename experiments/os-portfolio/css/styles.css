@@ -1,0 +1,10 @@
+/* ===== macOS Master Stylesheet ===== */
+@import 'base.css';
+@import 'liquid-glass.css';
+@import 'desktop.css';
+@import 'menubar.css';
+@import 'dock.css';
+@import 'windows.css';
+@import 'finder.css';
+@import 'apps.css';
+@import 'responsive.css';

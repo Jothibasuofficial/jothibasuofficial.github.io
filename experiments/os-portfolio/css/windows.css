@@ -1,0 +1,218 @@
+/* ===== WINDOW MANAGER & CHROME ===== */
+.window {
+  position: fixed;
+  border-radius: var(--r-window);
+  overflow: hidden;
+  backdrop-filter: blur(48px) saturate(1.8);
+  -webkit-backdrop-filter: blur(48px) saturate(1.8);
+  background: var(--bg-glass);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-active);
+  display: flex;
+  flex-direction: column;
+  min-width: 400px;
+  min-height: 300px;
+  transition: box-shadow 0.2s ease, opacity 0.2s;
+  animation: windowOpen 0.25s var(--spring);
+}
+
+.window::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--specular-top);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.window.inactive {
+  box-shadow: var(--shadow-inactive);
+}
+
+.window.inactive .win-titlebar {
+  background: rgba(44, 44, 50, 0.5);
+}
+
+[data-theme="light"] .window.inactive .win-titlebar {
+  background: rgba(230, 230, 238, 0.5);
+}
+
+@keyframes windowOpen {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes windowClose {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+@keyframes windowMinimize {
+  from {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.1) translateY(600px);
+  }
+}
+
+/* ===== TITLEBAR ===== */
+.win-titlebar {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  cursor: grab;
+  flex-shrink: 0;
+  position: relative;
+  background: transparent;
+  border-bottom: 1px solid var(--border);
+}
+
+.win-titlebar:active {
+  cursor: grabbing;
+}
+
+.win-titlebar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, var(--specular-top) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+.win-title {
+  flex: 1;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+  pointer-events: none;
+}
+
+.window.inactive .win-title {
+  color: var(--text-secondary);
+}
+
+/* ===== TRAFFIC LIGHTS ===== */
+.tl-group {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  z-index: 2;
+}
+
+.tl {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  position: relative;
+  cursor: pointer;
+  transition: filter 0.15s;
+  flex-shrink: 0;
+}
+
+.tl::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 8px;
+  line-height: 12px;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.1s;
+  font-weight: 700;
+}
+
+.tl-group:hover .tl::after {
+  opacity: 1;
+}
+
+.tl-red {
+  background: var(--tl-red);
+}
+
+.tl-red::after {
+  content: '×';
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.tl-yellow {
+  background: var(--tl-yellow);
+}
+
+.tl-yellow::after {
+  content: '−';
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.tl-green {
+  background: var(--tl-green);
+}
+
+.tl-green::after {
+  content: '+';
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.window.inactive .tl-red,
+.window.inactive .tl-yellow,
+.window.inactive .tl-green {
+  background: #8E8E93 !important;
+}
+
+.win-ctrl-right {
+  width: 60px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* ===== RESIZE HANDLE ===== */
+.win-resize {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 16px;
+  height: 16px;
+  cursor: se-resize;
+  z-index: 10;
+}
+
+.win-resize::after {
+  content: '';
+  position: absolute;
+  bottom: 3px;
+  right: 3px;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--text-tertiary);
+  border-bottom: 2px solid var(--text-tertiary);
+}
+
+/* ===== WINDOW BODY CONTAINER ===== */
+.win-body {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  position: relative;
+}

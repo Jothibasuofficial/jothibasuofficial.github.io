@@ -1,0 +1,208 @@
+/* ===== BOOT SCREEN ===== */
+#boot {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  transition: opacity 0.6s ease;
+}
+
+#boot.fade-out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#boot-logo {
+  width: 64px;
+  height: 64px;
+  fill: #fff;
+  opacity: 0;
+  animation: bootLogo 0.5s ease 0.2s forwards;
+}
+
+#boot-bar-wrap {
+  width: 200px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 2px;
+  overflow: hidden;
+  opacity: 0;
+  animation: bootLogo 0.3s ease 0.5s forwards;
+}
+
+#boot-bar {
+  height: 100%;
+  width: 0%;
+  background: #fff;
+  border-radius: 2px;
+  animation: bootProgress 1s ease 0.6s forwards;
+}
+
+@keyframes bootLogo {
+  to { opacity: 1; }
+}
+
+@keyframes bootProgress {
+  to { width: 100%; }
+}
+
+/* ===== DESKTOP ===== */
+#desktop {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+}
+
+#wallpaper {
+  position: absolute;
+  inset: 0;
+  background: url('../../../assets/images/jb.jpg') center/cover no-repeat;
+  filter: var(--wallpaper-filter);
+  transition: filter 0.4s ease;
+  z-index: 0;
+}
+
+#desktop-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+/* ===== DESKTOP ICONS ===== */
+#desktop-icons {
+  position: fixed;
+  top: 48px;
+  right: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 10;
+}
+
+.di-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 6px;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: background 0.15s;
+  width: 80px;
+}
+
+.di-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.di-item.selected {
+  background: rgba(52, 120, 246, 0.35);
+}
+
+.di-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--r-icon);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  flex-shrink: 0;
+}
+
+.di-label {
+  font-size: 11px;
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9), 0 0 8px rgba(0, 0, 0, 0.6);
+  text-align: center;
+  line-height: 1.3;
+  word-break: break-word;
+}
+
+/* ===== CONTEXT MENU ===== */
+#context-menu {
+  position: fixed;
+  z-index: 9950;
+  display: none;
+  animation: dropIn 0.15s var(--spring);
+}
+
+#context-menu.open {
+  display: block;
+}
+
+.cm-panel {
+  background: var(--bg-glass);
+  backdrop-filter: blur(48px) saturate(1.8);
+  -webkit-backdrop-filter: blur(48px) saturate(1.8);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-menu);
+  box-shadow: var(--shadow-active);
+  padding: 5px 0;
+  min-width: 200px;
+  position: relative;
+}
+
+.cm-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, var(--specular-top) 0%, transparent 50%);
+  border-radius: var(--r-menu);
+  pointer-events: none;
+}
+
+/* ===== LOCK SCREEN ===== */
+#lock-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 99998;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(32px);
+  -webkit-backdrop-filter: blur(32px);
+}
+
+#lock-screen.open {
+  display: flex;
+}
+
+#lock-screen h2 {
+  font-size: 48px;
+  font-weight: 200;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+
+#lock-screen p {
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+#lock-screen button {
+  padding: 10px 24px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-family: inherit;
+  transition: background 0.15s;
+}
+
+#lock-screen button:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
