@@ -1,6 +1,18 @@
 
 const experiments = [
     {
+        id: 'os-portfolio',
+        title: 'Dual OS Desktop Portfolio',
+        description: 'An authentic dual-OS interactive desktop environment. Switch between pixel-perfect native macOS and Windows 11 shells featuring dedicated window managers, taskbar/dock mechanics, and live CLI terminals.',
+        icon: 'fa-desktop',
+        link: 'os-portfolio/index.html',
+        btnText: 'Launch OS Desktop',
+        color: 'pink',
+        accentColor: 'indigo',
+        isNew: true,
+        isLive: true
+    },
+    {
         id: 'js-visualizer',
         title: 'JS-Visualizer Pro',
         description: 'An advanced runtime analyzer mapping micro/macro task event loops, call stacks, and target memory heap updates. Built to deconstruct asynchronous JavaScript logic step-by-step.',

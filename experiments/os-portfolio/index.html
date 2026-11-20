@@ -1,0 +1,1842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jothibasu</title>
+<style>
+/* ===== RESET & FONTS ===== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html,body{width:100%;height:100%;overflow:hidden;user-select:none;}
+body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text',sans-serif;font-size:13px;line-height:1.4;}
+:root{
+  --accent:#007AFF;
+  --gold:#FF9F0A;
+  --tl-red:#FF5F57;
+  --tl-yellow:#FEBC2E;
+  --tl-green:#28C840;
+  --r-window:16px;
+  --r-toolbar:11px;
+  --r-card:12px;
+  --r-button:8px;
+  --r-dock:24px;
+  --r-icon:14px;
+  --r-menu:12px;
+  --r-tooltip:7px;
+  --spring:cubic-bezier(0.22,1,0.36,1);
+  --spring-bounce:cubic-bezier(0.34,1.56,0.64,1);
+  --shadow-active:0 32px 80px rgba(0,0,0,0.6),0 12px 32px rgba(0,0,0,0.3);
+  --shadow-inactive:0 8px 24px rgba(0,0,0,0.3);
+}
+
+/* ===== DARK MODE (default) ===== */
+:root,[data-theme="dark"]{
+  --bg-glass:rgba(28,28,32,0.72);
+  --bg-glass-light:rgba(40,40,46,0.8);
+  --bg-sidebar:rgba(24,24,28,0.75);
+  --bg-card:rgba(44,44,50,0.7);
+  --text-primary:#F5F5F7;
+  --text-secondary:rgba(245,245,247,0.6);
+  --text-tertiary:rgba(245,245,247,0.35);
+  --border:rgba(255,255,255,0.12);
+  --border-strong:rgba(255,255,255,0.18);
+  --specular-top:rgba(255,255,255,0.14);
+  --specular-side:rgba(255,255,255,0.08);
+  --hover-bg:rgba(255,255,255,0.06);
+  --selected-bg:#3478F6;
+  --input-bg:rgba(255,255,255,0.08);
+  --menubar-bg:rgba(0,0,0,0.5);
+  --dock-bg:rgba(28,28,32,0.6);
+  --wallpaper-filter:brightness(0.8);
+  --text-on-dark:#F5F5F7;
+  --terminal-bg:#0d1117;
+}
+[data-theme="light"]{
+  --bg-glass:rgba(240,240,245,0.72);
+  --bg-glass-light:rgba(250,250,255,0.85);
+  --bg-sidebar:rgba(230,230,238,0.75);
+  --bg-card:rgba(245,245,250,0.7);
+  --text-primary:#1D1D1F;
+  --text-secondary:rgba(29,29,31,0.65);
+  --text-tertiary:rgba(29,29,31,0.35);
+  --border:rgba(0,0,0,0.1);
+  --border-strong:rgba(0,0,0,0.16);
+  --specular-top:rgba(255,255,255,0.7);
+  --specular-side:rgba(255,255,255,0.4);
+  --hover-bg:rgba(0,0,0,0.05);
+  --selected-bg:#3478F6;
+  --input-bg:rgba(0,0,0,0.06);
+  --menubar-bg:rgba(220,220,230,0.72);
+  --dock-bg:rgba(200,200,210,0.55);
+  --wallpaper-filter:brightness(1.0);
+  --text-on-dark:#1D1D1F;
+  --terminal-bg:#0d1117;
+}
+
+/* ===== REDUCED MOTION ===== */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:0.001ms!important;transition-duration:0.001ms!important;}
+}
+
+/* ===== BOOT SCREEN ===== */
+#boot{position:fixed;inset:0;background:#000;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:32px;transition:opacity 0.6s ease;}
+#boot.fade-out{opacity:0;pointer-events:none;}
+#boot-logo{width:64px;height:64px;fill:#fff;opacity:0;animation:bootLogo 0.5s ease 0.2s forwards;}
+#boot-bar-wrap{width:200px;height:4px;background:rgba(255,255,255,0.15);border-radius:2px;overflow:hidden;opacity:0;animation:bootLogo 0.3s ease 0.5s forwards;}
+#boot-bar{height:100%;width:0%;background:#fff;border-radius:2px;animation:bootProgress 1s ease 0.6s forwards;}
+@keyframes bootLogo{to{opacity:1;}}
+@keyframes bootProgress{to{width:100%;}}
+
+/* ===== DESKTOP ===== */
+#desktop{position:fixed;inset:0;z-index:1;overflow:hidden;}
+#wallpaper{position:absolute;inset:0;background:url('../../assets/images/jb.jpg') center/cover no-repeat;filter:var(--wallpaper-filter);transition:filter 0.4s ease;z-index:0;}
+#desktop-layer{position:absolute;inset:0;z-index:1;}
+
+/* ===== MENU BAR ===== */
+#menubar{position:fixed;top:0;left:0;right:0;height:28px;z-index:9500;display:flex;align-items:center;padding:0 12px;gap:0;backdrop-filter:blur(48px) saturate(1.8);-webkit-backdrop-filter:blur(48px) saturate(1.8);background:var(--menubar-bg);border-bottom:1px solid var(--border);}
+#menubar::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,var(--specular-top) 0%,transparent 60%);pointer-events:none;}
+.mb-left{display:flex;align-items:center;gap:0;flex:1;}
+.mb-right{display:flex;align-items:center;gap:8px;}
+.mb-item{padding:0 10px;height:28px;display:flex;align-items:center;cursor:default;font-size:13px;color:var(--text-primary);border-radius:5px;position:relative;white-space:nowrap;transition:background 0.15s;}
+.mb-item:hover,.mb-item.active{background:var(--hover-bg);}
+.mb-apple{font-size:16px;padding:0 12px;}
+.mb-appname{font-weight:600;}
+.mb-status{padding:0 6px;cursor:pointer;}
+#mb-clock{font-variant-numeric:tabular-nums;font-size:12px;color:var(--text-primary);}
+
+/* ===== DROPDOWN MENUS ===== */
+.dropdown{position:absolute;top:28px;left:0;min-width:220px;background:var(--bg-glass);backdrop-filter:blur(48px) saturate(1.8);-webkit-backdrop-filter:blur(48px) saturate(1.8);border:1px solid var(--border-strong);border-radius:var(--r-menu);box-shadow:0 16px 48px rgba(0,0,0,0.5),0 4px 12px rgba(0,0,0,0.3);padding:5px 0;z-index:9999;display:none;animation:dropIn 0.15s var(--spring);}
+.dropdown::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,var(--specular-top) 0%,transparent 50%);border-radius:var(--r-menu);pointer-events:none;}
+.dropdown.open{display:block;}
+@keyframes dropIn{from{opacity:0;transform:translateY(-6px) scale(0.97);}to{opacity:1;transform:none;}}
+.dd-item{padding:5px 16px;cursor:default;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;color:var(--text-primary);border-radius:0;transition:background 0.1s;}
+.dd-item:hover{background:var(--accent);color:#fff;}
+.dd-item.disabled{opacity:0.4;pointer-events:none;}
+.dd-sep{height:1px;background:var(--border);margin:4px 0;}
+.dd-shortcut{font-size:12px;color:var(--text-secondary);opacity:0.7;}
+.dd-item:hover .dd-shortcut{color:rgba(255,255,255,0.7);}
+
+/* ===== DESKTOP ICONS ===== */
+#desktop-icons{position:fixed;top:48px;right:16px;display:flex;flex-direction:column;gap:4px;z-index:10;}
+.di-item{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px;border-radius:9px;cursor:pointer;transition:background 0.15s;width:80px;}
+.di-item:hover{background:rgba(255,255,255,0.08);}
+.di-item.selected{background:rgba(52,120,246,0.35);}
+.di-icon{width:64px;height:64px;border-radius:var(--r-icon);display:flex;align-items:center;justify-content:center;font-size:36px;flex-shrink:0;}
+.di-label{font-size:11px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,0.9),0 0 8px rgba(0,0,0,0.6);text-align:center;line-height:1.3;word-break:break-word;}
+
+/* ===== DOCK ===== */
+#dock{position:fixed;bottom:8px;left:50%;transform:translateX(-50%);height:76px;padding:8px 12px;display:flex;align-items:flex-end;gap:6px;backdrop-filter:blur(48px) saturate(1.8);-webkit-backdrop-filter:blur(48px) saturate(1.8);background:var(--dock-bg);border:1px solid var(--border-strong);border-radius:var(--r-dock);box-shadow:0 16px 40px rgba(0,0,0,0.4),0 4px 12px rgba(0,0,0,0.25),inset 0 1px 0 var(--specular-top);z-index:9000;transition:background 0.3s;}
+#dock::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,var(--specular-top) 0%,transparent 40%);border-radius:var(--r-dock);pointer-events:none;}
+.dock-item{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;cursor:pointer;--dock-item-scale:1;}
+.dock-icon-wrap{width:calc(56px * var(--dock-item-scale));height:calc(56px * var(--dock-item-scale));border-radius:calc(14px * var(--dock-item-scale));display:flex;align-items:center;justify-content:center;font-size:calc(32px * var(--dock-item-scale));transition:width 0.12s var(--spring),height 0.12s var(--spring),border-radius 0.12s var(--spring),transform 0.12s var(--spring);transform-origin:bottom center;overflow:hidden;position:relative;}
+.dock-icon-wrap::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,0.25) 0%,transparent 60%);pointer-events:none;}
+.dock-dot{position:absolute;bottom:-5px;left:50%;transform:translateX(-50%);width:4px;height:4px;border-radius:50%;background:var(--text-primary);opacity:0;transition:opacity 0.2s;}
+.dock-dot.visible{opacity:0.7;}
+.dock-label{position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%) translateY(4px);background:var(--bg-glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--border);border-radius:var(--r-tooltip);padding:4px 10px;font-size:12px;color:var(--text-primary);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity 0.2s,transform 0.2s var(--spring);box-shadow:0 4px 12px rgba(0,0,0,0.3);}
+.dock-item:hover .dock-label{opacity:1;transform:translateX(-50%) translateY(0);}
+.dock-sep{width:1px;height:40px;background:var(--border);align-self:center;margin:0 2px;}
+@keyframes dockBounce{0%,100%{transform:translateY(0);}30%{transform:translateY(-18px);}60%{transform:translateY(-6px);}80%{transform:translateY(-12px);}}
+.dock-bounce{animation:dockBounce 0.6s var(--spring-bounce);}
+
+/* ===== WINDOWS ===== */
+.window{position:fixed;border-radius:var(--r-window);overflow:hidden;backdrop-filter:blur(48px) saturate(1.8);-webkit-backdrop-filter:blur(48px) saturate(1.8);background:var(--bg-glass);border:1px solid var(--border-strong);box-shadow:var(--shadow-active);display:flex;flex-direction:column;min-width:400px;min-height:300px;transition:box-shadow 0.2s ease,opacity 0.2s;animation:windowOpen 0.25s var(--spring);}
+.window::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:var(--specular-top);z-index:1;pointer-events:none;}
+.window.inactive{box-shadow:var(--shadow-inactive);}
+.window.inactive .win-titlebar{background:rgba(44,44,50,0.5);}
+[data-theme="light"] .window.inactive .win-titlebar{background:rgba(230,230,238,0.5);}
+@keyframes windowOpen{from{opacity:0;transform:scale(0.94);}to{opacity:1;transform:scale(1);}}
+@keyframes windowClose{from{opacity:1;transform:scale(1);}to{opacity:0;transform:scale(0.9);}}
+@keyframes windowMinimize{from{opacity:1;transform:scale(1) translateY(0);}to{opacity:0;transform:scale(0.1) translateY(600px);}}
+
+/* TITLEBAR */
+.win-titlebar{height:40px;display:flex;align-items:center;padding:0 14px;cursor:grab;flex-shrink:0;position:relative;background:transparent;border-bottom:1px solid var(--border);}
+.win-titlebar:active{cursor:grabbing;}
+.win-titlebar::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,var(--specular-top) 0%,transparent 100%);pointer-events:none;}
+.win-title{flex:1;text-align:center;font-size:13px;font-weight:500;color:var(--text-primary);pointer-events:none;}
+.window.inactive .win-title{color:var(--text-secondary);}
+
+/* TRAFFIC LIGHTS */
+.tl-group{display:flex;gap:8px;align-items:center;z-index:2;}
+.tl{width:12px;height:12px;border-radius:50%;position:relative;cursor:pointer;transition:filter 0.15s;flex-shrink:0;}
+.tl::after{content:'';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:8px;line-height:12px;text-align:center;opacity:0;transition:opacity 0.1s;font-weight:700;}
+.tl-group:hover .tl::after{opacity:1;}
+.tl-red{background:var(--tl-red);}
+.tl-red::after{content:'×';color:rgba(0,0,0,0.6);}
+.tl-yellow{background:var(--tl-yellow);}
+.tl-yellow::after{content:'−';color:rgba(0,0,0,0.6);}
+.tl-green{background:var(--tl-green);}
+.tl-green::after{content:'+';color:rgba(0,0,0,0.6);}
+.window.inactive .tl-red,.window.inactive .tl-yellow,.window.inactive .tl-green{background:#8E8E93!important;}
+.win-ctrl-right{width:60px;display:flex;justify-content:flex-end;}
+.win-resize{position:absolute;bottom:0;right:0;width:16px;height:16px;cursor:se-resize;z-index:10;}
+.win-resize::after{content:'';position:absolute;bottom:3px;right:3px;width:8px;height:8px;border-right:2px solid var(--text-tertiary);border-bottom:2px solid var(--text-tertiary);}
+
+/* WIN BODY */
+.win-body{flex:1;overflow:hidden;display:flex;position:relative;}
+
+/* ===== FINDER WINDOW ===== */
+#finder-win .win-body{flex-direction:row;}
+.finder-sidebar{width:200px;flex-shrink:0;background:var(--bg-sidebar);border-right:1px solid var(--border);overflow-y:auto;padding:8px 0;}
+.finder-sidebar::-webkit-scrollbar{width:0;}
+.fs-section-title{font-size:10px;font-weight:600;color:var(--text-tertiary);text-transform:uppercase;letter-spacing:0.06em;padding:12px 16px 4px;}
+.fs-row{display:flex;align-items:center;gap:8px;padding:5px 12px 5px 16px;cursor:pointer;border-radius:7px;margin:0 4px;transition:background 0.1s;font-size:13px;color:var(--text-secondary);}
+.fs-row:hover{background:var(--hover-bg);}
+.fs-row.selected{background:var(--selected-bg)!important;color:#fff;}
+.fs-row svg{flex-shrink:0;opacity:0.7;}
+.fs-row.selected svg{opacity:1;}
+.fs-tag-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+.finder-main{flex:1;display:flex;flex-direction:column;overflow:hidden;}
+.finder-toolbar{height:40px;display:flex;align-items:center;padding:0 12px;gap:8px;border-bottom:1px solid var(--border);flex-shrink:0;}
+.ft-btn{width:28px;height:28px;border-radius:7px;border:none;background:var(--hover-bg);color:var(--text-primary);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background 0.15s;}
+.ft-btn:hover{background:var(--border);}
+.ft-btn:disabled{opacity:0.3;cursor:not-allowed;}
+.ft-breadcrumb{flex:1;font-size:12px;color:var(--text-secondary);}
+.ft-search{height:24px;border:1px solid var(--border);border-radius:12px;background:var(--input-bg);color:var(--text-primary);padding:0 10px;font-size:12px;outline:none;width:160px;font-family:inherit;}
+.ft-search::placeholder{color:var(--text-tertiary);}
+.filter-row{display:flex;gap:6px;padding:8px 12px;border-bottom:1px solid var(--border);flex-shrink:0;}
+.filter-chip{padding:3px 12px;border-radius:12px;border:1px solid var(--border);background:transparent;color:var(--text-secondary);font-size:12px;cursor:pointer;transition:all 0.15s;font-family:inherit;}
+.filter-chip.active{background:var(--accent);border-color:var(--accent);color:#fff;}
+.finder-content{flex:1;overflow-y:auto;padding:12px;}
+.finder-content::-webkit-scrollbar{width:6px;}
+.finder-content::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px;}
+.project-grid{display:flex;flex-wrap:wrap;gap:8px;}
+.project-card{width:110px;height:100px;border-radius:var(--r-card);border:1px solid var(--border);background:var(--bg-card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;transition:transform 0.2s var(--spring),box-shadow 0.2s,background 0.15s;position:relative;padding:4px;}
+.project-card::before{content:'';position:absolute;inset:0;border-radius:var(--r-card);background:linear-gradient(135deg,var(--specular-top) 0%,transparent 50%);pointer-events:none;}
+.project-card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,0.3);}
+.project-card.selected{background:rgba(52,120,246,0.25);border-color:var(--accent);}
+.project-card.featured{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold);}
+.project-card.visited::after{content:'✓';position:absolute;top:4px;right:6px;font-size:9px;color:var(--tl-green);opacity:0.8;}
+.pc-icon{font-size:36px;line-height:1;}
+.pc-name{font-size:11px;color:var(--text-primary);text-align:center;line-height:1.2;font-weight:500;}
+.pc-stack{font-size:9px;color:var(--text-tertiary);text-align:center;}
+.featured-badge{position:absolute;top:4px;left:4px;background:var(--gold);color:#000;font-size:8px;font-weight:700;padding:1px 5px;border-radius:4px;}
+
+/* ===== PROJECT DETAIL MODAL ===== */
+#project-modal{position:fixed;inset:0;z-index:9700;display:none;align-items:center;justify-content:center;}
+#project-modal.open{display:flex;}
+.modal-backdrop{position:absolute;inset:0;background:rgba(0,0,0,0.5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);}
+.modal-panel{position:relative;width:600px;max-height:80vh;border-radius:var(--r-window);background:var(--bg-glass);backdrop-filter:blur(48px) saturate(1.8);-webkit-backdrop-filter:blur(48px) saturate(1.8);border:1px solid var(--border-strong);box-shadow:var(--shadow-active);overflow-y:auto;animation:windowOpen 0.25s var(--spring);}
+.modal-panel::-webkit-scrollbar{width:6px;}
+.modal-panel::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px;}
+.modal-header{padding:24px 24px 16px;display:flex;gap:16px;align-items:flex-start;border-bottom:1px solid var(--border);}
+.modal-icon{font-size:56px;line-height:1;flex-shrink:0;}
+.modal-info{flex:1;}
+.modal-title{font-size:22px;font-weight:700;color:var(--text-primary);margin-bottom:4px;}
+.modal-kind{font-size:13px;color:var(--accent);margin-bottom:8px;}
+.modal-stack-chips{display:flex;flex-wrap:wrap;gap:4px;}
+.stack-chip{padding:3px 10px;border-radius:12px;background:var(--hover-bg);border:1px solid var(--border);font-size:11px;color:var(--text-secondary);}
+.modal-close{position:absolute;top:16px;right:16px;width:28px;height:28px;border-radius:50%;background:var(--hover-bg);border:1px solid var(--border);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--text-secondary);}
+.modal-body{padding:20px 24px;}
+.modal-desc{font-size:14px;color:var(--text-primary);line-height:1.6;margin-bottom:16px;}
+.modal-metrics{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-card);padding:12px 16px;margin-bottom:16px;font-size:13px;color:var(--text-secondary);}
+.modal-metrics strong{color:var(--text-primary);}
+.modal-actions{display:flex;gap:8px;}
+.btn-primary{padding:8px 20px;border-radius:var(--r-button);background:var(--accent);color:#fff;border:none;font-size:13px;font-weight:500;cursor:pointer;font-family:inherit;transition:opacity 0.15s;}
+.btn-primary:hover{opacity:0.85;}
+.btn-secondary{padding:8px 20px;border-radius:var(--r-button);background:var(--hover-bg);color:var(--text-primary);border:1px solid var(--border);font-size:13px;cursor:pointer;font-family:inherit;transition:background 0.15s;}
+.btn-secondary:hover{background:var(--border);}
+
+/* ===== TEXTEDIT / ABOUT WINDOW ===== */
+#textedit-win .win-body{background:var(--bg-glass-light);}
+.about-scroll{flex:1;overflow-y:auto;padding:24px;display:flex;flex-direction:column;gap:16px;}
+.about-scroll::-webkit-scrollbar{width:6px;}
+.about-scroll::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px;}
+.about-header{display:flex;gap:20px;align-items:flex-start;}
+.about-avatar{width:80px;height:80px;border-radius:50%;object-fit:cover;border:2px solid var(--border);flex-shrink:0;}
+.about-name{font-size:26px;font-weight:700;color:var(--text-primary);}
+.about-role{font-size:14px;color:var(--accent);margin-top:3px;}
+.about-bio{font-size:13px;color:var(--text-secondary);line-height:1.6;}
+.about-section-title{font-size:11px;font-weight:600;color:var(--text-tertiary);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px;}
+.skill-chips{display:flex;flex-wrap:wrap;gap:6px;}
+.skill-chip{padding:4px 12px;border-radius:var(--r-button);background:var(--hover-bg);border:1px solid var(--border);font-size:12px;color:var(--text-secondary);}
+.exp-item{padding:12px;border-radius:var(--r-card);background:var(--bg-card);border:1px solid var(--border);margin-bottom:8px;}
+.exp-role{font-size:13px;font-weight:600;color:var(--text-primary);}
+.exp-company{font-size:12px;color:var(--accent);}
+.exp-period{font-size:11px;color:var(--text-tertiary);}
+.exp-desc{font-size:12px;color:var(--text-secondary);margin-top:4px;line-height:1.5;}
+.connect-row{display:flex;gap:8px;flex-wrap:wrap;}
+.connect-btn{padding:8px 16px;border-radius:var(--r-button);background:var(--accent);color:#fff;border:none;font-size:13px;cursor:pointer;font-family:inherit;transition:opacity 0.15s;}
+.connect-btn:hover{opacity:0.85;}
+.connect-btn.secondary{background:var(--hover-bg);color:var(--text-primary);border:1px solid var(--border);}
+.connect-btn.secondary:hover{background:var(--border);}
+
+/* ===== SAFARI WINDOW ===== */
+.safari-toolbar{height:48px;display:flex;align-items:center;padding:0 12px;gap:8px;border-bottom:1px solid var(--border);flex-shrink:0;}
+.safari-nav-btn{width:28px;height:28px;border-radius:7px;border:none;background:transparent;color:var(--text-secondary);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background 0.15s;}
+.safari-nav-btn:hover{background:var(--hover-bg);}
+.safari-url{flex:1;height:28px;border:1px solid var(--border);border-radius:14px;background:var(--input-bg);color:var(--text-primary);padding:0 10px 0 32px;font-size:12px;outline:none;position:relative;font-family:inherit;text-align:center;}
+.safari-url-wrap{flex:1;position:relative;display:flex;align-items:center;}
+.safari-lock{position:absolute;left:10px;z-index:1;color:var(--text-secondary);}
+.safari-iframe{flex:1;border:none;background:#fff;}
+
+/* ===== TERMINAL WINDOW ===== */
+#terminal-win .win-body{background:var(--terminal-bg);flex-direction:column;cursor:text;}
+.terminal-output{flex:1;overflow-y:auto;padding:12px;font-family:'SF Mono','Cascadia Code','Menlo',monospace;font-size:12px;color:#c9d1d9;line-height:1.6;white-space:pre-wrap;word-break:break-all;}
+.terminal-output::-webkit-scrollbar{width:6px;}
+.terminal-output::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.1);border-radius:3px;}
+.term-green{color:#3fb950;}
+.term-blue{color:#58a6ff;}
+.term-yellow{color:#e3b341;}
+.term-cyan{color:#79c0ff;}
+.term-red{color:#ff7b72;}
+.term-dim{color:#8b949e;}
+.terminal-input-row{display:flex;align-items:center;padding:4px 12px 8px;font-family:'SF Mono','Cascadia Code','Menlo',monospace;font-size:12px;border-top:1px solid rgba(255,255,255,0.08);flex-shrink:0;}
+.term-prompt{color:#3fb950;white-space:nowrap;flex-shrink:0;}
+.terminal-input{flex:1;background:transparent;border:none;outline:none;color:#c9d1d9;font-family:'SF Mono','Cascadia Code','Menlo',monospace;font-size:12px;caret-color:#3fb950;}
+
+/* ===== CONTACT WINDOW ===== */
+.contact-scroll{flex:1;overflow-y:auto;padding:24px;display:flex;flex-direction:column;gap:16px;}
+.contact-scroll::-webkit-scrollbar{width:6px;}
+.contact-scroll::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px;}
+.contact-title{font-size:20px;font-weight:700;color:var(--text-primary);}
+.contact-sub{font-size:13px;color:var(--text-secondary);}
+.form-field{position:relative;margin-bottom:4px;}
+.form-input{width:100%;padding:14px 14px 6px;border:1px solid var(--border);border-radius:var(--r-card);background:var(--input-bg);color:var(--text-primary);font-size:14px;outline:none;font-family:inherit;transition:border-color 0.2s;resize:none;}
+.form-input:focus{border-color:var(--accent);}
+.form-label{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:14px;color:var(--text-tertiary);pointer-events:none;transition:all 0.2s var(--spring);}
+textarea.form-input{top:0;padding-top:20px;min-height:100px;}
+.form-field.has-value .form-label,.form-field:focus-within .form-label{top:10px;transform:none;font-size:11px;color:var(--accent);}
+.send-btn{padding:12px 24px;border-radius:20px;background:var(--accent);color:#fff;border:none;font-size:14px;font-weight:500;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:8px;transition:opacity 0.15s,transform 0.15s;}
+.send-btn:hover{opacity:0.85;}
+.send-btn:disabled{opacity:0.6;cursor:not-allowed;}
+@keyframes shake{0%,100%{transform:translateX(0);}20%,60%{transform:translateX(-6px);}40%,80%{transform:translateX(6px);}}
+.shake{animation:shake 0.4s ease;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.spinner{width:14px;height:14px;border:2px solid rgba(255,255,255,0.3);border-top-color:#fff;border-radius:50%;animation:spin 0.8s linear infinite;}
+
+/* ===== SPOTLIGHT ===== */
+#spotlight{position:fixed;inset:0;z-index:9800;display:none;align-items:flex-start;justify-content:center;padding-top:80px;}
+#spotlight.open{display:flex;}
+.spotlight-backdrop{position:absolute;inset:0;background:rgba(0,0,0,0.3);}
+.spotlight-panel{position:relative;width:640px;max-height:400px;border-radius:16px;background:var(--bg-glass);backdrop-filter:blur(48px) saturate(1.8);-webkit-backdrop-filter:blur(48px) saturate(1.8);border:1px solid var(--border-strong);box-shadow:var(--shadow-active);overflow:hidden;animation:windowOpen 0.2s var(--spring);}
+.spotlight-search-row{display:flex;align-items:center;padding:0 20px;height:56px;border-bottom:1px solid var(--border);}
+.spotlight-icon{color:var(--text-tertiary);flex-shrink:0;margin-right:12px;}
+.spotlight-input{flex:1;background:transparent;border:none;outline:none;font-size:20px;color:var(--text-primary);font-family:inherit;caret-color:var(--accent);}
+.spotlight-input::placeholder{color:var(--text-tertiary);}
+.spotlight-results{max-height:344px;overflow-y:auto;}
+.spotlight-results::-webkit-scrollbar{width:0;}
+.sr-section{padding:8px 0 4px;}
+.sr-section-title{font-size:11px;font-weight:600;color:var(--text-tertiary);text-transform:uppercase;letter-spacing:0.06em;padding:0 20px;margin-bottom:4px;}
+.sr-item{display:flex;align-items:center;gap:12px;padding:8px 20px;cursor:pointer;transition:background 0.1s;}
+.sr-item:hover,.sr-item.focused{background:var(--accent);}
+.sr-item:hover *,.sr-item.focused *{color:#fff!important;}
+.sr-item-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.sr-item-name{font-size:14px;color:var(--text-primary);}
+.sr-item-desc{font-size:12px;color:var(--text-tertiary);}
+
+/* ===== CONTROL CENTER ===== */
+#control-center{position:fixed;top:36px;right:8px;width:320px;z-index:9600;display:none;animation:dropIn 0.2s var(--spring);}
+#control-center.open{display:block;}
+.cc-panel{background:var(--bg-glass);backdrop-filter:blur(48px) saturate(1.8);-webkit-backdrop-filter:blur(48px) saturate(1.8);border:1px solid var(--border-strong);border-radius:var(--r-window);box-shadow:var(--shadow-active);padding:16px;display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.cc-panel::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,var(--specular-top) 0%,transparent 40%);border-radius:var(--r-window);pointer-events:none;}
+.cc-tile{border-radius:var(--r-card);background:var(--bg-card);border:1px solid var(--border);padding:12px;cursor:pointer;transition:background 0.15s;}
+.cc-tile:hover{background:var(--border);}
+.cc-tile.on{background:var(--accent)!important;border-color:var(--accent);}
+.cc-tile-title{font-size:11px;font-weight:600;color:var(--text-primary);}
+.cc-tile.on .cc-tile-title{color:#fff;}
+.cc-tile-sub{font-size:10px;color:var(--text-tertiary);margin-top:2px;}
+.cc-tile.on .cc-tile-sub{color:rgba(255,255,255,0.7);}
+.cc-tile-full{grid-column:1/-1;}
+.cc-slider-row{grid-column:1/-1;display:flex;flex-direction:column;gap:4px;}
+.cc-slider-label{font-size:11px;color:var(--text-secondary);}
+.cc-slider{width:100%;accent-color:var(--accent);}
+.cc-clock{grid-column:1/-1;text-align:center;padding:8px 0 0;}
+.cc-time{font-size:28px;font-weight:300;color:var(--text-primary);font-variant-numeric:tabular-nums;}
+.cc-date{font-size:12px;color:var(--text-secondary);}
+
+/* ===== NOTIFICATIONS ===== */
+#notification-stack{position:fixed;top:36px;right:12px;z-index:9900;display:flex;flex-direction:column;gap:8px;pointer-events:none;}
+.notif{width:320px;background:var(--bg-glass);backdrop-filter:blur(32px) saturate(1.8);-webkit-backdrop-filter:blur(32px) saturate(1.8);border:1px solid var(--border-strong);border-radius:14px;padding:12px;display:flex;gap:10px;align-items:flex-start;box-shadow:0 8px 24px rgba(0,0,0,0.3);pointer-events:all;animation:notifIn 0.4s var(--spring);}
+@keyframes notifIn{from{opacity:0;transform:translateX(100%);}to{opacity:1;transform:none;}}
+@keyframes notifOut{from{opacity:1;transform:none;}to{opacity:0;transform:translateX(100%);}}
+.notif.dismissing{animation:notifOut 0.3s ease forwards;}
+.notif-icon{font-size:28px;flex-shrink:0;}
+.notif-content{flex:1;min-width:0;}
+.notif-app{font-size:11px;font-weight:600;color:var(--text-tertiary);margin-bottom:2px;}
+.notif-title{font-size:13px;font-weight:600;color:var(--text-primary);}
+.notif-msg{font-size:12px;color:var(--text-secondary);line-height:1.4;}
+.notif-close{background:none;border:none;color:var(--text-tertiary);cursor:pointer;font-size:14px;padding:0;flex-shrink:0;}
+
+/* ===== CONTEXT MENU ===== */
+#context-menu{position:fixed;z-index:9950;display:none;animation:dropIn 0.15s var(--spring);}
+#context-menu.open{display:block;}
+.cm-panel{background:var(--bg-glass);backdrop-filter:blur(48px) saturate(1.8);-webkit-backdrop-filter:blur(48px) saturate(1.8);border:1px solid var(--border-strong);border-radius:var(--r-menu);box-shadow:var(--shadow-active);padding:5px 0;min-width:200px;}
+.cm-panel::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,var(--specular-top) 0%,transparent 50%);border-radius:var(--r-menu);pointer-events:none;}
+
+/* ===== LOCK SCREEN ===== */
+#lock-screen{position:fixed;inset:0;z-index:99998;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:rgba(0,0,0,0.85);backdrop-filter:blur(32px);}
+#lock-screen.open{display:flex;}
+#lock-screen h2{font-size:48px;font-weight:200;color:#fff;font-variant-numeric:tabular-nums;}
+#lock-screen p{font-size:16px;color:rgba(255,255,255,0.6);}
+#lock-screen button{padding:10px 24px;border-radius:20px;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.2);color:#fff;font-size:14px;cursor:pointer;backdrop-filter:blur(10px);}
+
+/* ===== SUCCESS TOAST ===== */
+#success-toast{position:fixed;bottom:120px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--tl-green);color:#fff;padding:12px 24px;border-radius:24px;font-size:14px;font-weight:500;z-index:9999;opacity:0;transition:opacity 0.3s,transform 0.3s var(--spring);pointer-events:none;}
+#success-toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  #dock{display:none;}
+  .window{position:fixed!important;width:100%!important;height:calc(100% - 28px)!important;top:28px!important;left:0!important;border-radius:0;}
+  #desktop-icons{top:36px;right:4px;}
+}
+@media(max-width:480px){
+  #menubar .mb-left .mb-item:not(.mb-apple):not(.mb-appname){display:none;}
+  .di-item{width:60px;}
+  .di-icon{width:48px;height:48px;font-size:28px;}
+}
+</style>
+</head>
+<body>
+
+<!-- BOOT SCREEN -->
+<div id="boot">
+  <svg id="boot-logo" viewBox="0 0 814 1000" xmlns="http://www.w3.org/2000/svg">
+    <path d="M788.1 340.9c-5.8 4.5-108.2 62.2-108.2 190.5 0 148.4 130.3 200.9 134.2 202.2-.6 3.2-20.7 71.9-68.7 141.9-42.8 61.6-87.5 123.1-155.5 123.1s-85.5-39.5-164-39.5c-76 0-103.7 40.8-165.9 40.8s-105-37.5-155.5-120.4C128.5 753 69.6 643.8 69.6 540.5c0-144.6 93.8-220.9 185.5-220.9 49.7 0 91.1 32.8 121.9 32.8 29.3 0 76.1-35.4 134.3-35.4 21.8 0 108.2 1.9 164 93.3zM549.2 171.7c24-28.5 41.1-68 41.1-107.5 0-5.8-.5-11.7-1.5-16.5-38.9 1.5-85.9 26-113.9 57.6-22.5 25.5-41.5 65-41.5 105.1 0 6.4 1 12.8 1.5 14.8 2.5.5 6.5 1 10.5 1 35.5 0 80.1-23.5 103.8-54.5z"/>
+  </svg>
+  <div id="boot-bar-wrap"><div id="boot-bar"></div></div>
+</div>
+
+<!-- DESKTOP -->
+<div id="desktop">
+  <div id="wallpaper"></div>
+  <div id="desktop-layer"></div>
+</div>
+
+<!-- MENU BAR -->
+<div id="menubar">
+  <div class="mb-left">
+    <!-- Apple -->
+    <div class="mb-item mb-apple" data-menu="apple">&#63743;
+      <div class="dropdown" id="menu-apple">
+        <div class="dd-item" data-action="about-mac">About This Mac</div>
+        <div class="dd-sep"></div>
+        <div class="dd-item" data-action="sys-settings">System Settings…</div>
+        <div class="dd-item" data-action="toggle-theme">Appearance <span class="dd-shortcut" id="theme-label">Dark</span></div>
+        <div class="dd-sep"></div>
+        <div class="dd-item" data-action="sleep">Sleep</div>
+        <div class="dd-item" data-action="restart">Restart…</div>
+        <div class="dd-item" data-action="shutdown">Shut Down…</div>
+        <div class="dd-sep"></div>
+        <div class="dd-item" data-action="lock">Lock Screen</div>
+        <div class="dd-sep"></div>
+        <div class="dd-item" data-action="main-portfolio">Switch to Main Portfolio</div>
+      </div>
+    </div>
+    <!-- Finder -->
+    <div class="mb-item mb-appname" data-menu="finder-app">Finder
+      <div class="dropdown" id="menu-finder-app" style="left:0;"></div>
+    </div>
+    <!-- File -->
+    <div class="mb-item" data-menu="file">File
+      <div class="dropdown" id="menu-file">
+        <div class="dd-item" data-action="new-finder">New Finder Window <span class="dd-shortcut">⌘N</span></div>
+        <div class="dd-item" data-action="new-tab">New Tab <span class="dd-shortcut">⌘T</span></div>
+        <div class="dd-sep"></div>
+        <div class="dd-item" data-action="close-win">Close <span class="dd-shortcut">⌘W</span></div>
+        <div class="dd-item" data-action="close-all">Close All</div>
+      </div>
+    </div>
+    <!-- View -->
+    <div class="mb-item" data-menu="view">View
+      <div class="dropdown" id="menu-view">
+        <div class="dd-item" data-action="view-icons">as Icons</div>
+        <div class="dd-item" data-action="view-list">as List</div>
+        <div class="dd-sep"></div>
+        <div class="dd-item" data-action="show-sidebar">Show Sidebar</div>
+        <div class="dd-item" data-action="show-toolbar">Show Toolbar</div>
+        <div class="dd-sep"></div>
+        <div class="dd-item" data-action="fullscreen">Enter Full Screen</div>
+      </div>
+    </div>
+    <!-- Window -->
+    <div class="mb-item" data-menu="window">Window
+      <div class="dropdown" id="menu-window">
+        <div class="dd-item" data-action="minimize-win">Minimize <span class="dd-shortcut">⌘M</span></div>
+        <div class="dd-item" data-action="zoom-win">Zoom</div>
+        <div class="dd-item" data-action="tile-win">Tile Window</div>
+        <div class="dd-sep"></div>
+        <div class="dd-item" data-action="bring-front">Bring All to Front</div>
+      </div>
+    </div>
+    <!-- Help -->
+    <div class="mb-item" data-menu="help">Help
+      <div class="dropdown" id="menu-help">
+        <div class="dd-item" data-action="macos-help">macOS Help</div>
+        <div class="dd-item" data-action="shortcuts">Keyboard Shortcuts</div>
+        <div class="dd-sep"></div>
+        <div class="dd-item" data-action="about-jb">About Jothibasu</div>
+      </div>
+    </div>
+  </div>
+  <div class="mb-right">
+    <!-- WiFi -->
+    <div class="mb-status" title="WiFi">
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none">
+        <path d="M8 10a1.5 1.5 0 100-3 1.5 1.5 0 000 3z" fill="currentColor"/>
+        <path d="M4.4 7.4a5 5 0 017.2 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+        <path d="M1.6 4.6a9 9 0 0112.8 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+      </svg>
+    </div>
+    <!-- Battery -->
+    <div class="mb-status" title="Battery">
+      <svg width="22" height="12" viewBox="0 0 22 12" fill="none">
+        <rect x="0.5" y="0.5" width="17" height="11" rx="2.5" stroke="currentColor" stroke-opacity="0.35"/>
+        <rect x="1.5" y="1.5" width="12" height="9" rx="1.5" fill="currentColor"/>
+        <path d="M18.5 4v4a2 2 0 000-4z" fill="currentColor" opacity="0.5"/>
+      </svg>
+    </div>
+    <!-- Spotlight -->
+    <div class="mb-status" id="mb-spotlight" title="Spotlight" onclick="openSpotlight()">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+        <circle cx="6" cy="6" r="4.5" stroke="currentColor" stroke-width="1.5"/>
+        <line x1="9.5" y1="9.5" x2="13" y2="13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <!-- Control Center -->
+    <div class="mb-status" id="mb-cc" title="Control Center" onclick="toggleControlCenter()">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+        <rect x="0.5" y="0.5" width="5" height="5" rx="1.5" stroke="currentColor" stroke-width="1.2"/>
+        <rect x="8.5" y="0.5" width="5" height="5" rx="1.5" stroke="currentColor" stroke-width="1.2"/>
+        <rect x="0.5" y="8.5" width="5" height="5" rx="1.5" stroke="currentColor" stroke-width="1.2"/>
+        <rect x="8.5" y="8.5" width="5" height="5" rx="1.5" stroke="currentColor" stroke-width="1.2"/>
+      </svg>
+    </div>
+    <!-- Clock -->
+    <div class="mb-status" id="mb-clock">12:00 PM</div>
+  </div>
+</div>
+
+<!-- DESKTOP ICONS -->
+<div id="desktop-icons">
+  <div class="di-item" id="di-finder" ondblclick="openOrFocusWindow('finder')" onclick="selectDesktopIcon(this)" oncontextmenu="showContextMenu(event)">
+    <div class="di-icon">
+      <svg width="64" height="64" viewBox="0 0 64 64">
+        <defs><linearGradient id="finderGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#5AC8FA"/><stop offset="100%" stop-color="#007AFF"/></linearGradient></defs>
+        <rect width="64" height="64" rx="14" fill="url(#finderGrad)"/>
+        <circle cx="22" cy="30" r="10" fill="#fff"/>
+        <circle cx="42" cy="30" r="10" fill="#fff"/>
+        <circle cx="22" cy="30" r="4" fill="#1D6DC7"/>
+        <circle cx="42" cy="30" r="4" fill="#1D6DC7"/>
+        <path d="M32 44 Q24 52 20 56 Q32 58 44 56 Q40 52 32 44z" fill="#fff" opacity="0.9"/>
+      </svg>
+    </div>
+    <div class="di-label">Finder</div>
+  </div>
+  <div class="di-item" id="di-textedit" ondblclick="openOrFocusWindow('textedit')" onclick="selectDesktopIcon(this)" oncontextmenu="showContextMenu(event)">
+    <div class="di-icon">
+      <svg width="64" height="64" viewBox="0 0 64 64">
+        <rect width="64" height="64" rx="14" fill="#FFD60A"/>
+        <rect x="12" y="10" width="40" height="44" rx="3" fill="#fff" opacity="0.95"/>
+        <rect x="18" y="18" width="28" height="2" rx="1" fill="#999"/>
+        <rect x="18" y="24" width="28" height="2" rx="1" fill="#999"/>
+        <rect x="18" y="30" width="20" height="2" rx="1" fill="#999"/>
+        <rect x="18" y="36" width="24" height="2" rx="1" fill="#999"/>
+        <rect x="18" y="42" width="16" height="2" rx="1" fill="#999"/>
+      </svg>
+    </div>
+    <div class="di-label">TextEdit</div>
+  </div>
+  <div class="di-item" id="di-terminal" ondblclick="openOrFocusWindow('terminal')" onclick="selectDesktopIcon(this)" oncontextmenu="showContextMenu(event)">
+    <div class="di-icon">
+      <svg width="64" height="64" viewBox="0 0 64 64">
+        <rect width="64" height="64" rx="14" fill="#1E1E1E"/>
+        <text x="10" y="34" font-family="monospace" font-size="13" fill="#3fb950">$_</text>
+        <rect x="10" y="38" width="20" height="2" rx="1" fill="#3fb950" opacity="0.5"/>
+      </svg>
+    </div>
+    <div class="di-label">Terminal</div>
+  </div>
+  <div class="di-item" id="di-safari" ondblclick="openOrFocusWindow('safari')" onclick="selectDesktopIcon(this)" oncontextmenu="showContextMenu(event)">
+    <div class="di-icon">
+      <svg width="64" height="64" viewBox="0 0 64 64">
+        <defs><linearGradient id="safariGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#34C759"/><stop offset="100%" stop-color="#007AFF"/></linearGradient></defs>
+        <rect width="64" height="64" rx="14" fill="url(#safariGrad)"/>
+        <circle cx="32" cy="32" r="20" stroke="#fff" stroke-width="2" fill="none"/>
+        <line x1="32" y1="12" x2="32" y2="52" stroke="#fff" stroke-width="1.5" opacity="0.4"/>
+        <line x1="12" y1="32" x2="52" y2="32" stroke="#fff" stroke-width="1.5" opacity="0.4"/>
+        <polygon points="39,25 25,39 29,29 43,21" fill="#fff"/>
+        <polygon points="25,39 39,25 35,35 21,43" fill="#FF3B30" opacity="0.9"/>
+        <circle cx="32" cy="32" r="3" fill="#fff"/>
+      </svg>
+    </div>
+    <div class="di-label">Safari</div>
+  </div>
+</div>
+
+<!-- DOCK -->
+<div id="dock" onmousemove="dockMagnify(event)" onmouseleave="dockReset()">
+  <div class="dock-item" id="dock-finder" onclick="openOrFocusWindow('finder')">
+    <div class="dock-icon-wrap" style="background:linear-gradient(135deg,#5AC8FA,#007AFF);">
+      <svg width="32" height="32" viewBox="0 0 64 64" fill="none">
+        <circle cx="22" cy="30" r="12" fill="#fff"/>
+        <circle cx="42" cy="30" r="12" fill="#fff"/>
+        <circle cx="22" cy="30" r="5" fill="#1D6DC7"/>
+        <circle cx="42" cy="30" r="5" fill="#1D6DC7"/>
+        <path d="M32 44 Q22 54 18 58 Q32 60 46 58 Q42 54 32 44z" fill="#fff"/>
+      </svg>
+    </div>
+    <div class="dock-dot" id="dot-finder"></div>
+    <div class="dock-label">Finder</div>
+  </div>
+  <div class="dock-item" id="dock-safari" onclick="openOrFocusWindow('safari')">
+    <div class="dock-icon-wrap" style="background:linear-gradient(135deg,#34C759,#007AFF);">
+      <svg width="32" height="32" viewBox="0 0 64 64" fill="none">
+        <circle cx="32" cy="32" r="22" stroke="#fff" stroke-width="2.5"/>
+        <line x1="32" y1="10" x2="32" y2="54" stroke="#fff" stroke-width="2" opacity="0.4"/>
+        <line x1="10" y1="32" x2="54" y2="32" stroke="#fff" stroke-width="2" opacity="0.4"/>
+        <polygon points="41,23 25,41 30,30 46,18" fill="#fff"/>
+        <polygon points="25,41 41,23 36,34 20,46" fill="#FF3B30" opacity="0.9"/>
+      </svg>
+    </div>
+    <div class="dock-dot" id="dot-safari"></div>
+    <div class="dock-label">Safari</div>
+  </div>
+  <div class="dock-item" id="dock-textedit" onclick="openOrFocusWindow('textedit')">
+    <div class="dock-icon-wrap" style="background:#FFD60A;">
+      <svg width="32" height="32" viewBox="0 0 64 64" fill="none">
+        <rect x="10" y="8" width="44" height="48" rx="4" fill="#fff" opacity="0.95"/>
+        <rect x="16" y="18" width="32" height="3" rx="1.5" fill="#bbb"/>
+        <rect x="16" y="26" width="32" height="3" rx="1.5" fill="#bbb"/>
+        <rect x="16" y="34" width="22" height="3" rx="1.5" fill="#bbb"/>
+        <rect x="16" y="42" width="26" height="3" rx="1.5" fill="#bbb"/>
+      </svg>
+    </div>
+    <div class="dock-dot" id="dot-textedit"></div>
+    <div class="dock-label">TextEdit</div>
+  </div>
+  <div class="dock-item" id="dock-terminal" onclick="openOrFocusWindow('terminal')">
+    <div class="dock-icon-wrap" style="background:#1E1E1E;border:1px solid rgba(255,255,255,0.1);">
+      <svg width="32" height="32" viewBox="0 0 64 64">
+        <text x="8" y="36" font-family="monospace" font-size="16" fill="#3fb950">$ _</text>
+      </svg>
+    </div>
+    <div class="dock-dot" id="dot-terminal"></div>
+    <div class="dock-label">Terminal</div>
+  </div>
+  <div class="dock-item" id="dock-contact" onclick="openOrFocusWindow('contact')">
+    <div class="dock-icon-wrap" style="background:linear-gradient(135deg,#FF6B6B,#FF2D55);">
+      <svg width="32" height="32" viewBox="0 0 64 64" fill="none">
+        <circle cx="32" cy="24" r="12" fill="#fff" opacity="0.9"/>
+        <path d="M12 52 C12 36 52 36 52 52" fill="#fff" opacity="0.9"/>
+      </svg>
+    </div>
+    <div class="dock-dot" id="dot-contact"></div>
+    <div class="dock-label">Contact</div>
+  </div>
+  <div class="dock-sep"></div>
+  <div class="dock-item" id="dock-portfolio" onclick="window.location.href='../../index.html'">
+    <div class="dock-icon-wrap" style="background:linear-gradient(135deg,#FF9F0A,#FF6B00);">
+      <svg width="32" height="32" viewBox="0 0 64 64" fill="none">
+        <path d="M32 10 L54 32 H44 V54 H36 V40 H28 V54 H20 V32 H10 Z" fill="#fff"/>
+      </svg>
+    </div>
+    <div class="dock-label">Portfolio</div>
+  </div>
+</div>
+
+<!-- WINDOWS CONTAINER (windows injected here by JS) -->
+
+<!-- SPOTLIGHT -->
+<div id="spotlight">
+  <div class="spotlight-backdrop" onclick="closeSpotlight()"></div>
+  <div class="spotlight-panel">
+    <div class="spotlight-search-row">
+      <span class="spotlight-icon">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <circle cx="8.5" cy="8.5" r="6" stroke="currentColor" stroke-width="2"/>
+          <line x1="13" y1="13" x2="18" y2="18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <input class="spotlight-input" id="spotlight-input" placeholder="Spotlight Search" autocomplete="off" oninput="spotlightSearch(this.value)" onkeydown="spotlightKeydown(event)">
+    </div>
+    <div class="spotlight-results" id="spotlight-results"></div>
+  </div>
+</div>
+
+<!-- CONTROL CENTER -->
+<div id="control-center">
+  <div class="cc-panel" style="position:relative;">
+    <div class="cc-tile" id="cc-wifi" onclick="toggleCCTile('cc-wifi')">
+      <div style="font-size:20px;margin-bottom:4px;">
+        <svg width="20" height="16" viewBox="0 0 20 16" fill="none">
+          <path d="M10 13a1.5 1.5 0 100-3 1.5 1.5 0 000 3z" fill="currentColor"/>
+          <path d="M6 9a5.5 5.5 0 018 0" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
+          <path d="M2.5 5.5a10 10 0 0115 0" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
+        </svg>
+      </div>
+      <div class="cc-tile-title">Wi-Fi</div>
+      <div class="cc-tile-sub">Home Network</div>
+    </div>
+    <div class="cc-tile" id="cc-bt" onclick="toggleCCTile('cc-bt')">
+      <div style="font-size:20px;margin-bottom:4px;">
+        <svg width="14" height="20" viewBox="0 0 14 20" fill="none">
+          <path d="M2 5l10 10-5 5V0l5 5L2 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="cc-tile-title">Bluetooth</div>
+      <div class="cc-tile-sub">On</div>
+    </div>
+    <div class="cc-tile" id="cc-dark" onclick="toggleCCTile('cc-dark');toggleTheme()">
+      <div style="font-size:20px;margin-bottom:4px;">🌙</div>
+      <div class="cc-tile-title">Dark Mode</div>
+      <div class="cc-tile-sub">System</div>
+    </div>
+    <div class="cc-tile" id="cc-dnd" onclick="toggleCCTile('cc-dnd')">
+      <div style="font-size:20px;margin-bottom:4px;">🌙</div>
+      <div class="cc-tile-title">Focus</div>
+      <div class="cc-tile-sub">Off</div>
+    </div>
+    <div class="cc-slider-row">
+      <div class="cc-slider-label">☀️ Brightness</div>
+      <input type="range" class="cc-slider" value="80" min="0" max="100">
+    </div>
+    <div class="cc-slider-row">
+      <div class="cc-slider-label">🔊 Volume</div>
+      <input type="range" class="cc-slider" value="60" min="0" max="100">
+    </div>
+    <div class="cc-clock">
+      <div class="cc-time" id="cc-time">12:00</div>
+      <div class="cc-date" id="cc-date">Friday, January 1</div>
+    </div>
+  </div>
+</div>
+
+<!-- NOTIFICATIONS -->
+<div id="notification-stack"></div>
+
+<!-- CONTEXT MENU -->
+<div id="context-menu">
+  <div class="cm-panel">
+    <div class="dd-item" data-action="new-finder">New Finder Window</div>
+    <div class="dd-item" data-action="open-terminal">Open Terminal Here</div>
+    <div class="dd-item" data-action="get-info">Get Info</div>
+    <div class="dd-item" data-action="change-wallpaper">Change Wallpaper</div>
+    <div class="dd-sep"></div>
+    <div class="dd-item" data-action="toggle-theme">Appearance</div>
+    <div class="dd-sep"></div>
+    <div class="dd-item" data-action="main-portfolio">Switch Theme</div>
+  </div>
+</div>
+
+<!-- LOCK SCREEN -->
+<div id="lock-screen">
+  <h2 id="lock-time">12:00</h2>
+  <p id="lock-date">Friday, November 20</p>
+  <button onclick="closeLockScreen()">Click to Unlock</button>
+</div>
+
+<!-- PROJECT DETAIL MODAL -->
+<div id="project-modal">
+  <div class="modal-backdrop" onclick="closeProjectModal()"></div>
+  <div class="modal-panel">
+    <button class="modal-close" onclick="closeProjectModal()">×</button>
+    <div class="modal-header">
+      <div class="modal-icon" id="modal-icon"></div>
+      <div class="modal-info">
+        <div class="modal-title" id="modal-title"></div>
+        <div class="modal-kind" id="modal-kind"></div>
+        <div class="modal-stack-chips" id="modal-stack-chips"></div>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-desc" id="modal-desc"></div>
+      <div class="modal-metrics" id="modal-metrics"></div>
+      <div class="modal-actions" id="modal-actions"></div>
+    </div>
+  </div>
+</div>
+
+<!-- SUCCESS TOAST -->
+<div id="success-toast">✓ Message sent! I'll be in touch.</div>
+
+<script>
+// ===== PORTFOLIO DATA =====
+var PROJECTS = [
+  {id:'smart-audit',name:'Smart Audit',icon:'📊',color:'#007AFF',kind:'SaaS',stack:'React / Node.js',desc:'Enterprise audit management platform with real-time dashboards, automated compliance workflows, and role-based access control serving 500+ enterprise clients.',metrics:'500+ clients · 40% audit time reduction · 99.9% uptime',featured:false},
+  {id:'glukoin-mobile',name:'Glukoin Mobile',icon:'📱',color:'#32D74B',kind:'Mobile',stack:'React Native',desc:'Blockchain-powered healthcare token app with glucose monitoring integration, wallet management, and clinical data encryption for 50K+ patients.',metrics:'50K+ users · iOS & Android · HIPAA compliant',featured:false},
+  {id:'121event',name:'121Event',icon:'🎪',color:'#FF9F0A',kind:'Mobile',stack:'React Native',desc:'Event networking platform with AI-powered attendee matchmaking, live session management, and real-time engagement analytics.',metrics:'200+ events · 10K+ connections made',featured:false},
+  {id:'edi-portal',name:'EDI Portal',icon:'🔗',color:'#5856D6',kind:'SaaS',stack:'Node.js / PostgreSQL',desc:'Enterprise EDI gateway handling X12/EDIFACT document exchange at scale with automated validation, transformation pipelines, and compliance reporting.',metrics:'1M+ documents/month · 99.95% SLA',featured:false},
+  {id:'glukoin-web',name:'GLUKOIN Web',icon:'🧬',color:'#FF2D55',kind:'SaaS',stack:'React / Node.js',desc:'Full-stack healthcare ecosystem with blockchain token economics, clinical data management, and regulatory reporting dashboards.',metrics:'Multi-country · 15+ hospital integrations',featured:false},
+  {id:'glukoin-lims',name:'Glukoin LIMS',icon:'🔬',color:'#34C759',kind:'SaaS',stack:'Node.js / MongoDB',desc:'Laboratory Information Management System for clinical sample lifecycle tracking, test result management, and regulatory reporting.',metrics:'30+ labs · 500K+ samples tracked',featured:false},
+  {id:'strakin',name:'Strakin.com',icon:'🚀',color:'#FF9F0A',kind:'SaaS',stack:'React / Cloud / Microservices',desc:'Flagship corporate digital ecosystem for Strakin Technologies — brand platform, microservices architecture, and global enterprise reach with Kubernetes-managed infrastructure.',metrics:'Global scale · 12 microservices · 3 regions',featured:true},
+  {id:'js-visualizer',name:'JS Visualizer Pro',icon:'⚙️',color:'#FFD60A',kind:'Labs',stack:'React / Canvas API',desc:'Real-time JavaScript event loop, call stack, microtask queue, and heap allocation visualizer for learning and debugging.',metrics:'Open source · 2K+ GitHub stars',featured:false},
+  {id:'devops-sim',name:'DevOps Load Sim',icon:'☁️',color:'#64D2FF',kind:'Labs',stack:'Cloud / Docker / Go',desc:'Enterprise load simulation framework for CI/CD pipeline stress testing, infrastructure capacity planning, and SLA validation.',metrics:'Supports 10K RPS · Multi-cloud',featured:false},
+  {id:'osi-explorer',name:'OSI Model Explorer',icon:'🌐',color:'#BF5AF2',kind:'Labs',stack:'Vanilla JS / Canvas',desc:'Interactive OSI network layer explorer with animated packet flow, protocol breakdown, and real-world use-case examples.',metrics:'Educational tool · 5K+ monthly users',featured:false},
+  {id:'transformer-attn',name:'Transformer Attn Map',icon:'🤖',color:'#FF9500',kind:'Labs',stack:'React / Python / ML',desc:'Transformer self-attention map visualization tool for neural network interpretability research with BERT/GPT model support.',metrics:'Research tool · 3 paper citations',featured:false}
+];
+
+var SKILLS=[['React / Next.js','Node.js','TypeScript','Python'],['React Native','GraphQL','AWS / GCP','Docker / K8s'],['PostgreSQL','MongoDB','Redis','Terraform']];
+var EXPERIENCE=[
+  {role:'Senior Frontend Engineer',company:'Strakin Technologies',period:'2021–Present',desc:'Leading frontend architecture for enterprise SaaS products. Drove 40% performance improvement via bundle optimization. Shipped 3 major product lines from zero to production.'},
+  {role:'Full-Stack Engineer',company:'Glukoin Pte Ltd',period:'2019–2021',desc:'Built healthcare blockchain ecosystem for glucose monitoring and tokenomics. Architected mobile app, LIMS, and web platform serving 50K+ users.'},
+  {role:'Software Engineer',company:'Various Startups',period:'2016–2019',desc:'Developed EDI portals, event management platforms, and SaaS tools across Node.js and React stacks.'}
+];
+
+// ===== STATE =====
+var windows = new Map();
+var zTop = 100;
+var currentTheme = 'dark';
+var openMenuEl = null;
+var spotlightOpen = false;
+var ccOpen = false;
+var termHistory = [];
+var termHistIdx = -1;
+var spotlightFocused = -1;
+var spotlightItems = [];
+var visitedProjects = new Set();
+
+// ===== BOOT =====
+function runBoot() {
+  var boot = document.getElementById('boot');
+  setTimeout(function() {
+    boot.classList.add('fade-out');
+    setTimeout(function() {
+      boot.style.display = 'none';
+      showNotification('🖥️','macOS 27 Golden Gate','Welcome back, Jothibasu!','Your desktop is ready.');
+      setTimeout(function(){ openOrFocusWindow('textedit'); }, 800);
+    }, 650);
+  }, 1600);
+}
+
+// ===== CLOCK =====
+function updateClock() {
+  var now = new Date();
+  var h = now.getHours(), m = now.getMinutes(), s = now.getSeconds();
+  var ampm = h >= 12 ? 'PM' : 'AM';
+  var h12 = h % 12 || 12;
+  var pad = function(x){ return x < 10 ? '0'+x : ''+x; };
+  var timeStr = h12+':'+pad(m)+' '+ampm;
+  var el = document.getElementById('mb-clock');
+  if(el) el.textContent = timeStr;
+  var ccT = document.getElementById('cc-time');
+  if(ccT) ccT.textContent = h12+':'+pad(m);
+  var ccD = document.getElementById('cc-date');
+  if(ccD) {
+    var days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+    var months=['January','February','March','April','May','June','July','August','September','October','November','December'];
+    ccD.textContent = days[now.getDay()]+', '+months[now.getMonth()]+' '+now.getDate();
+  }
+  var lt = document.getElementById('lock-time');
+  if(lt) lt.textContent = h12+':'+pad(m);
+  var ld = document.getElementById('lock-date');
+  if(ld){
+    var days2=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+    var months2=['January','February','March','April','May','June','July','August','September','October','November','December'];
+    ld.textContent = days2[now.getDay()]+', '+months2[now.getMonth()]+' '+now.getDate();
+  }
+}
+setInterval(updateClock, 1000);
+updateClock();
+
+// ===== THEME =====
+function toggleTheme() {
+  currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', currentTheme);
+  var lbl = document.getElementById('theme-label');
+  if(lbl) lbl.textContent = currentTheme === 'dark' ? 'Dark' : 'Light';
+  var ccDark = document.getElementById('cc-dark');
+  if(ccDark) {
+    if(currentTheme === 'dark') ccDark.classList.add('on');
+    else ccDark.classList.remove('on');
+  }
+}
+
+// ===== MENU BAR =====
+document.querySelectorAll('.mb-item[data-menu]').forEach(function(item) {
+  item.addEventListener('click', function(e) {
+    e.stopPropagation();
+    var menuId = 'menu-'+this.getAttribute('data-menu');
+    var menu = document.getElementById(menuId);
+    if(!menu) return;
+    if(menu.classList.contains('open')) {
+      closeAllMenus();
+    } else {
+      closeAllMenus();
+      menu.classList.add('open');
+      this.classList.add('active');
+      openMenuEl = menu;
+    }
+  });
+});
+
+function closeAllMenus() {
+  document.querySelectorAll('.dropdown.open').forEach(function(d){ d.classList.remove('open'); });
+  document.querySelectorAll('.mb-item.active').forEach(function(i){ i.classList.remove('active'); });
+  openMenuEl = null;
+}
+
+document.addEventListener('click', function(e) {
+  if(!e.target.closest('.mb-item') && !e.target.closest('.dropdown')) closeAllMenus();
+  if(!e.target.closest('#control-center') && !e.target.closest('#mb-cc') && ccOpen) toggleControlCenter();
+  if(!e.target.closest('#desktop-icons') && !e.target.closest('.dock-item')) deselectAllDesktopIcons();
+  contextMenuClose();
+});
+
+document.addEventListener('keydown', function(e) {
+  if(e.key === 'Escape') {
+    closeAllMenus();
+    if(spotlightOpen) closeSpotlight();
+    contextMenuClose();
+    if(ccOpen) toggleControlCenter();
+  }
+  var isMod = e.metaKey || e.ctrlKey;
+  if(isMod && (e.code === 'Space' || e.key === '/')) { e.preventDefault(); openSpotlight(); }
+  if(isMod && e.key === 'w') { e.preventDefault(); closeTopWindow(); }
+  if(isMod && e.key === 'm') { e.preventDefault(); minimizeTopWindow(); }
+  if(isMod && e.key === 'n') { e.preventDefault(); openOrFocusWindow('finder'); }
+});
+
+// Menu action handlers
+document.querySelectorAll('.dd-item[data-action], .cm-panel .dd-item[data-action]').forEach(function(item) {
+  item.addEventListener('click', function(e) {
+    e.stopPropagation();
+    var action = this.getAttribute('data-action');
+    handleAction(action);
+    closeAllMenus();
+    contextMenuClose();
+  });
+});
+
+function handleAction(action) {
+  switch(action) {
+    case 'about-mac': showNotification('🖥️','macOS','macOS 27 Golden Gate','Build 27.0.0 (ARM64)'); break;
+    case 'sys-settings': showNotification('⚙️','System Settings','Opening Settings…','Appearance & Display'); break;
+    case 'toggle-theme': toggleTheme(); break;
+    case 'sleep': document.getElementById('lock-screen').classList.add('open'); break;
+    case 'restart': bootAnimation(); break;
+    case 'shutdown': document.body.style.transition='opacity 1s'; document.body.style.opacity='0'; setTimeout(function(){document.body.style.opacity='1';},1200); break;
+    case 'lock': openLockScreen(); break;
+    case 'main-portfolio': window.location.href='../../index.html'; break;
+    case 'new-finder': openOrFocusWindow('finder'); break;
+    case 'new-tab': showNotification('📂','Finder','New Tab Opened','Recents'); break;
+    case 'close-win': closeTopWindow(); break;
+    case 'close-all': windows.forEach(function(w){ closeWindow(w.id); }); break;
+    case 'minimize-win': minimizeTopWindow(); break;
+    case 'zoom-win': toggleMaximize(); break;
+    case 'tile-win': showNotification('⬜','Window Manager','Tile Window','Not available in this mode'); break;
+    case 'bring-front': windows.forEach(function(w){ focusWindow(w.id); }); break;
+    case 'macos-help': showNotification('❓','Help','macOS 27 Help','No results for "help"'); break;
+    case 'shortcuts': showNotification('⌨️','Shortcuts','Keyboard Shortcuts','⌘Space: Spotlight · ⌘W: Close · ⌘M: Minimize'); break;
+    case 'about-jb': openOrFocusWindow('textedit'); break;
+    case 'show-sidebar': showNotification('📋','Finder','Sidebar','Already visible'); break;
+    case 'show-toolbar': showNotification('🔧','Finder','Toolbar','Already visible'); break;
+    case 'fullscreen': if(document.documentElement.requestFullscreen) document.documentElement.requestFullscreen(); break;
+    case 'view-icons': showNotification('⬛','Finder','View','Icon View'); break;
+    case 'view-list': showNotification('☰','Finder','View','List View'); break;
+    case 'open-terminal': openOrFocusWindow('terminal'); break;
+    case 'get-info': showNotification('ℹ️','Finder','Get Info','Desktop — macOS 27 Golden Gate'); break;
+    case 'change-wallpaper': showNotification('🖼️','System Settings','Wallpaper','Jothibasu — Default wallpaper active'); break;
+  }
+}
+
+// ===== WINDOW MANAGER =====
+function createWindow(id, title, width, height, offsetX, offsetY, contentFn) {
+  if(windows.has(id)) { focusWindow(id); return; }
+  var el = document.createElement('div');
+  el.className = 'window';
+  el.id = 'win-'+id;
+  el.style.width = width+'px';
+  el.style.height = height+'px';
+  el.style.left = offsetX+'px';
+  el.style.top = (offsetY+28)+'px';
+  el.style.zIndex = ++zTop;
+  el.innerHTML =
+    '<div class="win-titlebar" id="tb-'+id+'">' +
+      '<div class="tl-group">' +
+        '<div class="tl tl-red" onclick="closeWindow(\''+id+'\')" title="Close"></div>' +
+        '<div class="tl tl-yellow" onclick="minimizeWindow(\''+id+'\')" title="Minimize"></div>' +
+        '<div class="tl tl-green" onclick="toggleMaxWindow(\''+id+'\')" title="Maximize"></div>' +
+      '</div>' +
+      '<div class="win-title">'+title+'</div>' +
+      '<div class="win-ctrl-right"></div>' +
+    '</div>' +
+    '<div class="win-body" id="body-'+id+'">' + contentFn() + '</div>' +
+    '<div class="win-resize" id="res-'+id+'"></div>';
+  document.body.appendChild(el);
+  windows.set(id, { id:id, el:el, minimized:false, maximized:false, origRect:null });
+  setupDrag(id);
+  setupResize(id);
+  el.addEventListener('mousedown', function(){ focusWindow(id); });
+  updateDockDot(id, true);
+  dockBounce(id);
+  setTimeout(function(){ initWindowContent(id); }, 50);
+}
+
+function initWindowContent(id) {
+  if(id === 'terminal') initTerminal();
+  if(id === 'contact') initContactForm();
+  if(id === 'finder') initFinder();
+  if(id === 'safari') initSafari();
+}
+
+function focusWindow(id) {
+  windows.forEach(function(w) { w.el.classList.add('inactive'); });
+  var w = windows.get(id);
+  if(w) {
+    w.el.classList.remove('inactive');
+    w.el.style.zIndex = ++zTop;
+  }
+}
+
+function closeWindow(id) {
+  var w = windows.get(id);
+  if(!w) return;
+  w.el.style.animation = 'windowClose 0.2s ease forwards';
+  setTimeout(function() {
+    if(w.el.parentNode) w.el.parentNode.removeChild(w.el);
+    windows.delete(id);
+    updateDockDot(id, false);
+  }, 200);
+}
+
+function minimizeWindow(id) {
+  var w = windows.get(id);
+  if(!w || w.minimized) return;
+  w.minimized = true;
+  w.el.style.animation = 'windowMinimize 0.35s ease forwards';
+  setTimeout(function() { w.el.style.display = 'none'; w.el.style.animation=''; }, 350);
+}
+
+function restoreWindow(id) {
+  var w = windows.get(id);
+  if(!w) return;
+  w.minimized = false;
+  w.el.style.display = 'flex';
+  w.el.style.animation = 'windowOpen 0.25s var(--spring)';
+  focusWindow(id);
+}
+
+function toggleMaxWindow(id) {
+  var w = windows.get(id);
+  if(!w) return;
+  if(!w.maximized) {
+    w.origRect = { left:w.el.style.left, top:w.el.style.top, width:w.el.style.width, height:w.el.style.height };
+    w.el.style.left = '0'; w.el.style.top = '28px';
+    w.el.style.width = window.innerWidth+'px'; w.el.style.height = (window.innerHeight-28)+'px';
+    w.maximized = true;
+  } else {
+    if(w.origRect) {
+      w.el.style.left=w.origRect.left; w.el.style.top=w.origRect.top;
+      w.el.style.width=w.origRect.width; w.el.style.height=w.origRect.height;
+    }
+    w.maximized = false;
+  }
+  // disable iframe pointer events when maximized to avoid issues
+  var ifrm = w.el.querySelector('iframe');
+  if(ifrm) ifrm.style.pointerEvents = w.maximized ? 'none' : 'auto';
+}
+
+function openOrFocusWindow(id) {
+  var w = windows.get(id);
+  if(w) {
+    if(w.minimized) restoreWindow(id);
+    else focusWindow(id);
+    return;
+  }
+  var configs = {
+    'finder':   {title:'Finder — Projects',w:800,h:540},
+    'textedit': {title:'TextEdit — About Jothibasu',w:680,h:580},
+    'safari':   {title:'Safari — jothibasuofficial.github.io',w:900,h:600},
+    'terminal': {title:'Terminal — zsh',w:700,h:460},
+    'contact':  {title:'Contact — Get In Touch',w:580,h:500}
+  };
+  var c = configs[id];
+  if(!c) return;
+  var idx = windows.size;
+  var ox = 60 + idx*30;
+  var oy = 40 + idx*30;
+  createWindow(id, c.title, c.w, c.h, ox, oy, function(){ return getWindowContent(id); });
+}
+
+function getWindowContent(id) {
+  if(id === 'finder') return getFinderContent();
+  if(id === 'textedit') return getTextEditContent();
+  if(id === 'safari') return getSafariContent();
+  if(id === 'terminal') return getTerminalContent();
+  if(id === 'contact') return getContactContent();
+  return '';
+}
+
+function closeTopWindow() {
+  var top = null, topZ = 0;
+  windows.forEach(function(w) {
+    var z = parseInt(w.el.style.zIndex)||0;
+    if(z > topZ) { topZ=z; top=w.id; }
+  });
+  if(top) closeWindow(top);
+}
+
+function minimizeTopWindow() {
+  var top = null, topZ = 0;
+  windows.forEach(function(w) {
+    if(!w.minimized) {
+      var z = parseInt(w.el.style.zIndex)||0;
+      if(z > topZ) { topZ=z; top=w.id; }
+    }
+  });
+  if(top) minimizeWindow(top);
+}
+
+function toggleMaximize() {
+  var top = null, topZ = 0;
+  windows.forEach(function(w) {
+    var z = parseInt(w.el.style.zIndex)||0;
+    if(z > topZ) { topZ=z; top=w.id; }
+  });
+  if(top) toggleMaxWindow(top);
+}
+
+function updateDockDot(id, visible) {
+  var dot = document.getElementById('dot-'+id);
+  if(dot) {
+    if(visible) dot.classList.add('visible');
+    else dot.classList.remove('visible');
+  }
+}
+
+function dockBounce(id) {
+  var dockItem = document.getElementById('dock-'+id);
+  if(dockItem) {
+    var wrap = dockItem.querySelector('.dock-icon-wrap');
+    if(wrap) {
+      wrap.classList.add('dock-bounce');
+      setTimeout(function(){ wrap.classList.remove('dock-bounce'); }, 700);
+    }
+  }
+}
+
+// ===== WINDOW DRAG =====
+function setupDrag(id) {
+  var tb = document.getElementById('tb-'+id);
+  var win = document.getElementById('win-'+id);
+  if(!tb || !win) return;
+  var dragging = false, startX, startY, startL, startT;
+  var iframes = [];
+  tb.addEventListener('mousedown', function(e) {
+    if(e.target.closest('.tl')) return;
+    dragging = true;
+    startX = e.clientX; startY = e.clientY;
+    startL = parseInt(win.style.left)||0;
+    startT = parseInt(win.style.top)||0;
+    iframes = document.querySelectorAll('iframe');
+    iframes.forEach(function(f){ f.style.pointerEvents='none'; });
+    document.body.style.cursor='grabbing';
+    focusWindow(id);
+    e.preventDefault();
+  });
+  document.addEventListener('mousemove', function(e) {
+    if(!dragging) return;
+    var nx = startL + (e.clientX - startX);
+    var ny = startT + (e.clientY - startY);
+    nx = Math.max(0, Math.min(nx, window.innerWidth - 100));
+    ny = Math.max(28, Math.min(ny, window.innerHeight - 40));
+    win.style.left = nx+'px';
+    win.style.top = ny+'px';
+  });
+  document.addEventListener('mouseup', function() {
+    if(!dragging) return;
+    dragging = false;
+    iframes.forEach(function(f){ f.style.pointerEvents='auto'; });
+    document.body.style.cursor='';
+  });
+}
+
+// ===== WINDOW RESIZE =====
+function setupResize(id) {
+  var handle = document.getElementById('res-'+id);
+  var win = document.getElementById('win-'+id);
+  if(!handle || !win) return;
+  var resizing = false, startX, startY, startW, startH;
+  handle.addEventListener('mousedown', function(e) {
+    resizing = true;
+    startX = e.clientX; startY = e.clientY;
+    startW = win.offsetWidth; startH = win.offsetHeight;
+    var iframes = document.querySelectorAll('iframe');
+    iframes.forEach(function(f){ f.style.pointerEvents='none'; });
+    e.preventDefault(); e.stopPropagation();
+  });
+  document.addEventListener('mousemove', function(e) {
+    if(!resizing) return;
+    var nw = Math.max(400, startW + (e.clientX - startX));
+    var nh = Math.max(300, startH + (e.clientY - startY));
+    win.style.width = nw+'px';
+    win.style.height = nh+'px';
+  });
+  document.addEventListener('mouseup', function() {
+    if(!resizing) return;
+    resizing = false;
+    var iframes = document.querySelectorAll('iframe');
+    iframes.forEach(function(f){ f.style.pointerEvents='auto'; });
+  });
+}
+
+// ===== DOCK MAGNIFICATION =====
+function dockMagnify(e) {
+  var dock = document.getElementById('dock');
+  var items = dock.querySelectorAll('.dock-item');
+  var maxExtra = (90-56)/56;
+  var radius = 110;
+  items.forEach(function(item) {
+    var wrap = item.querySelector('.dock-icon-wrap');
+    if(!wrap) return;
+    var rect = wrap.getBoundingClientRect();
+    var cx = rect.left + rect.width/2;
+    var dist = Math.abs(e.clientX - cx);
+    var scale = 1 + maxExtra * Math.pow(Math.max(0, 1 - dist/radius), 2);
+    item.style.setProperty('--dock-item-scale', scale.toFixed(3));
+  });
+}
+function dockReset() {
+  var dock = document.getElementById('dock');
+  if(!dock) return;
+  dock.querySelectorAll('.dock-item').forEach(function(item) {
+    item.style.setProperty('--dock-item-scale','1');
+  });
+}
+
+// ===== DESKTOP ICONS =====
+function selectDesktopIcon(el) {
+  document.querySelectorAll('.di-item').forEach(function(d){ d.classList.remove('selected'); });
+  el.classList.add('selected');
+}
+function deselectAllDesktopIcons() {
+  document.querySelectorAll('.di-item').forEach(function(d){ d.classList.remove('selected'); });
+}
+
+// ===== CONTEXT MENU =====
+document.addEventListener('contextmenu', function(e) {
+  e.preventDefault();
+  if(e.target.closest('.window') || e.target.closest('#dock') || e.target.closest('#menubar')) return;
+  showContextMenu(e);
+});
+function showContextMenu(e) {
+  e.preventDefault();
+  var cm = document.getElementById('context-menu');
+  cm.style.left = Math.min(e.clientX, window.innerWidth-220)+'px';
+  cm.style.top = Math.min(e.clientY, window.innerHeight-200)+'px';
+  cm.classList.add('open');
+}
+function contextMenuClose() {
+  document.getElementById('context-menu').classList.remove('open');
+}
+
+// ===== SPOTLIGHT =====
+function openSpotlight() {
+  document.getElementById('spotlight').classList.add('open');
+  spotlightOpen = true;
+  setTimeout(function(){ document.getElementById('spotlight-input').focus(); }, 50);
+  spotlightSearch('');
+}
+function closeSpotlight() {
+  document.getElementById('spotlight').classList.remove('open');
+  document.getElementById('spotlight-input').value = '';
+  document.getElementById('spotlight-results').innerHTML = '';
+  spotlightOpen = false;
+  spotlightFocused = -1;
+  spotlightItems = [];
+}
+
+var SPOTLIGHT_APPS = [
+  {name:'Finder',icon:'📂',desc:'File Manager',action:function(){openOrFocusWindow('finder');}},
+  {name:'TextEdit',icon:'📝',desc:'About Jothibasu',action:function(){openOrFocusWindow('textedit');}},
+  {name:'Safari',icon:'🧭',desc:'Web Browser',action:function(){openOrFocusWindow('safari');}},
+  {name:'Terminal',icon:'💻',desc:'Command Line',action:function(){openOrFocusWindow('terminal');}},
+  {name:'Contact',icon:'✉️',desc:'Get In Touch',action:function(){openOrFocusWindow('contact');}}
+];
+
+function spotlightSearch(q) {
+  q = q.toLowerCase().trim();
+  var results = document.getElementById('spotlight-results');
+  spotlightItems = [];
+  spotlightFocused = -1;
+  var html = '';
+
+  // Apps
+  var matchedApps = SPOTLIGHT_APPS.filter(function(a){ return !q || a.name.toLowerCase().includes(q) || a.desc.toLowerCase().includes(q); });
+  if(matchedApps.length) {
+    html += '<div class="sr-section"><div class="sr-section-title">Applications</div>';
+    matchedApps.forEach(function(a) {
+      var idx = spotlightItems.length;
+      spotlightItems.push(a.action);
+      html += '<div class="sr-item" data-idx="'+idx+'" onclick="spotlightActivate('+idx+')">' +
+        '<div class="sr-item-icon">'+a.icon+'</div>' +
+        '<div><div class="sr-item-name">'+a.name+'</div><div class="sr-item-desc">'+a.desc+'</div></div></div>';
+    });
+    html += '</div>';
+  }
+
+  // Projects
+  var matchedProjects = PROJECTS.filter(function(p){ return !q || p.name.toLowerCase().includes(q) || p.kind.toLowerCase().includes(q) || p.stack.toLowerCase().includes(q); });
+  if(matchedProjects.length && q) {
+    html += '<div class="sr-section"><div class="sr-section-title">Projects</div>';
+    matchedProjects.slice(0,5).forEach(function(p) {
+      var idx = spotlightItems.length;
+      var captured = p;
+      spotlightItems.push(function(){ openOrFocusWindow('finder'); setTimeout(function(){ openProjectDetail(captured); }, 300); });
+      html += '<div class="sr-item" data-idx="'+idx+'" onclick="spotlightActivate('+idx+')">' +
+        '<div class="sr-item-icon">'+p.icon+'</div>' +
+        '<div><div class="sr-item-name">'+p.name+'</div><div class="sr-item-desc">'+p.kind+' · '+p.stack+'</div></div></div>';
+    });
+    html += '</div>';
+  }
+
+  // Actions
+  var actions = [];
+  if(!q || 'dark'.includes(q)) actions.push({name:'Enable Dark Mode',icon:'🌙',action:function(){if(currentTheme!=='dark')toggleTheme();}});
+  if(!q || 'light'.includes(q)) actions.push({name:'Enable Light Mode',icon:'☀️',action:function(){if(currentTheme!=='light')toggleTheme();}});
+  if(!q || 'lock'.includes(q)) actions.push({name:'Lock Screen',icon:'🔒',action:function(){openLockScreen();}});
+  if(!q || 'portfolio'.includes(q)) actions.push({name:'Open Portfolio',icon:'🏠',action:function(){window.location.href='../../index.html';}});
+
+  if(actions.length) {
+    html += '<div class="sr-section"><div class="sr-section-title">Actions</div>';
+    actions.forEach(function(a) {
+      var idx = spotlightItems.length;
+      spotlightItems.push(a.action);
+      html += '<div class="sr-item" data-idx="'+idx+'" onclick="spotlightActivate('+idx+')">' +
+        '<div class="sr-item-icon">'+a.icon+'</div>' +
+        '<div><div class="sr-item-name">'+a.name+'</div></div></div>';
+    });
+    html += '</div>';
+  }
+
+  results.innerHTML = html;
+}
+
+function spotlightActivate(idx) {
+  if(spotlightItems[idx]) spotlightItems[idx]();
+  closeSpotlight();
+}
+
+function spotlightKeydown(e) {
+  var items = document.querySelectorAll('#spotlight-results .sr-item');
+  if(e.key === 'ArrowDown') {
+    e.preventDefault();
+    spotlightFocused = Math.min(spotlightFocused+1, items.length-1);
+    updateSpotlightFocus(items);
+  } else if(e.key === 'ArrowUp') {
+    e.preventDefault();
+    spotlightFocused = Math.max(spotlightFocused-1, 0);
+    updateSpotlightFocus(items);
+  } else if(e.key === 'Enter') {
+    if(spotlightFocused >= 0 && items[spotlightFocused]) {
+      var idx = parseInt(items[spotlightFocused].getAttribute('data-idx'));
+      spotlightActivate(idx);
+    }
+  } else if(e.key === 'Escape') {
+    closeSpotlight();
+  }
+}
+function updateSpotlightFocus(items) {
+  items.forEach(function(it,i){ it.classList.toggle('focused', i === spotlightFocused); });
+}
+
+// ===== CONTROL CENTER =====
+function toggleControlCenter() {
+  var cc = document.getElementById('control-center');
+  ccOpen = !ccOpen;
+  if(ccOpen) cc.classList.add('open');
+  else cc.classList.remove('open');
+}
+function toggleCCTile(id) {
+  var tile = document.getElementById(id);
+  if(tile) tile.classList.toggle('on');
+}
+
+// ===== NOTIFICATIONS =====
+function showNotification(icon, app, title, msg) {
+  var stack = document.getElementById('notification-stack');
+  var n = document.createElement('div');
+  n.className = 'notif';
+  n.innerHTML = '<div class="notif-icon">'+icon+'</div>' +
+    '<div class="notif-content">' +
+      '<div class="notif-app">'+app+'</div>' +
+      '<div class="notif-title">'+title+'</div>' +
+      '<div class="notif-msg">'+msg+'</div>' +
+    '</div>' +
+    '<button class="notif-close" onclick="dismissNotification(this)">×</button>';
+  stack.appendChild(n);
+  while(stack.children.length > 3) stack.removeChild(stack.firstChild);
+  setTimeout(function(){ dismissNotification(n.querySelector('.notif-close')); }, 4000);
+}
+function dismissNotification(btn) {
+  var notif = btn ? btn.closest('.notif') : null;
+  if(!notif || notif.classList.contains('dismissing')) return;
+  notif.classList.add('dismissing');
+  setTimeout(function(){ if(notif.parentNode) notif.parentNode.removeChild(notif); }, 300);
+}
+
+// ===== LOCK SCREEN =====
+function openLockScreen() {
+  document.getElementById('lock-screen').classList.add('open');
+}
+function closeLockScreen() {
+  document.getElementById('lock-screen').classList.remove('open');
+}
+
+// ===== BOOT ANIMATION (restart) =====
+function bootAnimation() {
+  var boot = document.getElementById('boot');
+  boot.style.display = 'flex';
+  boot.style.opacity = '1';
+  boot.classList.remove('fade-out');
+  var bar = document.getElementById('boot-bar');
+  bar.style.width = '0';
+  void bar.offsetWidth;
+  bar.style.animation = 'none';
+  setTimeout(function(){
+    bar.style.animation = 'bootProgress 1s ease 0.1s forwards';
+    setTimeout(function(){
+      boot.classList.add('fade-out');
+      setTimeout(function(){ boot.style.display='none'; }, 650);
+    }, 1200);
+  }, 50);
+}
+
+// ===== FINDER CONTENT =====
+function getFinderContent() {
+  return '<div class="finder-sidebar" id="finder-sidebar">' +
+    '<div class="fs-section-title">Favorites</div>' +
+    '<div class="fs-row" onclick="selectFSRow(this)"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="4" r="2.5" stroke="currentColor" stroke-width="1.3"/><path d="M2 12c0-2.8 2.2-5 5-5s5 2.2 5 5" stroke="currentColor" stroke-width="1.3" fill="none"/></svg> Recents</div>' +
+    '<div class="fs-row selected" onclick="selectFSRow(this)"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="5" r="2.5" stroke="currentColor" stroke-width="1.3"/><path d="M1 13c0-3.3 2.7-6 6-6s6 2.7 6 6" stroke="currentColor" stroke-width="1.3" fill="none"/></svg> About Me</div>' +
+    '<div class="fs-row" onclick="selectFSRow(this)"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1" y="1" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.3"/><rect x="8" y="1" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.3"/><rect x="1" y="8" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.3"/><rect x="8" y="8" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.3"/></svg> Projects</div>' +
+    '<div class="fs-row" onclick="selectFSRow(this)"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1v8M4 6l3 3 3-3M2 11h10" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg> Downloads</div>' +
+    '<div class="fs-section-title">Locations</div>' +
+    '<div class="fs-row" onclick="selectFSRow(this)"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1" y="4" width="12" height="8" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M4 4V3a3 3 0 016 0v1" stroke="currentColor" stroke-width="1.3"/></svg> Macintosh HD</div>' +
+    '<div class="fs-row" onclick="selectFSRow(this)"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.3"/><ellipse cx="7" cy="7" rx="2.5" ry="5.5" stroke="currentColor" stroke-width="1"/><line x1="1.5" y1="7" x2="12.5" y2="7" stroke="currentColor" stroke-width="1"/></svg> Network</div>' +
+    '<div class="fs-section-title">Tags</div>' +
+    '<div class="fs-row" onclick="selectFSRow(this)"><div class="fs-tag-dot" style="background:#FF3B30"></div> Red</div>' +
+    '<div class="fs-row" onclick="selectFSRow(this)"><div class="fs-tag-dot" style="background:#007AFF"></div> Blue</div>' +
+    '<div class="fs-row" onclick="selectFSRow(this)"><div class="fs-tag-dot" style="background:#34C759"></div> Green</div>' +
+  '</div>' +
+  '<div class="finder-main">' +
+    '<div class="finder-toolbar">' +
+      '<button class="ft-btn" disabled title="Back"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 12L6 8l4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>' +
+      '<button class="ft-btn" disabled title="Forward"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 12l4-4-4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>' +
+      '<span class="ft-breadcrumb">Jothibasu / Projects</span>' +
+      '<button class="ft-btn" title="Grid"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="1" y="1" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.3"/><rect x="9" y="1" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.3"/><rect x="1" y="9" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.3"/><rect x="9" y="9" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.3"/></svg></button>' +
+      '<input class="ft-search" placeholder="🔍 Search" oninput="finderSearch(this.value)" id="finder-search">' +
+    '</div>' +
+    '<div class="filter-row" id="finder-filters">' +
+      '<button class="filter-chip active" data-filter="All" onclick="filterProjects(this)">All</button>' +
+      '<button class="filter-chip" data-filter="SaaS" onclick="filterProjects(this)">SaaS</button>' +
+      '<button class="filter-chip" data-filter="Mobile" onclick="filterProjects(this)">Mobile</button>' +
+      '<button class="filter-chip" data-filter="Labs" onclick="filterProjects(this)">Labs</button>' +
+    '</div>' +
+    '<div class="finder-content" id="finder-grid-container"><div class="project-grid" id="finder-grid"></div></div>' +
+  '</div>';
+}
+
+function initFinder() {
+  renderProjectGrid('All', '');
+}
+
+function renderProjectGrid(filter, search) {
+  var grid = document.getElementById('finder-grid');
+  if(!grid) return;
+  var filtered = PROJECTS.filter(function(p) {
+    var matchFilter = filter === 'All' || p.kind === filter;
+    var matchSearch = !search || p.name.toLowerCase().includes(search.toLowerCase()) || p.stack.toLowerCase().includes(search.toLowerCase());
+    return matchFilter && matchSearch;
+  });
+  grid.innerHTML = filtered.map(function(p) {
+    var visited = visitedProjects.has(p.id) ? ' visited' : '';
+    var featured = p.featured ? ' featured' : '';
+    var featBadge = p.featured ? '<div class="featured-badge">★ Featured</div>' : '';
+    return '<div class="project-card'+visited+featured+'" id="pc-'+p.id+'" onclick="selectProjectCard(this,\''+p.id+'\')" ondblclick="openProjectDetail(PROJECTS.find(function(x){return x.id===\''+p.id+'\'}))">' +
+      featBadge +
+      '<div class="pc-icon">'+p.icon+'</div>' +
+      '<div class="pc-name">'+p.name+'</div>' +
+      '<div class="pc-stack">'+p.stack+'</div>' +
+    '</div>';
+  }).join('');
+}
+
+function selectProjectCard(el, id) {
+  document.querySelectorAll('.project-card').forEach(function(c){ c.classList.remove('selected'); });
+  el.classList.add('selected');
+  visitedProjects.add(id);
+  el.classList.add('visited');
+}
+
+function filterProjects(btn) {
+  document.querySelectorAll('.filter-chip').forEach(function(c){ c.classList.remove('active'); });
+  btn.classList.add('active');
+  var filter = btn.getAttribute('data-filter');
+  var search = document.getElementById('finder-search');
+  renderProjectGrid(filter, search ? search.value : '');
+}
+
+function finderSearch(q) {
+  var activeFilter = document.querySelector('.filter-chip.active');
+  var filter = activeFilter ? activeFilter.getAttribute('data-filter') : 'All';
+  renderProjectGrid(filter, q);
+}
+
+function selectFSRow(el) {
+  el.closest('.finder-sidebar').querySelectorAll('.fs-row').forEach(function(r){ r.classList.remove('selected'); });
+  el.classList.add('selected');
+}
+
+function openProjectDetail(p) {
+  if(!p) return;
+  visitedProjects.add(p.id);
+  var card = document.getElementById('pc-'+p.id);
+  if(card) card.classList.add('visited');
+  document.getElementById('modal-icon').textContent = p.icon;
+  document.getElementById('modal-title').textContent = p.name;
+  document.getElementById('modal-kind').textContent = p.kind + ' Project';
+  document.getElementById('modal-stack-chips').innerHTML = p.stack.split('/').map(function(s){ return '<span class="stack-chip">'+s.trim()+'</span>'; }).join('');
+  document.getElementById('modal-desc').textContent = p.desc;
+  document.getElementById('modal-metrics').innerHTML = '<strong>📊 Metrics:</strong> '+p.metrics;
+  document.getElementById('modal-actions').innerHTML =
+    '<button class="btn-primary" onclick="showNotification(\'🚀\',\'Safari\',\'Opening '+p.name+'…\',\'Loading project site\')">View Live</button>' +
+    '<button class="btn-secondary" onclick="showNotification(\'💻\',\'GitHub\',\'Opening Repository\',\'github.com/jothibasuofficial\')">GitHub</button>';
+  document.getElementById('project-modal').classList.add('open');
+}
+function closeProjectModal() {
+  document.getElementById('project-modal').classList.remove('open');
+}
+
+// ===== TEXTEDIT CONTENT =====
+function getTextEditContent() {
+  var skills = SKILLS.flat().map(function(s){ return '<span class="skill-chip">'+s+'</span>'; }).join('');
+  var exps = EXPERIENCE.map(function(e) {
+    return '<div class="exp-item"><div class="exp-role">'+e.role+'</div><div class="exp-company">'+e.company+'</div><div class="exp-period">'+e.period+'</div><div class="exp-desc">'+e.desc+'</div></div>';
+  }).join('');
+  return '<div class="about-scroll">' +
+    '<div class="about-header">' +
+      '<img class="about-avatar" src="../../2018/images/jb_new.jpg" alt="Jothibasu" onerror="this.style.background=\'linear-gradient(135deg,#007AFF,#5856D6)\';this.src=\'\'">' +
+      '<div>' +
+        '<div class="about-name">Jothibasu</div>' +
+        '<div class="about-role">Senior Full-Stack Engineer &amp; Frontend Architect</div>' +
+      '</div>' +
+    '</div>' +
+    '<div class="about-bio">I build high-performance, scalable web and mobile products that reach tens of thousands of users. With 8+ years crafting enterprise SaaS platforms, healthcare systems, and developer tools, I specialize in bridging elegant UI with robust backend architectures.</div>' +
+    '<div><div class="about-section-title">Core Expertise</div><div class="skill-chips">'+skills+'</div></div>' +
+    '<div><div class="about-section-title">Experience</div>'+exps+'</div>' +
+    '<div><div class="about-section-title">Education</div>' +
+      '<div class="exp-item"><div class="exp-role">B.E. Computer Science &amp; Engineering</div><div class="exp-company">Anna University</div><div class="exp-period">2012–2016</div></div>' +
+    '</div>' +
+    '<div><div class="about-section-title">Connect</div>' +
+      '<div class="connect-row">' +
+        '<button class="connect-btn" onclick="copyEmail(this)">✉️ Copy Email</button>' +
+        '<a href="https://github.com/jothibasuofficial" target="_blank"><button class="connect-btn secondary">GitHub</button></a>' +
+        '<a href="https://linkedin.com/in/jothibasuofficial" target="_blank"><button class="connect-btn secondary">LinkedIn</button></a>' +
+        '<a href="../../2018/images/Jothibasu_New.pdf" download><button class="connect-btn secondary">Download CV</button></a>' +
+      '</div>' +
+    '</div>' +
+  '</div>';
+}
+
+function copyEmail(btn) {
+  var email = 'jothibasuofficial@gmail.com';
+  if(navigator.clipboard) {
+    navigator.clipboard.writeText(email).then(function(){
+      var orig = btn.textContent;
+      btn.textContent = '✓ Copied!';
+      setTimeout(function(){ btn.textContent = orig; }, 2000);
+    });
+  } else {
+    btn.textContent = '✓ Copied!';
+    setTimeout(function(){ btn.textContent = '✉️ Copy Email'; }, 2000);
+  }
+}
+
+// ===== SAFARI CONTENT =====
+function getSafariContent() {
+  return '<div style="display:flex;flex-direction:column;width:100%;height:100%;">' +
+    '<div class="safari-toolbar">' +
+      '<button class="safari-nav-btn" onclick="safariGoBack()" title="Back"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 12L6 8l4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>' +
+      '<button class="safari-nav-btn" onclick="safariGoForward()" title="Forward"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 12l4-4-4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>' +
+      '<button class="safari-nav-btn" onclick="safariReload()" title="Reload"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13 8A5 5 0 112 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M13 4v4h-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>' +
+      '<div class="safari-url-wrap">' +
+        '<span class="safari-lock"><svg width="10" height="12" viewBox="0 0 10 12" fill="none"><rect x="1" y="5" width="8" height="7" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M3 5V3.5a2 2 0 014 0V5" stroke="currentColor" stroke-width="1.3"/></svg></span>' +
+        '<input class="safari-url" id="safari-url" value="jothibasuofficial.github.io" onkeydown="safariNavigate(event)">' +
+      '</div>' +
+      '<button class="safari-nav-btn" title="Share"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1v8M5 4L8 1l3 3M4 7H2v8h12V7h-2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></button>' +
+      '<button class="safari-nav-btn" title="New Tab"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><line x1="8" y1="3" x2="8" y2="13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><line x1="3" y1="8" x2="13" y2="8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>' +
+    '</div>' +
+    '<iframe id="safari-iframe" class="safari-iframe" src="https://jothibasuofficial.github.io" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>' +
+  '</div>';
+}
+
+function initSafari() {}
+
+function safariGoBack() { showNotification('🧭','Safari','Navigation','No previous page'); }
+function safariGoForward() { showNotification('🧭','Safari','Navigation','No next page'); }
+function safariReload() {
+  var iframe = document.getElementById('safari-iframe');
+  if(iframe) { var src = iframe.src; iframe.src=''; iframe.src=src; }
+}
+function safariNavigate(e) {
+  if(e.key !== 'Enter') return;
+  var val = document.getElementById('safari-url').value;
+  var url = val.startsWith('http') ? val : 'https://'+val;
+  var iframe = document.getElementById('safari-iframe');
+  if(iframe) iframe.src = url;
+}
+
+// ===== TERMINAL CONTENT =====
+function getTerminalContent() {
+  return '<div class="terminal-output" id="term-output"></div>' +
+    '<div class="terminal-input-row">' +
+      '<span class="term-prompt" id="term-prompt">jothibasu@golden-gate ~ % </span>' +
+      '<input class="terminal-input" id="term-input" autocomplete="off" autocorrect="off" spellcheck="false" ' +
+        'onkeydown="termKeydown(event)" placeholder="">' +
+    '</div>';
+}
+
+var termOutput;
+var termInput;
+
+function initTerminal() {
+  termOutput = document.getElementById('term-output');
+  termInput = document.getElementById('term-input');
+  if(!termOutput || !termInput) return;
+  document.getElementById('win-terminal').addEventListener('click', function(){ if(termInput) termInput.focus(); });
+  termPrint(
+    '<span class="term-green">╭──────────────────────────────────────────────────────╮</span>\n' +
+    '<span class="term-green">│</span>  <span class="term-cyan">macOS 27 "Golden Gate"</span> — <span class="term-yellow">Jothibasu</span>       <span class="term-green">│</span>\n' +
+    '<span class="term-green">╰──────────────────────────────────────────────────────╯</span>\n' +
+    '\n' +
+    '<span class="term-dim">  OS:</span>     macOS 27 Golden Gate (ARM64)\n' +
+    '<span class="term-dim">  Host:</span>   MacBook Pro — Apple Silicon\n' +
+    '<span class="term-dim">  Shell:</span>  zsh 5.9\n' +
+    '<span class="term-dim">  User:</span>   <span class="term-blue">jothibasu</span>\n' +
+    '<span class="term-dim">  Role:</span>   Senior Full-Stack Engineer\n' +
+    '<span class="term-dim">  Stack:</span>  React · Node.js · TypeScript · Cloud\n' +
+    '\n' +
+    'Type <span class="term-green">help</span> for available commands.\n'
+  );
+  termInput.focus();
+}
+
+function termPrint(html) {
+  if(!termOutput) return;
+  var div = document.createElement('div');
+  div.innerHTML = html;
+  termOutput.appendChild(div);
+  termOutput.scrollTop = termOutput.scrollHeight;
+}
+
+function termKeydown(e) {
+  if(!termInput) return;
+  if(e.key === 'Enter') {
+    var cmd = termInput.value.trim();
+    termInput.value = '';
+    if(cmd) { termHistory.unshift(cmd); termHistIdx = -1; }
+    termPrint('<span class="term-green">jothibasu@golden-gate ~ %</span> ' + escHTML(cmd));
+    termRun(cmd);
+  } else if(e.key === 'ArrowUp') {
+    e.preventDefault();
+    if(termHistIdx < termHistory.length-1) { termHistIdx++; termInput.value = termHistory[termHistIdx]||''; }
+  } else if(e.key === 'ArrowDown') {
+    e.preventDefault();
+    if(termHistIdx > 0) { termHistIdx--; termInput.value = termHistory[termHistIdx]||''; }
+    else { termHistIdx = -1; termInput.value = ''; }
+  } else if(e.key === 'Tab') {
+    e.preventDefault();
+    termTabComplete();
+  }
+}
+
+function escHTML(s) {
+  return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+var TERM_COMMANDS = ['help','about','projects','skills','contact','clear','ls','pwd','date','echo','whoami','open','theme','neofetch'];
+
+function termTabComplete() {
+  if(!termInput) return;
+  var val = termInput.value;
+  var matches = TERM_COMMANDS.filter(function(c){ return c.startsWith(val); });
+  if(matches.length === 1) termInput.value = matches[0];
+  else if(matches.length > 1) termPrint(matches.join('  '));
+}
+
+function termRun(cmd) {
+  if(!cmd) return;
+  var parts = cmd.split(/\s+/);
+  var base = parts[0].toLowerCase();
+  var args = parts.slice(1);
+  switch(base) {
+    case 'help':
+      termPrint('Available commands:\n' +
+        '  <span class="term-green">about</span>      — About Jothibasu\n' +
+        '  <span class="term-green">projects</span>   — List all projects\n' +
+        '  <span class="term-green">skills</span>     — Tech stack\n' +
+        '  <span class="term-green">contact</span>    — Contact info\n' +
+        '  <span class="term-green">ls</span>         — List directory\n' +
+        '  <span class="term-green">pwd</span>        — Print working directory\n' +
+        '  <span class="term-green">date</span>       — Current date/time\n' +
+        '  <span class="term-green">whoami</span>     — Current user\n' +
+        '  <span class="term-green">echo &lt;text&gt;</span> — Print text\n' +
+        '  <span class="term-green">open &lt;app&gt;</span>  — Open app (finder, safari, textedit, contact)\n' +
+        '  <span class="term-green">theme &lt;dark|light&gt;</span> — Switch theme\n' +
+        '  <span class="term-green">neofetch</span>   — System info\n' +
+        '  <span class="term-green">clear</span>      — Clear terminal\n');
+      break;
+    case 'about':
+      termPrint('<span class="term-yellow">Jothibasu</span>\nSenior Full-Stack Engineer &amp; Frontend Architect\n8+ years building enterprise SaaS, healthcare systems, and developer tools.\nCurrently at Strakin Technologies — leading frontend architecture.\n');
+      break;
+    case 'projects':
+      var plist = PROJECTS.map(function(p){ return '  <span class="term-blue">'+p.icon+'</span> <span class="term-green">'+p.name+'</span> <span class="term-dim">('+p.kind+' · '+p.stack+')</span>'; }).join('\n');
+      termPrint('Projects ('+PROJECTS.length+'):\n'+plist+'\n\nDouble-click any project in Finder for details.\n');
+      break;
+    case 'skills':
+      termPrint('Tech Stack:\n' + SKILLS.map(function(row){ return '  '+row.join(' · '); }).join('\n')+'\n');
+      break;
+    case 'contact':
+      termPrint('📧 jothibasuofficial@gmail.com\n🔗 github.com/jothibasuofficial\n💼 linkedin.com/in/jothibasuofficial\n\nUse <span class="term-green">open contact</span> to open the contact form.\n');
+      break;
+    case 'clear':
+      if(termOutput) termOutput.innerHTML = '';
+      break;
+    case 'ls':
+      termPrint('<span class="term-blue">Desktop/</span>  <span class="term-blue">Documents/</span>  <span class="term-blue">Downloads/</span>  <span class="term-blue">Projects/</span>\nFinder.app  Safari.app  TextEdit.app  Terminal.app\n');
+      break;
+    case 'pwd':
+      termPrint('/Users/jothibasu\n');
+      break;
+    case 'date':
+      termPrint(new Date().toString()+'\n');
+      break;
+    case 'whoami':
+      termPrint('jothibasu\n');
+      break;
+    case 'echo':
+      termPrint(escHTML(args.join(' '))+'\n');
+      break;
+    case 'open':
+      var app = (args[0]||'').toLowerCase();
+      if(app === 'finder') { openOrFocusWindow('finder'); termPrint('Opening Finder...\n'); }
+      else if(app === 'safari') { openOrFocusWindow('safari'); termPrint('Opening Safari...\n'); }
+      else if(app === 'textedit' || app === 'about') { openOrFocusWindow('textedit'); termPrint('Opening TextEdit...\n'); }
+      else if(app === 'contact') { openOrFocusWindow('contact'); termPrint('Opening Contact...\n'); }
+      else if(app === 'terminal') { termPrint('Terminal is already open.\n'); }
+      else termPrint('<span class="term-red">open: '+escHTML(app)+': application not found</span>\nTry: finder, safari, textedit, contact\n');
+      break;
+    case 'theme':
+      var mode = (args[0]||'').toLowerCase();
+      if(mode === 'dark' && currentTheme !== 'dark') toggleTheme();
+      else if(mode === 'light' && currentTheme !== 'light') toggleTheme();
+      else if(!mode) termPrint('<span class="term-red">Usage: theme dark|light</span>\n');
+      termPrint('Theme set to: '+currentTheme+'\n');
+      break;
+    case 'neofetch':
+      termPrint(
+        '<span class="term-green">         #####       </span> <span class="term-green">jothibasu</span>@<span class="term-cyan">golden-gate</span>\n' +
+        '<span class="term-green">        #######      </span> ───────────────────────\n' +
+        '<span class="term-green">        ##O#O##      </span> <span class="term-yellow">OS:</span>     macOS 27 Golden Gate\n' +
+        '<span class="term-green">        #######      </span> <span class="term-yellow">Host:</span>   MacBook Pro (ARM64)\n' +
+        '<span class="term-green">      ###########    </span> <span class="term-yellow">Kernel:</span> Darwin 27.0.0\n' +
+        '<span class="term-green">     #############   </span> <span class="term-yellow">Shell:</span>  zsh 5.9\n' +
+        '<span class="term-green">    ###############  </span> <span class="term-yellow">DE:</span>     Liquid Glass\n' +
+        '<span class="term-green">   ######   ####### </span> <span class="term-yellow">Theme:</span>  '+currentTheme+'\n' +
+        '                     <span class="term-yellow">CPU:</span>    Apple M4 Pro\n' +
+        '                     <span class="term-yellow">Memory:</span> 48 GB LPDDR5\n\n'
+      );
+      break;
+    default:
+      termPrint('<span class="term-red">zsh: command not found: '+escHTML(cmd)+'</span>\nType <span class="term-green">help</span> for available commands.\n');
+  }
+}
+
+// ===== CONTACT CONTENT =====
+function getContactContent() {
+  return '<div class="contact-scroll">' +
+    '<div class="contact-title">Get In Touch</div>' +
+    '<div class="contact-sub">I\'m always open to discussing new projects, creative ideas, or opportunities.</div>' +
+    '<form id="contact-form" onsubmit="submitContactForm(event)">' +
+      '<div class="form-field" id="ff-name">' +
+        '<input class="form-input" id="cf-name" type="text" autocomplete="name" ' +
+          'oninput="checkFieldValue(\'ff-name\',this)" onfocus="checkFieldValue(\'ff-name\',this)" onblur="checkFieldValue(\'ff-name\',this)">' +
+        '<label class="form-label">Full Name</label>' +
+      '</div>' +
+      '<div class="form-field" id="ff-email">' +
+        '<input class="form-input" id="cf-email" type="email" autocomplete="email" ' +
+          'oninput="checkFieldValue(\'ff-email\',this)" onfocus="checkFieldValue(\'ff-email\',this)" onblur="checkFieldValue(\'ff-email\',this)">' +
+        '<label class="form-label">Email Address</label>' +
+      '</div>' +
+      '<div class="form-field" id="ff-msg" style="position:relative;">' +
+        '<textarea class="form-input" id="cf-msg" rows="4" ' +
+          'oninput="checkFieldValue(\'ff-msg\',this)" onfocus="checkFieldValue(\'ff-msg\',this)" onblur="checkFieldValue(\'ff-msg\',this)"></textarea>' +
+        '<label class="form-label" style="top:16px;transform:none;">Message</label>' +
+      '</div>' +
+      '<button type="submit" class="send-btn" id="send-btn">' +
+        '<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M14 8L2 2l3 6-3 6 12-6z" fill="currentColor"/></svg>' +
+        'Send Message' +
+      '</button>' +
+    '</form>' +
+  '</div>';
+}
+
+function checkFieldValue(fieldId, input) {
+  var field = document.getElementById(fieldId);
+  if(!field) return;
+  if(input.value.trim() || document.activeElement === input) field.classList.add('has-value');
+  else field.classList.remove('has-value');
+}
+
+function initContactForm() {}
+
+function submitContactForm(e) {
+  e.preventDefault();
+  var name = document.getElementById('cf-name');
+  var email = document.getElementById('cf-email');
+  var msg = document.getElementById('cf-msg');
+  var btn = document.getElementById('send-btn');
+  var valid = true;
+  [name, email, msg].forEach(function(f) {
+    if(!f || !f.value.trim()) {
+      if(f) { f.classList.add('shake'); setTimeout(function(){ f.classList.remove('shake'); }, 500); }
+      valid = false;
+    }
+  });
+  if(email && email.value && !email.value.includes('@')) {
+    email.classList.add('shake'); setTimeout(function(){ email.classList.remove('shake'); }, 500);
+    valid = false;
+  }
+  if(!valid) return;
+  if(btn) {
+    btn.disabled = true;
+    btn.innerHTML = '<div class="spinner"></div> Sending…';
+    setTimeout(function() {
+      btn.innerHTML = '✓ Sent!';
+      btn.style.background = '#28C840';
+      var toast = document.getElementById('success-toast');
+      if(toast) {
+        toast.classList.add('show');
+        setTimeout(function(){ toast.classList.remove('show'); }, 3000);
+      }
+      showNotification('✉️','Contact','Message Sent!','I\'ll get back to you soon.');
+      setTimeout(function(){
+        btn.disabled = false;
+        btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M14 8L2 2l3 6-3 6 12-6z" fill="currentColor"/></svg> Send Message';
+        btn.style.background = '';
+        if(name) name.value='';
+        if(email) email.value='';
+        if(msg) msg.value='';
+        ['ff-name','ff-email','ff-msg'].forEach(function(id){ var el=document.getElementById(id); if(el) el.classList.remove('has-value'); });
+      }, 2000);
+    }, 1500);
+  }
+}
+
+// ===== DESKTOP CLICK =====
+document.getElementById('desktop').addEventListener('click', function(e) {
+  if(e.target === this || e.target.id === 'wallpaper' || e.target.id === 'desktop-layer') {
+    deselectAllDesktopIcons();
+    closeAllMenus();
+  }
+});
+
+// ===== START =====
+document.addEventListener('DOMContentLoaded', function(){
+  document.documentElement.setAttribute('data-theme', 'dark');
+  runBoot();
+});
+</script>
+</body>
+</html>
