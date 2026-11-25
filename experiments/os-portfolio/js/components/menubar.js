@@ -1,5 +1,5 @@
 // ===== MENU BAR & SYSTEM MENUS =====
-var currentTheme = 'dark';
+var currentTheme = 'light';
 var openMenuEl = null;
 
 function updateClock() {

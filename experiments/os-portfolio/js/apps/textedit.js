@@ -29,7 +29,7 @@ function getTextEditContent() {
     '</div>' +
     '<div><div class="about-section-title">Connect</div>' +
       '<div class="connect-row">' +
-        '<button class="connect-btn" onclick="copyEmail(this)">✉️ Copy Email</button>' +
+        '<button class="connect-btn" onclick="copyEmail(this)"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" style="vertical-align:-2px;margin-right:6px;"><rect x="1.5" y="3" width="13" height="10" rx="2" stroke="currentColor" stroke-width="1.4"/><path d="M2.5 4l5.5 4.5 5.5-4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Copy Email</button>' +
         '<a href="https://github.com/jothibasuofficial" target="_blank"><button class="connect-btn secondary">GitHub</button></a>' +
         '<a href="https://linkedin.com/in/jothibasuofficial" target="_blank"><button class="connect-btn secondary">LinkedIn</button></a>' +
         '<a href="../../2018/images/Jothibasu_New.pdf" download><button class="connect-btn secondary">Download CV</button></a>' +

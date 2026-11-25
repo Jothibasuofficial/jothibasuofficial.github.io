@@ -154,7 +154,9 @@
 
 .tl-red::after {
   content: '×';
-  color: rgba(0, 0, 0, 0.6);
+  color: rgba(77, 0, 0, 0.75);
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 9px;
 }
 
 .tl-yellow {
@@ -162,8 +164,10 @@
 }
 
 .tl-yellow::after {
-  content: '−';
-  color: rgba(0, 0, 0, 0.6);
+  content: '–';
+  color: rgba(153, 87, 0, 0.85);
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 10px;
 }
 
 .tl-green {
@@ -172,7 +176,9 @@
 
 .tl-green::after {
   content: '+';
-  color: rgba(0, 0, 0, 0.6);
+  color: rgba(0, 100, 0, 0.85);
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 9px;
 }
 
 .window.inactive .tl-red,

@@ -25,7 +25,7 @@ function showNotification(icon, app, title, msg) {
       '<div class="notif-title">' + title + '</div>' +
       '<div class="notif-msg">' + msg + '</div>' +
     '</div>' +
-    '<button class="notif-close" onclick="dismissNotification(this)">×</button>';
+    '<button class="notif-close" onclick="dismissNotification(this)" title="Dismiss"><svg width="8" height="8" viewBox="0 0 10 10" fill="none"><path d="M1.5 1.5l7 7M8.5 1.5l-7 7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>';
   stack.appendChild(n);
   while (stack.children.length > 3) {
     stack.removeChild(stack.firstChild);

@@ -20,7 +20,7 @@ function getContactContent() {
         '<label class="form-label" style="top:16px;transform:none;">Message</label>' +
       '</div>' +
       '<button type="submit" class="send-btn" id="send-btn">' +
-        '<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M14 8L2 2l3 6-3 6 12-6z" fill="currentColor"/></svg>' +
+        '<svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M14.5 1.5l-13 5.5 5.5 2 2 5.5 5.5-13z" fill="currentColor"/><path d="M7 9l4.5-4.5" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg>' +
         'Send Message' +
       '</button>' +
     '</form>' +
@@ -82,7 +82,7 @@ function submitContactForm(e) {
 
       setTimeout(function () {
         btn.disabled = false;
-        btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M14 8L2 2l3 6-3 6 12-6z" fill="currentColor"/></svg> Send Message';
+        btn.innerHTML = '<svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M14.5 1.5l-13 5.5 5.5 2 2 5.5 5.5-13z" fill="currentColor"/><path d="M7 9l4.5-4.5" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg> Send Message';
         btn.style.background = '';
         if (name) name.value = '';
         if (email) email.value = '';

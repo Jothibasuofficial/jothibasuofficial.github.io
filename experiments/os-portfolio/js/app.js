@@ -19,7 +19,7 @@ function runBoot() {
 }
 
 document.addEventListener('DOMContentLoaded', function () {
-  document.documentElement.setAttribute('data-theme', 'dark');
+  document.documentElement.setAttribute('data-theme', 'light');
 
   if (typeof updateClock === 'function') {
     updateClock();
