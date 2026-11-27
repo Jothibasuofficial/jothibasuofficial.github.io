@@ -36,7 +36,7 @@ function initTerminal() {
     '<span class="term-dim">  Host:</span>   MacBook Pro — Apple Silicon\n' +
     '<span class="term-dim">  Shell:</span>  zsh 5.9\n' +
     '<span class="term-dim">  User:</span>   <span class="term-blue">jothibasu</span>\n' +
-    '<span class="term-dim">  Role:</span>   Senior Full-Stack Engineer\n' +
+    '<span class="term-dim">  Role:</span>   Full Stack Engineer &amp; CTO\n' +
     '<span class="term-dim">  Stack:</span>  React · Node.js · TypeScript · Cloud\n' +
     '\n' +
     'Type <span class="term-green">help</span> for available commands.\n'
@@ -122,7 +122,7 @@ function termRun(cmd) {
         '  <span class="term-green">clear</span>      — Clear terminal\n');
       break;
     case 'about':
-      termPrint('<span class="term-yellow">Jothibasu</span>\nSenior Full-Stack Engineer &amp; Frontend Architect\n8+ years building enterprise SaaS, healthcare systems, and developer tools.\nCurrently at Strakin Technologies — leading frontend architecture.\n');
+      termPrint('<span class="term-yellow">Jothibasu</span>\nFull Stack Engineer &amp; CTO\nWith over a decade of multi-disciplinary experience, I bridge the gap between complex architectural requirements and high-performance execution.\nCurrently CTO at Smart Audit Pvt Ltd.\n');
       break;
     case 'projects':
       var plist = (typeof PROJECTS !== 'undefined' ? PROJECTS : []).map(function (p) {

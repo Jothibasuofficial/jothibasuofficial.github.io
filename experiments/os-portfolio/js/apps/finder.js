@@ -174,18 +174,18 @@ function selectFSRow(el, section) {
   if (section === 'downloads') {
     if (breadcrumb) breadcrumb.textContent = 'Jothibasu / Downloads';
     grid.innerHTML =
-      '<a href="../../2018/images/Jothibasu_New.pdf" download style="text-decoration:none;">' +
+      '<a href="../../2019/docs/Jothibasu_New.pdf" download style="text-decoration:none;">' +
         '<div class="project-card">' +
           '<div class="pc-icon">' + getFolderSVG('#FF9F0A', 44) + '</div>' +
           '<div class="pc-name">Jothibasu_New.pdf</div>' +
           '<div class="pc-stack">Resume</div>' +
         '</div>' +
       '</a>' +
-      '<a href="../../2018/images/Basu.pdf" download style="text-decoration:none;">' +
+      '<a href="../../2019/docs/Jothibasu_New.pdf" download style="text-decoration:none;">' +
         '<div class="project-card">' +
           '<div class="pc-icon">' + getFolderSVG('#5856D6', 44) + '</div>' +
-          '<div class="pc-name">Basu.pdf</div>' +
-          '<div class="pc-stack">Portfolio PDF</div>' +
+          '<div class="pc-name">Portfolio_Resume.pdf</div>' +
+          '<div class="pc-stack">CV</div>' +
         '</div>' +
       '</a>';
     return;
@@ -278,6 +278,8 @@ function openProjectDetail(p) {
   var modalMetrics = document.getElementById('modal-metrics');
   var modalActions = document.getElementById('modal-actions');
 
+  var modalWinTitle = document.getElementById('modal-win-title');
+  if (modalWinTitle) modalWinTitle.textContent = p.name + ' — Quick Look';
   if (modalIcon) modalIcon.innerHTML = getFolderSVG(p.color, 52);
   if (modalTitle) modalTitle.textContent = p.name;
   if (modalKind) modalKind.textContent = p.category || (p.kind + ' Project');
@@ -287,14 +289,16 @@ function openProjectDetail(p) {
     }).join('');
   }
   if (modalDesc) {
-    var imgHtml = p.image ? '<img src="' + p.image + '" alt="' + p.name + '" style="width:100%;max-height:220px;object-fit:cover;border-radius:10px;margin-bottom:14px;border:1px solid var(--border);" onerror="this.style.display=\'none\'">' : '';
+    var imgHtml = p.image ? '<img src="' + p.image + '" alt="' + p.name + '" class="modal-preview-img" onerror="this.style.display=\'none\'">' : '';
     modalDesc.innerHTML = imgHtml + '<div>' + p.desc + '</div>';
   }
   if (modalMetrics) modalMetrics.innerHTML = '<strong>📊 Metrics:</strong> ' + p.metrics;
   if (modalActions) {
+    var ghUrl = p.github || 'https://github.com/jothibasuofficial';
+    var liveUrl = p.liveUrl || 'https://jothibasuofficial.github.io';
     modalActions.innerHTML =
-      '<button class="btn-primary" onclick="showNotification(\'🚀\',\'Safari\',\'Opening ' + p.name + '…\',\'Loading project site\')">View Live</button>' +
-      '<button class="btn-secondary" onclick="showNotification(\'💻\',\'GitHub\',\'Opening Repository\',\'github.com/jothibasuofficial\')">GitHub</button>';
+      '<a href="' + liveUrl + '" target="_blank" style="text-decoration:none;"><button class="btn-primary">View Live</button></a>' +
+      '<a href="' + ghUrl + '" target="_blank" style="text-decoration:none;"><button class="btn-secondary">GitHub</button></a>';
   }
 
   var modal = document.getElementById('project-modal');

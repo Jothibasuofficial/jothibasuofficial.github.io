@@ -13,9 +13,7 @@
 
 <!-- BOOT SCREEN -->
 <div id="boot">
-  <svg id="boot-logo" viewBox="0 0 170 170" fill="#fff" xmlns="http://www.w3.org/2000/svg">
-    <path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.7-3.04-7.6-7.77-11.73-14.19-5.99-9.35-10.74-20.08-14.26-32.18-3.52-12.1-5.28-23.83-5.28-35.19 0-14.59 3.63-26.68 10.89-36.27 7.26-9.59 16.5-14.46 27.72-14.61 5.35 0 11.22 1.48 17.62 4.43 6.4 2.95 10.73 4.49 12.98 4.63 1.85-.27 6.13-1.84 12.85-4.71 6.72-2.87 12.24-4.22 16.57-4.05 12.74.67 22.84 5.34 30.3 14.01-11.01 6.67-16.39 15.89-16.14 27.67.25 9.35 3.84 17.18 10.77 23.49 6.93 6.31 15.22 10.02 24.87 11.13-2.18 6.42-4.91 13.06-8.2 19.92zM119.22 31.84c0-7.39 2.65-14.47 7.96-21.23 5.31-6.76 11.95-10.6 19.92-11.53.11 1.09.16 2.07.16 2.94 0 7.39-2.8 14.63-8.4 21.72-5.6 7.09-12.39 11.08-20.37 11.97-.22-1.31-.33-2.59-.33-3.87z"/>
-  </svg>
+  <img id="boot-logo" src="assets/images/macOS/apple-white.svg" alt="Apple" width="64" height="64">
   <div id="boot-bar-wrap"><div id="boot-bar"></div></div>
 </div>
 
@@ -30,9 +28,7 @@
   <div class="mb-left">
     <!-- Apple -->
     <div class="mb-item mb-apple" data-menu="apple" title="Apple">
-      <svg width="13" height="16" viewBox="0 0 170 170" fill="currentColor" style="display:block;pointer-events:none;">
-        <path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.7-3.04-7.6-7.77-11.73-14.19-5.99-9.35-10.74-20.08-14.26-32.18-3.52-12.1-5.28-23.83-5.28-35.19 0-14.59 3.63-26.68 10.89-36.27 7.26-9.59 16.5-14.46 27.72-14.61 5.35 0 11.22 1.48 17.62 4.43 6.4 2.95 10.73 4.49 12.98 4.63 1.85-.27 6.13-1.84 12.85-4.71 6.72-2.87 12.24-4.22 16.57-4.05 12.74.67 22.84 5.34 30.3 14.01-11.01 6.67-16.39 15.89-16.14 27.67.25 9.35 3.84 17.18 10.77 23.49 6.93 6.31 15.22 10.02 24.87 11.13-2.18 6.42-4.91 13.06-8.2 19.92zM119.22 31.84c0-7.39 2.65-14.47 7.96-21.23 5.31-6.76 11.95-10.6 19.92-11.53.11 1.09.16 2.07.16 2.94 0 7.39-2.8 14.63-8.4 21.72-5.6 7.09-12.39 11.08-20.37 11.97-.22-1.31-.33-2.59-.33-3.87z"/>
-      </svg>
+      <img id="mb-apple-icon" src="assets/images/macOS/apple.svg" alt="Apple" width="14" height="16" style="display:block;pointer-events:none;object-fit:contain;">
       <div class="dropdown" id="menu-apple">
         <div class="dd-item" data-action="about-mac">About This Mac</div>
         <div class="dd-sep"></div>
@@ -233,64 +229,55 @@
 <!-- CONTROL CENTER -->
 <div id="control-center">
   <div class="cc-panel" style="position:relative;">
-    <div class="cc-tile" id="cc-wifi" onclick="toggleCCTile('cc-wifi')">
+    <div class="cc-tile on" id="cc-status" onclick="openOrFocusWindow('contact');toggleControlCenter()">
       <div style="margin-bottom:4px;">
-        <svg width="22" height="18" viewBox="0 0 20 16" fill="none">
-          <circle cx="10" cy="13.25" r="1.5" fill="currentColor"/>
-          <path d="M5.8 9.5a6 6 0 018.4 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-          <path d="M2.5 6a10.5 10.5 0 0115 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="none">
+          <circle cx="8" cy="8" r="5" fill="#34C759"/>
+          <circle cx="8" cy="8" r="7" stroke="#34C759" stroke-opacity="0.35" stroke-width="1.5"/>
         </svg>
       </div>
-      <div class="cc-tile-title">Wi-Fi</div>
-      <div class="cc-tile-sub">Home Network</div>
+      <div class="cc-tile-title">Available</div>
+      <div class="cc-tile-sub">Let's Talk</div>
     </div>
-    <div class="cc-tile" id="cc-bt" onclick="toggleCCTile('cc-bt')">
+    <div class="cc-tile" id="cc-projects" onclick="openOrFocusWindow('finder');toggleControlCenter()">
       <div style="margin-bottom:4px;">
-        <svg width="16" height="20" viewBox="0 0 16 20" fill="none">
-          <path d="M3 5.5l10 9-5 4.5V1l5 4.5L3 14.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="none">
+          <path d="M1.5 4.5A1.5 1.5 0 013 3h3.5l1.5 2H13a1.5 1.5 0 011.5 1.5v6A1.5 1.5 0 0113 14H3a1.5 1.5 0 01-1.5-1.5v-8z" stroke="currentColor" stroke-width="1.4" fill="none"/>
         </svg>
       </div>
-      <div class="cc-tile-title">Bluetooth</div>
-      <div class="cc-tile-sub">On</div>
+      <div class="cc-tile-title">Projects</div>
+      <div class="cc-tile-sub">11 Shipped</div>
     </div>
     <div class="cc-tile" id="cc-dark" onclick="toggleCCTile('cc-dark');toggleTheme()">
       <div style="margin-bottom:4px;">
-        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
           <path d="M17.2 11.8A7.5 7.5 0 018.2 2.8a8 8 0 109 9z" fill="currentColor"/>
         </svg>
       </div>
-      <div class="cc-tile-title">Dark Mode</div>
-      <div class="cc-tile-sub">System</div>
+      <div class="cc-tile-title">Appearance</div>
+      <div class="cc-tile-sub" id="cc-theme-sub">Light</div>
     </div>
-    <div class="cc-tile" id="cc-dnd" onclick="toggleCCTile('cc-dnd')">
-      <div style="margin-bottom:4px;">
-        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-          <path d="M10 2.5a7.5 7.5 0 00-6.8 4.3 7 7 0 019 9A7.5 7.5 0 0010 2.5z" fill="currentColor"/>
-          <path d="M15 3.5l.4 1.1 1.1.4-1.1.4-.4 1.1-.4-1.1-1.1-.4 1.1-.4.4-1.1z" fill="currentColor"/>
-        </svg>
+    <a href="../../2019/docs/Jothibasu_New.pdf" download style="text-decoration:none;">
+      <div class="cc-tile" id="cc-resume">
+        <div style="margin-bottom:4px;">
+          <svg width="18" height="18" viewBox="0 0 16 16" fill="none">
+            <circle cx="8" cy="8" r="6.2" stroke="currentColor" stroke-width="1.3"/>
+            <path d="M8 4.5v6M5.5 8l2.5 2.5L10.5 8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="cc-tile-title">Resume</div>
+        <div class="cc-tile-sub">Download PDF</div>
       </div>
-      <div class="cc-tile-title">Focus</div>
-      <div class="cc-tile-sub">Off</div>
-    </div>
+    </a>
     <div class="cc-slider-row">
       <div class="cc-slider-label">
         <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" style="vertical-align:-2px;margin-right:4px;">
           <circle cx="8" cy="8" r="3.2"/>
           <path d="M8 1v2M8 13v2M1 8h2M13 8h2M3.05 3.05l1.41 1.41M11.54 11.54l1.41 1.41M3.05 12.95l1.41-1.41M11.54 4.46l1.41-1.41" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
         </svg>
-        Brightness
+        Display Brightness
       </div>
-      <input type="range" class="cc-slider" value="80" min="0" max="100">
-    </div>
-    <div class="cc-slider-row">
-      <div class="cc-slider-label">
-        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" style="vertical-align:-2px;margin-right:4px;">
-          <path d="M2 5.5h2.5L8 2.5v11L4.5 10.5H2a1 1 0 01-1-1v-3a1 1 0 011-1z" fill="currentColor"/>
-          <path d="M10.5 5a4.2 4.2 0 010 6M12.5 3a7 7 0 010 10" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
-        </svg>
-        Volume
-      </div>
-      <input type="range" class="cc-slider" value="60" min="0" max="100">
+      <input type="range" class="cc-slider" value="100" min="40" max="120" oninput="setWallpaperBrightness(this.value)">
     </div>
     <div class="cc-clock">
       <div class="cc-time" id="cc-time">12:00</div>
@@ -327,23 +314,29 @@
 <div id="project-modal">
   <div class="modal-backdrop" onclick="closeProjectModal()"></div>
   <div class="modal-panel">
-    <button class="modal-close" onclick="closeProjectModal()" title="Close">
-      <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
-        <path d="M1.5 1.5l7 7M8.5 1.5l-7 7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
-      </svg>
-    </button>
-    <div class="modal-header">
-      <div class="modal-icon" id="modal-icon"></div>
-      <div class="modal-info">
-        <div class="modal-title" id="modal-title"></div>
-        <div class="modal-kind" id="modal-kind"></div>
-        <div class="modal-stack-chips" id="modal-stack-chips"></div>
+    <div class="win-titlebar" style="cursor:default;">
+      <div class="tl-group">
+        <div class="tl tl-red" onclick="closeProjectModal()" title="Close"></div>
+        <div class="tl tl-yellow" onclick="closeProjectModal()" title="Minimize"></div>
+        <div class="tl tl-green" title="Zoom"></div>
       </div>
+      <div class="win-title" id="modal-win-title">Project Details</div>
+      <div class="win-ctrl-right"></div>
     </div>
-    <div class="modal-body">
-      <div class="modal-desc" id="modal-desc"></div>
-      <div class="modal-metrics" id="modal-metrics"></div>
-      <div class="modal-actions" id="modal-actions"></div>
+    <div class="modal-scroll">
+      <div class="modal-header">
+        <div class="modal-icon" id="modal-icon"></div>
+        <div class="modal-info">
+          <div class="modal-title" id="modal-title"></div>
+          <div class="modal-kind" id="modal-kind"></div>
+          <div class="modal-stack-chips" id="modal-stack-chips"></div>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div class="modal-desc" id="modal-desc"></div>
+        <div class="modal-metrics" id="modal-metrics"></div>
+        <div class="modal-actions" id="modal-actions"></div>
+      </div>
     </div>
   </div>
 </div>
@@ -367,6 +360,16 @@
 <script src="js/components/window-manager.js"></script>
 <script src="js/components/desktop.js"></script>
 <script src="js/app.js"></script>
+
+<!-- Hidden macOS Liquid Glass Optical Refraction Filter -->
+<svg width="0" height="0" style="position:absolute;pointer-events:none;opacity:0;" aria-hidden="true">
+  <defs>
+    <filter id="macos-liquid-lens" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.015" numOctaves="2" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+</svg>
 
 </body>
 </html>

@@ -174,20 +174,20 @@
 }
 
 .project-card {
-  width: 110px;
-  height: 100px;
+  width: 124px;
+  min-height: 112px;
   border-radius: var(--r-card);
   border: 1px solid var(--border);
   background: var(--bg-card);
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 4px;
+  justify-content: flex-start;
+  gap: 5px;
   cursor: pointer;
   transition: transform 0.2s var(--spring), box-shadow 0.2s, background 0.15s;
   position: relative;
-  padding: 4px;
+  padding: 18px 8px 10px;
 }
 
 .project-card::before {
@@ -279,25 +279,45 @@
 
 .modal-panel {
   position: relative;
-  width: 600px;
-  max-height: 80vh;
+  width: 660px;
+  max-width: 92vw;
+  max-height: 84vh;
   border-radius: var(--r-window);
   background: var(--bg-glass);
   backdrop-filter: blur(48px) saturate(1.8);
   -webkit-backdrop-filter: blur(48px) saturate(1.8);
   border: 1px solid var(--border-strong);
   box-shadow: var(--shadow-active);
-  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
   animation: windowOpen 0.25s var(--spring);
 }
 
-.modal-panel::-webkit-scrollbar {
+.modal-scroll {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.modal-scroll::-webkit-scrollbar {
   width: 6px;
 }
 
-.modal-panel::-webkit-scrollbar-thumb {
+.modal-scroll::-webkit-scrollbar-thumb {
   background: var(--border);
   border-radius: 3px;
+}
+
+.modal-preview-img {
+  width: 100%;
+  height: auto;
+  max-height: 340px;
+  object-fit: contain;
+  border-radius: var(--r-card);
+  margin-bottom: 16px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  display: block;
 }
 
 .modal-header {

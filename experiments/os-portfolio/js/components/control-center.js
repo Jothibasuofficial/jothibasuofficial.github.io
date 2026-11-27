@@ -14,6 +14,13 @@ function toggleCCTile(id) {
   if (tile) tile.classList.toggle('on');
 }
 
+function setWallpaperBrightness(val) {
+  var wp = document.getElementById('wallpaper');
+  if (wp) {
+    wp.style.filter = 'brightness(' + (val / 100).toFixed(2) + ')';
+  }
+}
+
 function showNotification(icon, app, title, msg) {
   var stack = document.getElementById('notification-stack');
   if (!stack) return;

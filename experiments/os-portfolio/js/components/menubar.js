@@ -46,6 +46,13 @@ function toggleTheme() {
     if (currentTheme === 'dark') ccDark.classList.add('on');
     else ccDark.classList.remove('on');
   }
+  var ccThemeSub = document.getElementById('cc-theme-sub');
+  if (ccThemeSub) ccThemeSub.textContent = currentTheme === 'dark' ? 'Dark' : 'Light';
+
+  var appleIcon = document.getElementById('mb-apple-icon');
+  if (appleIcon) {
+    appleIcon.src = currentTheme === 'dark' ? 'assets/images/macOS/apple-white.svg' : 'assets/images/macOS/apple.svg';
+  }
 }
 
 function closeAllMenus() {
@@ -61,10 +68,11 @@ function closeAllMenus() {
 function handleAction(action) {
   switch (action) {
     case 'about-mac':
-      showNotification('🖥️', 'macOS', 'macOS', 'Build 27.0.0 (ARM64)');
+      openOrFocusWindow('terminal');
+      setTimeout(function () { if (typeof termRun === 'function') termRun('neofetch'); }, 120);
       break;
     case 'sys-settings':
-      showNotification('⚙️', 'System Settings', 'Opening Settings…', 'Appearance & Display');
+      if (!ccOpen && typeof toggleControlCenter === 'function') toggleControlCenter();
       break;
     case 'toggle-theme':
       toggleTheme();
@@ -90,7 +98,11 @@ function handleAction(action) {
       openOrFocusWindow('finder');
       break;
     case 'new-tab':
-      showNotification('📂', 'Finder', 'New Tab Opened', 'Recents');
+      openOrFocusWindow('finder');
+      setTimeout(function () {
+        var recentsRow = document.querySelector('.finder-sidebar .fs-row');
+        if (recentsRow && typeof selectFSRow === 'function') selectFSRow(recentsRow, 'recents');
+      }, 100);
       break;
     case 'close-win':
       closeTopWindow();
@@ -105,42 +117,78 @@ function handleAction(action) {
       toggleMaximize();
       break;
     case 'tile-win':
-      showNotification('⬜', 'Window Manager', 'Tile Window', 'Not available in this mode');
+      var openWins = [];
+      windows.forEach(function (w) { if (!w.minimized) openWins.push(w); });
+      if (openWins.length) {
+        var cols = Math.ceil(Math.sqrt(openWins.length));
+        var rows = Math.ceil(openWins.length / cols);
+        var cellW = Math.floor((window.innerWidth - 24) / cols);
+        var cellH = Math.floor((window.innerHeight - 120) / rows);
+        openWins.forEach(function (w, idx) {
+          var c = idx % cols;
+          var r = Math.floor(idx / cols);
+          w.maximized = false;
+          w.el.style.left = (12 + c * cellW) + 'px';
+          w.el.style.top = (36 + r * cellH) + 'px';
+          w.el.style.width = (cellW - 8) + 'px';
+          w.el.style.height = (cellH - 8) + 'px';
+        });
+      }
       break;
     case 'bring-front':
       windows.forEach(function (w) { focusWindow(w.id); });
       break;
     case 'macos-help':
-      showNotification('❓', 'Help', 'macOS 27 Help', 'No results for "help"');
+      openOrFocusWindow('terminal');
+      setTimeout(function () { if (typeof termRun === 'function') termRun('help'); }, 120);
       break;
     case 'shortcuts':
-      showNotification('⌨️', 'Shortcuts', 'Keyboard Shortcuts', '⌘Space: Spotlight · ⌘W: Close · ⌘M: Minimize');
+      if (typeof openSpotlight === 'function') openSpotlight();
       break;
     case 'about-jb':
       openOrFocusWindow('textedit');
       break;
     case 'show-sidebar':
-      showNotification('📋', 'Finder', 'Sidebar', 'Already visible');
+      openOrFocusWindow('finder');
+      setTimeout(function () {
+        var sb = document.getElementById('finder-sidebar');
+        if (sb) sb.style.display = sb.style.display === 'none' ? 'block' : 'none';
+      }, 80);
       break;
     case 'show-toolbar':
-      showNotification('🔧', 'Finder', 'Toolbar', 'Already visible');
+      openOrFocusWindow('finder');
+      setTimeout(function () {
+        var tb = document.querySelector('#win-finder .finder-toolbar');
+        if (tb) tb.style.display = tb.style.display === 'none' ? 'flex' : 'none';
+      }, 80);
       break;
     case 'fullscreen':
-      if (document.documentElement.requestFullscreen) {
+      if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
         document.documentElement.requestFullscreen();
+      } else if (document.fullscreenElement && document.exitFullscreen) {
+        document.exitFullscreen();
       }
       break;
     case 'view-icons':
-      showNotification('⬛', 'Finder', 'View', 'Icon View');
+      openOrFocusWindow('finder');
+      setTimeout(function () {
+        var grid = document.getElementById('finder-grid');
+        if (grid) { grid.style.flexDirection = 'row'; grid.style.flexWrap = 'wrap'; }
+      }, 80);
       break;
     case 'view-list':
-      showNotification('☰', 'Finder', 'View', 'List View');
+      openOrFocusWindow('finder');
+      setTimeout(function () {
+        var grid = document.getElementById('finder-grid');
+        if (grid) { grid.style.flexDirection = 'column'; grid.style.flexWrap = 'nowrap'; }
+      }, 80);
       break;
     case 'open-terminal':
       openOrFocusWindow('terminal');
       break;
     case 'get-info':
-      showNotification('ℹ️', 'Finder', 'Get Info', 'Desktop — macOS');
+      openOrFocusWindow('textedit');
+      break;
       break;
     case 'change-wallpaper':
       showNotification('🖼️', 'System Settings', 'Wallpaper', 'Jothibasu — Default wallpaper active');

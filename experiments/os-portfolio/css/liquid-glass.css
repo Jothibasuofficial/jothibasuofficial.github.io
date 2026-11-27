@@ -1,9 +1,113 @@
-/* ===== LIQUID GLASS & CONCENTRIC GEOMETRY ===== */
+/* ===== NATIVE macOS LIQUID GLASS & MOTION SYSTEM ===== */
 .liquid-glass {
-  background: var(--bg-glass);
-  backdrop-filter: blur(48px) saturate(1.8);
-  -webkit-backdrop-filter: blur(48px) saturate(1.8);
-  border: 1px solid var(--border-strong);
+  position: relative;
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate)) brightness(var(--glass-brightness));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate)) brightness(var(--glass-brightness));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--glass-radius);
+  box-shadow:
+    inset 0 1px 0.5px var(--glass-rim),
+    inset 0 -0.5px 0 var(--glass-bottom-rim),
+    var(--glass-shadow);
+  overflow: hidden;
+  transition:
+    transform 0.28s var(--macos-spring),
+    background-color 0.24s var(--macos-spring),
+    border-color 0.24s var(--macos-spring),
+    box-shadow 0.28s var(--macos-spring);
+}
+
+.liquid-glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    var(--glass-sheen-top) 0%,
+    var(--glass-sheen-mid) 38%,
+    transparent 65%
+  );
+  pointer-events: none;
+  border-radius: inherit;
+  z-index: 1;
+}
+
+.liquid-glass::after {
+  content: '';
+  position: absolute;
+  inset: -20%;
+  background: radial-gradient(
+    circle at 25% 20%,
+    var(--glass-drift),
+    transparent 55%
+  );
+  pointer-events: none;
+  opacity: 0.65;
+  animation: macos-glass-drift 14s ease-in-out infinite alternate;
+  will-change: transform;
+  z-index: 1;
+}
+
+@keyframes macos-glass-drift {
+  0% {
+    transform: translate3d(-4%, -3%, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(5%, 4%, 0) scale(1.06);
+  }
+}
+
+/* Compact interactive controls / pills with native spring feedback */
+.liquid-pill,
+.filter-chip,
+.btn-primary,
+.btn-secondary,
+.connect-btn,
+.send-btn,
+.ft-btn,
+.safari-nav-btn,
+.cc-tile {
+  position: relative;
+  transition:
+    transform 0.24s var(--macos-spring),
+    background-color 0.22s var(--macos-spring),
+    border-color 0.22s var(--macos-spring),
+    box-shadow 0.24s var(--macos-spring),
+    color 0.18s var(--macos-spring);
+}
+
+.liquid-pill:hover,
+.filter-chip:hover,
+.btn-primary:hover,
+.btn-secondary:hover,
+.connect-btn:hover,
+.send-btn:hover,
+.ft-btn:hover,
+.safari-nav-btn:hover,
+.cc-tile:hover {
+  transform: scale(1.02);
+}
+
+.liquid-pill:active,
+.filter-chip:active,
+.btn-primary:active,
+.btn-secondary:active,
+.connect-btn:active,
+.send-btn:active,
+.ft-btn:active,
+.safari-nav-btn:active,
+.cc-tile:active {
+  transform: scale(0.975);
+  transition-duration: 120ms;
+}
+
+/* Optional optical lens refraction scoped strictly to compact pills */
+@supports (backdrop-filter: url(#macos-liquid-lens)) {
+  .liquid-pill {
+    backdrop-filter: url(#macos-liquid-lens) blur(16px) saturate(var(--glass-saturate)) brightness(var(--glass-brightness));
+    -webkit-backdrop-filter: url(#macos-liquid-lens) blur(16px) saturate(var(--glass-saturate)) brightness(var(--glass-brightness));
+  }
 }
 
 .specular-highlight {
@@ -17,4 +121,22 @@
   background: linear-gradient(180deg, var(--specular-top) 0%, transparent 50%);
   pointer-events: none;
   border-radius: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .liquid-glass::after {
+    animation: none !important;
+  }
+  .liquid-glass,
+  .liquid-pill,
+  .filter-chip,
+  .btn-primary,
+  .btn-secondary,
+  .connect-btn,
+  .send-btn,
+  .ft-btn,
+  .safari-nav-btn,
+  .cc-tile {
+    transition: none !important;
+  }
 }
