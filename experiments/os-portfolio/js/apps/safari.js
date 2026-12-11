@@ -201,14 +201,14 @@ function safariStart() {
       return '<a href="' + a.url + '" target="_blank" rel="noopener"><span class="sf-read-img"><img src="' + a.cover + '" alt="" loading="lazy"></span><b>' + esc(a.title) + '</b><i>' + esc(a.source) + '</i></a>';
     }).join('') + '</div>' +
     '<h2>Playgrounds</h2><div class="sf-labs">' + LABS.map(function (l) {
-      return '<button onclick="safariGo(\'jothibasuofficial.github.io/' + l.path.replace('/index.html', '') + '\')"><span style="background:linear-gradient(135deg,' + l.c1 + ',' + l.c2 + ')">' + l.glyph + '</span><div><b>' + esc(l.name) + '</b><i>' + esc(l.topic) + '</i></div></button>';
+      return '<button onclick="safariGo(\'jothibasuofficial.github.io/' + l.path.replace('/index.html', '') + '\')"><span class="sf-folder">' + labFolder(l) + '</span><div><b>' + esc(l.name) + '</b><i>' + esc(l.topic) + '</i></div></button>';
     }).join('') + '</div></div>';
 }
 
 function safariExternal(r) {
   var s = r.site;
   return '<div class="sf-ext">' +
-    (s.img ? '<div class="sf-ext-shot"><div class="shot-bar"><i></i><i></i><i></i></div><img src="' + s.img + '" alt="' + esc(s.title) + ' preview"></div>' : '<div class="sf-ext-ico">' + sym('globe', 44) + '</div>') +
+    (s.img ? '<div class="sf-ext-shot"><div class="shot-bar"><i></i><i></i><i></i></div><img loading="lazy" decoding="async" src="' + s.img + '" alt="' + esc(s.title) + ' preview"></div>' : '<div class="sf-ext-ico">' + sym('globe', 44) + '</div>') +
     '<h2>' + esc(s.title) + '</h2><div class="sf-ext-url">' + esc(r.key) + '</div><p>' + esc(s.desc || '') + '</p>' +
     '<div class="row"><a class="btn btn-primary" href="' + s.ext + '" target="_blank" rel="noopener">Open in New Tab ' + sym('arrowUpRight', 13) + '</a><button class="btn" onclick="safariBack()">Go Back</button></div>' +
     '<small>This website doesn’t allow being embedded, so it opens in your browser instead.</small></div>';

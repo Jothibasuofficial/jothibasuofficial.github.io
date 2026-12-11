@@ -5,6 +5,7 @@ function toggleControlCenter() {
   var cc = document.getElementById('control-center');
   if (!cc) return;
   ccOpen = !ccOpen;
+  if (ccOpen && typeof closeStatusPop === 'function') closeStatusPop();
   cc.classList.toggle('open', ccOpen);
   var btn = document.getElementById('mb-cc');
   if (btn) btn.classList.toggle('active', ccOpen);

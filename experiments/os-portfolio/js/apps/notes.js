@@ -74,7 +74,7 @@ function notesAbout() {
 function notesExperience() {
   return '<h2>Experience</h2><p class="muted">Where I’ve built, led and shipped.</p><div class="tline">' +
     EXPERIENCE.map(function (x, i) {
-      return '<article class="tline-item' + (i === 0 ? ' current' : '') + '"><div class="tline-logo"><img src="' + x.logo + '" alt="" onerror="this.style.display=\'none\'"></div>' +
+      return '<article class="tline-item' + (i === 0 ? ' current' : '') + '"><div class="tline-logo"><img loading="lazy" decoding="async" src="' + x.logo + '" alt="" onerror="this.style.display=\'none\'"></div>' +
         '<div class="tline-body"><div class="tline-top"><h3>' + esc(x.role) + '</h3><span class="tline-period">' + x.period + '</span></div>' +
         '<div class="tline-co">' + esc(x.company) + '</div><ul>' + x.points.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul></div></article>';
     }).join('') + '</div>';

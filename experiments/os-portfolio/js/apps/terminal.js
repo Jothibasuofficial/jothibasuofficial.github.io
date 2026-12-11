@@ -165,7 +165,7 @@ function termRun(cmd) {
       out(tHead('Projects (' + PROJECTS.length + ')') + '\n' + PROJECTS.map(function (p) { return '  <span class="t-green">' + p.name.padEnd(20) + '</span><span class="t-dim">' + p.kind.padEnd(8) + '</span>' + esc(p.category); }).join('\n') + '\n\n<span class="t-dim">open &lt;name&gt; to Quick Look · e.g. open smart-audit</span>');
       break;
     case 'playgrounds': case 'labs':
-      out(tHead('Playgrounds (' + LABS.length + ')') + '\n' + LABS.map(function (l) { return '  ' + l.glyph + ' <span class="t-green">' + l.name.padEnd(26) + '</span><span class="t-dim">' + l.topic + '</span>'; }).join('\n'));
+      out(tHead('Playgrounds (' + LABS.length + ')') + '\n' + LABS.map(function (l) { return '  <span style="color:' + l.c1 + '">&#9632;</span> <span class="t-green">' + l.name.padEnd(26) + '</span><span class="t-dim">' + l.topic + '</span>'; }).join('\n'));
       break;
     case 'skills':
       out(tHead('Development') + '\n  ' + SKILLS.development.map(function (s) { return s[0]; }).join(' · ') + '\n\n' + tHead('Design') + '\n  ' + SKILLS.design.map(function (s) { return s[0]; }).join(' · '));

@@ -206,7 +206,7 @@ var SITES = {
   'jothibasuofficial.github.io': { title: 'Jothibasu — Co-Founder & CTSO', src: ROOT + 'index.html', desc: 'The main portfolio.' },
   'jothibasuofficial.github.io/experiments': { title: 'Interactive Playgrounds', src: ROOT + 'experiments/index.html', desc: 'Interactive playgrounds for growing engineers.' },
   'developer.exchange-data.com': { title: 'EDI Client Portal', ext: 'https://developer.exchange-data.com/', img: ROOT + '2019/img/projects/edi/home.png', desc: PROJECTS.filter(function (p) { return p.id === 'edi'; })[0].desc },
-  'smartaudit.co': { title: 'Smart Audit', ext: 'https://smartaudit.co', img: ROOT + '2019/img/projects/smart-audit/home.png', desc: PROJECTS[0].desc },
+  'smartaudit.co': { title: 'Smart Audit', ext: 'https://smartaudit.co', img: ROOT + 'assets/images/projects/smart-audit/home.png', desc: PROJECTS[0].desc },
   'glukoin.com': { title: 'GLUKOIN®', ext: 'https://glukoin.com', img: ROOT + '2019/img/projects/glukoin/home.png', desc: PROJECTS[4].desc },
   'strakin.com': { title: 'Strakin Technologies', ext: 'http://strakin.com', img: ROOT + '2019/img/projects/strakin/home.png', desc: PROJECTS[6].desc },
   'github.com/jothibasuofficial': { title: 'jothibasuofficial on GitHub', ext: PERSON.links.github, desc: 'Source code and open projects.' },

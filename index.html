@@ -8,7 +8,7 @@
   <!-- SEO & Social Meta Tags -->
   <meta name="title" content="Jothibasu: Co-Founder & CTSO | 2x Founder">
   <meta name="description" content="Co-Founder & Chief Technology & Security Officer at Smart Audit. 2x tech founder across AI strategy, enterprise security, cloud architecture and 0-to-1 global scaling.">
-  <meta name="keywords" content="jothibasu, jothibasuofficial, CTSO, CTO, co-founder, AI strategy, enterprise security, cloud architecture, software architect, Smart Audit, audit software, workpaper management, Glukoin, diabetes management app, laboratory information management system, LIMS, event booking QR ticketing, API developer portal, React Native, Node.js, MongoDB, Kubernetes">
+  <meta name="keywords" content="jothibasu, jothibasuofficial, CTSO, CTO, co-founder, AI strategy, enterprise security, cloud architecture, software architect, Smart Audit, AI audit software, audit workflow software, ISO 27001, workpaper management, Glukoin, diabetes management app, laboratory information management system, LIMS, event booking QR ticketing, API developer portal, React Native, Node.js, MongoDB, Kubernetes">
   <meta name="author" content="Jothibasu">
   
   <meta property="og:title" content="Jothibasu: Co-Founder & CTSO | 2x Founder">
@@ -368,7 +368,7 @@
     .pcard .kind i { font-size: .7rem; margin-right: .15rem; }
     .cs-spy button i { margin-right: .3rem; }
     .cs-kick span i { margin-right: .3rem; }
-    .cs-facts li span:first-child i { width: 1.2em; margin-right: .25rem; color: var(--accent-blue); opacity: 1; }
+    .cs-facts li span:first-child i { width: 1.25em; margin: 0; text-align: center; color: var(--accent-blue); opacity: 1; flex: none; }
     .cs-kw { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: 1.6rem; }
     .cs-kw button { font-size: .74rem; font-weight: 700; padding: .35rem .7rem; border-radius: 999px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-muted); cursor: pointer; transition: all .3s var(--ease-pro); }
     .cs-kw button i { margin-right: .2rem; color: var(--accent-pink); font-size: .65rem; }
@@ -379,7 +379,7 @@
     .cs-cta a, .cs-cta button { max-width: 100%; min-width: 0; }
     .cs-cta a, .cs-cta button { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .cs-side .cs-cta a, .cs-side .cs-cta button { width: 100%; }
-    .cs-facts li span:last-child { min-width: 0; overflow-wrap: anywhere; }
+    .cs-facts li span:last-child { min-width: 0; overflow-wrap: break-word; text-wrap: balance; }
     @media (max-width: 640px) { .cs-cta a, .cs-cta button { white-space: normal; text-align: center; } .proj-search { max-width: none; margin-left: 0; } }
 
     /* ===== Small screens ===== */
@@ -454,6 +454,8 @@
     .cs-stage { position: relative; border-radius: 20px; overflow: hidden; border: 1px solid var(--border-color); box-shadow: 0 30px 60px -30px rgba(15,23,42,.35); background: var(--bg-card); cursor: zoom-in; aspect-ratio: 16/9; }
     .cs-stage.mob { aspect-ratio: auto; display: flex; gap: 1.2rem; justify-content: center; padding: 2rem; background: radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--pc) 24%, var(--bg-card)), var(--bg-card)); cursor: default; }
     .cs-stage.mob img { height: min(62vh, 540px); width: auto; border-radius: 26px; box-shadow: 0 18px 40px -12px rgba(15,23,42,.4); cursor: zoom-in; border: 6px solid #0b1020; }
+    .cs-stage.story { cursor: default; aspect-ratio: 16/9; background: radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--pc) 16%, var(--bg-card)), var(--bg-card) 70%); }
+    @media (max-width: 640px) { .cs-stage.story { aspect-ratio: auto; border-radius: 16px; display: flex; flex-direction: column; } .cs-stage.story .sa { height: auto; aspect-ratio: 800/388; } }
     .cs-stage:not(.mob) img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
     .cs-grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 3rem; margin-top: 4rem; align-items: start; }
     .cs-sec { scroll-margin-top: 90px; margin-bottom: 4rem !important; }
@@ -462,7 +464,8 @@
     .cs-lead { font-size: 1.2rem; line-height: 1.75; color: var(--text-main); font-weight: 500; text-wrap: pretty; }
     .cs-own { margin-top: 1.8rem; display: grid; gap: .6rem; }
     .cs-own li { display: flex; gap: .8rem; font-size: .95rem; color: var(--text-muted); font-weight: 500; }
-    .cs-own li i { color: var(--accent-pink); margin-top: .35rem; font-size: .7rem; }
+    .cs-own li { align-items: flex-start; }
+    .cs-own li i { color: var(--accent-pink); margin-top: .5rem; font-size: .45rem; flex: none; }
     .cs-find { position: relative; margin-bottom: 1.1rem; }
     .cs-find input { width: 100%; height: 44px; border-radius: 12px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-main); padding: 0 1rem 0 2.5rem; font: 500 .9rem inherit; font-family: inherit; }
     .cs-find input:focus { outline: none; border-color: var(--accent-blue); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-blue) 12%, transparent); }
@@ -470,16 +473,22 @@
     .cs-caps { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
     .cs-cap { padding: 1.1rem 1.2rem; border-radius: 14px; border: 1px solid var(--border-color); background: var(--bg-card); transition: all .3s var(--ease-pro); }
     .cs-cap:hover { border-color: var(--accent-pink); transform: translateY(-2px); }
-    .cs-cap b { display: flex; gap: .6rem; align-items: center; font-size: .92rem; font-weight: 800; margin-bottom: .3rem; }
-    .cs-cap b i { color: var(--accent-blue); font-size: .8rem; }
+    .cs-cap b { display: flex; gap: .6rem; align-items: flex-start; line-height: 1.35; font-size: .92rem; font-weight: 800; margin-bottom: .3rem; }
+    .cs-cap b i { color: var(--accent-blue); font-size: .8rem; margin-top: .22rem; flex: none; }
     .cs-cap span { font-size: .84rem; color: var(--text-muted); line-height: 1.55; }
     .cs-cap mark, .cs-eng mark { background: color-mix(in srgb, var(--accent-blue) 25%, transparent); color: inherit; border-radius: 3px; padding: 0 2px; }
     .cs-cap[hidden] { display: none; }
     .cs-none { color: var(--text-muted); font-size: .9rem; padding: .5rem 0; }
-    .cs-eng { display: grid; gap: .7rem; }
-    .cs-eng li { display: flex; gap: 1rem; padding: 1rem 1.2rem; border-radius: 14px; border: 1px solid var(--border-color); background: var(--bg-card); font-size: .92rem; font-weight: 600; line-height: 1.55; }
-    .cs-eng li i { color: var(--accent-blue); margin-top: .25rem; }
+    .cs-eng { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; counter-reset: eng; }
+    .cs-eng li { position: relative; display: flex; flex-direction: column; gap: .9rem; padding: 1.15rem 1.2rem 1.2rem; border-radius: 16px; border: 1px solid var(--border-color); background: var(--bg-card); overflow: hidden; transition: transform .35s var(--ease-pro), border-color .35s var(--ease-pro), box-shadow .35s var(--ease-pro); }
+    .cs-eng li::before { counter-increment: eng; content: counter(eng, decimal-leading-zero); position: absolute; top: .9rem; right: 1.1rem; font: 700 .7rem 'JetBrains Mono', monospace; letter-spacing: .08em; color: var(--text-muted); opacity: .55; }
+    .cs-eng li::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: linear-gradient(90deg, var(--accent-blue), transparent 70%); transform: scaleX(0); transform-origin: left; transition: transform .5s var(--ease-pro); }
+    .cs-eng li:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--accent-blue) 45%, var(--border-color)); box-shadow: var(--shadow-2); }
+    .cs-eng li:hover::after { transform: scaleX(1); }
+    .cs-eng .ei { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-size: .95rem; color: var(--accent-blue); background: color-mix(in srgb, var(--accent-blue) 11%, var(--bg-card)); border: 1px solid color-mix(in srgb, var(--accent-blue) 22%, var(--border-color)); flex: none; }
+    .cs-eng .t { font-size: .9rem; font-weight: 600; line-height: 1.6; color: var(--text-main); text-wrap: pretty; }
     .cs-eng li[hidden] { display: none; }
+    @media (max-width: 640px) { .cs-eng { grid-template-columns: 1fr; } .cs-eng li { flex-direction: row; align-items: flex-start; } .cs-eng .t { padding-right: 1.8rem; } .cs-shots:not(.mob) { grid-template-columns: 1fr; } }
     .cs-stack { display: grid; gap: 1.1rem; }
     .cs-layer h3 { font-size: .7rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--text-muted); margin-bottom: .55rem; }
     .cs-tech { display: flex; flex-wrap: wrap; gap: .5rem; }
@@ -495,8 +504,9 @@
     .cs-shots img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
     .cs-side { position: sticky; top: 88px; border: 1px solid var(--border-color); border-radius: 20px; background: var(--bg-card); padding: 1.5rem; box-shadow: var(--shadow-1); }
     .cs-side h3 { font-size: .72rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--text-muted); margin-bottom: .8rem; }
-    .cs-facts li { display: flex; justify-content: space-between; gap: 1rem; padding: .7rem 0; border-bottom: 1px solid var(--border-color); font-size: .85rem; }
-    .cs-facts li span:first-child { color: var(--text-muted); font-weight: 600; } .cs-facts li span:last-child { font-weight: 700; text-align: right; }
+    .cs-facts li { display: grid; grid-template-columns: max-content minmax(0, 1fr); align-items: start; column-gap: 1rem; padding: .8rem 0; border-bottom: 1px solid var(--border-color); font-size: .85rem; line-height: 1.45; }
+    .cs-facts li:last-child { border-bottom: 0; }
+    .cs-facts li span:first-child { color: var(--text-muted); font-weight: 600; display: inline-flex; align-items: center; gap: .55rem; white-space: nowrap; min-height: 1.45em; } .cs-facts li span:last-child { font-weight: 700; text-align: right; }
     .cs-side .cs-cta { margin: 1.2rem 0 0; flex-direction: column; } .cs-side .cs-cta a, .cs-side .cs-cta button { justify-content: center; }
     .cs-rel { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
     .cs-rel button { text-align: left; padding: 1rem; border-radius: 16px; border: 1px solid var(--border-color); background: var(--bg-card); cursor: pointer; transition: all .35s var(--ease-pro); }
@@ -633,7 +643,7 @@
   <header class="fixed top-0 w-full h-20 z-50 backdrop-blur-xl border-b" style="background-color: var(--header-bg); border-color: var(--border-color);">
     <div class="max-w-7xl mx-auto h-full px-6 flex items-center justify-between">
       <div class="flex items-center cursor-pointer magnetic-wrap" onclick="window.scrollTo(0,0)">
-        <img src="2019/img/logo.png" alt="Jothibasu Logo" class="nav-logo" id="nav-logo">
+        <img src="2019/img/logo.png" alt="Jothibasu Logo" fetchpriority="high" decoding="async" class="nav-logo" id="nav-logo">
       </div>
 
       <nav class="hidden lg:flex items-center space-x-10 text-[10px] font-black uppercase tracking-[0.25em] text-slate-400">
@@ -743,7 +753,7 @@
         <!-- Post 1 -->
         <article class="theme-card writing-card rounded-[32px] p-8 group cursor-pointer stagger-item" onclick="window.open('https://www.linkedin.com/pulse/engineering-computer-science-what-good-choose-your-career-jothi-basu/')">
           <div class="overflow-hidden rounded-2xl mb-6 bg-slate-100 dark:bg-slate-900 aspect-video">
-            <img src="2019/img/blog/engineering.jpeg" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-1000">
+            <img src="2019/img/blog/engineering.jpeg" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-1000">
           </div>
           <div class="flex items-center gap-3 mb-4">
             <span class="text-[9px] font-black text-pink-500 uppercase tracking-widest">Career Strategy</span>
@@ -757,7 +767,7 @@
         <!-- Post 2 -->
         <article class="theme-card writing-card rounded-[32px] p-8 group cursor-pointer stagger-item" onclick="window.open('https://medium.com/@jothibasuofficial/why-there-are-24-hours-in-a-day-and-60-minutes-in-an-hour-b670879cbe99')">
           <div class="overflow-hidden rounded-2xl mb-6 bg-slate-100 dark:bg-slate-900 aspect-video">
-            <img src="2019/img/blog/time.gif" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-1000">
+            <img src="2019/img/blog/time.gif" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-1000">
           </div>
           <div class="flex items-center gap-3 mb-4">
             <span class="text-[9px] font-black text-pink-500 uppercase tracking-widest">Physics & History</span>
@@ -771,7 +781,7 @@
         <!-- Post 3 -->
         <article class="theme-card writing-card rounded-[32px] p-8 group cursor-pointer stagger-item" onclick="window.open('https://learnfromzero.blogspot.com/2016/11/why-c-should-be-your-first-programming.html')">
           <div class="overflow-hidden rounded-2xl mb-6 bg-slate-100 dark:bg-slate-900 aspect-video">
-            <img src="2019/img/blog/c_lang.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-1000">
+            <img src="2019/img/blog/c_lang.jpg" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-1000">
           </div>
           <div class="flex items-center gap-3 mb-4">
             <span class="text-[9px] font-black text-pink-500 uppercase tracking-widest">Programming</span>
@@ -786,7 +796,7 @@
       <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-8">
         <!-- Palindrome Link -->
         <div class="theme-card writing-card rounded-[32px] p-6 flex items-center gap-6 group cursor-pointer stagger-item" onclick="window.open('https://welcometojothibasu.blogspot.com/2017/11/check-if-linked-list-of-integers-is.html')">
-          <img src="2019/img/blog/linked-list.png" class="h-16 w-16 rounded-xl object-cover grayscale group-hover:grayscale-0 transition-all">
+          <img src="2019/img/blog/linked-list.png" loading="lazy" decoding="async" class="h-16 w-16 rounded-xl object-cover grayscale group-hover:grayscale-0 transition-all">
           <div>
             <h4 class="font-black theme-text-main group-hover:text-pink-500 transition-colors">Palindrome Linked List Check</h4>
             <p class="text-[9px] font-black uppercase text-slate-400 tracking-widest mt-1">Algorithms &middot; Nov 09</p>
@@ -794,7 +804,7 @@
         </div>
         <!-- LiFi Link -->
         <div class="theme-card writing-card rounded-[32px] p-6 flex items-center gap-6 group cursor-pointer stagger-item" onclick="window.open('https://smartupgradersontechnology.blogspot.com/2016/11/data-transfers-at-gigabits-to-terabits.html')">
-          <img src="2019/img/blog/lifi.jpg" class="h-16 w-16 rounded-xl object-cover grayscale group-hover:grayscale-0 transition-all">
+          <img src="2019/img/blog/lifi.jpg" loading="lazy" decoding="async" class="h-16 w-16 rounded-xl object-cover grayscale group-hover:grayscale-0 transition-all">
           <div>
             <h4 class="font-black theme-text-main group-hover:text-pink-500 transition-colors">Data Transfers at Gigabits to Terabits</h4>
             <p class="text-[9px] font-black uppercase text-slate-400 tracking-widest mt-1">Network &middot; Dec 12</p>
@@ -864,7 +874,7 @@
         <div class="theme-card testimonial-card rounded-[32px] p-8 brand-glow text-left stagger-item">
           <p class="text-sm font-medium theme-text-muted leading-relaxed italic mb-10 text-pretty">"One of the most interesting personality to work with, His energy and dedication is very high. He never hesitate to take any challenging work, and completes with high quality. He is the go to person if you want to get something done very quickly with high quality. He is a good team player, He make sure his team learns along with him. His dedication and composed attitude will take him to new heights."</p>
           <div class="flex items-center gap-4">
-            <img src="2019/img/testimonials/strakin.png" class="h-12 w-12 rounded-xl border border-slate-100 dark:border-slate-800 object-cover">
+            <img src="2019/img/testimonials/strakin.png" loading="lazy" decoding="async" class="h-12 w-12 rounded-xl border border-slate-100 dark:border-slate-800 object-cover">
             <div>
               <p class="text-xs font-black theme-text-main">Stalin Subramani</p>
               <p class="text-[9px] uppercase font-black opacity-40 theme-text-muted">Founder & CEO, Strakin</p>
@@ -875,7 +885,7 @@
         <div class="theme-card testimonial-card rounded-[32px] p-8 brand-glow text-left stagger-item">
           <p class="text-sm font-medium theme-text-muted leading-relaxed italic mb-10 text-pretty">"I have worked with Jothi for quite few months now, he has been excellent with his design inputs for the project. Jothi is excellent with his technical skills on React native, thorough professional and a great human being. I loved working with you Jothi on 121Event app and would love to work with you in future."</p>
           <div class="flex items-center gap-4">
-            <img src="2019/img/testimonials/121Event.jpg" class="h-12 w-12 rounded-xl border border-slate-100 dark:border-slate-800 object-cover">
+            <img src="2019/img/testimonials/121Event.jpg" loading="lazy" decoding="async" class="h-12 w-12 rounded-xl border border-slate-100 dark:border-slate-800 object-cover">
             <div>
               <p class="text-xs font-black theme-text-main">Neeraj Yadav</p>
               <p class="text-[9px] uppercase font-black opacity-40 theme-text-muted">Founder & Director, 121Event</p>
@@ -886,7 +896,7 @@
         <div class="theme-card testimonial-card rounded-[32px] p-8 brand-glow text-left stagger-item">
           <p class="text-sm font-medium theme-text-muted leading-relaxed italic mb-10 text-pretty">"Jothibasu is one of the best among all people I have ever met and is a loyal student, understands complex matters. As I remember, Jothibasu was a very productive person and is a multi-skilled person with vast knowledge. He is careful, proactive, self motivated and intelligent team player. Both smart and professional. Highly recommended."</p>
           <div class="flex items-center gap-4">
-            <img src="2019/img/testimonials/search_anything.png" class="h-12 w-12 rounded-xl border border-slate-100 dark:border-slate-800 object-cover">
+            <img src="2019/img/testimonials/search_anything.png" loading="lazy" decoding="async" class="h-12 w-12 rounded-xl border border-slate-100 dark:border-slate-800 object-cover">
             <div>
               <p class="text-xs font-black theme-text-main">Manikandaprabhu</p>
               <p class="text-[9px] uppercase font-black opacity-40 theme-text-muted">Co-founder, Search Anything</p>
@@ -897,7 +907,7 @@
         <div class="theme-card testimonial-card rounded-[32px] p-8 brand-glow text-left stagger-item">
           <p class="text-sm font-medium theme-text-muted leading-relaxed italic mb-10 text-pretty">"Jothi Basu was a vivid learner that I came across during the Tech Course I we deliver at his college under University Academic program. All the best to you in your upcoming career."</p>
           <div class="flex items-center gap-4">
-            <img src="2019/img/testimonials/pega.png" class="h-12 w-12 rounded-xl border border-slate-100 dark:border-slate-800 object-cover">
+            <img src="2019/img/testimonials/pega.png" loading="lazy" decoding="async" class="h-12 w-12 rounded-xl border border-slate-100 dark:border-slate-800 object-cover">
             <div>
               <p class="text-xs font-black theme-text-main">Sarada P. Satapathy</p>
               <p class="text-[9px] uppercase font-black opacity-40 theme-text-muted">Senior Manager, Pegasystems</p>
@@ -908,7 +918,7 @@
         <div class="theme-card testimonial-card rounded-[32px] p-8 brand-glow text-left stagger-item">
           <p class="text-sm font-medium theme-text-muted leading-relaxed italic mb-10 text-pretty">"Jothi Basu is talented and hard working professional, He has strong technical skills and he is also a continuous learner. He can be trusted with any project and he will figure out the way to complete the project."</p>
           <div class="flex items-center gap-4">
-            <img src="2019/img/testimonials/acceletrade.png" class="h-12 w-12 rounded-xl border border-slate-100 dark:border-slate-800 object-cover">
+            <img src="2019/img/testimonials/acceletrade.png" loading="lazy" decoding="async" class="h-12 w-12 rounded-xl border border-slate-100 dark:border-slate-800 object-cover">
             <div>
               <p class="text-xs font-black theme-text-main">Arun N</p>
               <p class="text-[9px] uppercase font-black opacity-40 theme-text-muted">Sys Admin, Acceletrade</p>
@@ -919,7 +929,7 @@
         <div class="theme-card testimonial-card rounded-[32px] p-8 brand-glow text-left stagger-item">
           <p class="text-sm font-medium theme-text-muted leading-relaxed italic mb-10 text-pretty">"Jothibasu is such a technically skilled person and continuous learner ,self disciplined and self learner,well planned person to do the task. sometime , I surprised his dedication to his work."</p>
           <div class="flex items-center gap-4">
-            <img src="2019/img/testimonials/hcl.png" class="h-12 w-12 rounded-xl border border-slate-100 dark:border-slate-800 object-cover">
+            <img src="2019/img/testimonials/hcl.png" loading="lazy" decoding="async" class="h-12 w-12 rounded-xl border border-slate-100 dark:border-slate-800 object-cover">
             <div>
               <p class="text-xs font-black theme-text-main">Annamalai Arunagiri</p>
               <p class="text-[9px] uppercase font-black opacity-40 theme-text-muted">System Architect, HCL</p>
@@ -930,7 +940,7 @@
         <div class="theme-card testimonial-card rounded-[32px] p-8 brand-glow text-left stagger-item">
           <p class="text-sm font-medium theme-text-muted leading-relaxed italic mb-10 text-pretty">"He's such a nice guy with lots of skills. Great skills in coding and such a humble, kind-earthed person."</p>
           <div class="flex items-center gap-4">
-            <img src="2019/img/testimonials/accenture.png" class="h-12 w-12 rounded-xl border border-slate-100 dark:border-slate-800 object-cover">
+            <img src="2019/img/testimonials/accenture.png" loading="lazy" decoding="async" class="h-12 w-12 rounded-xl border border-slate-100 dark:border-slate-800 object-cover">
             <div>
               <p class="text-xs font-black theme-text-main">Raghuvaran Modupalli</p>
               <p class="text-[9px] uppercase font-black opacity-40 theme-text-muted">Data Scientist, Accenture AI</p>
@@ -941,7 +951,7 @@
         <div class="theme-card testimonial-card rounded-[32px] p-8 brand-glow text-left stagger-item">
           <p class="text-sm font-medium theme-text-muted leading-relaxed italic mb-10 text-pretty">"He is Brilliant, Intelligence, smart and hardworking IT professional. A man with a B-Quadrant mindset. He is my mentor and advisor. He is well matured in every aspect of his life. He maintains a good network. He takes 100% responsibility for his work. He always has a different perspective in all matters."</p>
           <div class="flex items-center gap-4">
-            <img src="2019/img/testimonials/mphasis.png" class="h-12 w-12 rounded-xl border border-slate-100 dark:border-slate-800 object-cover">
+            <img src="2019/img/testimonials/mphasis.png" loading="lazy" decoding="async" class="h-12 w-12 rounded-xl border border-slate-100 dark:border-slate-800 object-cover">
             <div>
               <p class="text-xs font-black theme-text-main">Sathiyaseelan Ravi</p>
               <p class="text-[9px] uppercase font-black opacity-40 theme-text-muted">Software Engineer, Mphasis</p>
@@ -1002,6 +1012,7 @@
   </footer>
 
   <script src="assets/js/projects.js"></script>
+  <script src="assets/js/story-art.js"></script>
   <script>
     function switchView(v) {
       try { localStorage.setItem('jb-view', v); } catch (e) {}
@@ -1031,7 +1042,7 @@
       const grid = document.getElementById('project-grid');
       grid.innerHTML = list.map((p, i) => `
         <button type="button" class="theme-card brand-glow pcard group" style="animation-delay:${i * 70}ms" onclick="openCaseStudy('${p.id}')" aria-label="Open case study: ${esc(p.name)}">
-          <div class="cover"><img src="${p.cover}" alt="" loading="lazy"><span class="kind"><i class="fa-solid ${KIND_ICON[p.kind] || 'fa-cube'}"></i> ${esc(p.kind)}</span></div>
+          <div class="cover"><img src="${p.cover}" alt="" loading="lazy" decoding="async"><span class="kind"><i class="fa-solid ${KIND_ICON[p.kind] || 'fa-cube'}"></i> ${esc(p.kind)}</span></div>
           <h3>${esc(p.name)}</h3>
           <div class="cat">${esc(p.category)}</div>
           <p class="sum">${esc(p.summary)}</p>
@@ -1067,7 +1078,9 @@
     let curId = null, lastFocus = null, spyObs = null, lbIdx = 0, lbImgs = [];
     const SECTIONS = [['cs-overview', 'Overview', 'fa-circle-info'], ['cs-caps', 'Capabilities', 'fa-list-check'], ['cs-eng', 'Engineering', 'fa-gears'], ['cs-stack', 'Stack', 'fa-layer-group'], ['cs-shots', 'Screens', 'fa-image']];
 
-    function techIcon(t) { const m = TECH_META[t] || {}; return m.svg ? `<img src="2019/img/brands/${m.svg}.svg" alt="">` : m.fa ? `<i class="${m.fa} ti"></i>` : `<span class="mono">${esc(t.charAt(0))}</span>`; }
+    const ENG_ICONS = [[/iso 27001|encrypt|\btls\b|devsecops|secure-by-design/i, 'fa-shield-halved'], [/aws|cloud|digitalocean|hosted|\bs3\b|cloudfront/i, 'fa-cloud'], [/kubernetes|container|docker|orchestrat/i, 'fa-cubes'], [/\bai\b|smart ai|machine/i, 'fa-wand-magic-sparkles'], [/mongo|mysql|sql|database/i, 'fa-database'], [/redis|cach|latency/i, 'fa-bolt'], [/webrtc|real-time|realtime|socket/i, 'fa-tower-broadcast'], [/load balanc|haproxy|scal|queue/i, 'fa-scale-balanced'], [/isolat|firewall|access control|multi-tenant/i, 'fa-lock'], [/api|gateway|integration|portal/i, 'fa-plug'], [/after effects|illustrator|motion|design|brand/i, 'fa-pen-ruler'], [/mobile|react native|ios|android/i, 'fa-mobile-screen'], [/pdf|report|document/i, 'fa-file-lines'], [/pipeline|deploy|release/i, 'fa-code-branch']];
+    function engIcon(t) { for (const [re, ic] of ENG_ICONS) if (re.test(t)) return ic; return 'fa-gears'; }
+    function techIcon(t) { const m = TECH_META[t] || {}; return m.svg ? `<img src="2019/img/brands/${m.svg}.svg" alt="" loading="lazy" decoding="async">` : m.fa ? `<i class="${m.fa} ti"></i>` : `<span class="mono">${esc(t.charAt(0))}</span>`; }
     function techChip(t) {
       const n = usage(t);
       return `<button type="button" class="tech" data-tech="${esc(t)}" title="${n} project${n > 1 ? 's' : ''} use${n > 1 ? '' : 's'} ${esc(t)}. Click to filter.">${techIcon(t)}${esc(t)}${n > 1 ? `<small>×${n}</small>` : ''}</button>`;
@@ -1085,9 +1098,7 @@
       const prev = P[(i - 1 + P.length) % P.length], next = P[(i + 1) % P.length];
       const rel = related(p);
       const mail = `mailto:jothibasuofficial@gmail.com?subject=${encodeURIComponent('Discussing ' + p.name)}&body=${encodeURIComponent('Hi Jothibasu,\n\nI read the ' + p.name + ' case study and would like to talk about ')}`;
-      const stage = p.mobile
-        ? `<div class="cs-stage mob" style="--pc:${p.color}">${p.images.map((im, k) => `<img src="${im}" alt="${esc(p.name)} screen ${k + 1}" data-lb="${k}">`).join('')}</div>`
-        : `<div class="cs-stage" data-lb="0"><img src="${p.images[0]}" alt="${esc(p.name)} preview"></div>`;
+      const stage = `<div class="cs-stage story" style="--pc:${p.color}" role="img" aria-label="Animated story of ${esc(p.name)}">${storyArt(p)}</div>`;
       return `
       <header id="cs-top">
         <div class="cs-kick"><span><i class="fa-solid ${DOM_ICON[p.domain] || 'fa-tag'}"></i> ${esc(p.domain)}</span><span><i class="fa-solid ${KIND_ICON[p.kind] || 'fa-cube'}"></i> ${esc(p.kind)}</span><span><i class="fa-solid ${p.mobile ? 'fa-mobile-screen' : 'fa-display'}"></i> ${esc(p.platform)}</span></div>
@@ -1114,20 +1125,20 @@
             <p class="cs-none" id="cs-none" hidden>Nothing matches that search.</p>
           </section>
           <section class="cs-sec" id="cs-eng"><h2><i class="fa-solid fa-gears"></i> Engineering highlights</h2>
-            <ul class="cs-eng" id="cs-enggrid">${p.engineering.map(e => `<li><i class="fa-solid fa-gears"></i><span class="t">${esc(e)}</span></li>`).join('')}</ul>
+            <ul class="cs-eng" id="cs-enggrid">${p.engineering.map(e => `<li><span class="ei"><i class="fa-solid ${engIcon(e)}"></i></span><span class="t">${esc(e)}</span></li>`).join('')}</ul>
           </section>
           <section class="cs-sec" id="cs-stack"><h2><i class="fa-solid fa-layer-group"></i> Technology stack</h2>
             <div class="cs-stack">${Object.entries(p.stack).map(([k, v]) => `<div class="cs-layer"><h3>${esc(k)}</h3><div class="cs-tech">${v.map(techChip).join('')}</div></div>`).join('')}</div>
             <p class="cs-hint"><i class="fa-solid fa-wand-magic-sparkles"></i> Tap any technology to see every project built with it.</p>
           </section>
           <section class="cs-sec" id="cs-shots"><h2><i class="fa-solid fa-image"></i> Screens</h2>
-            <div class="cs-shots ${p.mobile ? 'mob' : ''}">${p.images.map((im, k) => `<button type="button" data-lb="${k}" aria-label="View screenshot ${k + 1}"><img src="${im}" alt="" loading="lazy"></button>`).join('')}</div>
+            <div class="cs-shots ${p.mobile ? 'mob' : ''}">${p.images.map((im, k) => `<button type="button" data-lb="${k}" aria-label="View screenshot ${k + 1}"><img src="${im}" alt="" loading="lazy" decoding="async"></button>`).join('')}</div>
           </section>
         </div>
         <aside class="cs-side">
           <h3>At a glance</h3>
           <ul class="cs-facts">
-            <li><span><i class="fa-solid fa-user-tie"></i> Role</span><span>${esc(p.role)}</span></li>
+            <li><span><i class="fa-solid fa-user-tie"></i> Role</span><span>${esc(p.role).replace(/-/g, '\u2011')}</span></li>
             <li><span><i class="fa-solid ${DOM_ICON[p.domain] || 'fa-tag'}"></i> Domain</span><span>${esc(p.domain)}</span></li>
             <li><span><i class="fa-solid ${p.mobile ? 'fa-mobile-screen' : 'fa-display'}"></i> Platform</span><span>${esc(p.platform)}</span></li>
             <li><span><i class="fa-solid ${KIND_ICON[p.kind] || 'fa-cube'}"></i> Type</span><span>${esc(p.kind)}</span></li>
@@ -1140,7 +1151,7 @@
         </aside>
       </div>
       <section class="cs-sec" style="margin-top:2rem"><h2><i class="fa-solid fa-compass"></i> You might also explore</h2>
-        <div class="cs-rel">${rel.map(r => `<button type="button" data-open="${r.q.id}"><img src="${r.q.cover}" alt="" loading="lazy"><b>${esc(r.q.name)}</b><span>${esc(r.q.tagline)}</span><em>${r.shared.length ? 'Shares ' + esc(r.shared.slice(0, 3).join(', ')) : esc(r.q.domain)}</em></button>`).join('')}</div>
+        <div class="cs-rel">${rel.map(r => `<button type="button" data-open="${r.q.id}"><img src="${r.q.cover}" alt="" loading="lazy" decoding="async"><b>${esc(r.q.name)}</b><span>${esc(r.q.tagline)}</span><em>${r.shared.length ? 'Shares ' + esc(r.shared.slice(0, 3).join(', ')) : esc(r.q.domain)}</em></button>`).join('')}</div>
       </section>
       <div class="cs-pn">
         <button type="button" data-open="${prev.id}"><small>← Previous</small><b>${esc(prev.name)}</b></button>

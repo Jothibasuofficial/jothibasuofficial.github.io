@@ -57,7 +57,7 @@ function el(html) {
 // Tech name → brand icon slug (icons live in ../../2019/img/brands)
 function techChip(t) {
   var m = (typeof TECH_META !== 'undefined' && TECH_META[t]) || {};
-  var icon = m.svg ? '<img src="' + skillIcon(m.svg) + '" alt="" width="14" height="14">' : '<i class="mono">' + esc(t.charAt(0)) + '</i>';
+  var icon = m.svg ? '<img loading="lazy" decoding="async" src="' + skillIcon(m.svg) + '" alt="" width="14" height="14">' : '<i class="mono">' + esc(t.charAt(0)) + '</i>';
   return '<span class="chip">' + icon + esc(t) + '</span>';
 }
 

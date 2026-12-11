@@ -10,7 +10,7 @@ function esc(s) {
 
 function srIcon(it) {
   if (it.img) return '<span class="sr-icon"><img src="' + it.img + '" alt="" loading="lazy" onerror="this.style.display=\'none\'"></span>';
-  if (it.glyph) return '<span class="sr-icon sr-glyph" style="background:linear-gradient(135deg,' + it.c1 + ',' + it.c2 + ')">' + it.glyph + '</span>';
+  if (it.glyph) return '<span class="sr-icon sr-folder">' + folderIcon(it.c1, it.c2, LAB_GLYPH[it.gid] || 'link') + '</span>';
   return '<span class="sr-icon sr-sym">' + (it.sym || '') + '</span>';
 }
 
@@ -25,7 +25,7 @@ function spotlightIndex() {
     idx.push({ group: 'Projects', name: p.name, desc: p.category + ' · ' + p.kind, img: p.thumb, keys: [p.name, p.category, p.kind, p.role, p.domain, p.tech.join(' '), p.keywords.join(' ')].join(' '), run: function () { openOrFocusWindow('finder', { project: p.id }); } });
   });
   LABS.forEach(function (l) {
-    idx.push({ group: 'Playgrounds', name: l.name, desc: l.topic + ' · Interactive playground', glyph: l.glyph, c1: l.c1, c2: l.c2, keys: [l.name, l.topic, l.desc].join(' '), run: function () { openOrFocusWindow('safari', { url: 'jothibasuofficial.github.io/' + l.path.replace('/index.html', '') }); } });
+    idx.push({ group: 'Playgrounds', name: l.name, desc: l.topic + ' · Interactive playground', glyph: l.glyph, gid: l.id, c1: l.c1, c2: l.c2, keys: [l.name, l.topic, l.desc].join(' '), run: function () { openOrFocusWindow('safari', { url: 'jothibasuofficial.github.io/' + l.path.replace('/index.html', '') }); } });
   });
   ARTICLES.forEach(function (a) {
     idx.push({ group: 'Writing', name: a.title, desc: a.topic + ' · ' + a.source, img: a.cover, keys: [a.title, a.topic, a.desc].join(' '), run: function () { openOrFocusWindow('books', { article: a.id }); } });

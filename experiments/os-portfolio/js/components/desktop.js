@@ -124,7 +124,7 @@ function restartSystem() { shutdownSystem(); setTimeout(powerOn, 900); }
 /* ---------- Welcome sequence once unlocked ---------- */
 function welcome() {
   document.body.classList.add('desktop-ready');
-  showNotification(PERSON.avatar, 'Welcome', 'Hi, I’m ' + PERSON.name, 'Explore the apps in the Dock — or press ⌘K to search.');
+  showNotification('assets/images/macOS/portfolio.svg', 'Portfolio', 'Hi, I’m ' + PERSON.name, 'Explore the apps in the Dock — or press ⌘K to search.');
   setTimeout(function () { if (!windows.size) openOrFocusWindow('notes', { note: 'about' }); }, 700);
 }
 
@@ -159,7 +159,7 @@ function initDesktop() {
 
   document.addEventListener('click', function (e) {
     var t = e.target;
-    if (!t.closest('.mb-item') && !t.closest('.dropdown')) closeAllMenus();
+    if (!t.closest('.mb-item') && !t.closest('.dropdown') && !t.closest('[data-pop]') && !t.closest('#status-pop')) closeAllMenus();
     if (ccOpen && !t.closest('#control-center') && !t.closest('#mb-cc')) closeControlCenter();
     if (!t.closest('#desktop-icons') && !t.closest('.dock-item')) deselectAllDesktopIcons();
     if (!t.closest('#context-menu')) contextMenuClose();

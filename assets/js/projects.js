@@ -4,28 +4,28 @@
 var PROJECT_CATALOG = [
   {
     id: 'smartaudit', name: 'Smart Audit', kind: 'SaaS', color: '#0A84FF', featured: true,
-    category: 'Audit & Assurance SaaS', domain: 'Finance', platform: 'Web · multi-tenant SaaS',
+    category: 'AI-Powered Audit Software', domain: 'Finance', platform: 'Web · multi-tenant SaaS',
     role: 'Full Stack Engineer → Co-Founder & CTSO',
-    tagline: 'The smartest cloud-based workpaper management solution',
-    summary: 'A cloud audit workflow platform purpose-built for SME audit practices. Teams choose and customise workpaper templates, or create their own, and the platform generates lead schedules, financial sheets and compilation reports in one click.',
+    tagline: 'Smart AI embedded audit workflow software',
+    summary: 'Cloud audit software for accounting firms that runs the whole engagement (planning, risk, fieldwork, review and reporting) in one paperless file. ISA-aligned methodology, Smart AI for trial-balance mapping, journal-entry analytics and evidence review, and an archived, locked file at sign-off. ISO 27001 certified and used by audit firms, networks and institutes globally.',
     features: [
-      ['Paperless audit files', 'Replace paper workpapers with structured, searchable digital files.'],
-      ['Working trial balance', 'Maintain the trial balance that drives every schedule and statement.'],
-      ['Access controls & data security', 'Role-based access with data protection built into the platform.'],
-      ['Adjustment journal entries', 'Post adjustments and see them flow through to the financials.'],
-      ['Real-time work visibility', 'Live status updates across engagements and team members.'],
-      ['Review points management', 'Raise, assign and clear review points inside the file.'],
-      ['Substantive tests', 'Capture testing procedures against each workpaper.'],
-      ['Field work guidance', 'In-context guidance for staff while they perform fieldwork.'],
-      ['File cloning & roll forward', 'Roll prior-year files forward instead of rebuilding them.'],
-      ['Report writing', 'Generate compilation reports and financial sheets in one click.']
+      ['ISA-aligned methodology', 'Customisable audit workflows and templates built around the International Standards on Auditing.'],
+      ['Smart AI trial-balance import', 'Bring in Excel, CSV, QuickBooks, Xero, Zoho Books or SAF-T and auto-map accounts using AI plus historical mapping.'],
+      ['Risk & controls assessment', 'Built-in risk library to assess risks and link them to responses.'],
+      ['AI-assisted data analytics', 'Journal-entry testing with risk scores, hit types and sampling, tied back to the trial balance.'],
+      ['AI-assisted substantive testing', 'Document analysis and evidence extraction to speed up testing.'],
+      ['Materiality & sampling', 'Materiality calculator and statistical or non-statistical sampling with system-calculated sizes.'],
+      ['Working trial balance to financials', 'Trial balance flows to lead schedules, financial statements and notes, with automated misstatement tracking.'],
+      ['Review & e-signature', 'Review management with raised and cleared points, plus integrated e-signature.'],
+      ['Client portal & confirmations', 'Request documents and manage confirmations with clients in one place.'],
+      ['Reporting & practice tools', 'Audit report and letter drafting, ISQM and ISCA content, internal audit module and practice management.']
     ],
     responsibilities: ['Architecture, full-stack development and production deployment', 'Technology leadership as CTO (2020–2025)', 'Technology, AI and security leadership as Co-Founder & CTSO (2025–present)'],
-    engineering: ['Multi-tenant data isolation and end-to-end encryption strategy', 'Containerised services orchestrated on Kubernetes on Google Cloud', 'Redis for caching and low-latency state', 'AWS S3, SES, EC2 and CloudFront for storage, email and delivery', 'Secure-by-design and DevSecOps practices across the delivery pipeline'],
-    stack: { Frontend: ['React', 'Ant Design', 'EJS', 'jQuery', 'HTML5', 'CSS3', 'Bootstrap'], Backend: ['Node.js', 'Express'], Data: ['MongoDB', 'Redis'], Infrastructure: ['Docker', 'Kubernetes', 'Google Cloud', 'AWS'], Design: ['Photoshop', 'Illustrator', 'Sketch'] },
+    engineering: ['ISO 27001 certified, with SOC 2 controls, daily backups and redundant infrastructure', 'Hosted on AWS in isolated VPCs with role-based access control and a web application firewall', 'TLS everywhere with HSTS, plus multi-factor authentication', 'MongoDB Atlas with dual redundancy; Node.js services, Redis for caching', 'Smart AI features for mapping, analytics and evidence review', 'Secure-by-design and DevSecOps practices across the delivery pipeline'],
+    stack: { Frontend: ['React', 'Ant Design', 'EJS', 'jQuery', 'HTML5', 'CSS3', 'Bootstrap'], Backend: ['Node.js', 'Express'], Data: ['MongoDB', 'Redis'], Infrastructure: ['AWS', 'Docker', 'Kubernetes'], Design: ['Photoshop', 'Illustrator', 'Sketch'] },
     link: 'https://smartaudit.co', linkLabel: 'Visit smartaudit.co',
-    cover: '2019/img/projects/smart-audit/demo.jpg',
-    images: ['home.png', 'features.png', 'pricing.png'].map(function (f) { return '2019/img/projects/smart-audit/' + f; })
+    cover: 'assets/images/projects/smart-audit/demo.jpg',
+    images: ['hero.png', 'import.png', 'email-preview.gif'].map(function (f) { return 'assets/images/projects/smart-audit/' + f; })
   },
   {
     id: 'glukoin-web', name: 'GLUKOIN® Web', kind: 'SaaS', color: '#FF375F',
@@ -150,7 +150,7 @@ var PROJECT_CATALOG = [
 
 /* Keywords: used for search, meta tags and structured data in both views. */
 var PROJECT_KEYWORDS = {
-  'smartaudit': ['audit software', 'workpaper management', 'trial balance', 'lead schedules', 'compilation reports', 'SME audit practices', 'paperless audit', 'financial reporting', 'multi-tenant SaaS', 'data security'],
+  'smartaudit': ['audit software', 'AI audit software', 'audit workflow', 'workpapers', 'paperless audit', 'ISA', 'ISQM', 'ISO 27001', 'trial balance mapping', 'journal entry testing', 'audit sampling', 'materiality', 'e-signature', 'client portal', 'accounting firms'],
   'glukoin-web': ['diabetes management', 'health records', 'lab reports', 'patient portal', 'healthcare SaaS', 'real-time updates', 'WebRTC', 'health community'],
   'glukoin-mobile': ['diabetes tracking', 'glucose monitoring', 'lab report tracking', 'health app', 'mHealth', 'React Native', 'iOS', 'Android'],
   'glims': ['LIMS', 'laboratory software', 'lab billing', 'lab workflow', 'multi-branch', 'revenue reports', 'role-based access'],

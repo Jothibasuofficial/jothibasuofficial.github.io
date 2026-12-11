@@ -176,10 +176,10 @@ function finderRender() {
 }
 
 function finderArt(it, cls) {
-  if (it.thumb) return '<div class="' + cls + ' art-thumb' + (it.mobile ? ' mobile' : '') + '"><img src="' + it.thumb + '" alt="" loading="lazy" draggable="false"></div>';
-  if (it.img) return '<div class="' + cls + ' art-app"><img src="' + it.img + '" alt="" draggable="false"></div>';
+  if (it.thumb) return '<div class="' + cls + ' art-thumb' + (it.mobile ? ' mobile' : '') + '"><img src="' + it.thumb + '" alt="" loading="lazy" decoding="async" draggable="false"></div>';
+  if (it.img) return '<div class="' + cls + ' art-app"><img src="' + it.img + '" alt="" loading="lazy" decoding="async" draggable="false"></div>';
   if (it.type === 'pdf') return '<div class="' + cls + ' art-pdf"><span>PDF</span></div>';
-  return '<div class="' + cls + ' art-glyph" style="background:linear-gradient(145deg,' + it.c1 + ',' + it.c2 + ')"><span>' + it.glyph + '</span></div>';
+  return '<div class="' + cls + ' art-folder">' + folderIcon(it.c1, it.c2, it.kind === 'Link' ? 'text:' + it.glyph : (LAB_GLYPH[it.id] || 'link')) + '</div>';
 }
 
 function finderTile(it, i) {
@@ -280,9 +280,9 @@ function openQuickLook(id) {
       '<div class="ql-scroll">' +
         '<div class="ql-hero" style="--c:' + p.color + '">' +
           '<button class="ql-nav prev" aria-label="Previous" onclick="qlStep(-1)">' + sym('chevL', 18) + '</button>' +
-          '<div class="ql-track" id="ql-track">' + p.images.map(function (src) { return '<div class="ql-slide"><img src="' + src + '" alt="' + esc(p.name) + ' screenshot" draggable="false"></div>'; }).join('') + '</div>' +
+          '<div class="ql-track" id="ql-track"><div class="ql-slide story" role="img" aria-label="Animated story of ' + esc(p.name) + '">' + (window.storyArt ? storyArt(p) : '') + '</div>' + p.images.map(function (src, i) { return '<div class="ql-slide"><img src="' + src + '" alt="' + esc(p.name) + ' screenshot"' + (i ? ' loading="lazy"' : '') + ' decoding="async" draggable="false"></div>'; }).join('') + '</div>' +
           '<button class="ql-nav next" aria-label="Next" onclick="qlStep(1)">' + sym('chevR', 18) + '</button>' +
-          '<div class="ql-dots" id="ql-dots">' + p.images.map(function (_, i) { return '<i class="' + (i === 0 ? 'on' : '') + '" onclick="qlGo(' + i + ')"></i>'; }).join('') + '</div>' +
+          '<div class="ql-dots" id="ql-dots">' + [0].concat(p.images).map(function (_, i) { return '<i class="' + (i === 0 ? 'on' : '') + '" onclick="qlGo(' + i + ')"></i>'; }).join('') + '</div>' +
         '</div>' +
         '<div class="ql-body">' +
           '<div class="ql-main">' +
@@ -322,7 +322,7 @@ function qlGo(i) {
 function qlStep(d) {
   var p = PROJECTS.find(function (x) { return x.id === qlState.id; });
   if (!p) return;
-  var n = p.images.length;
+  var n = p.images.length + 1;
   qlGo((qlState.idx + d + n) % n);
 }
 function closeQuickLook() {
