@@ -1,224 +1,60 @@
-/* ===== WINDOW MANAGER & CHROME ===== */
+/* ===== WINDOW CHROME ===== */
 .window {
-  position: fixed;
-  border-radius: var(--r-window);
-  overflow: hidden;
-  backdrop-filter: blur(48px) saturate(1.8);
-  -webkit-backdrop-filter: blur(48px) saturate(1.8);
-  background: var(--bg-glass);
-  border: 1px solid var(--border-strong);
-  box-shadow: var(--shadow-active);
-  display: flex;
-  flex-direction: column;
-  min-width: 400px;
-  min-height: 300px;
-  transition: box-shadow 0.2s ease, opacity 0.2s;
-  animation: windowOpen 0.25s var(--spring);
+  position: fixed; border-radius: var(--r-window); overflow: hidden; display: flex; flex-direction: column;
+  background: var(--win-bg);
+  backdrop-filter: blur(56px) saturate(190%); -webkit-backdrop-filter: blur(56px) saturate(190%);
+  box-shadow: var(--shadow-win), inset 0 0 0 .5px var(--specular-side);
+  animation: windowOpen .34s var(--spring); transition: box-shadow .25s;
 }
+.window.inactive { box-shadow: var(--shadow-win-off), inset 0 0 0 .5px var(--specular-side); }
+.window.animating { transition: left .36s var(--spring), top .36s var(--spring), width .36s var(--spring), height .36s var(--spring), box-shadow .25s; }
+@keyframes windowOpen { from { opacity: 0; transform: scale(.93) translateY(10px); } to { opacity: 1; transform: none; } }
+.win-body { flex: 1; min-height: 0; display: flex; position: relative; }
+body.is-dragging { cursor: grabbing !important; }
+body.is-dragging iframe { pointer-events: none; }
+body.is-dragging .window * { user-select: none; }
+.win-drag { cursor: default; }
+.window.inactive .win-body { filter: saturate(.92); }
 
-.window::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: var(--specular-top);
-  z-index: 1;
-  pointer-events: none;
-}
-
-.window.inactive {
-  box-shadow: var(--shadow-inactive);
-}
-
-.window.inactive .win-titlebar {
-  background: rgba(44, 44, 50, 0.5);
-}
-
-[data-theme="light"] .window.inactive .win-titlebar {
-  background: rgba(230, 230, 238, 0.5);
-}
-
-@keyframes windowOpen {
-  from {
-    opacity: 0;
-    transform: scale(0.94);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@keyframes windowClose {
-  from {
-    opacity: 1;
-    transform: scale(1);
-  }
-  to {
-    opacity: 0;
-    transform: scale(0.9);
-  }
-}
-
-@keyframes windowMinimize {
-  from {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
-  to {
-    opacity: 0;
-    transform: scale(0.1) translateY(600px);
-  }
-}
-
-/* ===== TITLEBAR ===== */
-.win-titlebar {
-  height: 40px;
-  display: flex;
-  align-items: center;
-  padding: 0 14px;
-  cursor: grab;
-  flex-shrink: 0;
-  position: relative;
-  background: transparent;
-  border-bottom: 1px solid var(--border);
-}
-
-.win-titlebar:active {
-  cursor: grabbing;
-}
-
-.win-titlebar::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, var(--specular-top) 0%, transparent 100%);
-  pointer-events: none;
-}
-
-.win-title {
-  flex: 1;
-  text-align: center;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--text-primary);
-  pointer-events: none;
-}
-
-.window.inactive .win-title {
-  color: var(--text-secondary);
-}
-
-/* ===== TRAFFIC LIGHTS ===== */
-.tl-group {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  z-index: 2;
-}
-
+/* ===== TRAFFIC LIGHTS (float over the toolbar / sidebar like native) ===== */
+.tl-group { position: absolute; top: 19px; left: 18px; z-index: 40; display: flex; gap: 8px; align-items: center; }
 .tl {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  position: relative;
-  cursor: pointer;
-  transition: filter 0.15s;
-  flex-shrink: 0;
+  width: 12px; height: 12px; border-radius: 50%; position: relative; padding: 0; flex-shrink: 0; cursor: default;
+  box-shadow: inset 0 0 0 .5px rgba(0, 0, 0, .2), inset 0 -1px 1px rgba(0, 0, 0, .06);
+  transition: filter .12s, background-color .15s;
 }
+.tl::after { content: ''; position: absolute; inset: 0; background: center / 8px 8px no-repeat; opacity: 0; transition: opacity .1s; }
+.tl-group:hover .tl::after { opacity: 1; }
+.tl:hover { filter: brightness(1.06); }
+.tl:active { filter: brightness(.8); }
+.tl-red { background: var(--tl-red); }
+.tl-yellow { background: var(--tl-yellow); }
+.tl-green { background: var(--tl-green); }
+.tl-red::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M1.8 1.8l4.4 4.4M6.2 1.8L1.8 6.2' stroke='%234d0000' stroke-opacity='.75' stroke-width='1.1' stroke-linecap='round'/%3E%3C/svg%3E"); }
+.tl-yellow::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M1.5 4h5' stroke='%23995700' stroke-opacity='.85' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E"); }
+.tl-green::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M1.8 6.2V2.6a.4.4 0 01.4-.4h3.6M6.2 1.8v3.6a.4.4 0 01-.4.4H2.2' fill='none' stroke='%23006400' stroke-opacity='.8' stroke-width='1' stroke-linecap='round'/%3E%3C/svg%3E"); }
+.window.is-max .tl-green::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M2.4 2.4l3.2 3.2M5.6 4V2.4H4M2.4 4v1.6H4' fill='none' stroke='%23006400' stroke-opacity='.8' stroke-width='1' stroke-linecap='round'/%3E%3C/svg%3E"); }
+.window.inactive .tl { background: var(--tl-off); }
+.window.inactive .tl-group:hover .tl-red { background: var(--tl-red); }
+.window.inactive .tl-group:hover .tl-yellow { background: var(--tl-yellow); }
+.window.inactive .tl-group:hover .tl-green { background: var(--tl-green); }
+.tl-off { background: var(--tl-off); pointer-events: none; }
 
-.tl::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 8px;
-  line-height: 12px;
-  text-align: center;
-  opacity: 0;
-  transition: opacity 0.1s;
-  font-weight: 700;
-}
+/* ===== RESIZE HANDLES (all 8 edges) ===== */
+.rz { position: absolute; z-index: 35; }
+.rz-n, .rz-s { left: 10px; right: 10px; height: 8px; }
+.rz-e, .rz-w { top: 10px; bottom: 10px; width: 8px; }
+.rz-n { top: -3px; cursor: ns-resize; } .rz-s { bottom: -3px; cursor: ns-resize; }
+.rz-e { right: -3px; cursor: ew-resize; } .rz-w { left: -3px; cursor: ew-resize; }
+.rz-ne, .rz-nw, .rz-se, .rz-sw { width: 16px; height: 16px; }
+.rz-ne { top: -3px; right: -3px; cursor: nesw-resize; } .rz-nw { top: -3px; left: -3px; cursor: nwse-resize; }
+.rz-se { bottom: -3px; right: -3px; cursor: nwse-resize; } .rz-sw { bottom: -3px; left: -3px; cursor: nesw-resize; }
+.window.is-max .rz { display: none; }
 
-.tl-group:hover .tl::after {
-  opacity: 1;
+/* ===== SHARED TOOLBAR / SIDEBAR ANATOMY ===== */
+/* Toolbars are 52px tall so the traffic lights (top:19px) sit centered in them. */
+.fd-bar, .nt-bar, .ms-head, .bk-bar, .st-bar, .sf-bar, .ml-bar, .tm-bar { flex-shrink: 0; display: flex; align-items: center; }
+.window .fd-side, .window .nt-side, .window .ms-side, .window .bk-side, .window .st-side {
+  background: var(--side-bg); box-shadow: inset -.5px 0 0 var(--sep); flex-shrink: 0; display: flex; flex-direction: column; overflow: hidden;
 }
-
-.tl-red {
-  background: var(--tl-red);
-}
-
-.tl-red::after {
-  content: '×';
-  color: rgba(77, 0, 0, 0.75);
-  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 9px;
-}
-
-.tl-yellow {
-  background: var(--tl-yellow);
-}
-
-.tl-yellow::after {
-  content: '–';
-  color: rgba(153, 87, 0, 0.85);
-  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 10px;
-}
-
-.tl-green {
-  background: var(--tl-green);
-}
-
-.tl-green::after {
-  content: '+';
-  color: rgba(0, 100, 0, 0.85);
-  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 9px;
-}
-
-.window.inactive .tl-red,
-.window.inactive .tl-yellow,
-.window.inactive .tl-green {
-  background: #8E8E93 !important;
-}
-
-.win-ctrl-right {
-  width: 60px;
-  display: flex;
-  justify-content: flex-end;
-}
-
-/* ===== RESIZE HANDLE ===== */
-.win-resize {
-  position: absolute;
-  bottom: 0;
-  right: 0;
-  width: 16px;
-  height: 16px;
-  cursor: se-resize;
-  z-index: 10;
-}
-
-.win-resize::after {
-  content: '';
-  position: absolute;
-  bottom: 3px;
-  right: 3px;
-  width: 8px;
-  height: 8px;
-  border-right: 2px solid var(--text-tertiary);
-  border-bottom: 2px solid var(--text-tertiary);
-}
-
-/* ===== WINDOW BODY CONTAINER ===== */
-.win-body {
-  flex: 1;
-  overflow: hidden;
-  display: flex;
-  position: relative;
-}
+.window.inactive .fd-side, .window.inactive .nt-side, .window.inactive .ms-side, .window.inactive .bk-side, .window.inactive .st-side { background: color-mix(in srgb, var(--side-bg) 60%, transparent); }

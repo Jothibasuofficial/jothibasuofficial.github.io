@@ -1,311 +1,332 @@
-// ===== FINDER APP CONTROLLER =====
-var visitedProjects = new Set();
+// ===== FINDER =====
+// Sidebar locations, icon / list / gallery views, search, history, keyboard nav, Quick Look.
+var finderState = { loc: 'projects', view: 'icons', query: '', selected: -1, items: [], history: [], hIdx: -1, sidebar: true };
+
+var FINDER_LOCS = {
+  applications: { title: 'Applications', sym: 'apps',   crumbs: ['Macintosh HD', 'Applications'] },
+  projects:     { title: 'Projects',     sym: 'folder', crumbs: ['Macintosh HD', 'Users', 'jothibasu', 'Projects'] },
+  playgrounds:  { title: 'Playgrounds',  sym: 'wrench', crumbs: ['Macintosh HD', 'Users', 'jothibasu', 'Playgrounds'] },
+  documents:    { title: 'Documents',    sym: 'doc',    crumbs: ['Macintosh HD', 'Users', 'jothibasu', 'Documents'] },
+  network:      { title: 'Network',      sym: 'globe',  crumbs: ['Network'] }
+};
 
 function getFinderContent() {
-  return '<div class="finder-sidebar" id="finder-sidebar">' +
-    '<div class="fs-section-title">Favorites</div>' +
-    '<div class="fs-row" onclick="selectFSRow(this, \'recents\')">' +
-      '<svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.3"/><polyline points="8,4.5 8,8 10.5,9.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg> Recents' +
+  var row = function (id) {
+    var l = FINDER_LOCS[id];
+    return '<button class="fd-row" data-loc="' + id + '" onclick="finderGo(\'' + id + '\')">' + sym(l.sym, 16) + '<span>' + l.title + '</span></button>';
+  };
+  return '<div class="fd-side" id="fd-side">' +
+      '<div class="fd-side-pad win-drag"></div>' +
+      '<div class="fd-group">Favorites</div>' + row('applications') + row('projects') + row('playgrounds') + row('documents') +
+      '<div class="fd-group">Locations</div>' + row('network') +
+      '<div class="fd-group">Tags</div>' +
+      '<button class="fd-row" onclick="finderTag(\'SaaS\')"><i class="fd-dot" style="background:#0A84FF"></i><span>SaaS</span></button>' +
+      '<button class="fd-row" onclick="finderTag(\'Mobile\')"><i class="fd-dot" style="background:#30D158"></i><span>Mobile</span></button>' +
+      '<button class="fd-row" onclick="finderTag(\'Web\')"><i class="fd-dot" style="background:#BF5AF2"></i><span>Web</span></button>' +
     '</div>' +
-    '<div class="fs-row" onclick="selectFSRow(this, \'about\')">' +
-      '<svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.2" stroke="currentColor" stroke-width="1.3"/><circle cx="8" cy="6" r="2.2" stroke="currentColor" stroke-width="1.3"/><path d="M4 12.8c.8-2 2.3-3 4-3s3.2 1 4 3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg> About Me' +
-    '</div>' +
-    '<div class="fs-row selected" onclick="selectFSRow(this, \'projects\')">' +
-      '<svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M1.5 4.5A1.5 1.5 0 013 3h3.5l1.5 2H13a1.5 1.5 0 011.5 1.5v6A1.5 1.5 0 0113 14H3a1.5 1.5 0 01-1.5-1.5v-8z" stroke="currentColor" stroke-width="1.3" fill="none"/></svg> Projects' +
-    '</div>' +
-    '<div class="fs-row" onclick="selectFSRow(this, \'downloads\')">' +
-      '<svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.2" stroke="currentColor" stroke-width="1.3"/><path d="M8 4.5v6M5.5 8l2.5 2.5L10.5 8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg> Downloads' +
-    '</div>' +
-    '<div class="fs-section-title">Locations</div>' +
-    '<div class="fs-row" onclick="selectFSRow(this, \'macintosh-hd\')">' +
-      '<svg width="14" height="14" viewBox="0 0 16 16" fill="none"><rect x="1.5" y="4.5" width="13" height="7.5" rx="1.5" stroke="currentColor" stroke-width="1.3"/><circle cx="12" cy="8.2" r="1" fill="currentColor"/></svg> Macintosh HD' +
-    '</div>' +
-    '<div class="fs-row" onclick="selectFSRow(this, \'network\')">' +
-      '<svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.2" stroke="currentColor" stroke-width="1.3"/><ellipse cx="8" cy="8" rx="2.8" ry="6.2" stroke="currentColor" stroke-width="1.1"/><line x1="1.8" y1="8" x2="14.2" y2="8" stroke="currentColor" stroke-width="1.2"/></svg> Network' +
-    '</div>' +
-    '<div class="fs-section-title">Tags</div>' +
-    '<div class="fs-row" onclick="selectFSRow(this, \'tag-blue\')"><div class="fs-tag-dot" style="background:#007AFF"></div> Blue</div>' +
-    '<div class="fs-row" onclick="selectFSRow(this, \'tag-green\')"><div class="fs-tag-dot" style="background:#34C759"></div> Green</div>' +
-    '<div class="fs-row" onclick="selectFSRow(this, \'tag-orange\')"><div class="fs-tag-dot" style="background:#FF9F0A"></div> Orange</div>' +
-    '<div class="fs-row" onclick="selectFSRow(this, \'tag-purple\')"><div class="fs-tag-dot" style="background:#5856D6"></div> Purple</div>' +
-    '<div class="fs-row" onclick="selectFSRow(this, \'tag-pink\')"><div class="fs-tag-dot" style="background:#FF2D55"></div> Pink</div>' +
-    '<div class="fs-row" onclick="selectFSRow(this, \'tag-yellow\')"><div class="fs-tag-dot" style="background:#FFD60A"></div> Yellow</div>' +
-  '</div>' +
-  '<div class="finder-main">' +
-    '<div class="finder-toolbar">' +
-      '<button class="ft-btn" disabled title="Back"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M10 3.5L5.5 8l4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
-      '<button class="ft-btn" disabled title="Forward"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M6 3.5L10.5 8 6 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
-      '<span class="ft-breadcrumb">Jothibasu / Projects</span>' +
-      '<button class="ft-btn" title="View Options"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><rect x="1.5" y="1.5" width="5.5" height="5.5" rx="1.2" stroke="currentColor" stroke-width="1.3"/><rect x="9" y="1.5" width="5.5" height="5.5" rx="1.2" stroke="currentColor" stroke-width="1.3"/><rect x="1.5" y="9" width="5.5" height="5.5" rx="1.2" stroke="currentColor" stroke-width="1.3"/><rect x="9" y="9" width="5.5" height="5.5" rx="1.2" stroke="currentColor" stroke-width="1.3"/></svg></button>' +
-      '<div style="position:relative;display:flex;align-items:center;">' +
-        '<svg width="12" height="12" viewBox="0 0 16 16" fill="none" style="position:absolute;left:8px;color:var(--text-tertiary);pointer-events:none;"><circle cx="6.5" cy="6.5" r="4.5" stroke="currentColor" stroke-width="1.4"/><path d="M10 10l3.5 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>' +
-        '<input class="ft-search" style="padding-left:24px;" placeholder="Search" oninput="finderSearch(this.value)" id="finder-search">' +
+    '<div class="fd-main" tabindex="0" id="fd-main" onkeydown="finderKey(event)">' +
+      '<div class="fd-bar win-drag">' +
+        '<div class="fd-nav" data-nodrag>' +
+          '<button class="tb-btn" id="fd-back" aria-label="Back" onclick="finderBack()">' + sym('chevL') + '</button>' +
+          '<button class="tb-btn" id="fd-fwd" aria-label="Forward" onclick="finderForward()">' + sym('chevR') + '</button>' +
+        '</div>' +
+        '<div class="fd-title"><div class="fd-title-main" id="fd-title">Projects</div><div class="fd-title-sub" id="fd-count"></div></div>' +
+        '<div class="seg" data-nodrag id="fd-views">' +
+          '<button data-view="icons" aria-label="Icons" onclick="finderView(\'icons\')">' + sym('grid', 15) + '</button>' +
+          '<button data-view="list" aria-label="List" onclick="finderView(\'list\')">' + sym('list', 15) + '</button>' +
+          '<button data-view="gallery" aria-label="Gallery" onclick="finderView(\'gallery\')">' + sym('gallery', 15) + '</button>' +
+        '</div>' +
+        '<button class="tb-btn" data-nodrag aria-label="Quick Look" title="Quick Look (Space)" onclick="finderQuickLook()">' + sym('star', 15) + '</button>' +
+        '<label class="search-field" data-nodrag>' + sym('search', 13) + '<input id="fd-search" placeholder="Search" oninput="finderSearch(this.value)" autocomplete="off" spellcheck="false"></label>' +
       '</div>' +
-    '</div>' +
-    '<div class="filter-row" id="finder-filters">' +
-      '<button class="filter-chip active" data-filter="All" onclick="filterProjects(this)">All</button>' +
-      '<button class="filter-chip" data-filter="SaaS" onclick="filterProjects(this)">SaaS</button>' +
-      '<button class="filter-chip" data-filter="Mobile" onclick="filterProjects(this)">Mobile</button>' +
-      '<button class="filter-chip" data-filter="Labs" onclick="filterProjects(this)">Labs</button>' +
-    '</div>' +
-    '<div class="finder-content" id="finder-grid-container"><div class="project-grid" id="finder-grid"></div></div>' +
-  '</div>';
-}
-
-function initFinder() {
-  renderProjectGrid('All', '');
-}
-
-function getFolderSVG(hex, size) {
-  var c = hex || '#62c5e8';
-  var s = size || 44;
-  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="' + s + '" height="' + s + '">' +
-    '<path fill="' + c + '" d="M61.9,57.4H4.3c-1.1,0-2.1-0.9-2.1-2.1V13.4c0-1.1,0.9-2.1,2.1-2.1H33c0.8,0,1.5-0.4,1.8-1.1l1.7-3.4c0.4-0.7,1.1-1.1,1.8-1.1h23.5c1.1,0,2.1,0.9,2.1,2.1v47.5C64,56.4,63.1,57.4,61.9,57.4z"/>' +
-    '<path fill="' + c + '" fill-opacity="0.82" d="M61,58.3H4.3c-1.1,0-2.1-0.9-2.1-2.1V14.3c0-1.1,0.9-2.1,2.1-2.1H33c0.8,0,1.5-0.4,1.8-1.1l1.7-3.4c0.4-0.7,1.1-1.1,1.8-1.1h23.5c1.1,0,2.1,0.9,2.1,2.1v46.6C64,56.9,62.7,58.3,61,58.3z"/>' +
-    '<path fill="#ffffff" fill-opacity="0.22" d="M0,18.6l0,35.8c0,1.7,1.3,3,3,3h58c1.7,0,3-1.3,3-3v-31c0-1.7-1.3-3-3-3H31.8c-0.8,0-1.6-0.3-2.1-0.9l-3-3c-0.6-0.6-1.3-0.9-2.1-0.9H3C1.3,15.6,0,17,0,18.6z"/>' +
-    '<path fill="' + c + '" d="M0,19.5l0,35.8c0,1.7,1.3,3,3,3h58c1.7,0,3-1.3,3-3v-31c0-1.7-1.3-3-3-3H31.8c-0.8,0-1.6-0.3-2.1-0.9l-3-3c-0.6-0.6-1.3-0.9-2.1-0.9H3C1.3,16.5,0,17.9,0,19.5z"/>' +
-  '</svg>';
-}
-
-function renderProjectGrid(filter, search) {
-  var grid = document.getElementById('finder-grid');
-  if (!grid) return;
-  var filtered = PROJECTS.filter(function (p) {
-    var matchFilter = filter === 'All' || p.kind === filter;
-    var matchSearch = !search || p.name.toLowerCase().includes(search.toLowerCase()) || p.stack.toLowerCase().includes(search.toLowerCase());
-    return matchFilter && matchSearch;
-  });
-
-  grid.innerHTML = filtered.map(function (p) {
-    var visited = visitedProjects.has(p.id) ? ' visited' : '';
-    var featured = p.featured ? ' featured' : '';
-    var featBadge = p.featured ? '<div class="featured-badge">★ Featured</div>' : '';
-    return '<div class="project-card' + visited + featured + '" id="pc-' + p.id + '" onclick="selectProjectCard(this,\'' + p.id + '\')" ondblclick="openProjectDetail(PROJECTS.find(function(x){return x.id===\'' + p.id + '\'}))">' +
-      featBadge +
-      '<div class="pc-icon">' + getFolderSVG(p.color, 44) + '</div>' +
-      '<div class="pc-name">' + p.name + '</div>' +
-      '<div class="pc-stack">' + (p.year || '') + '</div>' +
+      '<div class="fd-content" id="fd-content" onclick="finderBlank(event)"></div>' +
+      '<div class="fd-foot"><div class="fd-path" id="fd-path"></div><div class="fd-status" id="fd-status"></div></div>' +
     '</div>';
-  }).join('');
 }
 
-function selectProjectCard(el, id) {
-  document.querySelectorAll('.project-card').forEach(function (c) {
-    c.classList.remove('selected');
-  });
-  el.classList.add('selected');
-  visitedProjects.add(id);
-  el.classList.add('visited');
+function initFinder(el, opts) {
+  finderState.history = []; finderState.hIdx = -1; finderState.query = ''; finderState.selected = -1;
+  if (!finderState.sidebar) el.classList.add('no-side');
+  finderNavigate(finderState.loc || 'projects', true);
+  finderOpen(opts || {});
+  var m = document.getElementById('fd-main');
+  if (m) m.focus({ preventScroll: true });
 }
 
-function filterProjects(btn) {
-  document.querySelectorAll('.filter-chip').forEach(function (c) {
-    c.classList.remove('active');
-  });
-  btn.classList.add('active');
-  var filter = btn.getAttribute('data-filter');
-  var search = document.getElementById('finder-search');
-  renderProjectGrid(filter, search ? search.value : '');
-}
-
-function finderSearch(q) {
-  var activeFilter = document.querySelector('.filter-chip.active');
-  var filter = activeFilter ? activeFilter.getAttribute('data-filter') : 'All';
-  renderProjectGrid(filter, q);
-}
-
-function selectFSRow(el, section) {
-  el.closest('.finder-sidebar').querySelectorAll('.fs-row').forEach(function (r) {
-    r.classList.remove('selected');
-  });
-  el.classList.add('selected');
-
-  var grid = document.getElementById('finder-grid');
-  var filters = document.getElementById('finder-filters');
-  var breadcrumb = document.querySelector('#win-finder .ft-breadcrumb');
-  if (!grid) return;
-
-  if (section === 'projects') {
-    if (filters) filters.style.display = 'flex';
-    if (breadcrumb) breadcrumb.textContent = 'Jothibasu / Projects';
-    renderProjectGrid('All', '');
-    return;
+function finderOpen(o) {
+  if (!o) return;
+  if (o.loc) finderGo(o.loc);
+  if (o.view) finderView(o.view);
+  if (o.toggle === 'sidebar') finderToggleSidebar();
+  if (o.project) {
+    finderGo('projects');
+    var i = finderState.items.findIndex(function (x) { return x.id === o.project; });
+    if (i > -1) { finderSelect(i); setTimeout(function () { openQuickLook(o.project); }, 260); }
   }
+}
 
-  if (filters) filters.style.display = 'none';
+function finderToggleSidebar() {
+  finderState.sidebar = !finderState.sidebar;
+  var w = document.getElementById('win-finder');
+  if (w) w.classList.toggle('no-side', !finderState.sidebar);
+}
 
-  if (section === 'recents') {
-    if (breadcrumb) breadcrumb.textContent = 'Jothibasu / Recents';
-    var recents = PROJECTS.slice().sort(function (a, b) {
-      return parseInt(b.year || 0, 10) - parseInt(a.year || 0, 10);
-    }).slice(0, 6);
-    grid.innerHTML = recents.map(function (p) {
-      return '<div class="project-card' + (p.featured ? ' featured' : '') + '" id="pc-' + p.id + '" onclick="selectProjectCard(this,\'' + p.id + '\')" ondblclick="openProjectDetail(PROJECTS.find(function(x){return x.id===\'' + p.id + '\'}))">' +
-        (p.featured ? '<div class="featured-badge">★ Featured</div>' : '') +
-        '<div class="pc-icon">' + getFolderSVG(p.color, 44) + '</div>' +
-        '<div class="pc-name">' + p.name + '</div>' +
-        '<div class="pc-stack">' + (p.year || '') + '</div>' +
-      '</div>';
+/* ---------- Data per location ---------- */
+function finderBuild(loc) {
+  if (loc === 'applications') {
+    return Object.keys(APPS).filter(function (id) { return id !== 'textedit'; }).map(function (id) {
+      return { id: id, name: APPS[id].name, sub: 'Application', kind: 'Application', img: appIconSrc(id), type: 'app', go: function () { openOrFocusWindow(id); } };
+    });
+  }
+  if (loc === 'projects') {
+    return PROJECTS.map(function (p) {
+      return { id: p.id, name: p.name, sub: p.category, kind: p.kind, role: p.role, thumb: p.thumb, color: p.color, type: 'project', mobile: p.mobile, go: function () { openQuickLook(p.id); } };
+    });
+  }
+  if (loc === 'playgrounds') {
+    return LABS.map(function (l) {
+      return { id: l.id, name: l.name, sub: l.topic, kind: 'Playground', desc: l.desc, glyph: l.glyph, c1: l.c1, c2: l.c2, type: 'lab', go: function () { openOrFocusWindow('safari', { url: 'jothibasuofficial.github.io/' + l.path.replace('/index.html', '') }); } };
+    });
+  }
+  if (loc === 'documents') {
+    return [
+      { id: 'resume', name: 'Jothibasu_Resume.pdf', sub: 'PDF Document', kind: 'PDF', type: 'pdf', go: function () { window.open(PERSON.resume, '_blank'); } },
+      { id: 'n-about', name: 'About Me', sub: 'Note', kind: 'Note', img: appIconSrc('notes'), type: 'app', go: function () { openOrFocusWindow('notes', { note: 'about' }); } },
+      { id: 'n-exp', name: 'Experience', sub: 'Note', kind: 'Note', img: appIconSrc('notes'), type: 'app', go: function () { openOrFocusWindow('notes', { note: 'experience' }); } },
+      { id: 'n-edu', name: 'Education', sub: 'Note', kind: 'Note', img: appIconSrc('notes'), type: 'app', go: function () { openOrFocusWindow('notes', { note: 'education' }); } }
+    ];
+  }
+  if (loc === 'network') {
+    var L = PERSON.links;
+    var link = function (id, name, sub, url, c) { return { id: id, name: name, sub: sub, kind: 'Link', glyph: name.charAt(0), c1: c[0], c2: c[1], type: 'lab', go: function () { window.open(url, '_blank'); } }; };
+    return [
+      link('gh', 'GitHub', 'github.com/jothibasuofficial', L.github, ['#4a4a52', '#1c1c20']),
+      link('gw', 'GitHub · Smart Audit', 'github.com/jothibasu-smartaudit', L.githubWork, ['#0A84FF', '#0a3f8c']),
+      link('in', 'LinkedIn', 'linkedin.com/in/jothibasuofficial', L.linkedin, ['#2d8cff', '#0a66c2']),
+      link('md', 'Medium', 'medium.com/@jothibasuofficial', L.medium, ['#555', '#111']),
+      link('tw', 'X / Twitter', '@ImJothiBasu', L.twitter, ['#444', '#000']),
+      link('fb', 'Facebook', 'Jothibasu.officialpage', L.facebook, ['#4c8dff', '#1877f2']),
+      { id: 'site', name: 'Classic Portfolio', sub: 'jothibasuofficial.github.io', kind: 'Link', img: 'assets/images/macOS/portfolio.svg', type: 'app', go: function () { goClassic(); } }
+    ];
+  }
+  return [];
+}
+
+function finderSearchAll(q) {
+  var out = [];
+  ['applications', 'projects', 'playgrounds', 'documents', 'network'].forEach(function (l) {
+    finderBuild(l).forEach(function (it) {
+      var hay = (it.name + ' ' + it.sub + ' ' + (it.kind || '') + ' ' + (it.role || '')).toLowerCase();
+      if (hay.indexOf(q) > -1) out.push(it);
+    });
+  });
+  return out;
+}
+
+/* ---------- Navigation ---------- */
+function finderNavigate(loc, replace) {
+  finderState.loc = loc;
+  finderState.query = '';
+  var s = document.getElementById('fd-search'); if (s) s.value = '';
+  if (!replace) { finderState.history = finderState.history.slice(0, finderState.hIdx + 1); finderState.history.push(loc); finderState.hIdx++; }
+  else { finderState.history = [loc]; finderState.hIdx = 0; }
+  finderState.tag = null;
+  finderRender();
+}
+function finderGo(loc) { if (!FINDER_LOCS[loc]) return; if (loc === finderState.loc && !finderState.query && !finderState.tag) return; finderNavigate(loc); }
+function finderBack() { if (finderState.hIdx > 0) { finderState.hIdx--; finderState.loc = finderState.history[finderState.hIdx]; finderState.query = ''; finderState.tag = null; var s = document.getElementById('fd-search'); if (s) s.value = ''; finderRender(); } }
+function finderForward() { if (finderState.hIdx < finderState.history.length - 1) { finderState.hIdx++; finderState.loc = finderState.history[finderState.hIdx]; finderState.query = ''; finderState.tag = null; finderRender(); } }
+function finderView(v) { finderState.view = v; finderRender(); }
+function finderSearch(q) { finderState.query = (q || '').toLowerCase().trim(); finderState.selected = -1; finderRender(); }
+function finderTag(tag) { finderState.loc = 'projects'; finderState.tag = tag; finderState.query = ''; finderState.selected = -1; finderRender(); }
+
+/* ---------- Render ---------- */
+function finderRender() {
+  var content = document.getElementById('fd-content');
+  if (!content) return;
+  var st = finderState;
+  var loc = FINDER_LOCS[st.loc];
+  var items;
+  var title = loc.title, crumbs = loc.crumbs;
+  if (st.query) { items = finderSearchAll(st.query); title = 'Search: “' + st.query + '”'; crumbs = ['This Mac', 'Search']; }
+  else {
+    items = finderBuild(st.loc);
+    if (st.tag) { items = items.filter(function (i) { return i.kind === st.tag; }); title = 'Tag: ' + st.tag; crumbs = ['Tags', st.tag]; }
+  }
+  st.items = items;
+  if (st.selected >= items.length) st.selected = -1;
+  if (st.view === 'gallery' && st.selected < 0 && items.length) st.selected = 0;
+
+  document.getElementById('fd-title').textContent = title;
+  document.getElementById('fd-count').textContent = items.length + (items.length === 1 ? ' item' : ' items');
+  document.querySelectorAll('#fd-side .fd-row[data-loc]').forEach(function (r) { r.classList.toggle('selected', !st.query && !st.tag && r.getAttribute('data-loc') === st.loc); });
+  document.querySelectorAll('#fd-views button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-view') === st.view); });
+  var back = document.getElementById('fd-back'), fwd = document.getElementById('fd-fwd');
+  if (back) back.disabled = st.hIdx <= 0;
+  if (fwd) fwd.disabled = st.hIdx >= st.history.length - 1;
+  document.getElementById('fd-path').innerHTML = crumbs.map(function (c, i) { return '<span class="crumb">' + (i === 0 ? sym('display', 12) : sym('folder', 12)) + esc(c) + '</span>'; }).join('<i>›</i>');
+
+  if (!items.length) { content.className = 'fd-content'; content.innerHTML = '<div class="fd-empty">' + sym('search', 28) + '<div>No results</div></div>'; finderStatus(); return; }
+
+  if (st.view === 'icons') { content.className = 'fd-content v-icons'; content.innerHTML = items.map(finderTile).join(''); }
+  else if (st.view === 'list') { content.className = 'fd-content v-list'; content.innerHTML = finderList(items); }
+  else { content.className = 'fd-content v-gallery'; content.innerHTML = finderGallery(items); }
+  finderApplySelection();
+  finderStatus();
+}
+
+function finderArt(it, cls) {
+  if (it.thumb) return '<div class="' + cls + ' art-thumb' + (it.mobile ? ' mobile' : '') + '"><img src="' + it.thumb + '" alt="" loading="lazy" draggable="false"></div>';
+  if (it.img) return '<div class="' + cls + ' art-app"><img src="' + it.img + '" alt="" draggable="false"></div>';
+  if (it.type === 'pdf') return '<div class="' + cls + ' art-pdf"><span>PDF</span></div>';
+  return '<div class="' + cls + ' art-glyph" style="background:linear-gradient(145deg,' + it.c1 + ',' + it.c2 + ')"><span>' + it.glyph + '</span></div>';
+}
+
+function finderTile(it, i) {
+  return '<div class="fd-tile" data-i="' + i + '" onclick="finderClick(event,' + i + ')" ondblclick="finderOpenItem(' + i + ')">' +
+    finderArt(it, 'tile-art') + '<div class="tile-name"><span>' + esc(it.name) + '</span></div></div>';
+}
+
+function finderList(items) {
+  return '<div class="fl-head"><span>Name</span><span>Kind</span><span>Category</span><span>Role</span></div>' +
+    items.map(function (it, i) {
+      return '<div class="fl-row" data-i="' + i + '" onclick="finderClick(event,' + i + ')" ondblclick="finderOpenItem(' + i + ')">' +
+        '<span class="fl-name">' + finderArt(it, 'fl-art') + '<b>' + esc(it.name) + '</b></span><span>' + esc(it.kind || '') + '</span><span>' + esc(it.sub || '') + '</span><span>' + esc(it.role || '—') + '</span></div>';
     }).join('');
-    return;
-  }
-
-  if (section === 'about') {
-    if (breadcrumb) breadcrumb.textContent = 'Jothibasu / About Me';
-    grid.innerHTML =
-      '<div class="project-card" onclick="openOrFocusWindow(\'textedit\')">' +
-        '<div class="pc-icon">' + getFolderSVG('#007AFF', 44) + '</div>' +
-        '<div class="pc-name">Bio &amp; Skills</div>' +
-        '<div class="pc-stack">TextEdit</div>' +
-      '</div>' +
-      '<div class="project-card" onclick="openOrFocusWindow(\'contact\')">' +
-        '<div class="pc-icon">' + getFolderSVG('#FF2D55', 44) + '</div>' +
-        '<div class="pc-name">Contact Me</div>' +
-        '<div class="pc-stack">Mail</div>' +
-      '</div>' +
-      '<div class="project-card" onclick="openOrFocusWindow(\'safari\')">' +
-        '<div class="pc-icon">' + getFolderSVG('#34C759', 44) + '</div>' +
-        '<div class="pc-name">Live Portfolio</div>' +
-        '<div class="pc-stack">Safari</div>' +
-      '</div>';
-    return;
-  }
-
-  if (section === 'downloads') {
-    if (breadcrumb) breadcrumb.textContent = 'Jothibasu / Downloads';
-    grid.innerHTML =
-      '<a href="../../2019/docs/Jothibasu_New.pdf" download style="text-decoration:none;">' +
-        '<div class="project-card">' +
-          '<div class="pc-icon">' + getFolderSVG('#FF9F0A', 44) + '</div>' +
-          '<div class="pc-name">Jothibasu_New.pdf</div>' +
-          '<div class="pc-stack">Resume</div>' +
-        '</div>' +
-      '</a>' +
-      '<a href="../../2019/docs/Jothibasu_New.pdf" download style="text-decoration:none;">' +
-        '<div class="project-card">' +
-          '<div class="pc-icon">' + getFolderSVG('#5856D6', 44) + '</div>' +
-          '<div class="pc-name">Portfolio_Resume.pdf</div>' +
-          '<div class="pc-stack">CV</div>' +
-        '</div>' +
-      '</a>';
-    return;
-  }
-
-  if (section === 'macintosh-hd') {
-    if (breadcrumb) breadcrumb.textContent = 'Macintosh HD';
-    grid.innerHTML =
-      '<div class="project-card" onclick="openOrFocusWindow(\'finder\')">' +
-        '<div class="pc-icon">' + getFolderSVG('#007AFF', 44) + '</div>' +
-        '<div class="pc-name">Applications</div>' +
-        '<div class="pc-stack">5 items</div>' +
-      '</div>' +
-      '<div class="project-card" onclick="document.querySelector(\'.fs-row:nth-child(4)\').click()">' +
-        '<div class="pc-icon">' + getFolderSVG('#34C759', 44) + '</div>' +
-        '<div class="pc-name">Projects</div>' +
-        '<div class="pc-stack">' + PROJECTS.length + ' items</div>' +
-      '</div>' +
-      '<div class="project-card" onclick="openOrFocusWindow(\'textedit\')">' +
-        '<div class="pc-icon">' + getFolderSVG('#FF9F0A', 44) + '</div>' +
-        '<div class="pc-name">Users / jothibasu</div>' +
-        '<div class="pc-stack">Home</div>' +
-      '</div>';
-    return;
-  }
-
-  if (section === 'network') {
-    if (breadcrumb) breadcrumb.textContent = 'Network';
-    grid.innerHTML =
-      '<a href="https://github.com/jothibasuofficial" target="_blank" style="text-decoration:none;">' +
-        '<div class="project-card">' +
-          '<div class="pc-icon">' + getFolderSVG('#5856D6', 44) + '</div>' +
-          '<div class="pc-name">GitHub</div>' +
-          '<div class="pc-stack">Remote</div>' +
-        '</div>' +
-      '</a>' +
-      '<a href="https://linkedin.com/in/jothibasuofficial" target="_blank" style="text-decoration:none;">' +
-        '<div class="project-card">' +
-          '<div class="pc-icon">' + getFolderSVG('#007AFF', 44) + '</div>' +
-          '<div class="pc-name">LinkedIn</div>' +
-          '<div class="pc-stack">Profile</div>' +
-        '</div>' +
-      '</a>' +
-      '<div class="project-card" onclick="openOrFocusWindow(\'safari\')">' +
-        '<div class="pc-icon">' + getFolderSVG('#34C759', 44) + '</div>' +
-        '<div class="pc-name">jothibasuofficial.github.io</div>' +
-        '<div class="pc-stack">Web</div>' +
-      '</div>';
-    return;
-  }
-
-  if (section && section.indexOf('tag-') === 0) {
-    var tagColorMap = {
-      'tag-blue':   { label: 'Blue',   colors: ['#007AFF', '#64D2FF'] },
-      'tag-green':  { label: 'Green',  colors: ['#32D74B', '#34C759'] },
-      'tag-orange': { label: 'Orange', colors: ['#FF9F0A', '#FF9500'] },
-      'tag-purple': { label: 'Purple', colors: ['#5856D6', '#BF5AF2'] },
-      'tag-pink':   { label: 'Pink',   colors: ['#FF2D55'] },
-      'tag-yellow': { label: 'Yellow', colors: ['#FFD60A'] }
-    };
-    var tagInfo = tagColorMap[section];
-    if (tagInfo) {
-      if (breadcrumb) breadcrumb.textContent = 'Tags / ' + tagInfo.label;
-      var matched = PROJECTS.filter(function (p) {
-        return tagInfo.colors.indexOf(p.color) !== -1;
-      });
-      grid.innerHTML = matched.map(function (p) {
-        return '<div class="project-card' + (p.featured ? ' featured' : '') + '" id="pc-' + p.id + '" onclick="selectProjectCard(this,\'' + p.id + '\')" ondblclick="openProjectDetail(PROJECTS.find(function(x){return x.id===\'' + p.id + '\'}))">' +
-          (p.featured ? '<div class="featured-badge">★ Featured</div>' : '') +
-          '<div class="pc-icon">' + getFolderSVG(p.color, 44) + '</div>' +
-          '<div class="pc-name">' + p.name + '</div>' +
-          '<div class="pc-stack">' + (p.year || '') + '</div>' +
-        '</div>';
-      }).join('');
-    }
-  }
 }
 
-function openProjectDetail(p) {
+function finderGallery(items) {
+  var sel = items[Math.max(0, finderState.selected)];
+  var big = sel.thumb ? '<img src="' + sel.thumb + '" alt="" draggable="false">' : (sel.img ? '<img class="is-icon" src="' + sel.img + '" alt="" draggable="false">' : finderArt(sel, 'g-glyph'));
+  var p = sel.type === 'project' ? PROJECTS.find(function (x) { return x.id === sel.id; }) : null;
+  var meta = p ? '<div class="g-meta"><h3>' + esc(p.name) + '</h3><p>' + esc(p.desc) + '</p><div class="chips">' + p.tech.slice(0, 6).map(techChip).join('') + '</div></div>'
+    : '<div class="g-meta"><h3>' + esc(sel.name) + '</h3><p>' + esc(sel.desc || sel.sub || '') + '</p></div>';
+  return '<div class="fg-stage" ondblclick="finderOpenItem(' + finderState.selected + ')">' + big + '</div>' + meta +
+    '<div class="fg-strip">' + items.map(function (it, i) { return '<div class="fg-thumb" data-i="' + i + '" onclick="finderClick(event,' + i + ')">' + finderArt(it, 'fg-art') + '</div>'; }).join('') + '</div>';
+}
+
+function finderStatus() {
+  var s = document.getElementById('fd-status');
+  if (!s) return;
+  var n = finderState.items.length;
+  s.textContent = finderState.selected > -1 ? '1 of ' + n + ' selected' : n + (n === 1 ? ' item' : ' items');
+}
+
+function finderApplySelection() {
+  var content = document.getElementById('fd-content');
+  if (!content) return;
+  content.querySelectorAll('[data-i]').forEach(function (n) { n.classList.toggle('selected', parseInt(n.getAttribute('data-i'), 10) === finderState.selected); });
+}
+
+function finderSelect(i) {
+  var changed = finderState.selected !== i;
+  finderState.selected = i;
+  if (finderState.view === 'gallery' && changed) { finderRender(); var strip = document.querySelector('.fg-thumb.selected'); if (strip && strip.scrollIntoView) strip.scrollIntoView({ inline: 'center', block: 'nearest' }); return; }
+  finderApplySelection();
+  finderStatus();
+}
+
+function finderClick(e, i) {
+  e.stopPropagation();
+  finderSelect(i);
+  if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches && finderState.view !== 'gallery') finderOpenItem(i);
+}
+function finderBlank(e) { if (e.target.id === 'fd-content') { finderState.selected = -1; finderApplySelection(); finderStatus(); } }
+function finderOpenItem(i) { var it = finderState.items[i]; if (it && it.go) it.go(); }
+
+function finderQuickLook() {
+  var it = finderState.items[finderState.selected];
+  if (!it) { showToast('Select an item to Quick Look'); return; }
+  if (it.type === 'project') openQuickLook(it.id); else finderOpenItem(finderState.selected);
+}
+
+function finderKey(e) {
+  if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+  var st = finderState, n = st.items.length;
+  if (!n) return;
+  var cols = 1;
+  if (st.view === 'icons') {
+    var tiles = document.querySelectorAll('#fd-content .fd-tile');
+    if (tiles.length > 1) { var top = tiles[0].offsetTop; cols = 0; tiles.forEach(function (t) { if (t.offsetTop === top) cols++; }); }
+  }
+  var cur = st.selected, next = cur;
+  if (e.key === 'ArrowRight' && st.view !== 'list') next = cur < 0 ? 0 : Math.min(n - 1, cur + 1);
+  else if (e.key === 'ArrowLeft' && st.view !== 'list') next = cur < 0 ? 0 : Math.max(0, cur - 1);
+  else if (e.key === 'ArrowDown') next = cur < 0 ? 0 : Math.min(n - 1, cur + (st.view === 'icons' ? cols : 1));
+  else if (e.key === 'ArrowUp') next = cur < 0 ? 0 : Math.max(0, cur - (st.view === 'icons' ? cols : 1));
+  else if (e.key === 'Enter') { if (cur > -1) { e.preventDefault(); finderOpenItem(cur); } return; }
+  else if (e.key === ' ') { e.preventDefault(); finderQuickLook(); return; }
+  else return;
+  e.preventDefault();
+  finderSelect(next);
+  var node = document.querySelector('#fd-content [data-i="' + next + '"]');
+  if (node && node.scrollIntoView) node.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+}
+
+/* ---------- Quick Look ---------- */
+var qlState = { id: null, idx: 0 };
+
+function openQuickLook(id) {
+  var p = PROJECTS.find(function (x) { return x.id === id; });
+  var host = document.getElementById('quicklook');
+  if (!p || !host) return;
+  qlState = { id: id, idx: 0 };
+  var site = p.link ? siteKeyFor(p.link) : '';
+  host.innerHTML =
+    '<div class="ql-backdrop" onclick="closeQuickLook()"></div>' +
+    '<div class="ql-panel' + (p.mobile ? ' is-mobile' : '') + '" role="dialog" aria-label="' + esc(p.name) + ' — Quick Look">' +
+      '<div class="ql-bar"><div class="tl-group"><button class="tl tl-red" aria-label="Close" onclick="closeQuickLook()"></button><span class="tl tl-off"></span><span class="tl tl-off"></span></div>' +
+        '<div class="ql-title">' + esc(p.name) + '</div><div class="ql-bar-sp"></div></div>' +
+      '<div class="ql-scroll">' +
+        '<div class="ql-hero" style="--c:' + p.color + '">' +
+          '<button class="ql-nav prev" aria-label="Previous" onclick="qlStep(-1)">' + sym('chevL', 18) + '</button>' +
+          '<div class="ql-track" id="ql-track">' + p.images.map(function (src) { return '<div class="ql-slide"><img src="' + src + '" alt="' + esc(p.name) + ' screenshot" draggable="false"></div>'; }).join('') + '</div>' +
+          '<button class="ql-nav next" aria-label="Next" onclick="qlStep(1)">' + sym('chevR', 18) + '</button>' +
+          '<div class="ql-dots" id="ql-dots">' + p.images.map(function (_, i) { return '<i class="' + (i === 0 ? 'on' : '') + '" onclick="qlGo(' + i + ')"></i>'; }).join('') + '</div>' +
+        '</div>' +
+        '<div class="ql-body">' +
+          '<div class="ql-main">' +
+            '<div class="ql-kicker">' + esc(p.category) + '</div><h2>' + esc(p.name) + '</h2><p class="ql-desc">' + esc(p.desc) + '</p>' +
+            (p.tagline ? '<div class="ql-tag">' + esc(p.tagline) + '</div>' : '') +
+            '<h4>'+ sym('person', 12) + ' Ownership</h4><ul class="ql-own">' + p.responsibilities.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ul>' +
+            '<h4>'+ sym('check', 12) + ' Capabilities</h4><ul class="ql-feat">' + p.features.map(function (f) { return '<li>' + sym('check', 14) + '<span><b>' + esc(f[0]) + '</b><em>' + esc(f[1]) + '</em></span></li>'; }).join('') + '</ul>' +
+            '<h4>'+ sym('wrench', 12) + ' Engineering highlights</h4><ul class="ql-own ql-eng">' + p.engineering.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ul>' +
+            '<h4>'+ sym('apps', 12) + ' Technology stack</h4>' + Object.keys(p.stack).map(function (k) { return '<div class="ql-layer"><i>' + esc(k) + '</i><div class="chips">' + p.stack[k].map(techChip).join('') + '</div></div>'; }).join('') +
+            '<h4>' + sym('search', 12) + ' Keywords</h4><div class="chips ql-kw">' + p.keywords.map(function (k) { return '<button class="chip" onclick="closeQuickLook();openSpotlight(\'' + k.replace(/'/g, '') + '\')">#' + esc(k) + '</button>'; }).join('') + '</div>' +
+          '</div>' +
+          '<aside class="ql-info"><dl>' +
+            '<dt>' + sym('person', 11) + ' Role</dt><dd>' + esc(p.role) + '</dd><dt>' + sym('briefcase', 11) + ' Domain</dt><dd>' + esc(p.domain) + '</dd><dt>' + sym('display', 11) + ' Platform</dt><dd>' + esc(p.platform) + '</dd><dt>' + sym('folder', 11) + ' Type</dt><dd>' + esc(p.kind) + '</dd>' +
+          '</dl><div class="ql-actions">' +
+            (p.link ? '<a class="btn btn-primary" href="' + p.link + '" target="_blank" rel="noopener">' + esc(p.linkLabel || 'Visit') + ' ' + sym('arrowUpRight', 13) + '</a>' : '') +
+            (p.altLink ? '<a class="btn" href="' + p.altLink + '" target="_blank" rel="noopener">' + esc(p.altLabel) + '</a>' : '') +
+            (p.demo ? '<a class="btn" href="' + p.demo + '" target="_blank" rel="noopener">Watch demo</a>' : '') +
+            (p.link && SITES[site] ? '<button class="btn" onclick="closeQuickLook();openOrFocusWindow(\'safari\',{url:\'' + site + '\'})">Preview in Safari</button>' : '') +
+            '<button class="btn" onclick="closeQuickLook();openOrFocusWindow(\'mail\')">Discuss this project</button>' +
+          '</div></aside>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  host.classList.add('open');
+  var track = document.getElementById('ql-track');
+  if (track) track.addEventListener('scroll', function () {
+    var i = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+    qlState.idx = i;
+    document.querySelectorAll('#ql-dots i').forEach(function (d, k) { d.classList.toggle('on', k === i); });
+  }, { passive: true });
+}
+
+function qlGo(i) {
+  var t = document.getElementById('ql-track');
+  if (t) t.scrollTo({ left: i * t.clientWidth, behavior: 'smooth' });
+}
+function qlStep(d) {
+  var p = PROJECTS.find(function (x) { return x.id === qlState.id; });
   if (!p) return;
-  visitedProjects.add(p.id);
-  var card = document.getElementById('pc-' + p.id);
-  if (card) card.classList.add('visited');
-
-  var modalIcon = document.getElementById('modal-icon');
-  var modalTitle = document.getElementById('modal-title');
-  var modalKind = document.getElementById('modal-kind');
-  var modalStack = document.getElementById('modal-stack-chips');
-  var modalDesc = document.getElementById('modal-desc');
-  var modalMetrics = document.getElementById('modal-metrics');
-  var modalActions = document.getElementById('modal-actions');
-
-  var modalWinTitle = document.getElementById('modal-win-title');
-  if (modalWinTitle) modalWinTitle.textContent = p.name + ' — Quick Look';
-  if (modalIcon) modalIcon.innerHTML = getFolderSVG(p.color, 52);
-  if (modalTitle) modalTitle.textContent = p.name;
-  if (modalKind) modalKind.textContent = p.category || (p.kind + ' Project');
-  if (modalStack) {
-    modalStack.innerHTML = p.stack.split('/').map(function (s) {
-      return '<span class="stack-chip">' + s.trim() + '</span>';
-    }).join('');
-  }
-  if (modalDesc) {
-    var imgHtml = p.image ? '<img src="' + p.image + '" alt="' + p.name + '" class="modal-preview-img" onerror="this.style.display=\'none\'">' : '';
-    modalDesc.innerHTML = imgHtml + '<div>' + p.desc + '</div>';
-  }
-  if (modalMetrics) modalMetrics.innerHTML = '<strong>📊 Metrics:</strong> ' + p.metrics;
-  if (modalActions) {
-    var ghUrl = p.github || 'https://github.com/jothibasuofficial';
-    var liveUrl = p.liveUrl || 'https://jothibasuofficial.github.io';
-    modalActions.innerHTML =
-      '<a href="' + liveUrl + '" target="_blank" style="text-decoration:none;"><button class="btn-primary">View Live</button></a>' +
-      '<a href="' + ghUrl + '" target="_blank" style="text-decoration:none;"><button class="btn-secondary">GitHub</button></a>';
-  }
-
-  var modal = document.getElementById('project-modal');
-  if (modal) modal.classList.add('open');
+  var n = p.images.length;
+  qlGo((qlState.idx + d + n) % n);
 }
-
-function closeProjectModal() {
-  var modal = document.getElementById('project-modal');
-  if (modal) modal.classList.remove('open');
+function closeQuickLook() {
+  var host = document.getElementById('quicklook');
+  if (host) { host.classList.remove('open'); host.innerHTML = ''; }
+  qlState.id = null;
 }

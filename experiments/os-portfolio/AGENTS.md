@@ -8,69 +8,38 @@
 
 ## 1. Directory & File Structure
 
-When making modifications, refactoring, or extending features, strictly adhere to the following folder structure:
-
 ```
 experiments/os-portfolio/
-├── index.html                           # Main entry point & semantic DOM skeleton
-├── README.md                            # High-level overview & developer guide
-├── AGENTS.md                            # This agent specification & architecture document
+├── index.html                  # DOM skeleton: menubar, dock, widgets, overlays, login, script order
 ├── css/
-│   ├── styles.css                       # Master stylesheet importing all modular CSS files
-│   ├── base.css                         # System reset, typography, design tokens, light/dark themes
-│   ├── liquid-glass.css                 # Liquid glass surfaces & specular gradient highlights
-│   ├── desktop.css                      # Boot screen, wallpaper, desktop icons, context menu, lock screen
-│   ├── menubar.css                      # 28px menu bar, dropdown menus, control center popover
-│   ├── dock.css                         # Bottom dock, parabolic spring magnification, tooltips, indicators
-│   ├── windows.css                      # Window chrome, titlebars, traffic lights, resize handles, animations
-│   ├── finder.css                       # Finder layout, sidebar, project cards, filter chips, detail modal
-│   ├── apps.css                         # TextEdit, Safari, Terminal, Contact form, Spotlight, Notifications
-│   └── responsive.css                   # Responsive breakpoints (<768px tablet, <480px mobile)
+│   ├── styles.css              # Imports all modular CSS
+│   ├── base.css                # Tokens, light/dark themes, shared controls (.btn .pill .seg .switch .slider)
+│   ├── liquid-glass.css        # .glass material
+│   ├── desktop.css            # Boot, wallpapers, widgets, icons, context menu, lock, power, overlays
+│   ├── menubar.css             # Menu bar, dropdowns, Control Center, notifications, Spotlight
+│   ├── dock.css, windows.css, finder.css
+│   ├── apps.css                # Notes, Messages, Safari, Books, Mail, Terminal, Settings
+│   └── responsive.css          # <=1180 hide widgets, <=768 full-screen windows, <=520 compact
 └── js/
-    ├── app.js                           # Application lifecycle, boot sequence, auto-launcher
-    ├── data/
-    │   └── portfolio-data.js            # PROJECTS (11 items), SKILLS, and EXPERIENCE datasets
+    ├── app.js                  # Boot, deep links (?app ?theme ?wp ?skip), init order
+    ├── data/portfolio-data.js  # PERSON, PROJECTS, LABS, ARTICLES, ARCHIVE, TESTIMONIALS, EXPERIENCE, EDUCATION, SKILLS, SITES
     ├── components/
-    │   ├── window-manager.js            # Window creation, focus hierarchy, drag physics, resize, maximize/minimize
-    │   ├── menubar.js                   # Live clock, dropdown menus, action router, theme toggle
-    │   ├── dock.js                      # Parabolic spring magnification, bounce animation, indicator dots
-    │   ├── desktop.js                   # Desktop icons, context menu, lock screen, global keyboard shortcuts
-    │   ├── spotlight.js                 # Spotlight search engine, search indexing, keyboard navigation
-    │   └── control-center.js            # Quick settings tiles, sliders, notifications stack
+    │   ├── prefs.js            # Theme/accent/wallpaper/dock/brightness prefs (localStorage jb-os-prefs-v2)
+    │   ├── ui.js               # sym() icons, appIconSrc, el(), tech chips
+    │   ├── window-manager.js   # APPS registry, open/focus/close/minimize/zoom/snap/tile, drag & resize
+    │   ├── menubar.js          # Clock, status items, dynamic app menu, handleAction router
+    │   ├── dock.js, spotlight.js, control-center.js
+    │   └── desktop.js          # Icons, widgets, context menu, lock/sleep/power, global shortcuts
     └── apps/
-        ├── finder.js                    # Finder explorer, sidebar navigation, project filtering, detail modal
-        ├── textedit.js                  # About me document, skills grid, experience, clipboard copy
-        ├── safari.js                    # Browser window, URL bar, navigation controls, iframe embedding
-        ├── terminal.js                  # Interactive terminal REPL, command execution, tab completion, history
-        └── contact.js                   # Contact form, floating labels, validation, submission feedback
+        └── finder.js notes.js messages.js safari.js books.js mail.js terminal.js settings.js
 ```
 
 ---
 
-## 2. Component Responsibility Matrix
+## 2. Content Rule
+Projects live in ONE place: `../../assets/js/projects.js` (`PROJECT_CATALOG`, based on `2019/projects/*.html`). The classic site renders its grid and case-study modal from it, and `portfolio-data.js` maps it into `PROJECTS` for Finder, Quick Look, Spotlight and Terminal. Edit the catalogue, not copies.
 
-| File / Folder | Primary Responsibility | Key Functions / Variables |
-|---|---|---|
-| `index.html` | Top-level DOM structure for all OS surfaces | Declares script tags and links `css/styles.css` |
-| `css/base.css` | CSS tokens, color schemes, reset, fonts | `--accent`, `--bg-glass`, `[data-theme="dark"]`, `[data-theme="light"]` |
-| `css/liquid-glass.css` | Specular highlights, blur, saturation | `.liquid-glass`, `.specular-highlight::before` |
-| `css/windows.css` | Window styling, traffic lights, shadows | `.window`, `.win-titlebar`, `.tl-group`, `.tl-red`, `.win-resize` |
-| `css/dock.css` | Dock geometry & spring physics | `#dock`, `.dock-item`, `--dock-item-scale`, `.dock-bounce` |
-| `js/data/portfolio-data.js` | Portfolio data source | `PROJECTS`, `SKILLS`, `EXPERIENCE` |
-| `js/components/window-manager.js` | Window lifecycle & physics | `createWindow()`, `focusWindow()`, `closeWindow()`, `minimizeWindow()`, `setupDrag()`, `setupResize()` |
-| `js/components/menubar.js` | System clock, menus, actions | `updateClock()`, `toggleTheme()`, `closeAllMenus()`, `handleAction()` |
-| `js/components/dock.js` | Dock magnification & indicators | `dockMagnify()`, `dockReset()`, `dockBounce()`, `updateDockDot()` |
-| `js/components/desktop.js` | Desktop icons, context menu, shortcuts | `selectDesktopIcon()`, `showContextMenu()`, `openLockScreen()`, keyboard listener |
-| `js/components/spotlight.js` | Universal search overlay | `openSpotlight()`, `closeSpotlight()`, `spotlightSearch()`, `spotlightKeydown()` |
-| `js/components/control-center.js` | Quick settings & notification stack | `toggleControlCenter()`, `toggleCCTile()`, `showNotification()`, `dismissNotification()` |
-| `js/apps/finder.js` | Finder file browser & project modal | `getFinderContent()`, `renderProjectGrid()`, `openProjectDetail()` |
-| `js/apps/textedit.js` | Bio, credentials, resume download | `getTextEditContent()`, `copyEmail()` |
-| `js/apps/safari.js` | Embedded browser experience | `getSafariContent()`, `safariReload()`, `safariNavigate()` |
-| `js/apps/terminal.js` | Interactive command prompt | `getTerminalContent()`, `termPrint()`, `termRun()`, `termTabComplete()` |
-| `js/apps/contact.js` | Interactive messaging form | `getContactContent()`, `submitContactForm()`, `checkFieldValue()` |
-| `js/app.js` | Initialization & startup orchestration | `runBoot()`, `DOMContentLoaded` listener |
-
----
+Use only real content from the main portfolio (`../../index.html`, `../../2019/`). Never invent metrics, clients or testimonials. Edit `portfolio-data.js`; Finder, Spotlight, Terminal, Messages and Notes all read from it.
 
 ## 3. Strict Rules for AI Agents
 
@@ -82,15 +51,20 @@ experiments/os-portfolio/
    Ensure scripts in `index.html` maintain their dependency hierarchy:
    ```html
    <script src="js/data/portfolio-data.js"></script>
+   <script src="js/components/prefs.js"></script>
+   <script src="js/components/ui.js"></script>
    <script src="js/components/control-center.js"></script>
    <script src="js/components/menubar.js"></script>
    <script src="js/components/dock.js"></script>
    <script src="js/components/spotlight.js"></script>
    <script src="js/apps/finder.js"></script>
-   <script src="js/apps/textedit.js"></script>
+   <script src="js/apps/notes.js"></script>
+   <script src="js/apps/messages.js"></script>
    <script src="js/apps/safari.js"></script>
+   <script src="js/apps/books.js"></script>
+   <script src="js/apps/mail.js"></script>
    <script src="js/apps/terminal.js"></script>
-   <script src="js/apps/contact.js"></script>
+   <script src="js/apps/settings.js"></script>
    <script src="js/components/window-manager.js"></script>
    <script src="js/components/desktop.js"></script>
    <script src="js/app.js"></script>
@@ -111,32 +85,10 @@ experiments/os-portfolio/
 
 ## 4. How to Extend the Application
 
-### Adding a New Window / App
-1. **Create an app component** in `js/apps/<app-name>.js`:
-   ```javascript
-   function getMyAppContent() {
-     return '<div class="myapp-container">...</div>';
-   }
-   function initMyApp() {
-     // Optional DOM event listeners
-   }
-   ```
-2. **Register the app config** in `js/components/window-manager.js`:
-   ```javascript
-   // Inside openOrFocusWindow(id):
-   configs['myapp'] = { title: 'My App', w: 600, h: 450 };
-   
-   // Inside getWindowContent(id):
-   if (id === 'myapp') return getMyAppContent();
-   
-   // Inside initWindowContent(id):
-   if (id === 'myapp') initMyApp();
-   ```
-3. **Add app launcher** to `index.html`:
-   - Add to Desktop Icons (`#desktop-icons`) or Dock (`#dock`).
-   - Add to `SPOTLIGHT_APPS` in `js/components/spotlight.js`.
-   - Add `open myapp` to `TERM_COMMANDS` in `js/apps/terminal.js`.
-4. **Link styles** in `css/apps.css` and register the script tag in `index.html`.
+### Adding a New App
+1. Create `js/apps/<name>.js` exposing content/init functions (globals).
+2. Add an entry to the `APPS` registry in `window-manager.js` (`name, icon, w, h, minW, minH, content, init`).
+3. Add a dock item in `index.html`, the script tag (before `window-manager.js`), styles in `css/apps.css`, and an entry in the Spotlight app list.
 
 ### Adding a New Project
 - Update the `PROJECTS` array in `js/data/portfolio-data.js`.
@@ -144,29 +96,10 @@ experiments/os-portfolio/
 
 ---
 
-## 5. Verification Command for Agents
-
-After making modifications to any JavaScript file, run the following verification command to guarantee zero syntax errors and valid combined execution:
+## 5. Verification
 
 ```bash
-node -e "
-const fs = require('fs');
-const files = [
-  'experiments/os-portfolio/js/data/portfolio-data.js',
-  'experiments/os-portfolio/js/components/control-center.js',
-  'experiments/os-portfolio/js/components/menubar.js',
-  'experiments/os-portfolio/js/components/dock.js',
-  'experiments/os-portfolio/js/components/spotlight.js',
-  'experiments/os-portfolio/js/apps/finder.js',
-  'experiments/os-portfolio/js/apps/textedit.js',
-  'experiments/os-portfolio/js/apps/safari.js',
-  'experiments/os-portfolio/js/apps/terminal.js',
-  'experiments/os-portfolio/js/apps/contact.js',
-  'experiments/os-portfolio/js/components/window-manager.js',
-  'experiments/os-portfolio/js/components/desktop.js',
-  'experiments/os-portfolio/js/app.js'
-];
-files.forEach(f => new Function(fs.readFileSync(f, 'utf8')));
-console.log('ALL JS FILES VALID!');
-"
+cd experiments/os-portfolio
+node -e "require('fs').readdirSync('js',{recursive:true}).filter(f=>f.endsWith('.js')).forEach(f=>new Function(require('fs').readFileSync('js/'+f,'utf8')));console.log('ALL JS VALID')"
 ```
+Visual check (headless Chrome, no server needed): open `index.html?skip=1&app=finder&theme=dark` with `--headless=new --use-angle=swiftshader --enable-unsafe-swiftshader --screenshot=...`. Note headless Chrome has a minimum window width of ~500px.

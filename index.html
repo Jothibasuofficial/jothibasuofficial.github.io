@@ -6,12 +6,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   
   <!-- SEO & Social Meta Tags -->
-  <meta name="title" content="Jothibasu: Full Stack Engineer & CTO">
-  <meta name="description" content="Strategic Technology Leader and Full Stack Engineer with a decade of expertise in architectural design, infrastructure scaling, and product innovation.">
-  <meta name="keywords" content="jothibasu, jothibasuofficial, CTO, fullstack engineer, software architect, tech leader">
+  <meta name="title" content="Jothibasu: Co-Founder & CTSO | 2x Founder">
+  <meta name="description" content="Co-Founder & Chief Technology & Security Officer at Smart Audit. 2x tech founder across AI strategy, enterprise security, cloud architecture and 0-to-1 global scaling.">
+  <meta name="keywords" content="jothibasu, jothibasuofficial, CTSO, CTO, co-founder, AI strategy, enterprise security, cloud architecture, software architect, Smart Audit, audit software, workpaper management, Glukoin, diabetes management app, laboratory information management system, LIMS, event booking QR ticketing, API developer portal, React Native, Node.js, MongoDB, Kubernetes">
   <meta name="author" content="Jothibasu">
   
-  <meta property="og:title" content="Jothibasu: Full Stack Engineer & CTO">
+  <meta property="og:title" content="Jothibasu: Co-Founder & CTSO | 2x Founder">
   <meta property="og:description" content="Architecting high-performance ecosystems and leading technical innovation for industry leaders.">
   <meta property="og:image" content="https://jothibasuofficial.github.io/2018/images/jb_new.jpg">
   <meta property="og:url" content="http://jothibasuofficial.github.io/">
@@ -19,13 +19,24 @@
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@ImJothiBasu">
-  <meta name="twitter:title" content="Jothibasu: Full Stack Engineer & CTO">
+  <meta name="twitter:title" content="Jothibasu: Co-Founder & CTSO | 2x Founder">
   <meta name="twitter:description" content="Architecting high-performance ecosystems and leading technical innovation.">
   <meta name="twitter:image" content="https://jothibasuofficial.github.io/2018/images/jb_new.jpg">
 
   <link rel="icon" href="2019/img/favicon.png" type="image/png">
 
-  <title>Jothibasu | Full Stack Engineer & CTO</title>
+  <title>Jothibasu | Co-Founder & CTSO</title>
+
+  <script>
+    // Classic <-> macOS view preference (shared with experiments/os-portfolio)
+    (function () {
+      try {
+        var q = new URLSearchParams(location.search).get('view');
+        if (q === 'classic' || q === 'os') localStorage.setItem('jb-view', q);
+        if (localStorage.getItem('jb-view') === 'os') location.replace('experiments/os-portfolio/index.html');
+      } catch (e) {}
+    })();
+  </script>
 
   <script>
     // Immediate Theme Application to prevent FOUC
@@ -45,30 +56,35 @@
   <style>
     :root {
       --bg-main: #ffffff;
-      --bg-card: #f8fafc;
-      --text-main: #0f172a;
-      --text-muted: #475569;
-      --border-color: #e2e8f0;
-      --header-bg: rgba(255, 255, 255, 0.9);
-      --accent-blue: #4f46e5;
-      --accent-pink: #ec4899;
-      --orbital-blue: rgba(79, 70, 229, 0.06);
-      --orbital-pink: rgba(236, 72, 153, 0.06);
-      --modal-overlay: rgba(15, 23, 42, 0.8);
+      --bg-card: #f9f9fc;
+      --text-main: #11111c;
+      --text-muted: #5a5a70;
+      --border-color: #e7e7ef;
+      --header-bg: rgba(255, 255, 255, 0.88);
+      --brand-blue: #1447e6;
+      --brand-pink: #ee1e9e;
+      --accent-blue: var(--brand-blue);
+      --accent-pink: var(--brand-pink);
+      --brand-grad: linear-gradient(90deg, #1447e6, #ee1e9e);
+      /* Colour balance follows 1/φ: ~62% neutral, ~24% blue, ~15% pink */
+      --orbital-blue: rgba(20, 71, 230, 0.06);
+      --orbital-pink: rgba(238, 30, 158, 0.07);
+      --modal-overlay: rgba(17, 17, 28, 0.8);
     }
 
     .dark {
-      --bg-main: #020617;
-      --bg-card: #0f172a;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --border-color: #1e293b;
-      --header-bg: rgba(2, 6, 23, 0.85);
-      --accent-blue: #818cf8;
-      --accent-pink: #f472b6;
-      --orbital-blue: rgba(129, 140, 248, 0.12);
-      --orbital-pink: rgba(244, 114, 182, 0.12);
-      --modal-overlay: rgba(2, 6, 23, 0.95);
+      --bg-main: #09090e;
+      --bg-card: #111118;
+      --text-main: #f5f5fa;
+      --text-muted: #9b9bb0;
+      --border-color: #25252f;
+      --header-bg: rgba(9, 9, 14, 0.82);
+      --brand-blue: #6e96ff;
+      --brand-pink: #ff52bd;
+      --brand-grad: linear-gradient(90deg, #6e96ff, #ff52bd);
+      --orbital-blue: rgba(110, 150, 255, 0.10);
+      --orbital-pink: rgba(255, 82, 189, 0.10);
+      --modal-overlay: rgba(9, 9, 14, 0.95);
     }
 
     body {
@@ -317,49 +333,295 @@
     }
     .writing-card:hover::before { opacity: 1; }
 
-    /* Modal Styles - Enhanced for Light Mode and Full Screen */
-    #case-study-modal {
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-      background-color: var(--modal-overlay);
+
+    /* ===== Projects grid ===== */
+    .chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .chip { font-size: .78rem; font-weight: 700; padding: .5rem .95rem; border-radius: 999px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-muted); cursor: pointer; transition: all .3s var(--ease-pro); }
+    .chip:hover { color: var(--text-main); border-color: var(--accent-blue); }
+    .chip.active { background: var(--accent-blue); border-color: var(--accent-blue); color: #fff; }
+    .dark .chip.active { color: #0b0b12; }
+    .proj-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+    .tech-pill { display: inline-flex; align-items: center; gap: .5rem; font-size: .78rem; font-weight: 700; padding: .5rem .95rem; border-radius: 999px; background: var(--accent-soft, rgba(67,56,202,.1)); color: var(--accent-blue); border: 1px solid color-mix(in srgb, var(--accent-blue) 40%, transparent); cursor: pointer; }
+    .tech-pill[hidden] { display: none; }
+    .proj-count { font-size: .8rem; font-weight: 600; color: var(--text-muted); margin-bottom: 1.5rem; min-height: 1.4em; }
+    .pcard { display: flex; flex-direction: column; text-align: left; padding: 1.4rem; border-radius: 20px; opacity: 0; transform: translateY(18px); animation: pc-in .7s var(--ease-pro) forwards; }
+    .pcard .cover { overflow: hidden; border-radius: 12px; aspect-ratio: 16/10; background: var(--border-color); margin-bottom: 1.3rem; position: relative; }
+    .pcard .cover img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .8s var(--ease-pro), filter .6s; filter: saturate(.8); }
+    .pcard:hover .cover img { transform: scale(1.04); filter: none; }
+    .pcard .kind { position: absolute; left: 10px; top: 10px; font-size: .62rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; padding: .22rem .6rem; border-radius: 999px; background: rgba(255,255,255,.9); color: #0f172a; backdrop-filter: blur(6px); }
+    .pcard h3 { font-size: 1.35rem; font-weight: 800; letter-spacing: -.02em; }
+    .pcard .cat { font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-blue); margin: .3rem 0 .9rem; }
+    .pcard p.sum { font-size: .88rem; color: var(--text-muted); line-height: 1.65; flex: 1; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 1.1rem; }
+    .pcard .mini { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1.1rem; }
+    .pcard .mini span { font: 600 .66rem 'JetBrains Mono', monospace; padding: .2rem .55rem; border-radius: 6px; border: 1px solid var(--border-color); color: var(--text-muted); background: var(--bg-main); }
+    .pcard .go { font-size: .78rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-blue); display: inline-flex; gap: .6rem; align-items: center; }
+    .pcard .go i { transition: transform .35s var(--ease-pro); } .pcard:hover .go i { transform: translateX(6px); }
+    @keyframes pc-in { to { opacity: 1; transform: none; } }
+
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .proj-search { position: relative; display: flex; align-items: center; flex: 1 1 260px; max-width: 360px; margin-left: auto; }
+    .proj-search i { position: absolute; left: 14px; font-size: .8rem; color: var(--text-muted); }
+    .proj-search input { width: 100%; height: 42px; border-radius: 12px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-main); padding: 0 14px 0 38px; font: 500 .86rem inherit; font-family: inherit; transition: all .3s var(--ease-pro); }
+    .proj-search input:focus { outline: none; border-color: var(--accent-blue); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-blue) 12%, transparent); }
+    .chip i, .pcard .mini i, .cs-kick i, .cs-spy i, .cs-sec > h2 > i, .cs-facts i { font-size: .72em; opacity: .85; }
+    .chip i { margin-right: .35rem; }
+    .pcard .kind i { font-size: .7rem; margin-right: .15rem; }
+    .cs-spy button i { margin-right: .3rem; }
+    .cs-kick span i { margin-right: .3rem; }
+    .cs-facts li span:first-child i { width: 1.2em; margin-right: .25rem; color: var(--accent-blue); opacity: 1; }
+    .cs-kw { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: 1.6rem; }
+    .cs-kw button { font-size: .74rem; font-weight: 700; padding: .35rem .7rem; border-radius: 999px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-muted); cursor: pointer; transition: all .3s var(--ease-pro); }
+    .cs-kw button i { margin-right: .2rem; color: var(--accent-pink); font-size: .65rem; }
+    .cs-kw button:hover { border-color: var(--accent-pink); color: var(--accent-pink); transform: translateY(-1px); }
+    .nav-i { margin-right: .45rem; font-size: .9em; opacity: .75; }
+    .tech .ti { width: 18px; text-align: center; color: var(--accent-blue); font-size: .85rem; }
+    /* long labels must never overflow buttons */
+    .cs-cta a, .cs-cta button { max-width: 100%; min-width: 0; }
+    .cs-cta a, .cs-cta button { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cs-side .cs-cta a, .cs-side .cs-cta button { width: 100%; }
+    .cs-facts li span:last-child { min-width: 0; overflow-wrap: anywhere; }
+    @media (max-width: 640px) { .cs-cta a, .cs-cta button { white-space: normal; text-align: center; } .proj-search { max-width: none; margin-left: 0; } }
+
+    /* ===== Small screens ===== */
+    html { -webkit-text-size-adjust: 100%; }
+    #mnav { display: none; }
+    @media (max-width: 1023px) {
+      #mnav { display: flex; position: fixed; top: 80px; left: 0; right: 0; z-index: 40; gap: .4rem; padding: .55rem 1rem; overflow-x: auto; scrollbar-width: none; background: var(--header-bg); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid var(--border-color); }
+      #mnav::-webkit-scrollbar { display: none; }
+      #mnav a { flex: 0 0 auto; font-size: .78rem; font-weight: 700; color: var(--text-muted); padding: .45rem .85rem; border-radius: 999px; border: 1px solid var(--border-color); background: var(--bg-card); white-space: nowrap; }
+      #mnav a i { margin-right: .4rem; font-size: .8em; color: var(--accent-blue); }
+      #mnav a:active { border-color: var(--accent-pink); }
+      main { padding-top: 11.5rem !important; }
+      section { scroll-margin-top: 9rem; }
     }
-    #case-study-modal.active {
-      opacity: 1;
-      pointer-events: auto;
+    @media (max-width: 640px) {
+      header .max-w-7xl { padding-left: 1rem; padding-right: 1rem; }
+      main { padding-left: 1rem !important; padding-right: 1rem !important; }
+      section { margin-bottom: 5rem !important; }
+      #hero h1 { font-size: clamp(2.6rem, 14vw, 4rem) !important; }
+      #hero .btn-main, #hero .btn-cv { width: 100%; justify-content: center; text-align: center; }
+      #hero .flex.flex-wrap { width: 100%; gap: .75rem !important; }
+      .magnetic-wrap { display: flex; width: 100%; justify-content: center; }
+      header .magnetic-wrap { width: auto; }
+      #theme-toggle-btn { width: 40px !important; height: 40px !important; flex: 0 0 40px; }
+      .stat-strip { margin-top: 3rem; }
+      .pcard { padding: 1.1rem; }
+      .proj-tools { gap: .6rem; } .chips { gap: .4rem; }
+      .chip { padding: .45rem .8rem; }
+      footer { padding-top: 3rem !important; padding-bottom: 3rem !important; text-align: center; }
+      footer > div { flex-wrap: wrap; justify-content: center; gap: 1.2rem !important; }
+      .cs-bar-in { padding: 0 1rem; gap: .6rem; height: 58px; } .cs-crumb span { display: none; }
+      .cs-wrap { padding: 2rem 1rem 4rem; }
+      .cs-stage.mob { justify-content: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; padding: 1.2rem; gap: .9rem; -webkit-overflow-scrolling: touch; }
+      .cs-stage.mob img { flex: 0 0 auto; scroll-snap-align: center; height: 56vh; }
+      .cs-cta { gap: .5rem; } .cs-cta a, .cs-cta button { flex: 1 1 100%; justify-content: center; }
+      .cs-shots, .cs-shots.mob { grid-template-columns: 1fr 1fr; }
+      .cs-side { padding: 1.1rem; }
+      .cs-lb .lb-p { left: 8px; } .cs-lb .lb-n { right: 8px; }
     }
-    #modal-inner {
-      transform: translateY(30px);
-      transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-      background-color: var(--bg-main);
-      border: 1px solid var(--border-color);
-    }
-    #case-study-modal.active #modal-inner {
-      transform: translateY(0);
-    }
-    
-    .modal-info-list li {
-      display: flex;
-      justify-content: space-between;
-      border-bottom: 1px solid var(--border-color);
-      padding: 0.75rem 0;
-      font-size: 0.85rem;
-    }
-    .modal-info-list li span:first-child {
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      font-size: 0.7rem;
-      opacity: 0.5;
-    }
-    .modal-info-list li span:last-child {
-      font-weight: 700;
-      color: var(--text-main);
-    }
+    @media (max-width: 380px) { .cs-shots, .cs-shots.mob { grid-template-columns: 1fr; } .cs-kick span { font-size: .6rem; } }
+
+    /* ===== Case study modal ===== */
+    #case-study-modal { position: fixed; inset: 0; z-index: 100; opacity: 0; visibility: hidden; pointer-events: none; background: color-mix(in srgb, var(--bg-main) 82%, transparent); backdrop-filter: blur(22px) saturate(1.4); -webkit-backdrop-filter: blur(22px) saturate(1.4); transition: opacity .35s ease, visibility 0s .35s; }
+    #case-study-modal.active { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity .35s ease; }
+    #modal-inner { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; background: var(--bg-main); transform: translateY(24px) scale(.99); transition: transform .55s var(--ease-pro); scroll-behavior: smooth; }
+    #case-study-modal.active #modal-inner { transform: none; }
+    .cs-bar { position: sticky; top: 0; z-index: 5; background: var(--header-bg); backdrop-filter: blur(16px) saturate(1.5); -webkit-backdrop-filter: blur(16px) saturate(1.5); border-bottom: 1px solid var(--border-color); }
+    .cs-progress { position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%; background: var(--brand-grad); transform: scaleX(0); transform-origin: left; }
+    .cs-bar-in { max-width: 72rem; margin: 0 auto; height: 64px; padding: 0 1.5rem; display: flex; align-items: center; gap: 1.2rem; }
+    .cs-crumb { display: flex; gap: .6rem; align-items: baseline; font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--text-muted); white-space: nowrap; }
+    .cs-crumb b { color: var(--accent-blue); font-family: 'JetBrains Mono', monospace; }
+    .cs-spy { display: flex; gap: .25rem; margin: 0 auto; }
+    .cs-spy button { font-size: .78rem; font-weight: 700; padding: .45rem .85rem; border-radius: 9px; color: var(--text-muted); transition: all .25s var(--ease-pro); }
+    .cs-spy button:hover { color: var(--text-main); }
+    .cs-spy button.on { color: var(--accent-blue); background: color-mix(in srgb, var(--accent-blue) 11%, transparent); }
+    .cs-acts { display: flex; gap: .4rem; margin-left: auto; }
+    .cs-ib { width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-main); cursor: pointer; font-size: .82rem; transition: all .3s var(--ease-pro); }
+    .cs-ib:hover { border-color: var(--accent-blue); color: var(--accent-blue); transform: translateY(-1px); }
+    .cs-ib:disabled { opacity: .35; pointer-events: none; }
+    .cs-wrap { max-width: 72rem; margin: 0 auto; padding: 3rem 1.5rem 6rem; }
+    .cs-wrap.swap { animation: cs-swap .5s var(--ease-pro); }
+    @keyframes cs-swap { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    .cs-kick { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.2rem; }
+    .cs-kick span { font-size: .68rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; padding: .3rem .75rem; border-radius: 999px; border: 1px solid var(--border-color); color: var(--text-muted); background: var(--bg-card); }
+    .cs-kick span:first-child { color: var(--accent-blue); border-color: color-mix(in srgb, var(--accent-blue) 40%, transparent); }
+    .cs-h1 { font-size: clamp(2.4rem, 6vw, 4.6rem); font-weight: 800; letter-spacing: -.045em; line-height: 1.02; }
+    .cs-tag { font-size: clamp(1.05rem, 2vw, 1.4rem); color: var(--text-muted); font-weight: 600; margin: 1rem 0 1.6rem; max-width: 46rem; }
+    .cs-cta { display: flex; flex-wrap: wrap; gap: .7rem; margin-bottom: 2.5rem; }
+    .cs-cta a, .cs-cta button { display: inline-flex; align-items: center; gap: .55rem; font-size: .85rem; font-weight: 700; padding: .75rem 1.15rem; border-radius: 12px; border: 1px solid var(--border-color); background: var(--bg-card); transition: all .3s var(--ease-pro); cursor: pointer; }
+    .cs-cta a:hover, .cs-cta button:hover { border-color: var(--accent-pink); transform: translateY(-2px); }
+    .cs-cta .primary { background: var(--accent-blue); color: #fff; border-color: var(--accent-blue); } .dark .cs-cta .primary { color: #0b0b12; }
+    .cs-stage { position: relative; border-radius: 20px; overflow: hidden; border: 1px solid var(--border-color); box-shadow: 0 30px 60px -30px rgba(15,23,42,.35); background: var(--bg-card); cursor: zoom-in; aspect-ratio: 16/9; }
+    .cs-stage.mob { aspect-ratio: auto; display: flex; gap: 1.2rem; justify-content: center; padding: 2rem; background: radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--pc) 24%, var(--bg-card)), var(--bg-card)); cursor: default; }
+    .cs-stage.mob img { height: min(62vh, 540px); width: auto; border-radius: 26px; box-shadow: 0 18px 40px -12px rgba(15,23,42,.4); cursor: zoom-in; border: 6px solid #0b1020; }
+    .cs-stage:not(.mob) img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+    .cs-grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 3rem; margin-top: 4rem; align-items: start; }
+    .cs-sec { scroll-margin-top: 90px; margin-bottom: 4rem !important; }
+    .cs-sec > h2 { font-size: .74rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--text-main); margin-bottom: 1.1rem; display: flex; align-items: center; gap: .7rem; }
+    .cs-sec > h2::after { content: ''; flex: 1; height: 1px; background: var(--border-color); }
+    .cs-lead { font-size: 1.2rem; line-height: 1.75; color: var(--text-main); font-weight: 500; text-wrap: pretty; }
+    .cs-own { margin-top: 1.8rem; display: grid; gap: .6rem; }
+    .cs-own li { display: flex; gap: .8rem; font-size: .95rem; color: var(--text-muted); font-weight: 500; }
+    .cs-own li i { color: var(--accent-pink); margin-top: .35rem; font-size: .7rem; }
+    .cs-find { position: relative; margin-bottom: 1.1rem; }
+    .cs-find input { width: 100%; height: 44px; border-radius: 12px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-main); padding: 0 1rem 0 2.5rem; font: 500 .9rem inherit; font-family: inherit; }
+    .cs-find input:focus { outline: none; border-color: var(--accent-blue); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-blue) 12%, transparent); }
+    .cs-find i { position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: .8rem; }
+    .cs-caps { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+    .cs-cap { padding: 1.1rem 1.2rem; border-radius: 14px; border: 1px solid var(--border-color); background: var(--bg-card); transition: all .3s var(--ease-pro); }
+    .cs-cap:hover { border-color: var(--accent-pink); transform: translateY(-2px); }
+    .cs-cap b { display: flex; gap: .6rem; align-items: center; font-size: .92rem; font-weight: 800; margin-bottom: .3rem; }
+    .cs-cap b i { color: var(--accent-blue); font-size: .8rem; }
+    .cs-cap span { font-size: .84rem; color: var(--text-muted); line-height: 1.55; }
+    .cs-cap mark, .cs-eng mark { background: color-mix(in srgb, var(--accent-blue) 25%, transparent); color: inherit; border-radius: 3px; padding: 0 2px; }
+    .cs-cap[hidden] { display: none; }
+    .cs-none { color: var(--text-muted); font-size: .9rem; padding: .5rem 0; }
+    .cs-eng { display: grid; gap: .7rem; }
+    .cs-eng li { display: flex; gap: 1rem; padding: 1rem 1.2rem; border-radius: 14px; border: 1px solid var(--border-color); background: var(--bg-card); font-size: .92rem; font-weight: 600; line-height: 1.55; }
+    .cs-eng li i { color: var(--accent-blue); margin-top: .25rem; }
+    .cs-eng li[hidden] { display: none; }
+    .cs-stack { display: grid; gap: 1.1rem; }
+    .cs-layer h3 { font-size: .7rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--text-muted); margin-bottom: .55rem; }
+    .cs-tech { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .tech { display: inline-flex; align-items: center; gap: .5rem; font-size: .8rem; font-weight: 700; padding: .45rem .8rem .45rem .6rem; border-radius: 10px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-main); cursor: pointer; transition: all .3s var(--ease-pro); }
+    .tech:hover { border-color: var(--accent-pink); color: var(--accent-pink); transform: translateY(-2px); }
+    .tech img { width: 18px; height: 18px; object-fit: contain; } .tech .mono { width: 18px; height: 18px; border-radius: 5px; background: color-mix(in srgb, var(--accent-blue) 15%, transparent); color: var(--accent-blue); display: grid; place-items: center; font-size: .65rem; font-weight: 800; }
+    .tech small { font: 600 .62rem 'JetBrains Mono', monospace; color: var(--text-muted); margin-left: .15rem; }
+    .cs-hint { font-size: .78rem; color: var(--text-muted); margin-top: 1rem; }
+    .cs-shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+    .cs-shots button { border-radius: 14px; overflow: hidden; border: 1px solid var(--border-color); aspect-ratio: 16/10; background: var(--bg-card); cursor: zoom-in; position: relative; transition: all .35s var(--ease-pro); }
+    .cs-shots.mob button { aspect-ratio: 9/16; }
+    .cs-shots button:hover { transform: translateY(-3px); border-color: var(--accent-blue); box-shadow: 0 16px 34px -16px rgba(15,23,42,.4); }
+    .cs-shots img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+    .cs-side { position: sticky; top: 88px; border: 1px solid var(--border-color); border-radius: 20px; background: var(--bg-card); padding: 1.5rem; box-shadow: var(--shadow-1); }
+    .cs-side h3 { font-size: .72rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--text-muted); margin-bottom: .8rem; }
+    .cs-facts li { display: flex; justify-content: space-between; gap: 1rem; padding: .7rem 0; border-bottom: 1px solid var(--border-color); font-size: .85rem; }
+    .cs-facts li span:first-child { color: var(--text-muted); font-weight: 600; } .cs-facts li span:last-child { font-weight: 700; text-align: right; }
+    .cs-side .cs-cta { margin: 1.2rem 0 0; flex-direction: column; } .cs-side .cs-cta a, .cs-side .cs-cta button { justify-content: center; }
+    .cs-rel { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+    .cs-rel button { text-align: left; padding: 1rem; border-radius: 16px; border: 1px solid var(--border-color); background: var(--bg-card); cursor: pointer; transition: all .35s var(--ease-pro); }
+    .cs-rel button:hover { transform: translateY(-3px); border-color: var(--accent-pink); box-shadow: var(--shadow-2); }
+    .cs-rel img { width: 100%; aspect-ratio: 16/10; object-fit: cover; object-position: top; border-radius: 10px; margin-bottom: .8rem; }
+    .cs-rel b { display: block; font-size: 1rem; font-weight: 800; } .cs-rel span { font-size: .76rem; color: var(--text-muted); font-weight: 600; line-height: 1.4; display: block; margin-top: .2rem; }
+    .cs-rel em { font-style: normal; font-size: .68rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-blue); display: block; margin-top: .5rem; }
+    .cs-pn { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 3rem; padding-top: 2.5rem; border-top: 1px solid var(--border-color); }
+    .cs-pn button { text-align: left; padding: 1.2rem 1.4rem; border-radius: 16px; border: 1px solid var(--border-color); background: var(--bg-card); cursor: pointer; transition: all .35s var(--ease-pro); }
+    .cs-pn button:last-child { text-align: right; }
+    .cs-pn button:hover { border-color: var(--accent-blue); transform: translateY(-2px); }
+    .cs-pn small { display: block; font-size: .68rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--text-muted); } .cs-pn b { font-size: 1.15rem; font-weight: 800; }
+    .cs-toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px); opacity: 0; background: var(--text-main); color: var(--bg-main); font-size: .82rem; font-weight: 700; padding: .65rem 1.1rem; border-radius: 999px; transition: all .35s var(--ease-pro); pointer-events: none; z-index: 120; }
+    .cs-toast.show { opacity: 1; transform: translate(-50%, 0); }
+    .cs-lb { position: fixed; inset: 0; z-index: 130; background: rgba(2,6,23,.92); display: flex; align-items: center; justify-content: center; padding: 3rem; }
+    .cs-lb[hidden] { display: none; }
+    .cs-lb img { max-width: 100%; max-height: 86vh; border-radius: 12px; box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+    .cs-lb .cs-ib { position: absolute; background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.2); color: #fff; }
+    .lb-x { top: 20px; right: 20px; } .lb-p { left: 20px; top: 50%; } .lb-n { right: 20px; top: 50%; }
+    .lb-cap { position: absolute; bottom: 22px; left: 0; right: 0; text-align: center; color: #cbd5e1; font-size: .8rem; font-weight: 600; }
+    @media (max-width: 960px) { .cs-grid { grid-template-columns: 1fr; } .cs-side { position: static; order: -1; } .cs-spy { display: none; } .cs-rel { grid-template-columns: 1fr; } .cs-shots { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 640px) { .cs-caps { grid-template-columns: 1fr; } .cs-pn { grid-template-columns: 1fr; } .cs-stage.mob img { height: 44vh; } .cs-lb { padding: 1rem; } }
+
+    /* ===== Enterprise design layer ===== */
+    :root { --shadow-1: 0 1px 2px rgba(17,17,28,.05), 0 1px 1px rgba(17,17,28,.03); --shadow-2: 0 14px 34px -14px rgba(60,20,120,.25); --soft: color-mix(in srgb, var(--accent-blue) 9%, transparent); --soft-pink: color-mix(in srgb, var(--accent-pink) 10%, transparent); }
+    .dark { --shadow-1: none; --shadow-2: 0 16px 36px -16px rgba(0,0,0,.75); }
+    body { -webkit-font-smoothing: antialiased; letter-spacing: -.005em; }
+    body::before { content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .5;
+      background-image: linear-gradient(var(--border-color) 1px, transparent 1px), linear-gradient(90deg, var(--border-color) 1px, transparent 1px);
+      background-size: 72px 72px; -webkit-mask-image: radial-gradient(ellipse 70% 55% at 50% 0%, #000 0%, transparent 75%); mask-image: radial-gradient(ellipse 70% 55% at 50% 0%, #000 0%, transparent 75%); }
+    .animate-orb, .animate-orb-delayed { opacity: .55; }
+    .font-black { font-weight: 800 !important; }
+    [class*="tracking-[0.4em]"] { letter-spacing: .16em !important; }
+    [class*="tracking-[0.25em]"], [class*="tracking-[0.2em]"] { letter-spacing: .12em !important; }
+    section { margin-bottom: 9rem !important; }
+    section#hero { margin-bottom: 6rem !important; }
+    .section-title { background: none; -webkit-text-fill-color: var(--accent-blue); color: var(--accent-blue); font-size: .72rem; letter-spacing: .16em; }
+    .section-title i { -webkit-text-fill-color: initial; color: var(--accent-pink); }
+    .text-pink-500, .text-pink-600 { color: var(--accent-blue) !important; }
+    .bg-pink-500 { background-color: var(--accent-blue) !important; }
+    .text-slate-400, .text-slate-500, .text-slate-600 { color: var(--text-muted) !important; }
+    [class*="border-slate-"] { border-color: var(--border-color) !important; }
+    .text-indigo-600, .text-indigo-500, .text-indigo-400 { color: var(--accent-blue) !important; }
+    [class*="hover:text-pink"]:hover { color: var(--accent-pink) !important; }
+    [class*="hover:bg-pink"]:hover { background-color: var(--accent-pink) !important; color: #fff !important; }
+    .brand-glow:hover { transform: translateY(-3px); border-color: var(--accent-pink) !important; box-shadow: var(--shadow-2); }
+    .brand-char:hover, .brand-word { color: inherit; }
+    #hero h1 { font-size: clamp(3rem, 9vw, 7rem) !important; letter-spacing: -.045em !important; line-height: 1 !important; }
+    .theme-card { box-shadow: var(--shadow-1); }
+    [class*="rounded-[40px]"], [class*="rounded-[32px]"] { border-radius: 20px !important; }
+    [class*="rounded-3xl"] { border-radius: 12px !important; }
+    [class*="rounded-2xl"].aspect-video { border-radius: 10px !important; }
+    .btn-main { background: var(--accent-blue); border-radius: 12px; box-shadow: 0 1px 2px rgba(17,17,28,.2), 0 10px 24px -12px var(--accent-blue); padding: .9rem 1.6rem; color: #fff; }
+    .dark .btn-main { color: #0b0b12; }
+    .btn-main:hover { transform: translateY(-2px); box-shadow: 0 1px 2px rgba(17,17,28,.2), 0 16px 30px -12px var(--accent-pink); }
+    .btn-cv { border-width: 1px; border-radius: 12px; padding: .85rem 1.5rem; }
+    .btn-cv:hover { background: var(--bg-card); color: var(--text-main); border-color: var(--accent-pink); box-shadow: var(--shadow-2); }
+    header { box-shadow: 0 1px 0 var(--border-color); }
+    header nav a { position: relative; padding: .5rem 0; }
+    header nav a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--brand-grad); transform: scaleX(0); transform-origin: left; transition: transform .3s cubic-bezier(.16,1,.3,1); }
+    header nav a:hover::after { transform: scaleX(1); }
+    #theme-toggle-btn { border-radius: 12px; }
+
+    /* View switch (Classic | macOS) */
+    .view-switch { display: inline-flex; padding: 3px; border-radius: 12px; background: var(--bg-card); border: 1px solid var(--border-color); gap: 2px; }
+    .view-switch button { display: inline-flex; align-items: center; gap: .45rem; padding: .42rem .8rem; border-radius: 9px; font-size: .72rem; font-weight: 700; color: var(--text-muted); transition: all .25s; letter-spacing: .01em; }
+    .view-switch button:hover { color: var(--text-main); }
+    .view-switch button.active { background: var(--bg-main); color: var(--text-main); box-shadow: 0 1px 3px rgba(15,23,42,.14), 0 0 0 1px var(--border-color); }
+    @media (max-width: 640px) { .view-switch button span { display: none; } .view-switch button { padding: .5rem .65rem; } }
+
+    /* Hero extras */
+    .hero-role { display: inline-flex; align-items: center; gap: .6rem; padding: .4rem .95rem; border-radius: 999px; border: 1px solid var(--border-color); background: var(--bg-card); font-size: .78rem; font-weight: 700; color: var(--text-muted); margin-bottom: 2rem; box-shadow: var(--shadow-1); }
+    .hero-role i { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 4px rgba(34,197,94,.18); }
+    .stat-strip { display: grid; grid-template-columns: repeat(4, 1fr); width: 100%; max-width: 56rem; margin: 5rem auto 0; border: 1px solid var(--border-color); border-radius: 16px; background: var(--bg-card); box-shadow: var(--shadow-1); overflow: hidden; }
+    .stat-strip div { padding: 1.4rem 1rem; text-align: center; border-left: 1px solid var(--border-color); }
+    .stat-strip div:first-child { border-left: 0; }
+    .stat-strip b { color: var(--text-main); display: block; font-size: 2rem; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; }
+    .stat-strip span { font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--text-muted); }
+    @media (max-width: 640px) { .stat-strip { grid-template-columns: 1fr 1fr; } .stat-strip div:nth-child(3) { border-left: 0; } .stat-strip div:nth-child(n+3) { border-top: 1px solid var(--border-color); } }
+
+    /* Focus areas */
+    .focus-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+    .focus-card { padding: 1.6rem; border-radius: 16px; background: var(--bg-card); border: 1px solid var(--border-color); box-shadow: var(--shadow-1); transition: all .4s cubic-bezier(.16,1,.3,1); }
+    .focus-card:hover { transform: translateY(-3px); border-color: var(--accent-pink); box-shadow: var(--shadow-2); }
+    .focus-card .ico { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; background: color-mix(in srgb, var(--accent-blue) 12%, transparent); color: var(--accent-blue); margin-bottom: 1.2rem; }
+    .focus-card h3 { font-size: 1.02rem; font-weight: 800; letter-spacing: -.01em; margin-bottom: .55rem; }
+    .focus-card p { font-size: .86rem; color: var(--text-muted); line-height: 1.6; }
+    @media (max-width: 1024px) { .focus-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 640px) { .focus-grid { grid-template-columns: 1fr; } }
+
+    .pill-row { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 2.2rem; }
+    .pill-row span { font-size: .78rem; font-weight: 700; padding: .4rem .85rem; border-radius: 999px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-muted); }
+    h2 { letter-spacing: -.03em !important; }
+
+    /* ===== Grid hover highlight ===== */
+    #grid-glow { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; transition: opacity .6s ease;
+      background-image: linear-gradient(color-mix(in srgb, var(--accent-pink) 50%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--accent-blue) 55%, transparent) 1px, transparent 1px);
+      background-size: 72px 72px;
+      -webkit-mask-image: radial-gradient(circle 240px at var(--gx, -999px) var(--gy, -999px), #000 0%, rgba(0,0,0,.45) 45%, transparent 100%);
+      mask-image: radial-gradient(circle 240px at var(--gx, -999px) var(--gy, -999px), #000 0%, rgba(0,0,0,.45) 45%, transparent 100%); }
+    body.glow-on #grid-glow { opacity: 1; }
+    @media (hover: none), (prefers-reduced-motion: reduce) { #grid-glow { display: none; } }
+
+    /* ===== Refined button motion ===== */
+    :root { --ease-pro: cubic-bezier(.2, .8, .2, 1); }
+    .btn-main, .btn-cv, .view-switch button, #theme-toggle-btn {
+      transition: transform .35s var(--ease-pro), box-shadow .35s var(--ease-pro), background-color .25s ease, border-color .25s ease, color .25s ease; }
+    .btn-main { transform: translateZ(0); }
+    .btn-main::after { background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.28) 50%, transparent 70%); transform: none; top: 0; left: -120%; width: 100%; height: 100%; transition: left .8s var(--ease-pro); }
+    .btn-main:hover::after { left: 120%; }
+    .btn-main:hover { transform: translateY(-2px); }
+    .btn-cv:hover { transform: translateY(-2px); }
+    .btn-main:active, .btn-cv:active, .view-switch button:active, #theme-toggle-btn:active { transform: translateY(0) scale(.97); transition-duration: .12s; }
+    .btn-cv i, .btn-main i { transition: transform .35s var(--ease-pro); }
+    .btn-cv:hover i { transform: translateX(2px) scale(1.08); }
+    .view-switch button.active { transition: all .35s var(--ease-pro); }
+    #theme-toggle-btn:hover i { transform: rotate(18deg); } #theme-toggle-btn i { transition: transform .5s var(--ease-pro); }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition-duration: .01ms !important; } }
+    :focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 3px; border-radius: 6px; }
   </style>
 </head>
 
 <body class="min-h-screen w-screen relative overflow-x-hidden selection:bg-pink-500/20">
+
+  <div id="grid-glow" aria-hidden="true"></div>
 
   <!-- Immersive Dual-Tone Background -->
   <div class="fixed inset-0 pointer-events-none z-0">
@@ -375,13 +637,18 @@
       </div>
 
       <nav class="hidden lg:flex items-center space-x-10 text-[10px] font-black uppercase tracking-[0.25em] text-slate-400">
-        <a href="#projects" class="hover:text-pink-500 transition-colors">Projects</a>
-        <a href="#blog" class="hover:text-pink-500 transition-colors">Writing</a>
-        <a href="#about" class="hover:text-pink-500 transition-colors">Identity</a>
-        <a href="experiments/index.html" class="text-indigo-600 dark:text-indigo-400">Labs</a>
+        <a href="#projects" class="hover:text-pink-500 transition-colors"><i class="fa-solid fa-layer-group nav-i"></i>Projects</a>
+        <a href="#focus" class="hover:text-pink-500 transition-colors"><i class="fa-solid fa-bullseye nav-i"></i>Focus</a>
+        <a href="#blog" class="hover:text-pink-500 transition-colors"><i class="fa-solid fa-pen-nib nav-i"></i>Writing</a>
+        <a href="#about" class="hover:text-pink-500 transition-colors"><i class="fa-solid fa-fingerprint nav-i"></i>Identity</a>
+        <a href="experiments/index.html" class="text-indigo-600 dark:text-indigo-400"><i class="fa-solid fa-flask nav-i"></i>Labs</a>
       </nav>
 
-      <div class="flex items-center space-x-4">
+      <div class="flex items-center space-x-3">
+        <div class="view-switch" role="group" aria-label="Portfolio view">
+          <button type="button" class="active" aria-pressed="true" title="Classic view"><i class="fa-solid fa-table-columns"></i><span>Classic</span></button>
+          <button type="button" aria-pressed="false" title="Switch to the macOS desktop view" onclick="switchView('os')"><i class="fa-brands fa-apple"></i><span>macOS</span></button>
+        </div>
         <button id="theme-toggle-btn" class="h-10 w-10 rounded-2xl flex items-center justify-center border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm hover:border-pink-500 transition-all magnetic-wrap">
           <i id="theme-icon" class="fa-solid fa-sun text-amber-500"></i>
         </button>
@@ -389,15 +656,19 @@
     </div>
   </header>
 
+  <nav id="mnav" aria-label="Sections">
+    <a href="#projects"><i class="fa-solid fa-layer-group"></i>Projects</a>
+    <a href="#focus"><i class="fa-solid fa-bullseye"></i>Focus</a>
+    <a href="#blog"><i class="fa-solid fa-pen-nib"></i>Writing</a>
+    <a href="#about"><i class="fa-solid fa-fingerprint"></i>Identity</a>
+    <a href="experiments/index.html"><i class="fa-solid fa-flask"></i>Labs</a>
+  </nav>
+
   <main class="relative z-10 pt-40 pb-20 px-6 max-w-7xl mx-auto">
     
     <!-- HERO SECTION -->
     <section id="hero" class="min-h-[60vh] flex flex-col justify-center items-center text-center mb-52">
-      <div class="section-title reveal-slide-up">
-        <span class="h-[2px] w-8 bg-pink-500"></span>
-        <span>Strategic Technology Leadership</span>
-        <span class="h-[2px] w-8 bg-blue-500"></span>
-      </div>
+      <div class="hero-role reveal-slide-up"><i></i>Co-Founder &amp; CTSO · Smart Audit · 2x Founder</div>
       <h1 class="text-6xl md:text-9xl font-black tracking-tighter mb-10 leading-[0.95] reveal-zoom-in">
         Engineering <br>
         <span id="brand-trigger" class="brand-interactive-box pb-4 cursor-default select-none">
@@ -407,7 +678,7 @@
         </span>
       </h1>
       <p class="text-xl md:text-2xl font-semibold max-w-3xl text-slate-500 dark:text-slate-400 leading-relaxed mb-16 reveal-slide-up">
-        Full Stack Engineer & CTO. Building complex infrastructures and high-performing technical solutions for modern industry leaders.
+        Co-Founder & CTSO at Smart Audit. 2x founder building AI-driven, audit-ready platforms with enterprise-grade security and global scale.
       </p>
       
       <div class="flex flex-wrap justify-center gap-6 reveal-slide-up">
@@ -415,114 +686,46 @@
         <a href="2019/docs/Jothibasu_New.pdf" download="Jothibasu_CV.pdf" class="btn-cv magnetic-wrap">
           Download CV <i class="fa-solid fa-file-pdf opacity-50"></i>
         </a>
+        <button type="button" onclick="switchView('os')" class="btn-cv magnetic-wrap" title="Explore this portfolio as a macOS desktop">
+          Explore macOS view <i class="fa-brands fa-apple opacity-60"></i>
+        </button>
       </div>
+      <div class="stat-strip reveal-slide-up">
+        <div><b>10+</b><span>Years building</span></div>
+        <div><b>2x</b><span>Founder</span></div>
+        <div><b>7</b><span>Production ecosystems</span></div>
+        <div><b>9</b><span>Live playgrounds</span></div>
+      </div>
+    </section>
+
+    <!-- FOCUS -->
+    <section id="focus" class="scroll-mt-32">
+      <div class="section-title reveal-slide-left"><i class="fa-solid fa-bullseye"></i><span>What I focus on</span></div>
+      <h2 class="text-4xl md:text-6xl font-black tracking-tighter mb-6 reveal-slide-up">Where technology meets trust</h2>
+      <p class="max-w-3xl text-lg theme-text-muted font-medium mb-14 reveal-slide-up">AI and infrastructure are never science experiments. They must be commercial engines that drive measurable customer value, operational speed and competitive advantage.</p>
+      <div class="focus-grid">
+        <div class="focus-card stagger-item"><div class="ico"><i class="fa-solid fa-microchip"></i></div><h3>AI Strategy &amp; Production Engineering</h3><p>Embedding practical, scalable AI capabilities into core products while maintaining accuracy, reliability and ROI.</p></div>
+        <div class="focus-card stagger-item"><div class="ico"><i class="fa-solid fa-shield-halved"></i></div><h3>AI Governance, Cybersecurity &amp; Risk</h3><p>Securing enterprise data, cloud ecosystems and AI workflows to meet strict global compliance and audit standards.</p></div>
+        <div class="focus-card stagger-item"><div class="ico"><i class="fa-solid fa-earth-asia"></i></div><h3>0-to-1 Global Product Scaling</h3><p>Taking ambitious concepts from early architecture to resilient, multi-market software platforms.</p></div>
+        <div class="focus-card stagger-item"><div class="ico"><i class="fa-solid fa-chess-king"></i></div><h3>Founder-to-Boardroom Leadership</h3><p>Aligning technical roadmaps, security posture and AI investments directly with commercial growth.</p></div>
+      </div>
+      <div class="pill-row reveal-slide-up"><span>Cloud Security</span><span>Threat &amp; Vulnerability Management</span><span>Data Encryption Standard (DES)</span><span>Certified System Architect</span><span>Tamil · English</span></div>
     </section>
 
     <!-- 1. PROJECTS SECTION -->
     <section id="projects" class="mb-52 scroll-mt-32">
-      <div class="section-title reveal-slide-left"><i class="fa-solid fa-layer-group"></i><span>Impact Matrix</span></div>
-      <h2 class="text-4xl md:text-6xl font-black tracking-tighter mb-20 reveal-slide-up">Production Ecosystems</h2>
-      
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
-        <!-- Smart Audit -->
-        <div class="theme-card brand-glow rounded-[40px] p-8 flex flex-col group cursor-pointer stagger-item" onclick="openCaseStudy('smartaudit')">
-          <div class="overflow-hidden rounded-3xl mb-8 bg-slate-100 dark:bg-slate-800 aspect-video">
-            <img src="2019/img/projects/smart-audit/demo.jpg" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700">
-          </div>
-          <h3 class="text-2xl font-black mb-2">Smart Audit</h3>
-          <h4 class="text-[10px] font-black text-pink-500 uppercase tracking-widest mb-6">Fintech SaaS Architecture</h4>
-          <p class="text-sm theme-text-muted font-medium mb-10 flex-1 leading-relaxed text-pretty">
-            World's smartest cloud-based audit workflow software built for SME audit practices. Automates lead-schedules and financial reports.
-          </p>
-          <div class="font-black text-xs uppercase tracking-widest text-indigo-500 flex items-center gap-3">
-            Technical Details <i class="fa-solid fa-arrow-right-long group-hover:translate-x-2 transition-transform"></i>
-          </div>
-        </div>
-        <!-- Glukoin Mobile App -->
-        <div class="theme-card brand-glow rounded-[40px] p-8 flex flex-col group cursor-pointer stagger-item" onclick="openCaseStudy('glukoin-mobile')">
-          <div class="overflow-hidden rounded-3xl mb-8 bg-slate-100 dark:bg-slate-800 aspect-video">
-            <img src="2019/img/projects/glukoin-mobile-app/demo.jpg" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700">
-          </div>
-          <h3 class="text-2xl font-black mb-2">Glukoin Mobile App</h3>
-          <h4 class="text-[10px] font-black text-pink-500 uppercase tracking-widest mb-6">Health Data Visualization</h4>
-          <p class="text-sm theme-text-muted font-medium mb-10 flex-1 leading-relaxed text-pretty">
-            Organize lab reports and track health metrics visually. Intuitive risk indications and glucose level tracking for diabetic patients.
-          </p>
-          <div class="font-black text-xs uppercase tracking-widest text-indigo-500 flex items-center gap-3">
-            Technical Details <i class="fa-solid fa-arrow-right-long group-hover:translate-x-2 transition-transform"></i>
-          </div>
-        </div>
-        <!-- 121Event -->
-        <div class="theme-card brand-glow rounded-[40px] p-8 flex flex-col group cursor-pointer stagger-item" onclick="openCaseStudy('121event')">
-          <div class="overflow-hidden rounded-3xl mb-8 bg-slate-100 dark:bg-slate-800 aspect-video">
-            <img src="2019/img/projects/121Event/demo.jpg" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700">
-          </div>
-          <h3 class="text-2xl font-black mb-2">121Event</h3>
-          <h4 class="text-[10px] font-black text-pink-500 uppercase tracking-widest mb-6">Enterprise Automation</h4>
-          <p class="text-sm theme-text-muted font-medium mb-10 flex-1 leading-relaxed text-pretty">
-            End-to-end conference booking solution with QR validation. Real-time attendance reports and ticket status monitoring.
-          </p>
-          <div class="font-black text-xs uppercase tracking-widest text-indigo-500 flex items-center gap-3">
-            Technical Details <i class="fa-solid fa-arrow-right-long group-hover:translate-x-2 transition-transform"></i>
-          </div>
-        </div>
-        <!-- EDI Portal -->
-        <div class="theme-card brand-glow rounded-[40px] p-8 flex flex-col group cursor-pointer stagger-item" onclick="openCaseStudy('edi')">
-          <div class="overflow-hidden rounded-3xl mb-8 bg-slate-100 dark:bg-slate-800 aspect-video">
-            <img src="2019/img/projects/edi/demo.jpg" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700">
-          </div>
-          <h3 class="text-2xl font-black mb-2">EDI Portal</h3>
-          <h4 class="text-[10px] font-black text-pink-500 uppercase tracking-widest mb-6">API Management</h4>
-          <p class="text-sm theme-text-muted font-medium mb-10 flex-1 leading-relaxed text-pretty">
-            Subscription infrastructure for financial data products. Features API usage stats and high-tier administrative controls.
-          </p>
-          <div class="font-black text-xs uppercase tracking-widest text-indigo-500 flex items-center gap-3">
-            Technical Details <i class="fa-solid fa-arrow-right-long group-hover:translate-x-2 transition-transform"></i>
-          </div>
-        </div>
-        <!-- GLUKOIN WEB -->
-        <div class="theme-card brand-glow rounded-[40px] p-8 flex flex-col group cursor-pointer stagger-item" onclick="openCaseStudy('glukoin-web')">
-          <div class="overflow-hidden rounded-3xl mb-8 bg-slate-100 dark:bg-slate-800 aspect-video">
-            <img src="2019/img/projects/glukoin/demo.jpg" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700">
-          </div>
-          <h3 class="text-2xl font-black mb-2">GLUKOIN® Web</h3>
-          <h4 class="text-[10px] font-black text-pink-500 uppercase tracking-widest mb-6">Health SaaS Ecosystem</h4>
-          <p class="text-sm theme-text-muted font-medium mb-10 flex-1 leading-relaxed text-pretty">
-            Comprehensive patient portal with community support, visual reporting engines, and encrypted medical record management.
-          </p>
-          <div class="font-black text-xs uppercase tracking-widest text-indigo-500 flex items-center gap-3">
-            Technical Details <i class="fa-solid fa-arrow-right-long group-hover:translate-x-2 transition-transform"></i>
-          </div>
-        </div>
-        <!-- Glukoin LIMS -->
-        <div class="theme-card brand-glow rounded-[40px] p-8 flex flex-col group cursor-pointer stagger-item" onclick="openCaseStudy('glims')">
-          <div class="overflow-hidden rounded-3xl mb-8 bg-slate-100 dark:bg-slate-800 aspect-video">
-            <img src="2019/img/projects/glims/demo.jpg" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700">
-          </div>
-          <h3 class="text-2xl font-black mb-2">Glukoin LIMS</h3>
-          <h4 class="text-[10px] font-black text-pink-500 uppercase tracking-widest mb-6">Operational Systems</h4>
-          <p class="text-sm theme-text-muted font-medium mb-10 flex-1 leading-relaxed text-pretty">
-            Smart Laboratory Information Management System featuring role-based access, dynamic billing, and revenue analytics.
-          </p>
-          <div class="font-black text-xs uppercase tracking-widest text-indigo-500 flex items-center gap-3">
-            Technical Details <i class="fa-solid fa-arrow-right-long group-hover:translate-x-2 transition-transform"></i>
-          </div>
-        </div>
-        <!-- Strakin Flagship -->
-        <div class="theme-card brand-glow rounded-[40px] p-8 flex flex-col group lg:col-span-1 cursor-pointer stagger-item" onclick="openCaseStudy('strakin')">
-          <div class="overflow-hidden rounded-3xl mb-8 bg-slate-100 dark:bg-slate-800 aspect-video">
-            <img src="2019/img/projects/strakin/home.png" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700">
-          </div>
-          <h3 class="text-2xl font-black mb-2">Strakin.com</h3>
-          <h4 class="text-[10px] font-black text-pink-500 uppercase tracking-widest mb-6">Corporate Identity</h4>
-          <p class="text-sm theme-text-muted font-medium mb-10 flex-1 leading-relaxed text-pretty">
-            Flagship corporate ecosystem designed and developed for Strakin Technologies, focusing on brand narrative and service reach.
-          </p>
-          <div class="font-black text-xs uppercase tracking-widest text-indigo-500 flex items-center gap-3">
-            Technical Details <i class="fa-solid fa-arrow-right-long group-hover:translate-x-2 transition-transform"></i>
-          </div>
-        </div>
+      <div class="section-title reveal-slide-left"><i class="fa-solid fa-layer-group"></i><span>Selected work</span></div>
+      <h2 class="text-4xl md:text-6xl font-black tracking-tighter mb-6 reveal-slide-up">Production Ecosystems</h2>
+      <p class="max-w-3xl text-lg theme-text-muted font-medium mb-12 reveal-slide-up">Platforms I have architected and shipped across audit, healthcare, fintech and events. Open any project for the full case study: capabilities, engineering decisions, stack and screens.</p>
+
+      <div class="proj-tools reveal-slide-up">
+        <div class="chips" id="proj-filters" role="group" aria-label="Filter projects by domain"></div>
+        <label class="proj-search"><i class="fa-solid fa-magnifying-glass"></i><span class="sr-only">Search projects</span><input id="proj-q" type="search" placeholder="Search projects, keywords, technologies…" autocomplete="off"></label>
+        <button type="button" id="tech-pill" class="tech-pill" hidden></button>
       </div>
+      <p id="proj-count" class="proj-count" aria-live="polite"></p>
+      <div id="project-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+      <noscript><p class="theme-text-muted">Smart Audit, GLUKOIN Web, Glukoin Mobile App, Glukoin LIMS, 121Event, EDI Client Portal and Strakin.com. Enable JavaScript to browse the case studies.</p></noscript>
     </section>
 
     <!-- 2. BLOG SECTION -->
@@ -644,12 +847,12 @@
       
       <div class="reveal-content mb-32">
         <div class="max-w-4xl text-left">
-          <h3 class="text-4xl font-black mb-12 leading-tight theme-text-main reveal-slide-up">Detailed-oriented, responsible and committed engineer with a high-quality product spirit.</h3>
+          <h3 class="text-4xl font-black mb-12 leading-tight theme-text-main reveal-slide-up">Most technology leaders know how to innovate fast, or how to secure at scale. I bridge both.</h3>
           <p class="text-xl theme-text-muted font-medium leading-relaxed mb-10 text-pretty text-justify reveal-slide-up">
-            With over a decade of multi-disciplinary experience, I bridge the gap between complex architectural requirements and high-performance execution. I specialize in designing scalable back-end infrastructures and intuitive front-end ecosystems that drive business value and technical excellence.
+            Co-Founder & Chief Technology & Security Officer at Smart Audit and a 2x tech founder. Over the past decade my career has evolved from writing the first lines of full-stack code to leading AI-driven product architecture, engineering execution and cybersecurity governance at the executive level. I serve as the technology, AI and security lead for audit-ready platforms built to take complex ideas into global markets without compromising trust, compliance or speed.
           </p>
           <p class="text-lg theme-text-muted font-medium leading-relaxed text-pretty text-justify reveal-slide-up">
-            My engineering philosophy centers on technical rigor, rapid problem-solving, and a "get-it-done" spirit that ensures products are not only technically sound but also strategically aligned for growth.
+            AI and infrastructure are never science experiments; they must be commercial engines that drive measurable customer value, operational speed and competitive advantage. Focus areas: AI strategy &amp; production engineering, AI governance, cybersecurity &amp; risk, 0-to-1 global product scaling, and founder-to-boardroom leadership.
           </p>
         </div>
       </div>
@@ -750,27 +953,46 @@
 
   </main>
 
-  <!-- Full Screen Modal Component -->
-  <div id="case-study-modal" class="fixed inset-0 z-[100] overflow-y-auto">
-    <div id="modal-inner" class="min-h-screen w-full relative p-6 md:p-12 lg:p-20 shadow-2xl">
-       <button onclick="closeCaseStudy()" class="fixed top-8 right-8 h-12 w-12 rounded-full border border-slate-200 dark:border-slate-800 bg-white/50 dark:bg-slate-900/50 backdrop-blur-md flex items-center justify-center hover:bg-pink-500 hover:text-white transition-all z-[110]">
-         <i class="fa-solid fa-xmark text-xl"></i>
-       </button>
-       <div id="modal-content" class="max-w-6xl mx-auto"></div>
+  <!-- Case study modal -->
+  <div id="case-study-modal" role="dialog" aria-modal="true" aria-labelledby="cs-title" aria-hidden="true">
+    <div id="modal-inner">
+      <div class="cs-bar">
+        <div class="cs-progress" id="cs-progress"></div>
+        <div class="cs-bar-in">
+          <div class="cs-crumb"><span>Case study</span><b id="cs-pos"></b></div>
+          <nav class="cs-spy" id="cs-spy" aria-label="Case study sections"></nav>
+          <div class="cs-acts">
+            <button type="button" class="cs-ib" id="cs-prev" aria-label="Previous project" title="Previous (←)"><i class="fa-solid fa-chevron-left"></i></button>
+            <button type="button" class="cs-ib" id="cs-next" aria-label="Next project" title="Next (→)"><i class="fa-solid fa-chevron-right"></i></button>
+            <button type="button" class="cs-ib" id="cs-share" aria-label="Copy link to this case study" title="Copy link"><i class="fa-solid fa-link"></i></button>
+            <button type="button" class="cs-ib cs-close" id="cs-close" aria-label="Close case study" title="Close (Esc)"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+        </div>
+      </div>
+      <div id="modal-content" class="cs-wrap"></div>
     </div>
+    <div class="cs-toast" id="cs-toast" role="status" aria-live="polite"></div>
+  </div>
+  <div id="cs-lightbox" class="cs-lb" hidden role="dialog" aria-modal="true" aria-label="Screenshot viewer">
+    <button type="button" class="cs-ib lb-x" aria-label="Close viewer"><i class="fa-solid fa-xmark"></i></button>
+    <button type="button" class="cs-ib lb-p" aria-label="Previous screenshot"><i class="fa-solid fa-chevron-left"></i></button>
+    <img alt="" id="lb-img"><button type="button" class="cs-ib lb-n" aria-label="Next screenshot"><i class="fa-solid fa-chevron-right"></i></button>
+    <div class="lb-cap" id="lb-cap"></div>
   </div>
 
   <footer class="border-t py-24 px-6 max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-16" style="border-color: var(--border-color);">
     <div class="flex items-center space-x-10">
-      <a href="https://www.linkedin.com/in/jothibasuofficial/" class="text-2xl opacity-30 hover:opacity-100 hover:text-pink-500 transition-all"><i class="fa-brands fa-linkedin"></i></a>
-      <a href="https://github.com/jothibasuofficial" class="text-2xl opacity-30 hover:opacity-100 hover:text-pink-500 transition-all"><i class="fa-brands fa-github"></i></a>
-      <a href="https://www.facebook.com/Jothibasu.officialpage" class="text-2xl opacity-30 hover:opacity-100 hover:text-pink-500 transition-all"><i class="fa-brands fa-facebook"></i></a>
+      <a href="https://www.linkedin.com/in/jothibasuofficial/" title="LinkedIn" aria-label="LinkedIn" class="text-2xl opacity-30 hover:opacity-100 hover:text-pink-500 transition-all"><i class="fa-brands fa-linkedin"></i></a>
+      <a href="https://github.com/jothibasuofficial" title="GitHub" class="text-2xl opacity-30 hover:opacity-100 hover:text-pink-500 transition-all"><i class="fa-brands fa-github"></i></a>
+      <a href="https://github.com/jothibasu-smartaudit" title="GitHub · Smart Audit" class="text-2xl opacity-30 hover:opacity-100 hover:text-pink-500 transition-all"><i class="fa-brands fa-github-alt"></i></a>
+      <a href="https://medium.com/@jothibasuofficial" title="Medium" aria-label="Medium" class="text-2xl opacity-30 hover:opacity-100 hover:text-pink-500 transition-all"><i class="fa-brands fa-medium"></i></a>
+      <a href="https://www.facebook.com/Jothibasu.officialpage" title="Facebook" aria-label="Facebook" class="text-2xl opacity-30 hover:opacity-100 hover:text-pink-500 transition-all"><i class="fa-brands fa-facebook"></i></a>
     </div>
     
     <div class="flex items-center space-x-12 text-[10px] font-black uppercase tracking-widest opacity-30">
-      <a href="experiments/index.html" class="hover:opacity-100 transition-all">Labs</a>
-      <a href="2019/index.html" class="hover:opacity-100 transition-all">Archive 2019</a>
-      <a href="2018/index.html" class="hover:opacity-100 transition-all">Archive 2018</a>
+      <a href="experiments/index.html" class="hover:opacity-100 transition-all"><i class="fa-solid fa-flask nav-i"></i>Labs</a>
+      <a href="2019/index.html" class="hover:opacity-100 transition-all"><i class="fa-solid fa-box-archive nav-i"></i>Archive 2019</a>
+      <a href="2018/index.html" class="hover:opacity-100 transition-all"><i class="fa-solid fa-box-archive nav-i"></i>Archive 2018</a>
     </div>
     
     <div class="text-[10px] font-black uppercase tracking-widest opacity-20 text-center md:text-right leading-[2.5]">
@@ -779,148 +1001,250 @@
     </div>
   </footer>
 
+  <script src="assets/js/projects.js"></script>
   <script>
+    function switchView(v) {
+      try { localStorage.setItem('jb-view', v); } catch (e) {}
+      if (v === 'os') window.location.href = 'experiments/os-portfolio/index.html';
+    }
     const htmlEl = document.documentElement;
     const themeToggleBtn = document.getElementById('theme-toggle-btn');
     const themeIcon = document.getElementById('theme-icon');
     const yearSpan = document.getElementById('year');
     yearSpan.textContent = new Date().getFullYear();
 
-    // PROJECT DATA
-    const projectsData = {
-      smartaudit: {
-        title: "Smart Audit",
-        subtitle: "Fintech SaaS Architecture",
-        desc: "World's smartest cloud-based audit workflow software built for SME audit practices. It automatically generates lead-schedules, financial sheets & compilation reports in one click.",
-        features: ["Paperless Audit Files", "Working Trial Balance", "Access Controls & Data Security", "Adjustment Journal Entries", "Real Time Work Visibility", "Report Writing Engine"],
-        tech: ["React", "Node.js", "Express", "MongoDB", "Redis", "Docker", "Kubernetes", "GCP", "AWS"],
-        info: { techStack: "5/5", link: "https://smartaudit.co", category: "Finance", role: "CTO / Founding Engineer" },
-        images: ["2019/img/projects/smart-audit/home.png", "2019/img/projects/smart-audit/features.png", "2019/img/projects/smart-audit/pricing.png"]
-      },
-      'glukoin-mobile': {
-        title: "Glukoin Mobile App",
-        subtitle: "Health Data Visualization",
-        isMobile: true,
-        desc: "Strategic mobile platform managing lab report ingestion with intuitive visual risk indications. Tracks glucose level fluctuations across timelines to help diabetic patients plan their day better.",
-        features: ["Live Lab Status Pushes", "Organized Health Records", "Visual Risk Indications", "Glucose Timeline Tracking", "Insightful Health Metrics"],
-        tech: ["React Native", "Node.js", "MySQL", "Sketch", "Zeplin"],
-        info: { techStack: "5/5", link: "https://play.google.com/store/apps/details?id=com.strakin.glukoin", category: "Healthcare", role: "Full Stack Developer" },
-        images: ["2019/img/projects/glukoin-mobile-app/login.jpg", "2019/img/projects/glukoin-mobile-app/dashboard.jpg", "2019/img/projects/glukoin-mobile-app/profile.jpg"]
-      },
-      '121event': {
-        title: "121Event",
-        subtitle: "Enterprise Event Automation",
-        isMobile: true,
-        desc: "Complete solution to automate conference booking and QR validation. Designed for high-concurrency ticket status monitoring and real-time attendance analytics.",
-        features: ["QR Based Ticketing", "Mobile QR Validation", "Live Registration Tracking", "Attendance Analytics", "Paperless Workflow"],
-        tech: ["React Native", "JavaScript", "Adobe Illustrator"],
-        info: { techStack: "4/5", link: "https://play.google.com/store/apps/details?id=com.one2one", category: "Event Management", role: "Front End Developer" },
-        images: ["2019/img/projects/121Event/agenda.png", "2019/img/projects/121Event/ticket.png", "2019/img/projects/121Event/booking.png"]
-      },
-      edi: {
-        title: "EDI Portal",
-        subtitle: "B2B API Management",
-        desc: "Subscription infrastructure for financial data products. features API usage stats and high-tier administrative controls.",
-        features: ["Developer Subscription Management", "API Usage Analytics", "Admin Control Portal", "Secure Data Ingestion"],
-        tech: ["Handlebars", "jQuery", "Node.js", "MongoDB", "Tyk API Gateway", "Docker", "GCP"],
-        info: { techStack: "5/5", category: "Fintech", role: "Full Stack Architect" },
-        images: ["2019/img/projects/edi/home.png", "2019/img/projects/edi/dashboard.png", "2019/img/projects/edi/stats_user.png"]
-      },
-      'glukoin-web': {
-        title: "Glukoin Web",
-        subtitle: "Health SaaS Ecosystem",
-        desc: "Comprehensive health management portal featuring community support, visual reports, and live lab status updates.",
-        features: ["Medical Record Vault", "Community Support Groups", "Dynamic Visual Reports", "Lab Integration"],
-        tech: ["Angular 4/6", "Node.js", "MySQL", "Redis", "Digital Ocean"],
-        info: { techStack: "5/5", link: "https://glukoin.com", category: "Healthcare", role: "Full Stack Engineer" },
-        images: ["2019/img/projects/glukoin/home.png", "2019/img/projects/glukoin/social.png", "2019/img/projects/glukoin/profile.png"]
-      },
-      glims: {
-        title: "Glukoin LIMS",
-        subtitle: "Operational Lab Systems",
-        desc: "Smart Laboratory Information Management System featuring role-based access, dynamic billing, and revenue analytics.",
-        features: ["Smart Billing Engine", "Role-based Access", "Revenue Analytics", "Multi-branch Sync"],
-        tech: ["Node.js", "Angular 4/6", "MySQL", "MariaDB Galera Cluster"],
-        info: { techStack: "5/5", link: "https://glukoin.com/#/lims", category: "Healthcare", role: "Full Stack Architect" },
-        images: ["2019/img/projects/glims/stats.png", "2019/img/projects/glims/roles.png", "2019/img/projects/glims/help.png"]
-      },
-      strakin: {
-        title: "Strakin.com",
-        subtitle: "Corporate Identity",
-        desc: "Flagship corporate ecosystem designed and developed for Strakin Technologies, focusing on brand narrative and service reach.",
-        features: ["Corporate Brand Design", "Portfolio Management", "Responsive Performance", "SEO Optimization"],
-        tech: ["HTML5", "CSS3", "Bootstrap", "jQuery", "Photoshop"],
-        info: { techStack: "5/5", link: "http://strakin.com", category: "Web Development", role: "Front End Developer" },
-        images: ["2019/img/projects/strakin/home.png", "2019/img/projects/strakin/about.png", "2019/img/projects/strakin/project.png"]
-      }
-    };
+    // ===== PROJECTS + CASE STUDY (data: assets/js/projects.js) =====
+    const P = PROJECT_CATALOG;
+    const byId = id => P.find(p => p.id === id);
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const ICON_LEGACY = { 'React Native': 'react-native', 'Angular': 'angular', 'Node.js': 'nodejs', 'MySQL': 'mysql', 'MongoDB': 'mongodb', 'Redis': 'redis', 'Docker': 'docker', 'Kubernetes': 'kubernets', 'Google Cloud': 'google-cloud', 'AWS': 'aws', 'DigitalOcean': 'digitalocean', 'HTML5': 'html', 'CSS3': 'css', 'Bootstrap': 'bootstrap', 'jQuery': 'jquery', 'JavaScript': 'javascript', 'Java': 'java', 'Photoshop': 'photoshop', 'Illustrator': 'illustrator', 'Sketch': 'sketch', 'After Effects': 'after-effects', 'WebRTC': 'webrtc' };
+    const techsOf = p => [].concat(...Object.values(p.stack));
+    const usage = t => P.filter(p => techsOf(p).includes(t)).length;
+    const view = { domain: 'All', tech: null, q: '' };
+    const DOM_ICON = { All: 'fa-border-all', Finance: 'fa-chart-line', Healthcare: 'fa-heart-pulse', 'Event Management': 'fa-ticket', Fintech: 'fa-building-columns', 'Web Development': 'fa-code' };
+    const KIND_ICON = { SaaS: 'fa-cloud', Mobile: 'fa-mobile-screen-button', Web: 'fa-globe' };
+    const haystack = p => [p.name, p.category, p.summary, p.domain, p.platform, p.keywords.join(' '), techsOf(p).join(' ')].join(' ').toLowerCase();
 
-    function openCaseStudy(id) {
-      const data = projectsData[id];
-      if(!data) return;
-      
-      const modal = document.getElementById('case-study-modal');
-      const content = document.getElementById('modal-content');
-      
-      content.innerHTML = `
-        <div class="mb-20">
-          <div class="section-title"><span>Case Study Discovery</span></div>
-          <h2 class="text-4xl md:text-7xl font-black mb-4 theme-text-main">${data.title}</h2>
-          <h3 class="text-pink-500 font-black uppercase text-sm tracking-[0.3em] mb-16">${data.subtitle}</h3>
-          
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-16">
-            <div class="lg:col-span-7">
-              <h4 class="text-xs font-black uppercase tracking-widest theme-text-main mb-6">Project Description</h4>
-              <p class="text-xl theme-text-muted font-medium leading-relaxed mb-12 text-justify">${data.desc}</p>
-              
-              <h4 class="text-xs font-black uppercase tracking-widest theme-text-main mb-6">Technologies/Tools Used</h4>
-              <div class="flex flex-wrap gap-3 mb-12">
-              ${data.tech.map(t => `<span class="px-4 py-2 rounded-xl bg-slate-800 dark:bg-slate-950 border border-slate-700 dark:border-slate-800 text-white text-white text-[10px] uppercase tracking-widest">${t}</span>`).join('')}
-            </div>
+    // --- Project grid ---
+    function renderProjects() {
+      const list = P.filter(p => (view.domain === 'All' || p.domain === view.domain) && (!view.tech || techsOf(p).includes(view.tech)) && (!view.q || view.q.toLowerCase().split(/\s+/).every(w => haystack(p).includes(w))));
+      const grid = document.getElementById('project-grid');
+      grid.innerHTML = list.map((p, i) => `
+        <button type="button" class="theme-card brand-glow pcard group" style="animation-delay:${i * 70}ms" onclick="openCaseStudy('${p.id}')" aria-label="Open case study: ${esc(p.name)}">
+          <div class="cover"><img src="${p.cover}" alt="" loading="lazy"><span class="kind"><i class="fa-solid ${KIND_ICON[p.kind] || 'fa-cube'}"></i> ${esc(p.kind)}</span></div>
+          <h3>${esc(p.name)}</h3>
+          <div class="cat">${esc(p.category)}</div>
+          <p class="sum">${esc(p.summary)}</p>
+          <div class="mini"><span><i class="fa-solid ${DOM_ICON[p.domain] || 'fa-tag'}"></i> ${esc(p.domain)}</span>${p.keywords.slice(0, 2).map(k => `<span>${esc(k)}</span>`).join('')}</div>
+          <span class="go">Read case study <i class="fa-solid fa-arrow-right-long"></i></span>
+        </button>`).join('');
+      document.getElementById('proj-count').textContent = `${list.length} of ${P.length} projects` + (view.tech ? ` using ${view.tech}` : '') + (view.q ? ` matching “${view.q}”` : '');
+      const pill = document.getElementById('tech-pill');
+      pill.hidden = !view.tech;
+      pill.innerHTML = view.tech ? `<i class="fa-solid fa-filter"></i> ${esc(view.tech)} <i class="fa-solid fa-xmark"></i>` : '';
+      document.querySelectorAll('#proj-filters .chip').forEach(c => { const on = c.dataset.d === view.domain; c.classList.toggle('active', on); c.setAttribute('aria-pressed', on); });
+    }
+    (function initFilters() {
+      const domains = ['All', ...new Set(P.map(p => p.domain))];
+      const box = document.getElementById('proj-filters');
+      box.innerHTML = domains.map(d => `<button type="button" class="chip" data-d="${esc(d)}"><i class="fa-solid ${DOM_ICON[d] || 'fa-tag'}"></i> ${esc(d)}</button>`).join('');
+      document.getElementById('proj-q').addEventListener('input', e => { view.q = e.target.value.trim(); renderProjects(); });
+      box.addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) { view.domain = b.dataset.d; renderProjects(); } });
+      document.getElementById('tech-pill').addEventListener('click', () => { view.tech = null; renderProjects(); });
+      renderProjects();
+    })();
 
-              <h4 class="text-xs font-black uppercase tracking-widest theme-text-main mb-6">Core Impact Features</h4>
-              <ul class="space-y-4 font-bold theme-text-muted">
-                ${data.features.map(f => `<li class="flex items-start gap-4"><i class="fa-solid fa-circle-check text-pink-500 mt-1"></i> ${f}</li>`).join('')}
-              </ul>
-            </div>
-            
-            <div class="lg:col-span-5">
-              <div class="theme-card rounded-[40px] p-8 sticky top-32">
-                <h4 class="text-xs font-black uppercase tracking-widest theme-text-main mb-8 text-center">Project Information</h4>
-                <ul class="modal-info-list">
-                  <li><span>Tech Stack</span><span>${data.info.techStack}</span></li>
-                  <li><span>Category</span><span>${data.info.category}</span></li>
-                  <li><span>Role</span><span>${data.info.role}</span></li>
-                  ${data.info.link ? `<li><span>Link</span><a href="${data.info.link}" target="_blank" class="text-pink-500 hover:underline">Visit Site</a></li>` : ''}
-                </ul>
-              </div>
-            </div>
+    // Structured data for search engines (built from the catalogue)
+    (function () {
+      const ld = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Production ecosystems by Jothibasu', itemListElement: P.map((p, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': p.mobile ? 'MobileApplication' : 'SoftwareApplication', name: p.name, description: p.summary, applicationCategory: p.domain, operatingSystem: p.platform, keywords: p.keywords.join(', '), url: location.origin + location.pathname + '#project/' + p.id } })) };
+      const el = document.createElement('script'); el.type = 'application/ld+json'; el.textContent = JSON.stringify(ld); document.head.appendChild(el);
+    })();
+
+    // --- Case study modal ---
+    const modal = document.getElementById('case-study-modal');
+    const scroller = document.getElementById('modal-inner');
+    const content = document.getElementById('modal-content');
+    let curId = null, lastFocus = null, spyObs = null, lbIdx = 0, lbImgs = [];
+    const SECTIONS = [['cs-overview', 'Overview', 'fa-circle-info'], ['cs-caps', 'Capabilities', 'fa-list-check'], ['cs-eng', 'Engineering', 'fa-gears'], ['cs-stack', 'Stack', 'fa-layer-group'], ['cs-shots', 'Screens', 'fa-image']];
+
+    function techIcon(t) { const m = TECH_META[t] || {}; return m.svg ? `<img src="2019/img/brands/${m.svg}.svg" alt="">` : m.fa ? `<i class="${m.fa} ti"></i>` : `<span class="mono">${esc(t.charAt(0))}</span>`; }
+    function techChip(t) {
+      const n = usage(t);
+      return `<button type="button" class="tech" data-tech="${esc(t)}" title="${n} project${n > 1 ? 's' : ''} use${n > 1 ? '' : 's'} ${esc(t)}. Click to filter.">${techIcon(t)}${esc(t)}${n > 1 ? `<small>×${n}</small>` : ''}</button>`;
+    }
+    function related(p) {
+      const mine = techsOf(p);
+      return P.filter(q => q.id !== p.id).map(q => {
+        const shared = techsOf(q).filter(t => mine.includes(t));
+        return { q, shared, score: shared.length * 2 + (q.domain === p.domain ? 4 : 0) + (q.kind === p.kind ? 1 : 0) };
+      }).sort((a, b) => b.score - a.score).slice(0, 3);
+    }
+    function toast(msg) { const t = document.getElementById('cs-toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 1800); }
+
+    function caseHTML(p, i) {
+      const prev = P[(i - 1 + P.length) % P.length], next = P[(i + 1) % P.length];
+      const rel = related(p);
+      const mail = `mailto:jothibasuofficial@gmail.com?subject=${encodeURIComponent('Discussing ' + p.name)}&body=${encodeURIComponent('Hi Jothibasu,\n\nI read the ' + p.name + ' case study and would like to talk about ')}`;
+      const stage = p.mobile
+        ? `<div class="cs-stage mob" style="--pc:${p.color}">${p.images.map((im, k) => `<img src="${im}" alt="${esc(p.name)} screen ${k + 1}" data-lb="${k}">`).join('')}</div>`
+        : `<div class="cs-stage" data-lb="0"><img src="${p.images[0]}" alt="${esc(p.name)} preview"></div>`;
+      return `
+      <header id="cs-top">
+        <div class="cs-kick"><span><i class="fa-solid ${DOM_ICON[p.domain] || 'fa-tag'}"></i> ${esc(p.domain)}</span><span><i class="fa-solid ${KIND_ICON[p.kind] || 'fa-cube'}"></i> ${esc(p.kind)}</span><span><i class="fa-solid ${p.mobile ? 'fa-mobile-screen' : 'fa-display'}"></i> ${esc(p.platform)}</span></div>
+        <h2 class="cs-h1" id="cs-title">${esc(p.name)}</h2>
+        <p class="cs-tag">${esc(p.tagline)}</p>
+        <div class="cs-cta">
+          ${p.link ? `<a class="primary" href="${p.link}" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> ${esc(p.linkLabel)}</a>` : ''}
+          ${p.altLink ? `<a href="${p.altLink}" target="_blank" rel="noopener"><i class="fa-brands fa-apple"></i> ${esc(p.altLabel)}</a>` : ''}
+          ${p.demo ? `<a href="${p.demo}" target="_blank" rel="noopener"><i class="fa-brands fa-youtube"></i> Watch demo</a>` : ''}
+          <a href="${mail}"><i class="fa-regular fa-comments"></i> Discuss this project</a>
+        </div>
+        ${stage}
+      </header>
+      <div class="cs-grid">
+        <div>
+          <section class="cs-sec" id="cs-overview"><h2><i class="fa-solid fa-circle-info"></i> Overview</h2>
+            <p class="cs-lead">${esc(p.summary)}</p>
+            <ul class="cs-own">${p.responsibilities.map(r => `<li><i class="fa-solid fa-circle"></i><span>${esc(r)}</span></li>`).join('')}</ul>
+            <div class="cs-kw" aria-label="Keywords">${p.keywords.map(k => `<button type="button" data-kw="${esc(k)}"><i class="fa-solid fa-hashtag"></i>${esc(k)}</button>`).join('')}</div>
+          </section>
+          <section class="cs-sec" id="cs-caps"><h2><i class="fa-solid fa-list-check"></i> Capabilities</h2>
+            <div class="cs-find"><i class="fa-solid fa-magnifying-glass"></i><input id="cs-q" type="search" placeholder="Find within this case study…" aria-label="Find within this case study" autocomplete="off"></div>
+            <div class="cs-caps" id="cs-capgrid">${p.features.map(f => `<div class="cs-cap"><b><i class="fa-solid fa-circle-check"></i><span class="t">${esc(f[0])}</span></b><span class="d">${esc(f[1])}</span></div>`).join('')}</div>
+            <p class="cs-none" id="cs-none" hidden>Nothing matches that search.</p>
+          </section>
+          <section class="cs-sec" id="cs-eng"><h2><i class="fa-solid fa-gears"></i> Engineering highlights</h2>
+            <ul class="cs-eng" id="cs-enggrid">${p.engineering.map(e => `<li><i class="fa-solid fa-gears"></i><span class="t">${esc(e)}</span></li>`).join('')}</ul>
+          </section>
+          <section class="cs-sec" id="cs-stack"><h2><i class="fa-solid fa-layer-group"></i> Technology stack</h2>
+            <div class="cs-stack">${Object.entries(p.stack).map(([k, v]) => `<div class="cs-layer"><h3>${esc(k)}</h3><div class="cs-tech">${v.map(techChip).join('')}</div></div>`).join('')}</div>
+            <p class="cs-hint"><i class="fa-solid fa-wand-magic-sparkles"></i> Tap any technology to see every project built with it.</p>
+          </section>
+          <section class="cs-sec" id="cs-shots"><h2><i class="fa-solid fa-image"></i> Screens</h2>
+            <div class="cs-shots ${p.mobile ? 'mob' : ''}">${p.images.map((im, k) => `<button type="button" data-lb="${k}" aria-label="View screenshot ${k + 1}"><img src="${im}" alt="" loading="lazy"></button>`).join('')}</div>
+          </section>
+        </div>
+        <aside class="cs-side">
+          <h3>At a glance</h3>
+          <ul class="cs-facts">
+            <li><span><i class="fa-solid fa-user-tie"></i> Role</span><span>${esc(p.role)}</span></li>
+            <li><span><i class="fa-solid ${DOM_ICON[p.domain] || 'fa-tag'}"></i> Domain</span><span>${esc(p.domain)}</span></li>
+            <li><span><i class="fa-solid ${p.mobile ? 'fa-mobile-screen' : 'fa-display'}"></i> Platform</span><span>${esc(p.platform)}</span></li>
+            <li><span><i class="fa-solid ${KIND_ICON[p.kind] || 'fa-cube'}"></i> Type</span><span>${esc(p.kind)}</span></li>
+            <li><span><i class="fa-solid fa-microchip"></i> Technologies</span><span>${techsOf(p).length}</span></li>
+          </ul>
+          <div class="cs-cta">
+            ${p.link ? `<a class="primary" href="${p.link}" target="_blank" rel="noopener">${esc(p.linkLabel)} <i class="fa-solid fa-arrow-up-right-from-square"></i></a>` : ''}
+            <a href="${mail}">Discuss this project</a>
           </div>
-        </div>
+        </aside>
+      </div>
+      <section class="cs-sec" style="margin-top:2rem"><h2><i class="fa-solid fa-compass"></i> You might also explore</h2>
+        <div class="cs-rel">${rel.map(r => `<button type="button" data-open="${r.q.id}"><img src="${r.q.cover}" alt="" loading="lazy"><b>${esc(r.q.name)}</b><span>${esc(r.q.tagline)}</span><em>${r.shared.length ? 'Shares ' + esc(r.shared.slice(0, 3).join(', ')) : esc(r.q.domain)}</em></button>`).join('')}</div>
+      </section>
+      <div class="cs-pn">
+        <button type="button" data-open="${prev.id}"><small>← Previous</small><b>${esc(prev.name)}</b></button>
+        <button type="button" data-open="${next.id}"><small>Next →</small><b>${esc(next.name)}</b></button>
+      </div>`;
+    }
 
-        <div class="mt-20 pt-20 border-t border-slate-100 dark:border-slate-800">
-          <h4 class="text-xs font-black uppercase tracking-widest theme-text-main mb-12 text-center">Project Media Matrix</h4>
-          <div class="${data.isMobile ? 'grid grid-cols-1 md:grid-cols-3 gap-8' : 'space-y-12'}">
-            ${data.images.map(img => `<img src="${img}" class="w-full rounded-[48px] border border-slate-100 dark:border-slate-800 shadow-2xl">`).join('')}
-          </div>
-        </div>
-        
-        <div class="py-20 text-center">
-          <button onclick="closeCaseStudy()" class="btn-main">Back to Portfolio</button>
-        </div>
-      `;
-      
-      modal.classList.add('active');
+    function openCaseStudy(id, fromHistory) {
+      const i = P.findIndex(p => p.id === id); if (i < 0) return;
+      const p = P[i], wasOpen = modal.classList.contains('active');
+      if (!wasOpen) lastFocus = document.activeElement;
+      curId = id;
+      content.innerHTML = caseHTML(p, i);
+      content.classList.remove('swap'); void content.offsetWidth; content.classList.add('swap');
+      document.getElementById('cs-pos').textContent = `${String(i + 1).padStart(2, '0')} / ${String(P.length).padStart(2, '0')}`;
+      document.getElementById('cs-spy').innerHTML = SECTIONS.map(([sid, l, ic]) => `<button type="button" data-go="${sid}"><i class="fa-solid ${ic}"></i> ${l}</button>`).join('');
+      lbImgs = p.images;
+      modal.classList.add('active'); modal.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
+      scroller.scrollTo({ top: 0, behavior: 'auto' });
+      document.title = `${p.name} · Case Study | Jothibasu`;
+      if (!fromHistory) { const h = '#project/' + id; if (wasOpen) history.replaceState({ cs: id }, '', h); else history.pushState({ cs: id }, '', h); }
+      setupSpy(); updateProgress();
+      if (!wasOpen) setTimeout(() => document.getElementById('cs-close').focus({ preventScroll: true }), 60);
     }
+    function closeCaseStudy(fromHistory) {
+      if (!modal.classList.contains('active')) return;
+      modal.classList.remove('active'); modal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = ''; document.title = 'Jothibasu | Co-Founder & CTSO';
+      if (spyObs) spyObs.disconnect();
+      if (!fromHistory && history.state && history.state.cs) history.back(); else if (!fromHistory) history.replaceState(null, '', location.pathname + location.search);
+      curId = null;
+      if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+    }
+    function step(d) { const i = P.findIndex(p => p.id === curId); openCaseStudy(P[(i + d + P.length) % P.length].id); }
 
-    function closeCaseStudy() {
-      document.getElementById('case-study-modal').classList.remove('active');
-      document.body.style.overflow = '';
+    function setupSpy() {
+      if (spyObs) spyObs.disconnect();
+      const btns = [...document.querySelectorAll('#cs-spy button')];
+      spyObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) btns.forEach(b => b.classList.toggle('on', b.dataset.go === e.target.id)); }), { root: scroller, rootMargin: '-30% 0px -60% 0px' });
+      SECTIONS.forEach(([sid]) => { const el = document.getElementById(sid); if (el) spyObs.observe(el); });
     }
+    function updateProgress() {
+      const max = scroller.scrollHeight - scroller.clientHeight;
+      document.getElementById('cs-progress').style.transform = `scaleX(${max > 0 ? Math.min(1, scroller.scrollTop / max) : 0})`;
+    }
+    scroller.addEventListener('scroll', updateProgress, { passive: true });
+
+    // In-modal smart find (filters capabilities + engineering, highlights matches)
+    function hl(el, q) { const t = el.dataset.raw || (el.dataset.raw = el.textContent); el.innerHTML = q ? esc(t).replace(new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'ig'), '<mark>$1</mark>') : esc(t); }
+    content.addEventListener('input', e => {
+      if (e.target.id !== 'cs-q') return;
+      const q = e.target.value.trim(); let shown = 0;
+      document.querySelectorAll('#cs-capgrid .cs-cap').forEach(c => { const txt = c.textContent.toLowerCase(), ok = !q || txt.includes(q.toLowerCase()); c.hidden = !ok; if (ok) shown++; c.querySelectorAll('.t,.d').forEach(n => hl(n, ok ? q : '')); });
+      document.querySelectorAll('#cs-enggrid li').forEach(l => { const ok = !q || l.textContent.toLowerCase().includes(q.toLowerCase()); l.hidden = !ok; l.querySelectorAll('.t').forEach(n => hl(n, ok ? q : '')); });
+      document.getElementById('cs-none').hidden = shown > 0 || !q;
+    });
+
+    // Delegated clicks
+    modal.addEventListener('click', e => {
+      const t = e.target;
+      if (t.closest('#cs-close')) return closeCaseStudy();
+      if (t.closest('#cs-prev')) return step(-1);
+      if (t.closest('#cs-next')) return step(1);
+      if (t.closest('#cs-share')) { const url = location.origin + location.pathname + '#project/' + curId; (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => toast('Link copied'), () => toast(url)); return; }
+      const go = t.closest('[data-go]'); if (go) { document.getElementById(go.dataset.go).scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+      const op = t.closest('[data-open]'); if (op) return openCaseStudy(op.dataset.open);
+      const tc = t.closest('[data-tech]'); if (tc) { view.tech = tc.dataset.tech; view.domain = 'All'; closeCaseStudy(); renderProjects(); document.getElementById('projects').scrollIntoView({ behavior: 'smooth' }); toast(`Showing projects using ${view.tech}`); return; }
+      const kw = t.closest('[data-kw]'); if (kw) { view.q = kw.dataset.kw; view.domain = 'All'; view.tech = null; document.getElementById('proj-q').value = view.q; closeCaseStudy(); renderProjects(); document.getElementById('projects').scrollIntoView({ behavior: 'smooth' }); toast(`Searching “${view.q}”`); return; }
+      const lb = t.closest('[data-lb]'); if (lb) return openLightbox(+lb.dataset.lb);
+    });
+
+    // Lightbox
+    const lbEl = document.getElementById('cs-lightbox'), lbImg = document.getElementById('lb-img');
+    function showLb() { lbImg.src = lbImgs[lbIdx]; document.getElementById('lb-cap').textContent = `${byId(curId).name} · ${lbIdx + 1} / ${lbImgs.length}`; }
+    function openLightbox(i) { lbIdx = i; showLb(); lbEl.hidden = false; lbEl.querySelector('.lb-x').focus(); }
+    function closeLightbox() { lbEl.hidden = true; }
+    lbEl.addEventListener('click', e => { if (e.target.closest('.lb-x') || e.target === lbEl) closeLightbox(); else if (e.target.closest('.lb-p')) { lbIdx = (lbIdx - 1 + lbImgs.length) % lbImgs.length; showLb(); } else if (e.target.closest('.lb-n')) { lbIdx = (lbIdx + 1) % lbImgs.length; showLb(); } });
+
+    // Keyboard: Esc, arrows, focus trap
+    document.addEventListener('keydown', e => {
+      if (!modal.classList.contains('active')) return;
+      const typing = /INPUT|TEXTAREA/.test(document.activeElement.tagName);
+      if (!lbEl.hidden) {
+        if (e.key === 'Escape') { e.stopPropagation(); closeLightbox(); } else if (e.key === 'ArrowLeft') { lbIdx = (lbIdx - 1 + lbImgs.length) % lbImgs.length; showLb(); } else if (e.key === 'ArrowRight') { lbIdx = (lbIdx + 1) % lbImgs.length; showLb(); }
+        return;
+      }
+      if (e.key === 'Escape') { if (typing && document.activeElement.value) { document.activeElement.value = ''; document.activeElement.dispatchEvent(new Event('input', { bubbles: true })); } else closeCaseStudy(); }
+      else if (!typing && e.key === 'ArrowLeft') step(-1);
+      else if (!typing && e.key === 'ArrowRight') step(1);
+      else if (!typing && e.key === '/') { e.preventDefault(); const q = document.getElementById('cs-q'); if (q) { document.getElementById('cs-caps').scrollIntoView({ behavior: 'smooth' }); q.focus({ preventScroll: true }); } }
+      else if (e.key === 'Tab') {
+        const f = [...modal.querySelectorAll('a[href],button:not(:disabled),input')].filter(x => x.offsetParent !== null);
+        if (!f.length) return; const first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+
+    // Deep links + browser back/forward
+    function syncFromHash(fromHistory) { const m = location.hash.match(/^#project\/([\w-]+)/); if (m && byId(m[1])) openCaseStudy(m[1], true); else if (modal.classList.contains('active')) closeCaseStudy(true); }
+    window.addEventListener('popstate', () => syncFromHash(true));
+    if (location.hash) syncFromHash(true);
 
     const cards = document.querySelectorAll('.theme-card');
-    const magneticElements = document.querySelectorAll('.magnetic-wrap');
     const backgroundOrbs = document.querySelectorAll('.animate-orb, .animate-orb-delayed');
     const brandChars = document.querySelectorAll('.brand-char');
 
@@ -951,23 +1275,6 @@
         card.style.setProperty('--mouse-y', `${y}px`);
       });
 
-      magneticElements.forEach(el => {
-        const rect = el.getBoundingClientRect();
-        const centerX = rect.left + rect.width / 2;
-        const centerY = rect.top + rect.height / 2;
-        const distanceX = mx - centerX;
-        const distanceY = my - centerY;
-        const distance = Math.sqrt(distanceX**2 + distanceY**2);
-
-        if (distance < 100) {
-          const pullX = distanceX * 0.3;
-          const pullY = distanceY * 0.3;
-          el.style.transform = `translate(${pullX}px, ${pullY}px)`;
-        } else {
-          el.style.transform = '';
-        }
-      });
-
       const moveX = (mx - width / 2) / width * 30; // Max 30px move
       const moveY = (my - height / 2) / height * 30;
       backgroundOrbs.forEach((orb, index) => {
@@ -975,6 +1282,38 @@
         orb.style.transform = `translate(${moveX * multiplier}px, ${moveY * multiplier}px)`;
       });
     });
+
+    // GRID HOVER HIGHLIGHT + SMOOTH MAGNETIC BUTTONS (spring-lerped, rAF)
+    (function () {
+      if (matchMedia('(hover: none)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const glow = document.getElementById('grid-glow');
+      let tx = -999, ty = -999, gx = -999, gy = -999, live = false;
+      const mags = [...document.querySelectorAll('.magnetic-wrap')].map(el => ({ el, x: 0, y: 0, tx: 0, ty: 0 }));
+      const lerp = (a, b, t) => a + (b - a) * t;
+
+      window.addEventListener('mousemove', e => {
+        tx = e.pageX; ty = e.pageY;
+        if (!live) { gx = tx; gy = ty; live = true; document.body.classList.add('glow-on'); }
+        mags.forEach(m => {
+          const r = m.el.getBoundingClientRect();
+          const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+          const near = Math.hypot(dx, dy) < Math.max(r.width, r.height) * 0.75 + 24;
+          m.tx = near ? dx * 0.16 : 0; m.ty = near ? dy * 0.22 : 0;
+        });
+      }, { passive: true });
+      document.addEventListener('mouseleave', () => { live = false; document.body.classList.remove('glow-on'); mags.forEach(m => { m.tx = m.ty = 0; }); });
+
+      (function frame() {
+        gx = lerp(gx, tx, 0.14); gy = lerp(gy, ty, 0.14);
+        glow.style.setProperty('--gx', gx + 'px'); glow.style.setProperty('--gy', gy + 'px');
+        mags.forEach(m => {
+          m.x = lerp(m.x, m.tx, 0.16); m.y = lerp(m.y, m.ty, 0.16);
+          if (Math.abs(m.x) < 0.01 && Math.abs(m.y) < 0.01 && !m.tx && !m.ty) { if (m.el.style.translate) m.el.style.translate = ''; }
+          else m.el.style.translate = `${m.x.toFixed(2)}px ${m.y.toFixed(2)}px`;
+        });
+        requestAnimationFrame(frame);
+      })();
+    })();
 
     // THEME TOGGLE
     const syncTheme = (mode) => {

@@ -1,28 +1,25 @@
 # macOS Portfolio
 
-An interactive, high-fidelity portfolio web application designed around macOS Liquid Glass aesthetics and Human-Computer Interaction (HCI) principles.
+A zero-dependency, macOS-style portfolio desktop.
 
-## Features
-- **Liquid Glass Visual System**: Authentic frosted glassmorphism with `backdrop-filter: blur(48px) saturate(1.8)`, specular top-edge light highlights, and concentric corner geometry.
-- **Full Window Manager**: Focus hierarchy (`z-index`), drag with viewport clamping, corner resize handle, maximize/minimize, and interactive traffic lights with group-hover glyphs.
-- **Dock with Spring Physics**: Parabolic cursor proximity magnification, launch bounce animation, active indicator dots, and hover tooltips.
-- **Interactive Apps**:
-  - **Finder**: Project directory with real-time category filtering (SaaS, Mobile, Labs), live search, and modal case studies.
-  - **TextEdit**: Bio, full-stack tech stack chips, experience history, and clipboard email copy.
-  - **Safari**: Live embedded view of the portfolio with browser navigation controls.
-  - **Terminal**: Interactive CLI with command execution (`help`, `about`, `projects`, `skills`, `contact`, `neofetch`, `clear`, `open <app>`, `theme <dark|light>`), tab completion, and command history.
-  - **Contact**: Interactive glass form with floating labels, input validation, and animated submission feedback.
-- **Spotlight Search (⌘ + Space)**: Global search overlay indexing applications, projects, and system actions.
-- **Dual Themes**: Complete macOS Dark & Light mode system support.
+## Highlights
+- **Boot → login → desktop** flow with native-style lock screen, sleep, restart, shut down.
+- **Window manager**: drag, 8-handle resize, edge snapping (top = maximize, left/right = halves), dock-directed minimize, zoom, Window menu, tile all.
+- **Dock** with cosine magnification, bounce, running indicators.
+- **Dynamic menu bar** that follows the active app; hover-switch between menus; live clock, real Battery API, online/offline status.
+- **Apps**: Finder (icon/list/gallery, Quick Look, tags, search), Safari (tabs, history, start page), Messages (auto-reply chat from real data + endorsements), Mail (composes via `mailto:`), Notes (About, Experience, Education, Skills, Contact), Books (reading list), Terminal (virtual FS, `neofetch`, tab completion), System Settings (theme, accent, wallpaper, dock, brightness).
+- **Spotlight** (⌘K, ⌘Space or `/`) across apps, projects, playgrounds, writing, endorsements, actions, plus a calculator.
+- **Control Center**, notifications, desktop widgets, context menu, shortcuts sheet (Help → Keyboard Shortcuts).
+- Light / Dark / Auto theme, accent colors, 5 wallpapers; preferences persist in `localStorage`.
+- Responsive: ≤768px windows go full-screen with a bottom tab strip.
 
-## Architecture
-See [AGENTS.md](./AGENTS.md) for full architectural documentation, component breakdown, and extension guidelines.
+## Classic ⇄ macOS toggle
+The main site (`../../index.html`) has a Classic | macOS switch in its header. The choice is stored in `localStorage['jb-view']` (`os` | `classic`) and the main site redirects to this desktop when it is `os`. Inside the OS use Apple menu → *Switch to Classic View*, the dock's last icon, or Spotlight. `../../index.html?view=classic` / `?view=os` force a view.
 
-```
-experiments/os-portfolio/
-├── index.html                           # App entry point
-├── README.md                            # Documentation
-├── AGENTS.md                            # Agent instructions & component reference
-├── css/                                 # Modular stylesheets
-└── js/                                  # Modular JavaScript (data, components, apps)
-```
+## Query parameters
+`?skip=1` skip boot/login · `?app=<finder|safari|messages|mail|notes|books|terminal|settings>` · `?theme=light|dark` · `?wp=<aurora|dune|horizon|graphite|portrait>`
+
+## Notes on honesty
+This is a static site: Mail opens your mail client via `mailto:`, and external sites open in a new tab (many block embedding).
+
+See [AGENTS.md](./AGENTS.md) for architecture and extension guidelines.
