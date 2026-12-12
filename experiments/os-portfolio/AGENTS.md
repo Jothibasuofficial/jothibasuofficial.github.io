@@ -37,7 +37,7 @@ experiments/os-portfolio/
 ---
 
 ## 2. Content Rule
-Projects live in ONE place: `../../assets/js/projects.js` (`PROJECT_CATALOG`, based on `2019/projects/*.html`). The classic site renders its grid and case-study modal from it, and `portfolio-data.js` maps it into `PROJECTS` for Finder, Quick Look, Spotlight and Terminal. Edit the catalogue, not copies.
+Playgrounds (LABS) live in ONE place: `../../assets/js/playgrounds.js` (`PLAYGROUND_CATALOG`, shared with `../index.html`); `portfolio-data.js` maps live entries with an `os` block into `LABS`. Projects live in ONE place: `../../assets/js/projects.js` (`PROJECT_CATALOG`, based on `2019/projects/*.html`). The classic site renders its grid and case-study modal from it, and `portfolio-data.js` maps it into `PROJECTS` for Finder, Quick Look, Spotlight and Terminal. Edit the catalogue, not copies.
 
 Use only real content from the main portfolio (`../../index.html`, `../../2019/`). Never invent metrics, clients or testimonials. Edit `portfolio-data.js`; Finder, Spotlight, Terminal, Messages and Notes all read from it.
 

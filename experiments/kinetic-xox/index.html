@@ -1,302 +1,157 @@
 <!DOCTYPE html>
-<html lang="en" class="light">
-
+<html lang="en" class="no-js">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <link rel="icon" href="../../2019/img/favicon.png" type="image/png">
-    <title>Kinetic XOX</title>
-
-    <script>
-        (function () {
-            const theme = localStorage.getItem('jb-portfolio-theme') || 'light';
-            document.documentElement.classList.toggle('dark', theme === 'dark');
-        })();
-    </script>
-
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="../shared.css">
-
-    <style type="text/tailwindcss">
-        @custom-variant dark (&:where(.dark, .dark *));
-    </style>
-
-    <style>
-        :root {
-            --bg-main: #f8fafc;
-            --bg-card: #ffffff;
-            --text-main: #0f172a;
-            --text-muted: #475569;
-            --border-color: #cbd5e1;
-            --header-bg: #ffffff;
-            --accent-primary: #ec4899;
-            --orbital-1: rgba(99, 102, 241, 0.08);
-            --orbital-2: rgba(236, 72, 153, 0.08);
-        }
-
-        .dark {
-            --bg-main: #050505;
-            --bg-card: #0f172a;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --border-color: #1e293b;
-            --header-bg: rgba(5, 5, 5, 0.7);
-            --accent-primary: #ec4899;
-            --orbital-1: rgba(99, 102, 241, 0.14);
-            --orbital-2: rgba(236, 72, 153, 0.14);
-        }
-
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: var(--bg-main);
-            color: var(--text-main);
-            transition: background-color 0.4s ease;
-            overflow: hidden;
-        }
-
-        #app-container {
-            position: relative;
-            width: 100vw;
-            height: calc(100vh - 64px);
-            display: flex;
-            flex-direction: column;
-        }
-
-        canvas {
-            display: block;
-            width: 100%;
-            height: 100%;
-            touch-action: none;
-        }
-
-        /* Interaction Gate Overlay */
-        #interaction-gate {
-            position: absolute;
-            inset: 0;
-            z-index: 100;
-            background: var(--bg-main);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.8s;
-        }
-
-        #interaction-gate.hidden {
-            opacity: 0;
-            visibility: hidden;
-            pointer-events: none;
-        }
-
-        .gate-title {
-            font-size: 3rem;
-            font-weight: 800;
-            letter-spacing: -0.05em;
-            margin-bottom: 1rem;
-            text-transform: uppercase;
-            font-family: 'JetBrains Mono', monospace;
-        }
-
-        .gate-subtitle {
-            font-size: 0.7rem;
-            opacity: 0.5;
-            text-transform: uppercase;
-            letter-spacing: 0.4rem;
-            font-weight: 600;
-        }
-
-        .scanline {
-            width: 100%;
-            height: 2px;
-            background: rgba(255, 0, 85, 0.05);
-            position: absolute;
-            top: 0;
-            left: 0;
-            pointer-events: none;
-            z-index: 101;
-            animation: scan 6s linear infinite;
-        }
-
-        @keyframes scan {
-            from {
-                top: 0%;
-            }
-
-            to {
-                top: 100%;
-            }
-        }
-
-        #ui-layer {
-            position: absolute;
-            bottom: 2rem;
-            left: 2rem;
-            z-index: 50;
-            pointer-events: none;
-            font-family: 'JetBrains Mono', monospace;
-        }
-
-        #synthesis-panel {
-            position: relative;
-            z-index: 9999;
-            pointer-events: auto;
-        }
-
-        #synthesis-panel,
-        #synthesis-panel * {
-            pointer-events: auto;
-        }
-
-        .status-node {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            font-size: 0.65rem;
-            opacity: 0.4;
-            margin-bottom: 0.4rem;
-            font-weight: 700;
-            letter-spacing: 0.05em;
-        }
-
-        .status-node::before {
-            content: '';
-            width: 5px;
-            height: 5px;
-            background: var(--accent-primary);
-            border-radius: 50%;
-            box-shadow: 0 0 10px var(--accent-primary);
-        }
-
-        .glass {
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kinetic XOX Arena | Interactive Playground | Jothibasu</title>
+  <meta name="description" content="Kinetic XOX Arena: tic-tac-toe as an interaction study. A spring-physics grid that warps under your cursor, procedurally drawn vector marks, a minimax opponent and a custom Web Audio synth.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://jothibasuofficial.github.io/experiments/kinetic-xox/">
+  <link rel="icon" href="../../2019/img/favicon.png" type="image/png">
+  <script>/* JB_THEME_BOOT */(function(){var t='light';try{t=localStorage.getItem('jb-portfolio-theme')||'light'}catch(e){}document.documentElement.classList.add(t==='dark'?'dark':'light')})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../shared/dist/jb.css">
+  <link rel="stylesheet" href="css/kinetic-xox.css">
 </head>
+<body data-playground="kinetic-xox">
+  <div id="jb-chrome"></div>
 
-<body class="min-h-screen w-screen selection:bg-pink-500/20">
+  <main class="jb-app fill kx" id="main">
+    <section class="jb-pg-head">
+      <div class="title">
+        <span class="jb-pg-icon" aria-hidden="true"><i class="fa-solid fa-xmarks-lines"></i></span>
+        <div>
+          <h1>Kinetic XOX Arena</h1>
+          <p>Tic-tac-toe as an interaction study: a spring grid that warps under your cursor, hand-drawn vector marks and a live Web Audio synth.</p>
+        </div>
+      </div>
+      <div class="actions">
+        <div class="jb-seg" id="kx-mode" role="group" aria-label="Game mode">
+          <button type="button" data-value="pvp" aria-pressed="true" data-tip="Pass and play on one device (G)"><i class="fa-solid fa-user-group" aria-hidden="true"></i>2 players</button>
+          <button type="button" data-value="ai" aria-pressed="false" data-tip="Play X against a minimax AI (G)"><i class="fa-solid fa-robot" aria-hidden="true"></i>vs AI</button>
+        </div>
+        <div class="jb-seg" id="kx-level" role="group" aria-label="AI level" hidden>
+          <button type="button" data-value="casual" aria-pressed="false" data-tip="Blunders half the time (L)">Casual</button>
+          <button type="button" data-value="sharp" aria-pressed="false" data-tip="Occasionally slips (L)">Sharp</button>
+          <button type="button" data-value="unbeatable" aria-pressed="true" data-tip="Perfect minimax play (L)">Unbeatable</button>
+        </div>
+        <button type="button" class="jb-btn sm" id="kx-undo" data-tip="Undo (U)" disabled><i class="fa-solid fa-rotate-left" aria-hidden="true"></i>Undo</button>
+        <button type="button" class="jb-btn sm primary" id="kx-new" data-tip="New round (N)"><i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i>New round</button>
+      </div>
+    </section>
 
-    <header class="h-16 shrink-0 flex items-center justify-between px-8 z-[100] bg-white dark:bg-black">
-        <div class="flex items-center gap-6">
-            <div class="cursor-pointer group" onclick="location.href='../index.html'">
-                <img src="../../2019/img/logo.png" alt="Jothibasu Logo" class="nav-logo" id="nav-logo">
+    <div class="jb-workspace kx-ws">
+      <section class="jb-stage grid-bg kx-stage" id="kx-stage" aria-label="Arena">
+        <canvas id="kx-board" tabindex="0" role="application" aria-roledescription="game board" aria-label="Tic-tac-toe board. Arrow keys move the focus cell, Enter places a mark, or press 1 to 9." aria-describedby="kx-status"></canvas>
+
+        <div class="kx-status" id="kx-status" data-state="turn">
+          <span class="kx-glyph" data-mark="X" aria-hidden="true"></span>
+          <span data-text>Player X to move</span>
+          <button type="button" class="jb-btn sm primary kx-again" id="kx-again" hidden><i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i>Next round</button>
+        </div>
+
+        <div class="kx-hint" aria-hidden="true">
+          <span class="pointer-hint"><i class="fa-solid fa-hand-pointer"></i>Click a cell</span>
+          <span class="kbd-hint"><kbd class="jb-kbd">1</kbd>–<kbd class="jb-kbd">9</kbd> or <kbd class="jb-kbd">←</kbd><kbd class="jb-kbd">→</kbd> + <kbd class="jb-kbd">↵</kbd></span>
+          <span class="kbd-hint"><kbd class="jb-kbd">N</kbd> new round</span>
+        </div>
+
+        <div class="kx-scanline" aria-hidden="true"></div>
+
+        <div class="kx-gate" id="kx-gate">
+          <div class="kx-gate-card">
+            <span class="jb-eyebrow"><i class="fa-solid fa-wave-square" aria-hidden="true"></i>Interaction study</span>
+            <h2 class="kx-gate-title">Kinetic Arena</h2>
+            <p class="kx-gate-sub">Engage neural interface · click to start</p>
+            <button type="button" class="jb-btn primary lg" id="kx-enter">Enter the arena <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+            <p class="kx-gate-note">Sound starts when you enter · <kbd class="jb-kbd">M</kbd> mutes</p>
+          </div>
+        </div>
+
+        <div class="jb-sr" id="kx-live" aria-live="polite"></div>
+      </section>
+
+      <aside class="kx-side jb-scroll" aria-label="Arena controls and readouts">
+        <section class="jb-panel" aria-labelledby="kx-score-h">
+          <div class="jb-panel-head" id="kx-score-h"><i class="fa-solid fa-trophy" aria-hidden="true"></i>Scoreboard
+            <span class="end"><button type="button" class="jb-btn ghost sm" id="kx-reset-scores" data-tip="Reset scores for this mode"><i class="fa-solid fa-eraser" aria-hidden="true"></i>Reset</button></span>
+          </div>
+          <div class="jb-panel-body">
+            <div class="kx-score" aria-live="polite">
+              <div data-side="X" class="active"><span class="kx-glyph" data-mark="X" aria-hidden="true"></span><b data-score="X">0</b><span data-label="X">Player X</span></div>
+              <div data-side="draw"><span class="kx-glyph" data-mark="draw" aria-hidden="true"></span><b data-score="draw">0</b><span>Draws</span></div>
+              <div data-side="O"><span class="kx-glyph" data-mark="O" aria-hidden="true"></span><b data-score="O">0</b><span data-label="O">Player O</span></div>
             </div>
-        </div>
+            <p class="kx-round">Round <b id="kx-round">1</b> · <span id="kx-moves">0</span> moves</p>
+          </div>
+        </section>
 
-        <div class="flex items-center gap-4">
-            <button id="theme-toggle-btn" class="magnetic-wrap" aria-label="Toggle Theme Mode">
-                <i id="theme-icon" class="fa-solid fa-sun text-amber-500 transition-all"></i>
-            </button>
-        </div>
-    </header>
-
-    <div id="app-container">
-        <div id="interaction-gate">
-            <div class="gate-title text-slate-900 dark:text-white">Kinetic Arena</div>
-            <div class="gate-subtitle text-slate-500">Engage Neural Interface // Click to Start</div>
-        </div>
-
-        <div id="ui-layer">
-            <div class="status-node">CORE_ENGINE: ACTIVE</div>
-            <div class="status-node" id="audio-status">AUDIO_SYNC: WAITING</div>
-            <div class="status-node">VERLET_PHYSICS: 120HZ</div>
-
-            <div id="synthesis-panel"
-                class="mt-4 p-4 rounded-xl border border-indigo-500/30 bg-slate-950/80 backdrop-blur-md max-w-sm transition-all duration-500 opacity-0 shadow-[0_0_25px_rgba(79,70,229,0.2)] font-mono overflow-hidden relative"
-                onclick="event.stopPropagation();">
-
-                <!-- Header Control Telemetry -->
-                <div
-                    class="flex items-center justify-between border-b border-slate-800/80 pb-2 mb-3 relative z-10 pointer-events-none">
-                    <div
-                        class="text-[10px] font-black text-indigo-400 tracking-widest uppercase flex items-center gap-2">
-                        <span class="relative flex h-2 w-2">
-                            <span
-                                class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-                        </span>
-                        LIVE OSCILLOSCOPE GRAPH
-                    </div>
-                    <div class="text-[9px] text-slate-500 font-bold ml-2" id="ui-current-mode">SYS_STATUS: IDLE</div>
-                </div>
-
-                <!-- THE WAVEFORM ARENA: Visual Flow Plane -->
-                <div
-                    class="w-full h-24 bg-slate-900/60 rounded-lg border border-slate-800/50 relative overflow-hidden mb-4 pointer-events-none">
-                    <div class="absolute inset-0 pointer-events-none z-20 flex items-center justify-around overflow-hidden"
-                        id="ui-swara-stream"></div>
-                    <div class="absolute inset-x-0 top-1/2 h-[1px] bg-indigo-500/10 pointer-events-none"></div>
-
-                    <svg class="w-full h-full absolute inset-0 pointer-events-none z-10" viewBox="0 0 400 100"
-                        preserveAspectRatio="none">
-                        <path d="M 0 50 Q 50 15, 100 50 T 200 50 T 300 50 T 400 50" fill="none"
-                            stroke="rgba(16, 185, 129, 0.25)" stroke-width="1"
-                            class="animate-[pulse_1.8s_infinite_ease-in-out]"></path>
-                        <path d="M 0 50 Q 25 80, 50 50 T 100 50 T 150 50 T 200 50 T 250 50 T 300 50 T 350 50 T 400 50"
-                            fill="none" stroke="url(#laserGradient)" stroke-width="2" id="ui-laser-beam">
-                            <animate attributeName="d"
-                                values="M 0 50 Q 25 80, 50 50 T 100 50 T 150 50 T 200 50 T 250 50 T 300 50 T 350 50 T 400 50; M 0 50 Q 25 20, 50 50 T 100 50 T 150 50 T 200 50 T 250 50 T 300 50 T 350 50 T 400 50; M 0 50 Q 25 80, 50 50 T 100 50 T 150 50 T 200 50 T 250 50 T 300 50 T 350 50 T 400 50"
-                                dur="1.6s" repeatCount="indefinite" />
-                        </path>
-                        <defs>
-                            <linearGradient id="laserGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                                <stop offset="0%" stop-color="#6366f1" />
-                                <stop offset="50%" stop-color="#ec4899" />
-                                <stop offset="100%" stop-color="#10b981" />
-                            </linearGradient>
-                        </defs>
-                    </svg>
-                </div>
-
-                <!-- HARDWARE CORE CONTROL BAR -->
-                <div class="space-y-3 text-[10px] text-slate-300 border-t border-slate-900 pt-3 mb-2 relative z-50 block"
-                    onclick="event.stopPropagation();">
-                    <!-- Track Selector Node -->
-                    <div class="flex items-center justify-between gap-4">
-                        <span class="text-slate-500 font-bold uppercase tracking-wider">Select Theme:</span>
-                        <!-- Direct Global Window Intercept Binding -->
-                        <select id="ctrl-track"
-                            onchange="event.stopPropagation(); if(window.audioEngineInstance) window.audioEngineInstance.handleTrackChange(this.value);"
-                            onclick="event.stopPropagation();"
-                            class="bg-slate-900 border border-slate-800 rounded px-2 py-1 text-indigo-400 focus:outline-none focus:border-indigo-500 font-mono text-[10px] cursor-pointer relative z-50">
-                            <option value="0">Raga of Revenge</option>
-                            <option value="1">Hero Whistle</option>
-                            <option value="2">Arena Anthem</option>
-                            <option value="3">Dark Pulse</option>
-                        </select>
-                    </div>
-
-                    <!-- Clock Multiplier Speed Slider -->
-                    <div class="flex items-center justify-between gap-4">
-                        <span class="text-slate-500 font-bold uppercase tracking-wider">Speed Mult:</span>
-                        <div class="flex items-center gap-2 flex-1 justify-end">
-                            <!-- Direct Global Window Input Binding -->
-                            <input type="range" id="ctrl-speed" min="0.5" max="2.0" step="0.1" value="1.0"
-                                oninput="event.stopPropagation(); if(window.audioEngineInstance) window.audioEngineInstance.handleSpeedChange(this.value);"
-                                onclick="event.stopPropagation();"
-                                class="w-24 h-1 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-pink-500 relative z-50">
-                            <span id="ui-speed-val" class="text-pink-400 w-6 text-right">1.0x</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div id="synthesis-log" class="hidden"></div>
+        <section class="jb-panel" id="kx-synth" aria-labelledby="kx-synth-h">
+          <div class="jb-panel-head" id="kx-synth-h"><i class="fa-solid fa-wave-square" aria-hidden="true"></i>Arena synth
+            <span class="end"><span class="jb-badge accent" data-fx data-mode="idle">Idle</span></span>
+          </div>
+          <div class="jb-panel-body">
+            <div class="kx-scope" aria-hidden="true">
+              <canvas></canvas>
+              <div class="kx-swaras" data-swaras></div>
             </div>
-        </div>
+            <div class="kx-rows">
+              <div class="kx-row pair">
+                <div class="kx-toggle">
+                  <label for="kx-sound"><i class="fa-solid fa-volume-high" aria-hidden="true"></i>Sound</label>
+                  <span class="jb-switch" data-tip="Mute (M)" data-tip-pos="up"><input type="checkbox" role="switch" id="kx-sound" checked><span></span></span>
+                </div>
+                <div class="kx-toggle">
+                  <label for="kx-music"><i class="fa-solid fa-music" aria-hidden="true"></i>Music</label>
+                  <span class="jb-switch" data-tip="Music (B)" data-tip-pos="up"><input type="checkbox" role="switch" id="kx-music" checked><span></span></span>
+                </div>
+              </div>
+              <div class="kx-row">
+                <label for="kx-track"><i class="fa-solid fa-compact-disc" aria-hidden="true"></i>Theme</label>
+                <select class="jb-select" id="kx-track"></select>
+              </div>
+              <div class="kx-row">
+                <label for="kx-tempo"><i class="fa-solid fa-gauge-high" aria-hidden="true"></i>Tempo</label>
+                <input type="range" class="jb-range" id="kx-tempo" min="0.5" max="2" step="0.1" value="1">
+                <output id="kx-tempo-val" for="kx-tempo">1.0×</output>
+              </div>
+            </div>
+          </div>
+        </section>
 
-        <div class="scanline"></div>
-        <canvas id="main-canvas"></canvas>
+        <section class="jb-panel" aria-labelledby="kx-tele-h">
+          <div class="jb-panel-head" id="kx-tele-h"><i class="fa-solid fa-microchip" aria-hidden="true"></i>Telemetry</div>
+          <ul class="kx-tele jb-panel-body" role="list">
+            <li><i class="kx-dot" data-state="online" aria-hidden="true"></i>Core engine<b>Active</b></li>
+            <li><i class="kx-dot" id="kx-audio-dot" data-state="waiting" aria-hidden="true"></i>Audio sync<b id="kx-audio">Waiting</b></li>
+            <li><i class="kx-dot" data-state="online" aria-hidden="true"></i>Spring physics<b id="kx-hz">120 Hz</b></li>
+            <li><i class="kx-dot" data-state="online" aria-hidden="true"></i>Render loop<b id="kx-fps">60 fps</b></li>
+            <li class="meter"><span>Grid energy</span><div class="jb-meter"><i id="kx-energy"></i></div></li>
+          </ul>
+        </section>
+      </aside>
     </div>
+  </main>
 
-    <script src="../shared.js"></script>
-    <script src="app.js"></script>
+  <script src="../../assets/js/playgrounds.js"></script>
+  <script src="../shared/dist/jb.js"></script>
+  <script src="js/data/config.js"></script>
+  <script src="js/data/tracks.js"></script>
+  <script src="js/core/rules.js"></script>
+  <script src="js/core/ai.js"></script>
+  <script src="js/core/game.js"></script>
+  <script src="js/core/spring-grid.js"></script>
+  <script src="js/core/particles.js"></script>
+  <script src="js/core/sequencer.js"></script>
+  <script src="js/ui/palette.js"></script>
+  <script src="js/ui/segmented.js"></script>
+  <script src="js/ui/board-view.js"></script>
+  <script src="js/ui/synth.js"></script>
+  <script src="js/ui/scope-view.js"></script>
+  <script src="js/ui/hud.js"></script>
+  <script src="js/main.js"></script>
 </body>
-
 </html>

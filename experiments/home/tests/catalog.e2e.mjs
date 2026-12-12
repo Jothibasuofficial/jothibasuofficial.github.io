@@ -1,0 +1,114 @@
+/** E2E: catalogue page (experiments/index.html). Run via `npm run test:e2e -- home`. */
+const visibleIds = `[...document.querySelectorAll('#grid > li:not([hidden])')].map(li => li.dataset.id)`;
+
+export default async function ({ page, url, assert, shot, step }) {
+  await step('loads cleanly with every catalogue card server-rendered', async () => {
+    await page.eval(`localStorage.clear()`).catch(() => {});
+    await page.goto(url('index.html'), { waitFor: 'jb' });
+    await page.sleep(400);
+    assert.deepEqual(page.errors, [], page.errors.join('\n'));
+    assert.equal(await page.count('#grid > li'), 14);
+    assert.equal((await page.text('#count')).trim(), '14 playgrounds');
+    assert.equal(await page.count('script[src*="tailwind"]'), 0);
+  });
+  await shot('desktop');
+
+  await step('hero headline splits into interactive letters; stats count up to catalogue values', async () => {
+    assert.ok(await page.count('[data-letters] .ch') > 5);
+    await page.eval(`document.querySelector('.home-stats').scrollIntoView()`);
+    await page.waitFor(`document.querySelector('.home-stats b').textContent === '10'`, 4000);
+  });
+
+  await step('topic chip filters (FLIP) and syncs the URL', async () => {
+    await page.click('#filters [data-cat="AI & ML"]');
+    await page.sleep(200);
+    assert.deepEqual(await page.eval(visibleIds), ['attention-sandbox', 'convnet-matrix', 'agent-swarm']);
+    assert.match(await page.eval('location.search'), /topic=AI/);
+    assert.equal(await page.eval(`document.querySelector('#filters [data-cat="AI & ML"]').getAttribute('aria-pressed')`), 'true');
+  });
+
+  await step('search narrows results, shows an empty state and resets', async () => {
+    await page.click('#filters [data-cat="All"]');
+    await page.type('#q', 'mongo');
+    await page.waitFor(`document.querySelectorAll('#grid > li:not([hidden])').length === 2`, 2000); // MongoQuery + MERN
+    await page.type('#q', 'zzzzqx');
+    await page.waitFor(`!document.querySelector('#empty').hidden`, 2000);
+    await page.click('#reset');
+    await page.waitFor(`document.querySelectorAll('#grid > li:not([hidden])').length === 14`, 2000);
+  });
+
+  await step('sort control orders A–Z and moves its thumb', async () => {
+    await page.click('#sort [data-sort="az"]');
+    await page.sleep(150);
+    const names = await page.eval(`[...document.querySelectorAll('#grid > li:not([hidden]) h3')].map(h => h.textContent)`);
+    assert.deepEqual(names, [...names].sort((a, b) => a.localeCompare(b)));
+    assert.ok(await page.eval(`parseFloat(document.querySelector('.jb-seg-thumb').style.width) > 0`));
+    await page.click('#sort [data-sort="featured"]');
+  });
+
+  await step('"/" focuses search; Escape clears it', async () => {
+    await page.eval('document.activeElement.blur()');
+    await page.press('/');
+    assert.equal(await page.eval('document.activeElement.id'), 'q');
+    await page.type(null, 'osi');
+    await page.sleep(200);
+    await page.press('Escape');
+    await page.waitFor(`document.querySelector('#q').value === ''`, 2000);
+  });
+
+  await step('topic marquee filters by tag', async () => {
+    await page.eval(`document.querySelector('#marquee [data-topic="Web Audio"]').click()`);
+    await page.waitFor(`${visibleIds}.join() === 'kinetic-xox'`, 2000);
+    await page.click('#reset').catch(() => {});
+    await page.eval(`JB.home.app.update({ query: '', category: 'All' })`);
+  });
+
+  await step('deep link ?topic=Databases restores the filter', async () => {
+    await page.goto(url('index.html?topic=Databases'), { waitFor: 'jb' });
+    assert.deepEqual(await page.eval(visibleIds), ['mongo-architect']);
+  });
+
+  await step('command palette (mod+K) fuzzy-finds and opens a playground', async () => {
+    await page.goto(url('index.html'), { waitFor: 'jb' });
+    await page.press('k', { meta: true });
+    await page.waitFor(`document.querySelector('.cp.open input') === document.activeElement`, 3000);
+    await shot('palette');
+    await page.type(null, 'osi');
+    await page.waitFor(`(document.querySelector('.cp-list li[aria-selected="true"] b')||{}).textContent === 'OSI Model Explorer'`, 2000);
+    await page.press('Escape');
+    await page.waitFor(`!document.querySelector('.cp')`, 2000);
+    await page.click('[data-open-palette]');
+    await page.waitFor(`document.querySelector('.cp.open input') === document.activeElement`, 3000);
+    await page.type(null, 'osi');
+    await page.sleep(100);
+    await page.press('Enter');
+    await page.waitFor(`location.pathname.endsWith('/osi-model/index.html')`, 8000);
+  });
+
+  await step('visiting a playground marks it "Visited" and fills the Continue strip', async () => {
+    await page.goto(url('index.html'), { waitFor: 'jb' });
+    assert.equal(await page.eval(`document.querySelector('#continue').hidden`), false);
+    assert.match(await page.text('#continue'), /OSI Model Explorer/);
+    assert.ok(await page.exists('[data-id="osi-model"] .pg-visited'));
+    await page.click('[data-forget]');
+    await page.sleep(100);
+    assert.equal(await page.eval(`document.querySelector('#continue').hidden`), true);
+  });
+
+  await step('theme toggle flips the whole page', async () => {
+    const before = await page.eval(`document.documentElement.classList.contains('dark')`);
+    await page.click('[data-theme-toggle]');
+    assert.notEqual(await page.eval(`document.documentElement.classList.contains('dark')`), before);
+    await shot('theme');
+    await page.click('[data-theme-toggle]');
+  });
+
+  await step('no errors after all interactions', async () => { assert.deepEqual(page.errors, [], page.errors.join('\n')); });
+
+  await step('mobile (390px): no horizontal overflow', async () => {
+    await page.viewport({ width: 390, height: 844, mobile: true });
+    await page.goto(url('index.html'), { waitFor: 'jb' });
+    await shot('mobile');
+    assert.ok(await page.eval('document.documentElement.scrollWidth - innerWidth') <= 1);
+  });
+}

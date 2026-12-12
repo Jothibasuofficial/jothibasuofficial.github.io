@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="light">
+<html lang="en" class="no-js">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,13 +8,13 @@
   <meta name="keywords" content="interactive playgrounds, JavaScript event loop visualizer, call stack, stack vs heap, MongoDB explain plan, MERN stack lifecycle, OSI model simulator, DevOps load simulator, SRE, transformer attention visualizer, tokenization, 3D earth axis, learn programming visually, developer tools, Jothibasu, jothibasuofficial">
   <meta name="author" content="Jothibasu">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <meta name="theme-color" content="#1447e6">
+  <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://jothibasuofficial.github.io/experiments/">
   <link rel="icon" href="../2019/img/favicon.png" type="image/png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Jothibasu">
   <meta property="og:title" content="Interactive Engineering Playgrounds | Jothibasu">
-  <meta property="og:description" content="Visualize event loops, memory, databases, networking, DevOps and AI in your browser. 10 live playgrounds.">
+  <meta property="og:description" content="Visualize event loops, memory, databases, networking, DevOps and AI in your browser.">
   <meta property="og:url" content="https://jothibasuofficial.github.io/experiments/">
   <meta property="og:image" content="https://jothibasuofficial.github.io/assets/images/jb.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -22,134 +22,248 @@
   <meta name="twitter:title" content="Interactive Engineering Playgrounds | Jothibasu">
   <meta name="twitter:description" content="Visualize event loops, memory, databases, networking, DevOps and AI in your browser.">
   <meta name="twitter:image" content="https://jothibasuofficial.github.io/assets/images/jb.jpg">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Interactive Engineering Playgrounds by Jothibasu", "url": "https://jothibasuofficial.github.io/experiments/", "description": "Free, browser-based interactive playgrounds that visualize JavaScript runtimes, memory, databases, networking, DevOps, AI and more.", "author": {"@type": "Person", "name": "Jothibasu", "url": "https://jothibasuofficial.github.io/", "sameAs": ["https://www.linkedin.com/in/jothibasuofficial/", "https://github.com/jothibasuofficial", "https://medium.com/@jothibasuofficial"]}, "mainEntity": {"@type": "ItemList", "numberOfItems": 10, "itemListElement": [{"@type": "ListItem", "position": 1, "item": {"@type": "WebApplication", "name": "macOS Desktop Portfolio", "description": "This portfolio as a working macOS-style desktop: draggable and snappable windows, Finder with Quick Look, Safari, Messages, Mail, Notes, Terminal, System Settings, Spotlight search, Control Center, and light/dark themes.", "url": "https://jothibasuofficial.github.io/experiments/os-portfolio/index.html", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (modern web browser)", "isAccessibleForFree": true, "keywords": "Vanilla JS, Window manager, Spotlight, Dark mode", "author": {"@type": "Person", "name": "Jothibasu"}}}, {"@type": "ListItem", "position": 2, "item": {"@type": "WebApplication", "name": "JS-Visualizer Pro", "description": "A runtime analyzer that maps micro and macro task event loops, call stacks and heap updates, so you can step through asynchronous JavaScript one tick at a time.", "url": "https://jothibasuofficial.github.io/experiments/js-visualize/index.html", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (modern web browser)", "isAccessibleForFree": true, "keywords": "Event loop, Call stack, Promises, Async JS", "author": {"@type": "Person", "name": "Jothibasu"}}}, {"@type": "ListItem", "position": 3, "item": {"@type": "WebApplication", "name": "Stack vs Heap Arena", "description": "A visual memory tracker showing how fixed values sit in the fast stack while complex objects get reference pointers into the dynamic heap.", "url": "https://jothibasuofficial.github.io/experiments/stack-vs-heap/index.html", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (modern web browser)", "isAccessibleForFree": true, "keywords": "Stack, Heap, References, Memory model", "author": {"@type": "Person", "name": "Jothibasu"}}}, {"@type": "ListItem", "position": 4, "item": {"@type": "WebApplication", "name": "MongoQuery Architect", "description": "A D3.js execution-plan mapper that draws the explain-plan tree so you can spot slow collection scans and fix missing indexes.", "url": "https://jothibasuofficial.github.io/experiments/mongo-architect/index.html", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (modern web browser)", "isAccessibleForFree": true, "keywords": "MongoDB, Explain plan, Indexing, D3.js", "author": {"@type": "Person", "name": "Jothibasu"}}}, {"@type": "ListItem", "position": 5, "item": {"@type": "WebApplication", "name": "MERN Lifecycle Map", "description": "Follow a request end to end: React state change, Express API, down to the MongoDB document, and back to the UI.", "url": "https://jothibasuofficial.github.io/experiments/mern-lifecycle-map/index.html", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (modern web browser)", "isAccessibleForFree": true, "keywords": "React, Express, MongoDB, Data flow", "author": {"@type": "Person", "name": "Jothibasu"}}}, {"@type": "ListItem", "position": 6, "item": {"@type": "WebApplication", "name": "OSI Model Explorer", "description": "An interactive protocol stack that shows data encapsulation across the seven OSI layers, with animated packet flow between network nodes.", "url": "https://jothibasuofficial.github.io/experiments/osi-model/index.html", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (modern web browser)", "isAccessibleForFree": true, "keywords": "OSI model, Encapsulation, Packets, TCP/IP", "author": {"@type": "Person", "name": "Jothibasu"}}}, {"@type": "ListItem", "position": 7, "item": {"@type": "WebApplication", "name": "DevOps Load Simulator", "description": "An SRE playground: simulate global traffic spikes, manage regional node capacity and run emergency infrastructure commands across a distributed system.", "url": "https://jothibasuofficial.github.io/experiments/devops-tycoon/index.html", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (modern web browser)", "isAccessibleForFree": true, "keywords": "SRE, Load balancing, Capacity, Incident response", "author": {"@type": "Person", "name": "Jothibasu"}}}, {"@type": "ListItem", "position": 8, "item": {"@type": "WebApplication", "name": "Transformer Attention Map", "description": "A tokenization and attention-weight visualizer: watch text split into tokens, map into vector space and compute self-attention in real time.", "url": "https://jothibasuofficial.github.io/experiments/attention-sandbox/index.html", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (modern web browser)", "isAccessibleForFree": true, "keywords": "Transformers, Tokenization, Self-attention, LLMs", "author": {"@type": "Person", "name": "Jothibasu"}}}, {"@type": "ListItem", "position": 9, "item": {"@type": "WebApplication", "name": "Kinetic XOX Arena", "description": "An interaction study: a spring-physics grid that warps under the cursor, procedurally drawn vector marks and a custom Web Audio synth.", "url": "https://jothibasuofficial.github.io/experiments/kinetic-xox/index.html", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (modern web browser)", "isAccessibleForFree": true, "keywords": "Spring physics, Web Audio, Canvas, Motion design", "author": {"@type": "Person", "name": "Jothibasu"}}}, {"@type": "ListItem", "position": 10, "item": {"@type": "WebApplication", "name": "Earth Axis Explorer", "description": "A 3D planetary simulation of geographic versus magnetic poles that explains axial tilt, magnetic drift and polar phenomena.", "url": "https://jothibasuofficial.github.io/experiments/earth-axis/index.html", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (modern web browser)", "isAccessibleForFree": true, "keywords": "3D, Geomagnetism, Axial tilt, Simulation", "author": {"@type": "Person", "name": "Jothibasu"}}}]}}</script>
-  <script>
-    (function () {
-      var t = 'light';
-      try { t = localStorage.getItem('jb-portfolio-theme') || 'light'; } catch (e) {}
-      document.documentElement.classList.toggle('dark', t === 'dark');
-    })();
-  </script>
+  <!-- gen:jsonld -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Interactive Engineering Playgrounds by Jothibasu","url":"https://jothibasuofficial.github.io/experiments/","description":"Free, browser-based interactive playgrounds that visualize JavaScript runtimes, memory, databases, networking, DevOps, AI and more.","author":{"@type":"Person","name":"Jothibasu","url":"https://jothibasuofficial.github.io/","sameAs":["https://www.linkedin.com/in/jothibasuofficial/","https://github.com/jothibasuofficial","https://medium.com/@jothibasuofficial"]},"mainEntity":{"@type":"ItemList","numberOfItems":10,"itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"WebApplication","name":"macOS Desktop Portfolio","description":"This portfolio as a working macOS-style desktop: draggable and snappable windows, Finder with Quick Look, Safari, Messages, Mail, Notes, Terminal, System Settings, Spotlight search, Control Center, and light/dark themes.","url":"https://jothibasuofficial.github.io/experiments/os-portfolio/index.html","applicationCategory":"EducationalApplication","operatingSystem":"Any (modern web browser)","isAccessibleForFree":true,"keywords":"Vanilla JS, Window manager, Spotlight, Dark mode","author":{"@type":"Person","name":"Jothibasu"}}},{"@type":"ListItem","position":2,"item":{"@type":"WebApplication","name":"JS-Visualizer Pro","description":"A runtime analyzer that maps micro and macro task event loops, call stacks and heap updates, so you can step through asynchronous JavaScript one tick at a time.","url":"https://jothibasuofficial.github.io/experiments/js-visualize/index.html","applicationCategory":"EducationalApplication","operatingSystem":"Any (modern web browser)","isAccessibleForFree":true,"keywords":"Event loop, Call stack, Promises, Async JS","author":{"@type":"Person","name":"Jothibasu"}}},{"@type":"ListItem","position":3,"item":{"@type":"WebApplication","name":"Stack vs Heap Arena","description":"A visual memory tracker showing how fixed values sit in the fast stack while complex objects get reference pointers into the dynamic heap.","url":"https://jothibasuofficial.github.io/experiments/stack-vs-heap/index.html","applicationCategory":"EducationalApplication","operatingSystem":"Any (modern web browser)","isAccessibleForFree":true,"keywords":"Stack, Heap, References, Memory model","author":{"@type":"Person","name":"Jothibasu"}}},{"@type":"ListItem","position":4,"item":{"@type":"WebApplication","name":"MongoQuery Architect","description":"A D3.js execution-plan mapper that draws the explain-plan tree so you can spot slow collection scans and fix missing indexes.","url":"https://jothibasuofficial.github.io/experiments/mongo-architect/index.html","applicationCategory":"EducationalApplication","operatingSystem":"Any (modern web browser)","isAccessibleForFree":true,"keywords":"MongoDB, Explain plan, Indexing, D3.js","author":{"@type":"Person","name":"Jothibasu"}}},{"@type":"ListItem","position":5,"item":{"@type":"WebApplication","name":"MERN Lifecycle Map","description":"Follow a request end to end: React state change, Express API, down to the MongoDB document, and back to the UI.","url":"https://jothibasuofficial.github.io/experiments/mern-lifecycle-map/index.html","applicationCategory":"EducationalApplication","operatingSystem":"Any (modern web browser)","isAccessibleForFree":true,"keywords":"React, Express, MongoDB, Data flow","author":{"@type":"Person","name":"Jothibasu"}}},{"@type":"ListItem","position":6,"item":{"@type":"WebApplication","name":"OSI Model Explorer","description":"An interactive protocol stack that shows data encapsulation across the seven OSI layers, with animated packet flow between network nodes.","url":"https://jothibasuofficial.github.io/experiments/osi-model/index.html","applicationCategory":"EducationalApplication","operatingSystem":"Any (modern web browser)","isAccessibleForFree":true,"keywords":"OSI model, Encapsulation, Packets, TCP/IP","author":{"@type":"Person","name":"Jothibasu"}}},{"@type":"ListItem","position":7,"item":{"@type":"WebApplication","name":"DevOps Load Simulator","description":"An SRE playground: simulate global traffic spikes, manage regional node capacity and run emergency infrastructure commands across a distributed system.","url":"https://jothibasuofficial.github.io/experiments/devops-tycoon/index.html","applicationCategory":"EducationalApplication","operatingSystem":"Any (modern web browser)","isAccessibleForFree":true,"keywords":"SRE, Load balancing, Capacity, Incident response","author":{"@type":"Person","name":"Jothibasu"}}},{"@type":"ListItem","position":8,"item":{"@type":"WebApplication","name":"Transformer Attention Map","description":"A tokenization and attention-weight visualizer: watch text split into tokens, map into vector space and compute self-attention in real time.","url":"https://jothibasuofficial.github.io/experiments/attention-sandbox/index.html","applicationCategory":"EducationalApplication","operatingSystem":"Any (modern web browser)","isAccessibleForFree":true,"keywords":"Transformers, Tokenization, Self-attention, LLMs","author":{"@type":"Person","name":"Jothibasu"}}},{"@type":"ListItem","position":9,"item":{"@type":"WebApplication","name":"Kinetic XOX Arena","description":"An interaction study: a spring-physics grid that warps under the cursor, procedurally drawn vector marks and a custom Web Audio synth.","url":"https://jothibasuofficial.github.io/experiments/kinetic-xox/index.html","applicationCategory":"EducationalApplication","operatingSystem":"Any (modern web browser)","isAccessibleForFree":true,"keywords":"Spring physics, Web Audio, Canvas, Motion design","author":{"@type":"Person","name":"Jothibasu"}}},{"@type":"ListItem","position":10,"item":{"@type":"WebApplication","name":"Earth Axis Explorer","description":"A 3D planetary simulation of geographic versus magnetic poles that explains axial tilt, magnetic drift and polar phenomena.","url":"https://jothibasuofficial.github.io/experiments/earth-axis/index.html","applicationCategory":"EducationalApplication","operatingSystem":"Any (modern web browser)","isAccessibleForFree":true,"keywords":"3D, Geomagnetism, Axial tilt, Simulation","author":{"@type":"Person","name":"Jothibasu"}}}]}}</script>
+<!-- /gen:jsonld -->
+  <script>/* JB_THEME_BOOT: apply the saved theme before first paint (keep in sync with shared/js/services/theme.js) */
+    (function () { var t = 'light'; try { t = localStorage.getItem('jb-portfolio-theme') || 'light'; } catch (e) {} document.documentElement.classList.add(t === 'dark' ? 'dark' : 'light'); })();</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="playgrounds.css">
+  <link rel="stylesheet" href="shared/dist/jb.css">
+  <link rel="stylesheet" href="home/css/home.css">
 </head>
-<body>
-  <a class="skip" href="#playgrounds">Skip to playgrounds</a>
-  <header class="top">
-    <div class="wrap top-in">
-      <a class="logo" href="../index.html" aria-label="Jothibasu, home"><img src="../2019/img/logo.png" alt="Jothibasu" id="nav-logo"></a>
-      <nav aria-label="Primary">
-        <a href="../index.html">Portfolio</a>
-        <a href="index.html" aria-current="page" class="on">Playgrounds</a>
-        <a href="os-portfolio/index.html"><i class="fa-brands fa-apple" aria-hidden="true"></i> macOS view</a>
+<body class="jb-home">
+  <a class="jb-skip" href="#playgrounds">Skip to playgrounds</a>
+  <div class="jb-ambient" data-ambient aria-hidden="true"><i class="jb-orb a"></i><i class="jb-orb b"></i><div class="jb-grid-glow"></div></div>
+
+  <header class="jb-top contained">
+    <div class="jb-top-in">
+      <a class="jb-logo" href="../index.html" aria-label="Jothibasu, portfolio home" data-magnetic="0.15"><img src="../2019/img/logo.png" alt="Jothibasu" width="94" height="30"></a>
+      <nav class="jb-nav" aria-label="Primary">
+        <a href="../index.html" class="hide-sm"><i class="fa-solid fa-house" aria-hidden="true"></i>Portfolio</a>
+        <a href="index.html" aria-current="page"><i class="fa-solid fa-flask" aria-hidden="true"></i>Playgrounds</a>
+        <a href="os-portfolio/index.html" class="hide-sm"><i class="fa-brands fa-apple" aria-hidden="true"></i>macOS view</a>
       </nav>
-      <button id="theme-toggle-btn" class="icon-btn" aria-label="Toggle light or dark theme"><i id="theme-icon" class="fa-solid fa-sun"></i></button>
+      <div class="jb-top-actions">
+        <button type="button" class="home-cmd hide-sm" data-open-palette aria-label="Search playgrounds (Command K)"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><span>Jump to…</span><kbd class="jb-kbd" data-mod-key>⌘K</kbd></button>
+        <button type="button" class="jb-icon-btn hide-sm" data-shortcuts aria-label="Keyboard shortcuts" data-tip="Shortcuts (?)"><i class="fa-regular fa-keyboard" aria-hidden="true"></i></button>
+        <button type="button" class="jb-icon-btn" data-theme-toggle data-magnetic="0.2" aria-label="Toggle theme"><i class="fa-solid fa-sun" aria-hidden="true"></i></button>
+      </div>
     </div>
+    <div class="jb-top-progress" data-scroll-progress aria-hidden="true"></div>
   </header>
 
-  <main>
-    <section class="hero wrap" id="top">
-      <p class="eyebrow"><i class="fa-solid fa-flask" aria-hidden="true"></i> Interactive playgrounds</p>
-      <h1>Learn how software really works, <span>by poking at it.</span></h1>
-      <p class="lead">Small, focused simulators I built to make hard engineering ideas visible: the JavaScript event loop, stack versus heap, MongoDB query plans, the OSI model, DevOps load and transformer attention. No installs, no sign-up. Everything runs in your browser tab.</p>
-      <div class="stats" role="list">
-        <div role="listitem"><b>10</b><span>Live playgrounds</span></div>
-        <div role="listitem"><b>8</b><span>Topic areas</span></div>
-        <div role="listitem"><b>0</b><span>Installs or sign-ups</span></div>
-        <div role="listitem"><b>4</b><span>In the lab</span></div>
+  <main class="jb-page" id="main">
+    <section class="home-hero jb-wrap" aria-labelledby="hero-h">
+      <p class="jb-eyebrow pill" data-reveal><span class="jb-live-dot" aria-hidden="true"></span> Interactive playgrounds · runs in your browser</p>
+      <h1 id="hero-h" data-reveal="zoom">Learn how software really works, <span class="home-hl" data-letters>by poking at it.</span></h1>
+      <p class="home-lead" data-reveal>Small, focused simulators I built to make hard engineering ideas visible: the JavaScript event loop, stack versus heap, MongoDB query plans, the OSI model, DevOps load and transformer attention. No installs, no sign-up. Everything runs in your tab.</p>
+      <div class="home-ctas" data-reveal>
+        <a class="jb-btn primary lg" href="#playgrounds" data-magnetic="0.18">Explore playgrounds <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        <button type="button" class="jb-btn lg" data-surprise data-magnetic="0.18"><i class="fa-solid fa-shuffle" aria-hidden="true"></i> Surprise me</button>
+        <a class="jb-btn lg ghost" href="os-portfolio/index.html" data-magnetic="0.18"><i class="fa-brands fa-apple" aria-hidden="true"></i> macOS view</a>
+      </div>
+      <div class="jb-stats home-stats" role="list" data-reveal>
+<!-- gen:stats -->
+<div><b data-count-up="10">10</b><span>Live playgrounds</span></div><div><b data-count-up="8">8</b><span>Topic areas</span></div><div><b data-count-up="0">0</b><span>Installs or sign-ups</span></div><div><b data-count-up="4">4</b><span>In the lab</span></div>
+<!-- /gen:stats -->
       </div>
     </section>
 
-    <section class="wrap" id="playgrounds" aria-labelledby="pg-h">
-      <div class="bar">
-        <h2 id="pg-h">All playgrounds</h2>
-        <label class="search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-          <span class="sr">Search playgrounds</span>
-          <input id="q" type="search" placeholder="Search topics: event loop, MongoDB, OSI…" autocomplete="off" spellcheck="false">
-          <kbd>/</kbd></label>
-      </div>
-      <div class="chips" id="filters" role="group" aria-label="Filter by topic"><button class="chip active" data-f="all" aria-pressed="true">All <b>14</b></button><button class="chip" data-f="Runtime &amp; Memory" aria-pressed="false">Runtime &amp; Memory <b>2</b></button><button class="chip" data-f="Databases" aria-pressed="false">Databases <b>1</b></button><button class="chip" data-f="Full-Stack" aria-pressed="false">Full-Stack <b>1</b></button><button class="chip" data-f="Networking &amp; DevOps" aria-pressed="false">Networking &amp; DevOps <b>2</b></button><button class="chip" data-f="AI &amp; ML" aria-pressed="false">AI &amp; ML <b>3</b></button><button class="chip" data-f="Interface" aria-pressed="false">Interface <b>2</b></button><button class="chip" data-f="Science" aria-pressed="false">Science <b>1</b></button><button class="chip" data-f="Foundations" aria-pressed="false">Foundations <b>2</b></button></div>
-      <p class="count" id="count" aria-live="polite"></p>
-      <ul class="grid" id="grid">
-<li class="card" data-cat="Interface" data-kw="macos desktop portfolio interface this portfolio as a working macos-style desktop: draggable and snappable windows, finder with quick look, safari, messages, mail, notes, terminal, system settings, spotlight search, control center, and light/dark themes. vanilla js window manager spotlight dark mode"><a href="os-portfolio/index.html" class="card-a" aria-label="macOS Desktop Portfolio: Open the desktop">
-  <div class="card-top"><div class="ic" style="--c:#4f46e5"><i class="fa-solid fa-desktop" aria-hidden="true"></i></div><div class="meta"><span class="cat">Interface</span></div><div class="badges"><span class="badge live"><i></i>Live</span><span class="badge new">New</span></div></div>
-  <h3>macOS Desktop Portfolio</h3><p>This portfolio as a working macOS-style desktop: draggable and snappable windows, Finder with Quick Look, Safari, Messages, Mail, Notes, Terminal, System Settings, Spotlight search, Control Center, and light/dark themes.</p><ul class="tags"><li>Vanilla JS</li><li>Window manager</li><li>Spotlight</li><li>Dark mode</li></ul>
-  <span class="cta">Open the desktop <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></a></li>
-<li class="card" data-cat="Runtime &amp; Memory" data-kw="js-visualizer pro runtime &amp; memory a runtime analyzer that maps micro and macro task event loops, call stacks and heap updates, so you can step through asynchronous javascript one tick at a time. event loop call stack promises async js"><a href="js-visualize/index.html" class="card-a" aria-label="JS-Visualizer Pro: Open the debugger">
-  <div class="card-top"><div class="ic" style="--c:#f59e0b"><i class="fa-solid fa-code-branch" aria-hidden="true"></i></div><div class="meta"><span class="cat">Runtime &amp; Memory</span></div><div class="badges"><span class="badge live"><i></i>Live</span></div></div>
-  <h3>JS-Visualizer Pro</h3><p>A runtime analyzer that maps micro and macro task event loops, call stacks and heap updates, so you can step through asynchronous JavaScript one tick at a time.</p><ul class="tags"><li>Event loop</li><li>Call stack</li><li>Promises</li><li>Async JS</li></ul>
-  <span class="cta">Open the debugger <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></a></li>
-<li class="card" data-cat="Runtime &amp; Memory" data-kw="stack vs heap arena runtime &amp; memory a visual memory tracker showing how fixed values sit in the fast stack while complex objects get reference pointers into the dynamic heap. stack heap references memory model"><a href="stack-vs-heap/index.html" class="card-a" aria-label="Stack vs Heap Arena: Open the visualizer">
-  <div class="card-top"><div class="ic" style="--c:#ef4444"><i class="fa-solid fa-cubes" aria-hidden="true"></i></div><div class="meta"><span class="cat">Runtime &amp; Memory</span></div><div class="badges"><span class="badge live"><i></i>Live</span></div></div>
-  <h3>Stack vs Heap Arena</h3><p>A visual memory tracker showing how fixed values sit in the fast stack while complex objects get reference pointers into the dynamic heap.</p><ul class="tags"><li>Stack</li><li>Heap</li><li>References</li><li>Memory model</li></ul>
-  <span class="cta">Open the visualizer <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></a></li>
-<li class="card" data-cat="Databases" data-kw="mongoquery architect databases a d3.js execution-plan mapper that draws the explain-plan tree so you can spot slow collection scans and fix missing indexes. mongodb explain plan indexing d3.js"><a href="mongo-architect/index.html" class="card-a" aria-label="MongoQuery Architect: Open the plan visualizer">
-  <div class="card-top"><div class="ic" style="--c:#10b981"><i class="fa-solid fa-leaf" aria-hidden="true"></i></div><div class="meta"><span class="cat">Databases</span></div><div class="badges"><span class="badge live"><i></i>Live</span></div></div>
-  <h3>MongoQuery Architect</h3><p>A D3.js execution-plan mapper that draws the explain-plan tree so you can spot slow collection scans and fix missing indexes.</p><ul class="tags"><li>MongoDB</li><li>Explain plan</li><li>Indexing</li><li>D3.js</li></ul>
-  <span class="cta">Open the plan visualizer <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></a></li>
-<li class="card" data-cat="Full-Stack" data-kw="mern lifecycle map full-stack follow a request end to end: react state change, express api, down to the mongodb document, and back to the ui. react express mongodb data flow"><a href="mern-lifecycle-map/index.html" class="card-a" aria-label="MERN Lifecycle Map: Open the lifecycle map">
-  <div class="card-top"><div class="ic" style="--c:#f97316"><i class="fa-solid fa-arrows-spin" aria-hidden="true"></i></div><div class="meta"><span class="cat">Full-Stack</span></div><div class="badges"><span class="badge live"><i></i>Live</span></div></div>
-  <h3>MERN Lifecycle Map</h3><p>Follow a request end to end: React state change, Express API, down to the MongoDB document, and back to the UI.</p><ul class="tags"><li>React</li><li>Express</li><li>MongoDB</li><li>Data flow</li></ul>
-  <span class="cta">Open the lifecycle map <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></a></li>
-<li class="card" data-cat="Networking &amp; DevOps" data-kw="osi model explorer networking &amp; devops an interactive protocol stack that shows data encapsulation across the seven osi layers, with animated packet flow between network nodes. osi model encapsulation packets tcp/ip"><a href="osi-model/index.html" class="card-a" aria-label="OSI Model Explorer: Open the protocol stack">
-  <div class="card-top"><div class="ic" style="--c:#8b5cf6"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></div><div class="meta"><span class="cat">Networking &amp; DevOps</span></div><div class="badges"><span class="badge live"><i></i>Live</span></div></div>
-  <h3>OSI Model Explorer</h3><p>An interactive protocol stack that shows data encapsulation across the seven OSI layers, with animated packet flow between network nodes.</p><ul class="tags"><li>OSI model</li><li>Encapsulation</li><li>Packets</li><li>TCP/IP</li></ul>
-  <span class="cta">Open the protocol stack <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></a></li>
-<li class="card" data-cat="Networking &amp; DevOps" data-kw="devops load simulator networking &amp; devops an sre playground: simulate global traffic spikes, manage regional node capacity and run emergency infrastructure commands across a distributed system. sre load balancing capacity incident response"><a href="devops-tycoon/index.html" class="card-a" aria-label="DevOps Load Simulator: Enter the command center">
-  <div class="card-top"><div class="ic" style="--c:#d97706"><i class="fa-solid fa-server" aria-hidden="true"></i></div><div class="meta"><span class="cat">Networking &amp; DevOps</span></div><div class="badges"><span class="badge live"><i></i>Live</span></div></div>
-  <h3>DevOps Load Simulator</h3><p>An SRE playground: simulate global traffic spikes, manage regional node capacity and run emergency infrastructure commands across a distributed system.</p><ul class="tags"><li>SRE</li><li>Load balancing</li><li>Capacity</li><li>Incident response</li></ul>
-  <span class="cta">Enter the command center <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></a></li>
-<li class="card" data-cat="AI &amp; ML" data-kw="transformer attention map ai &amp; ml a tokenization and attention-weight visualizer: watch text split into tokens, map into vector space and compute self-attention in real time. transformers tokenization self-attention llms"><a href="attention-sandbox/index.html" class="card-a" aria-label="Transformer Attention Map: Open the attention map">
-  <div class="card-top"><div class="ic" style="--c:#7c3aed"><i class="fa-solid fa-bolt" aria-hidden="true"></i></div><div class="meta"><span class="cat">AI &amp; ML</span></div><div class="badges"><span class="badge live"><i></i>Live</span></div></div>
-  <h3>Transformer Attention Map</h3><p>A tokenization and attention-weight visualizer: watch text split into tokens, map into vector space and compute self-attention in real time.</p><ul class="tags"><li>Transformers</li><li>Tokenization</li><li>Self-attention</li><li>LLMs</li></ul>
-  <span class="cta">Open the attention map <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></a></li>
-<li class="card" data-cat="Interface" data-kw="kinetic xox arena interface an interaction study: a spring-physics grid that warps under the cursor, procedurally drawn vector marks and a custom web audio synth. spring physics web audio canvas motion design"><a href="kinetic-xox/index.html" class="card-a" aria-label="Kinetic XOX Arena: Enter the arena">
-  <div class="card-top"><div class="ic" style="--c:#0d9488"><i class="fa-solid fa-xmarks-lines" aria-hidden="true"></i></div><div class="meta"><span class="cat">Interface</span></div><div class="badges"><span class="badge live"><i></i>Live</span></div></div>
-  <h3>Kinetic XOX Arena</h3><p>An interaction study: a spring-physics grid that warps under the cursor, procedurally drawn vector marks and a custom Web Audio synth.</p><ul class="tags"><li>Spring physics</li><li>Web Audio</li><li>Canvas</li><li>Motion design</li></ul>
-  <span class="cta">Enter the arena <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></a></li>
-<li class="card" data-cat="Science" data-kw="earth axis explorer science a 3d planetary simulation of geographic versus magnetic poles that explains axial tilt, magnetic drift and polar phenomena. 3d geomagnetism axial tilt simulation"><a href="earth-axis/index.html" class="card-a" aria-label="Earth Axis Explorer: Open the planet">
-  <div class="card-top"><div class="ic" style="--c:#3b82f6"><i class="fa-solid fa-earth-americas" aria-hidden="true"></i></div><div class="meta"><span class="cat">Science</span></div><div class="badges"><span class="badge live"><i></i>Live</span></div></div>
-  <h3>Earth Axis Explorer</h3><p>A 3D planetary simulation of geographic versus magnetic poles that explains axial tilt, magnetic drift and polar phenomena.</p><ul class="tags"><li>3D</li><li>Geomagnetism</li><li>Axial tilt</li><li>Simulation</li></ul>
-  <span class="cta">Open the planet <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></a></li>
-<li class="card soon" data-cat="AI &amp; ML" data-kw="convnet layer matrix ai &amp; ml a webgl playground for convolutional networks. draw a digit and watch kernel filtering, max-pooling and dense-layer activations. cnn webgl computer vision"><div class="card-a">
-  <div class="card-top"><div class="ic" style="--c:#06b6d4"><i class="fa-solid fa-brain" aria-hidden="true"></i></div><div class="meta"><span class="cat">AI &amp; ML</span></div><div class="badges"><span class="badge wip">Coming soon</span></div></div>
-  <h3>ConvNet Layer Matrix</h3><p>A WebGL playground for convolutional networks. Draw a digit and watch kernel filtering, max-pooling and dense-layer activations.</p><ul class="tags"><li>CNN</li><li>WebGL</li><li>Computer vision</li></ul>
-  <span class="cta off"><i class="fa-solid fa-flask" aria-hidden="true"></i> In the lab</span></div></li>
-<li class="card soon" data-cat="AI &amp; ML" data-kw="agent swarm simulator ai &amp; ml a state-machine sandbox for multi-agent orchestration: dispatch critic, coder and tester agents to solve concurrent debugging loops. agents orchestration state machines"><div class="card-a">
-  <div class="card-top"><div class="ic" style="--c:#14b8a6"><i class="fa-solid fa-network-wired" aria-hidden="true"></i></div><div class="meta"><span class="cat">AI &amp; ML</span></div><div class="badges"><span class="badge wip">Coming soon</span></div></div>
-  <h3>Agent Swarm Simulator</h3><p>A state-machine sandbox for multi-agent orchestration: dispatch Critic, Coder and Tester agents to solve concurrent debugging loops.</p><ul class="tags"><li>Agents</li><li>Orchestration</li><li>State machines</li></ul>
-  <span class="cta off"><i class="fa-solid fa-flask" aria-hidden="true"></i> In the lab</span></div></li>
-<li class="card soon" data-cat="Foundations" data-kw="sorting algorithm lab foundations watch index pointers swap values inside a dataset during bubble and insertion sort passes. sorting big-o algorithms"><div class="card-a">
-  <div class="card-top"><div class="ic" style="--c:#64748b"><i class="fa-solid fa-chart-simple" aria-hidden="true"></i></div><div class="meta"><span class="cat">Foundations</span></div><div class="badges"><span class="badge wip">Planned</span></div></div>
-  <h3>Sorting Algorithm Lab</h3><p>Watch index pointers swap values inside a dataset during Bubble and Insertion sort passes.</p><ul class="tags"><li>Sorting</li><li>Big-O</li><li>Algorithms</li></ul>
-  <span class="cta off"><i class="fa-solid fa-flask" aria-hidden="true"></i> In the lab</span></div></li>
-<li class="card soon" data-cat="Foundations" data-kw="dom tree breakdown foundations a plain-english node inspector showing how changing html alters nodes down the document tree. dom html browser internals"><div class="card-a">
-  <div class="card-top"><div class="ic" style="--c:#64748b"><i class="fa-solid fa-sitemap" aria-hidden="true"></i></div><div class="meta"><span class="cat">Foundations</span></div><div class="badges"><span class="badge wip">Planned</span></div></div>
-  <h3>DOM Tree Breakdown</h3><p>A plain-English node inspector showing how changing HTML alters nodes down the document tree.</p><ul class="tags"><li>DOM</li><li>HTML</li><li>Browser internals</li></ul>
-  <span class="cta off"><i class="fa-solid fa-flask" aria-hidden="true"></i> In the lab</span></div></li>
-      </ul>
-      <div class="empty" id="empty" hidden><i class="fa-regular fa-face-frown" aria-hidden="true"></i><p>No playground matches that search.</p><button class="chip" id="reset">Clear filters</button></div>
-    </section>
+    <section class="home-continue jb-wrap" id="continue" aria-label="Recently opened" hidden></section>
 
-    <section class="wrap about" aria-labelledby="ab-h">
-      <div class="about-card">
-        <h2 id="ab-h">How these are built</h2>
-        <div class="about-grid">
-          <div><i class="fa-solid fa-bolt" aria-hidden="true"></i><h3>Runs in your browser</h3><p>Each playground is a static page using vanilla JavaScript, D3.js or WebGL. Nothing is sent to a server and nothing is stored beyond your theme choice.</p></div>
-          <div><i class="fa-solid fa-eye" aria-hidden="true"></i><h3>Made to be seen</h3><p>The goal is intuition: slow things down, animate them and let you change one thing at a time until the concept clicks.</p></div>
-          <div><i class="fa-solid fa-user-gear" aria-hidden="true"></i><h3>By a working engineer</h3><p>Built by <a href="../index.html">Jothibasu</a>, Co-Founder &amp; CTSO at Smart Audit, as a way to teach the topics that matter in real production systems.</p></div>
+    <div class="home-marquee" aria-hidden="true"><div class="home-marquee-track" id="marquee"></div></div>
+
+    <section class="jb-wrap home-section" id="playgrounds" aria-labelledby="pg-h">
+      <div class="home-section-head">
+        <div>
+          <p class="jb-eyebrow" data-reveal="left"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> The collection</p>
+          <h2 id="pg-h" data-reveal>All playgrounds</h2>
         </div>
+        <label class="jb-search home-search" data-reveal="right">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          <span class="jb-sr">Search playgrounds</span>
+          <input id="q" class="jb-input" type="search" placeholder="Search: event loop, MongoDB, OSI…" autocomplete="off" spellcheck="false">
+          <kbd class="jb-kbd">/</kbd>
+        </label>
+      </div>
+      <div class="home-tools" data-reveal>
+        <div class="jb-chips home-filters" id="filters" role="group" aria-label="Filter by topic">
+<!-- gen:filters -->
+<button type="button" class="jb-chip active" data-cat="All" aria-pressed="true">All <b>14</b></button><button type="button" class="jb-chip" data-cat="Interface" aria-pressed="false">Interface <b>2</b></button><button type="button" class="jb-chip" data-cat="Runtime &amp; Memory" aria-pressed="false">Runtime &amp; Memory <b>2</b></button><button type="button" class="jb-chip" data-cat="Databases" aria-pressed="false">Databases <b>1</b></button><button type="button" class="jb-chip" data-cat="Full-Stack" aria-pressed="false">Full-Stack <b>1</b></button><button type="button" class="jb-chip" data-cat="Networking &amp; DevOps" aria-pressed="false">Networking &amp; DevOps <b>2</b></button><button type="button" class="jb-chip" data-cat="AI &amp; ML" aria-pressed="false">AI &amp; ML <b>3</b></button><button type="button" class="jb-chip" data-cat="Science" aria-pressed="false">Science <b>1</b></button><button type="button" class="jb-chip" data-cat="Foundations" aria-pressed="false">Foundations <b>2</b></button>
+<!-- /gen:filters -->
+        </div>
+        <div class="jb-seg" id="sort" role="group" aria-label="Sort playgrounds">
+          <button type="button" data-sort="featured" aria-pressed="true">Featured</button>
+          <button type="button" data-sort="az" aria-pressed="false">A–Z</button>
+          <button type="button" data-sort="status" aria-pressed="false">Live first</button>
+        </div>
+      </div>
+      <p class="home-count" id="count" aria-live="polite"></p>
+      <ul class="home-grid" id="grid" role="list" data-stagger>
+<!-- gen:cards -->
+<li class="pg-item" data-id="os-portfolio" data-cat="Interface" data-status="live" style="--c:#4f46e5" data-reveal>
+  <a class="pg-card" href="os-portfolio/index.html" data-spotlight data-tilt="3" aria-label="macOS Desktop Portfolio: Open the desktop">
+    <div class="pg-card-top"><span class="pg-ic" aria-hidden="true"><i class="fa-solid fa-desktop"></i></span><span class="pg-badges"><span class="jb-badge live"><i></i>Live</span><span class="jb-badge new">New</span></span></div>
+    <span class="pg-cat">Interface</span>
+    <h3>macOS Desktop Portfolio</h3>
+    <p>This portfolio as a working macOS-style desktop: draggable and snappable windows, Finder with Quick Look, Safari, Messages, Mail, Notes, Terminal, System Settings, Spotlight search, Control Center, and light/dark themes.</p>
+    <ul class="pg-tags" role="list"><li class="jb-tag">Vanilla JS</li><li class="jb-tag">Window manager</li><li class="jb-tag">Spotlight</li><li class="jb-tag">Dark mode</li></ul>
+    <span class="pg-cta">Open the desktop <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+  </a>
+</li>
+<li class="pg-item" data-id="js-visualize" data-cat="Runtime &amp; Memory" data-status="live" style="--c:#f59e0b" data-reveal>
+  <a class="pg-card" href="js-visualize/index.html" data-spotlight data-tilt="3" aria-label="JS-Visualizer Pro: Open the debugger">
+    <div class="pg-card-top"><span class="pg-ic" aria-hidden="true"><i class="fa-solid fa-code-branch"></i></span><span class="pg-badges"><span class="jb-badge live"><i></i>Live</span></span></div>
+    <span class="pg-cat">Runtime &amp; Memory</span>
+    <h3>JS-Visualizer Pro</h3>
+    <p>A runtime analyzer that maps micro and macro task event loops, call stacks and heap updates, so you can step through asynchronous JavaScript one tick at a time.</p>
+    <ul class="pg-tags" role="list"><li class="jb-tag">Event loop</li><li class="jb-tag">Call stack</li><li class="jb-tag">Promises</li><li class="jb-tag">Async JS</li></ul>
+    <span class="pg-cta">Open the debugger <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+  </a>
+</li>
+<li class="pg-item" data-id="stack-vs-heap" data-cat="Runtime &amp; Memory" data-status="live" style="--c:#ef4444" data-reveal>
+  <a class="pg-card" href="stack-vs-heap/index.html" data-spotlight data-tilt="3" aria-label="Stack vs Heap Arena: Open the visualizer">
+    <div class="pg-card-top"><span class="pg-ic" aria-hidden="true"><i class="fa-solid fa-cubes"></i></span><span class="pg-badges"><span class="jb-badge live"><i></i>Live</span></span></div>
+    <span class="pg-cat">Runtime &amp; Memory</span>
+    <h3>Stack vs Heap Arena</h3>
+    <p>A visual memory tracker showing how fixed values sit in the fast stack while complex objects get reference pointers into the dynamic heap.</p>
+    <ul class="pg-tags" role="list"><li class="jb-tag">Stack</li><li class="jb-tag">Heap</li><li class="jb-tag">References</li><li class="jb-tag">Memory model</li></ul>
+    <span class="pg-cta">Open the visualizer <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+  </a>
+</li>
+<li class="pg-item" data-id="mongo-architect" data-cat="Databases" data-status="live" style="--c:#10b981" data-reveal>
+  <a class="pg-card" href="mongo-architect/index.html" data-spotlight data-tilt="3" aria-label="MongoQuery Architect: Open the plan visualizer">
+    <div class="pg-card-top"><span class="pg-ic" aria-hidden="true"><i class="fa-solid fa-leaf"></i></span><span class="pg-badges"><span class="jb-badge live"><i></i>Live</span></span></div>
+    <span class="pg-cat">Databases</span>
+    <h3>MongoQuery Architect</h3>
+    <p>A D3.js execution-plan mapper that draws the explain-plan tree so you can spot slow collection scans and fix missing indexes.</p>
+    <ul class="pg-tags" role="list"><li class="jb-tag">MongoDB</li><li class="jb-tag">Explain plan</li><li class="jb-tag">Indexing</li><li class="jb-tag">D3.js</li></ul>
+    <span class="pg-cta">Open the plan visualizer <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+  </a>
+</li>
+<li class="pg-item" data-id="mern-lifecycle-map" data-cat="Full-Stack" data-status="live" style="--c:#f97316" data-reveal>
+  <a class="pg-card" href="mern-lifecycle-map/index.html" data-spotlight data-tilt="3" aria-label="MERN Lifecycle Map: Open the lifecycle map">
+    <div class="pg-card-top"><span class="pg-ic" aria-hidden="true"><i class="fa-solid fa-arrows-spin"></i></span><span class="pg-badges"><span class="jb-badge live"><i></i>Live</span></span></div>
+    <span class="pg-cat">Full-Stack</span>
+    <h3>MERN Lifecycle Map</h3>
+    <p>Follow a request end to end: React state change, Express API, down to the MongoDB document, and back to the UI.</p>
+    <ul class="pg-tags" role="list"><li class="jb-tag">React</li><li class="jb-tag">Express</li><li class="jb-tag">MongoDB</li><li class="jb-tag">Data flow</li></ul>
+    <span class="pg-cta">Open the lifecycle map <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+  </a>
+</li>
+<li class="pg-item" data-id="osi-model" data-cat="Networking &amp; DevOps" data-status="live" style="--c:#8b5cf6" data-reveal>
+  <a class="pg-card" href="osi-model/index.html" data-spotlight data-tilt="3" aria-label="OSI Model Explorer: Open the protocol stack">
+    <div class="pg-card-top"><span class="pg-ic" aria-hidden="true"><i class="fa-solid fa-layer-group"></i></span><span class="pg-badges"><span class="jb-badge live"><i></i>Live</span></span></div>
+    <span class="pg-cat">Networking &amp; DevOps</span>
+    <h3>OSI Model Explorer</h3>
+    <p>An interactive protocol stack that shows data encapsulation across the seven OSI layers, with animated packet flow between network nodes.</p>
+    <ul class="pg-tags" role="list"><li class="jb-tag">OSI model</li><li class="jb-tag">Encapsulation</li><li class="jb-tag">Packets</li><li class="jb-tag">TCP/IP</li></ul>
+    <span class="pg-cta">Open the protocol stack <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+  </a>
+</li>
+<li class="pg-item" data-id="devops-tycoon" data-cat="Networking &amp; DevOps" data-status="live" style="--c:#d97706" data-reveal>
+  <a class="pg-card" href="devops-tycoon/index.html" data-spotlight data-tilt="3" aria-label="DevOps Load Simulator: Enter the command center">
+    <div class="pg-card-top"><span class="pg-ic" aria-hidden="true"><i class="fa-solid fa-server"></i></span><span class="pg-badges"><span class="jb-badge live"><i></i>Live</span></span></div>
+    <span class="pg-cat">Networking &amp; DevOps</span>
+    <h3>DevOps Load Simulator</h3>
+    <p>An SRE playground: simulate global traffic spikes, manage regional node capacity and run emergency infrastructure commands across a distributed system.</p>
+    <ul class="pg-tags" role="list"><li class="jb-tag">SRE</li><li class="jb-tag">Load balancing</li><li class="jb-tag">Capacity</li><li class="jb-tag">Incident response</li></ul>
+    <span class="pg-cta">Enter the command center <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+  </a>
+</li>
+<li class="pg-item" data-id="attention-sandbox" data-cat="AI &amp; ML" data-status="live" style="--c:#7c3aed" data-reveal>
+  <a class="pg-card" href="attention-sandbox/index.html" data-spotlight data-tilt="3" aria-label="Transformer Attention Map: Open the attention map">
+    <div class="pg-card-top"><span class="pg-ic" aria-hidden="true"><i class="fa-solid fa-bolt"></i></span><span class="pg-badges"><span class="jb-badge live"><i></i>Live</span></span></div>
+    <span class="pg-cat">AI &amp; ML</span>
+    <h3>Transformer Attention Map</h3>
+    <p>A tokenization and attention-weight visualizer: watch text split into tokens, map into vector space and compute self-attention in real time.</p>
+    <ul class="pg-tags" role="list"><li class="jb-tag">Transformers</li><li class="jb-tag">Tokenization</li><li class="jb-tag">Self-attention</li><li class="jb-tag">LLMs</li></ul>
+    <span class="pg-cta">Open the attention map <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+  </a>
+</li>
+<li class="pg-item" data-id="kinetic-xox" data-cat="Interface" data-status="live" style="--c:#0d9488" data-reveal>
+  <a class="pg-card" href="kinetic-xox/index.html" data-spotlight data-tilt="3" aria-label="Kinetic XOX Arena: Enter the arena">
+    <div class="pg-card-top"><span class="pg-ic" aria-hidden="true"><i class="fa-solid fa-xmarks-lines"></i></span><span class="pg-badges"><span class="jb-badge live"><i></i>Live</span></span></div>
+    <span class="pg-cat">Interface</span>
+    <h3>Kinetic XOX Arena</h3>
+    <p>An interaction study: a spring-physics grid that warps under the cursor, procedurally drawn vector marks and a custom Web Audio synth.</p>
+    <ul class="pg-tags" role="list"><li class="jb-tag">Spring physics</li><li class="jb-tag">Web Audio</li><li class="jb-tag">Canvas</li><li class="jb-tag">Motion design</li></ul>
+    <span class="pg-cta">Enter the arena <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+  </a>
+</li>
+<li class="pg-item" data-id="earth-axis" data-cat="Science" data-status="live" style="--c:#3b82f6" data-reveal>
+  <a class="pg-card" href="earth-axis/index.html" data-spotlight data-tilt="3" aria-label="Earth Axis Explorer: Open the planet">
+    <div class="pg-card-top"><span class="pg-ic" aria-hidden="true"><i class="fa-solid fa-earth-americas"></i></span><span class="pg-badges"><span class="jb-badge live"><i></i>Live</span></span></div>
+    <span class="pg-cat">Science</span>
+    <h3>Earth Axis Explorer</h3>
+    <p>A 3D planetary simulation of geographic versus magnetic poles that explains axial tilt, magnetic drift and polar phenomena.</p>
+    <ul class="pg-tags" role="list"><li class="jb-tag">3D</li><li class="jb-tag">Geomagnetism</li><li class="jb-tag">Axial tilt</li><li class="jb-tag">Simulation</li></ul>
+    <span class="pg-cta">Open the planet <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+  </a>
+</li>
+<li class="pg-item" data-id="convnet-matrix" data-cat="AI &amp; ML" data-status="soon" style="--c:#06b6d4" data-reveal>
+  <div class="pg-card soon" data-spotlight aria-label="ConvNet Layer Matrix (Coming soon)">
+    <div class="pg-card-top"><span class="pg-ic" aria-hidden="true"><i class="fa-solid fa-brain"></i></span><span class="pg-badges"><span class="jb-badge">Coming soon</span></span></div>
+    <span class="pg-cat">AI &amp; ML</span>
+    <h3>ConvNet Layer Matrix</h3>
+    <p>A WebGL playground for convolutional networks. Draw a digit and watch kernel filtering, max-pooling and dense-layer activations.</p>
+    <ul class="pg-tags" role="list"><li class="jb-tag">CNN</li><li class="jb-tag">WebGL</li><li class="jb-tag">Computer vision</li></ul>
+    <span class="pg-cta off"><i class="fa-solid fa-flask" aria-hidden="true"></i> In the lab</span>
+  </div>
+</li>
+<li class="pg-item" data-id="agent-swarm" data-cat="AI &amp; ML" data-status="soon" style="--c:#14b8a6" data-reveal>
+  <div class="pg-card soon" data-spotlight aria-label="Agent Swarm Simulator (Coming soon)">
+    <div class="pg-card-top"><span class="pg-ic" aria-hidden="true"><i class="fa-solid fa-network-wired"></i></span><span class="pg-badges"><span class="jb-badge">Coming soon</span></span></div>
+    <span class="pg-cat">AI &amp; ML</span>
+    <h3>Agent Swarm Simulator</h3>
+    <p>A state-machine sandbox for multi-agent orchestration: dispatch Critic, Coder and Tester agents to solve concurrent debugging loops.</p>
+    <ul class="pg-tags" role="list"><li class="jb-tag">Agents</li><li class="jb-tag">Orchestration</li><li class="jb-tag">State machines</li></ul>
+    <span class="pg-cta off"><i class="fa-solid fa-flask" aria-hidden="true"></i> In the lab</span>
+  </div>
+</li>
+<li class="pg-item" data-id="sorting-lab" data-cat="Foundations" data-status="planned" style="--c:#64748b" data-reveal>
+  <div class="pg-card soon" data-spotlight aria-label="Sorting Algorithm Lab (Planned)">
+    <div class="pg-card-top"><span class="pg-ic" aria-hidden="true"><i class="fa-solid fa-chart-simple"></i></span><span class="pg-badges"><span class="jb-badge">Planned</span></span></div>
+    <span class="pg-cat">Foundations</span>
+    <h3>Sorting Algorithm Lab</h3>
+    <p>Watch index pointers swap values inside a dataset during Bubble and Insertion sort passes.</p>
+    <ul class="pg-tags" role="list"><li class="jb-tag">Sorting</li><li class="jb-tag">Big-O</li><li class="jb-tag">Algorithms</li></ul>
+    <span class="pg-cta off"><i class="fa-solid fa-flask" aria-hidden="true"></i> In the lab</span>
+  </div>
+</li>
+<li class="pg-item" data-id="dom-tree" data-cat="Foundations" data-status="planned" style="--c:#64748b" data-reveal>
+  <div class="pg-card soon" data-spotlight aria-label="DOM Tree Breakdown (Planned)">
+    <div class="pg-card-top"><span class="pg-ic" aria-hidden="true"><i class="fa-solid fa-sitemap"></i></span><span class="pg-badges"><span class="jb-badge">Planned</span></span></div>
+    <span class="pg-cat">Foundations</span>
+    <h3>DOM Tree Breakdown</h3>
+    <p>A plain-English node inspector showing how changing HTML alters nodes down the document tree.</p>
+    <ul class="pg-tags" role="list"><li class="jb-tag">DOM</li><li class="jb-tag">HTML</li><li class="jb-tag">Browser internals</li></ul>
+    <span class="pg-cta off"><i class="fa-solid fa-flask" aria-hidden="true"></i> In the lab</span>
+  </div>
+</li>
+<!-- /gen:cards -->
+      </ul>
+      <div class="jb-empty" id="empty" hidden><i class="fa-regular fa-face-frown" aria-hidden="true"></i><p>No playground matches that search.</p><button type="button" class="jb-btn sm" id="reset">Clear filters</button></div>
+    </section>
+
+    <section class="jb-wrap home-section" aria-labelledby="ab-h">
+      <p class="jb-eyebrow" data-reveal="left"><i class="fa-solid fa-gears" aria-hidden="true"></i> Under the hood</p>
+      <h2 id="ab-h" data-reveal>How these are built</h2>
+      <div class="home-about" data-stagger>
+        <article class="jb-card home-about-card" data-reveal data-spotlight><span class="pg-ic" style="--c:var(--jb-blue)"><i class="fa-solid fa-bolt" aria-hidden="true"></i></span><h3>Runs in your browser</h3><p>Every playground is a static page: vanilla JavaScript on one shared design system, with D3, GSAP or WebGL only where a simulation needs them. Nothing is sent to a server.</p></article>
+        <article class="jb-card home-about-card" data-reveal data-spotlight><span class="pg-ic" style="--c:var(--jb-pink)"><i class="fa-solid fa-eye" aria-hidden="true"></i></span><h3>Made to be seen</h3><p>The goal is intuition: slow things down, animate them and let you change one thing at a time until the concept clicks. Press <kbd class="jb-kbd">?</kbd> on any page for its shortcuts.</p></article>
+        <article class="jb-card home-about-card" data-reveal data-spotlight><span class="pg-ic" style="--c:#10b981"><i class="fa-solid fa-user-gear" aria-hidden="true"></i></span><h3>By a working engineer</h3><p>Built by <a href="../index.html">Jothibasu</a>, Co-Founder &amp; CTSO at Smart Audit, to teach the topics that matter in real production systems.</p></article>
       </div>
     </section>
   </main>
 
-  <noscript><p class="wrap" style="padding:1rem 0">JavaScript is only needed for search and filtering. Every playground above is a normal link.</p></noscript>
+  <noscript><p class="jb-wrap" style="padding:1rem 0">JavaScript is only needed for search and filtering. Every playground above is a normal link.</p></noscript>
 
-  <footer>
-    <div class="wrap foot">
+  <footer class="home-foot">
+    <div class="jb-wrap home-foot-in">
       <span>&copy; <span id="year">2026</span> Jothibasu. Interactive playgrounds for growing engineers.</span>
       <nav aria-label="Footer">
         <a href="../index.html">Portfolio</a>
@@ -160,7 +274,14 @@
       </nav>
     </div>
   </footer>
-  <script src="shared.js"></script>
-  <script src="app.js"></script>
+
+  <script src="../assets/js/playgrounds.js"></script>
+  <script src="shared/dist/jb.js"></script>
+  <script src="home/js/core/catalog-view.js"></script>
+  <script src="home/js/core/fuzzy.js"></script>
+  <script src="home/js/ui/card-grid.js"></script>
+  <script src="home/js/ui/command-palette.js"></script>
+  <script src="home/js/ui/continue-strip.js"></script>
+  <script src="home/js/main.js"></script>
 </body>
 </html>

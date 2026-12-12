@@ -1,725 +1,193 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="en" class="no-js">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" href="../../2019/img/favicon.png" type="image/png">
-    <title>OSI Model Explorer</title>
-
-    <script>
-        (function () {
-            const theme = localStorage.getItem('jb-portfolio-theme') || 'dark';
-            document.documentElement.classList.toggle('dark', theme === 'dark');
-        })();
-    </script>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap"
-        rel="stylesheet">
-
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/MotionPathPlugin.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/TextPlugin.min.js"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="../shared.css">
-
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Plus Jakarta Sans', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace']
-                    }
-                }
-            }
-        }
-    </script>
-
-    <style>
-        :root {
-            --bg: #f8fafc;
-            --bg-panel: #ffffff;
-            --bg-sidebar: #f1f5f9;
-            --bg-console: #e2e8f0;
-            --border: #e2e8f0;
-            --text: #0f172a;
-            --text-muted: #64748b;
-            --accent: #4f46e5;
-            --pipe: #e2e8f0;
-            --glitch: #db2777;
-            --grid: rgba(79, 70, 229, 0.05);
-        }
-
-        :root.dark {
-            --bg: #020617;
-            --bg-panel: #0f172a;
-            --bg-sidebar: #020617;
-            --bg-console: #0f172a;
-            --border: #1e293b;
-            --text: #f8fafc;
-            --text-muted: #94a3b8;
-            --accent: #6366f1;
-            --pipe: #111827;
-            --glitch: #ec4899;
-            --grid: rgba(99, 102, 241, 0.03);
-        }
-
-        body {
-            background: var(--bg);
-            color: var(--text);
-            transition: background 0.4s ease, color 0.4s ease;
-            overflow: hidden;
-        }
-
-        .factory-floor {
-            background-image:
-                linear-gradient(var(--grid) 1px, transparent 1px),
-                linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-            background-size: 50px 50px;
-        }
-
-        .browser-card {
-            box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.1), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
-            background: var(--bg-panel);
-            border: 1px solid var(--border);
-        }
-
-        :root.dark .browser-card {
-            box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.5);
-            border: 1px solid var(--border);
-        }
-
-        .server-rack {
-            background: var(--bg-panel);
-            border: 2px solid var(--border);
-        }
-
-        :root.dark .server-rack {
-            background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
-            border: 2px solid #334155;
-        }
-
-        .led-blink {
-            animation: blink 1s infinite alternate;
-        }
-
-        @keyframes blink {
-            from {
-                opacity: 0.3;
-            }
-
-            to {
-                opacity: 1;
-            }
-        }
-
-        .transport-pipe {
-            height: 32px;
-            background: #020617;
-            border: 1px solid rgba(99, 102, 241, 0.3);
-            border-radius: 16px;
-            position: relative;
-            box-shadow:
-                inset 0 0 12px rgba(0, 0, 0, 0.9),
-                0 0 20px rgba(99, 102, 241, 0.08);
-            overflow: hidden;
-        }
-
-        :root.dark .transport-pipe {
-            border-color: rgba(99, 102, 241, 0.6);
-            box-shadow:
-                inset 0 4px 20px rgba(0, 0, 0, 0.9),
-                0 0 25px rgba(99, 102, 241, 0.25);
-        }
-
-        .laser-pulse {
-            position: absolute;
-            left: -200px;
-            height: 1.5px;
-            border-radius: 99px;
-            mix-blend-mode: plus-lighter;
-            pointer-events: none;
-            will-change: transform;
-
-            background: linear-gradient(270deg,
-                    rgba(255, 255, 255, 1) 0%,
-                    var(--wavelength-color, #6366f1) 20%,
-                    rgba(99, 102, 241, 0.4) 60%,
-                    rgba(0, 0, 0, 0) 100%);
-
-            filter: drop-shadow(0 0 3px var(--wavelength-color, #6366f1));
-        }
-
-        .header-wrapper {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            border-radius: inherit;
-            pointer-events: none;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: 'JetBrains Mono', monospace;
-            font-weight: 800;
-            text-transform: uppercase;
-            border: 2px solid transparent;
-        }
-
-        #packet {
-            z-index: 100;
-            perspective: 1000px;
-        }
-
-        .binary-text {
-            font-family: 'JetBrains Mono', monospace;
-            color: #10b981;
-            text-shadow: 0 0 10px #10b981;
-        }
-
-        /* Glitch Animation */
-        .glitch-effect {
-            animation: glitch 0.2s infinite;
-        }
-
-        @keyframes glitch {
-            0% {
-                transform: translate(0);
-            }
-
-            20% {
-                transform: translate(-2px, 2px);
-            }
-
-            40% {
-                transform: translate(-2px, -2px);
-            }
-
-            60% {
-                transform: translate(2px, 2px);
-            }
-
-            80% {
-                transform: translate(2px, -2px);
-            }
-
-            100% {
-                transform: translate(0);
-            }
-        }
-
-        .custom-scrollbar::-webkit-scrollbar {
-            width: 4px;
-        }
-
-        .custom-scrollbar::-webkit-scrollbar-thumb {
-            background: var(--border);
-            border-radius: 10px;
-        }
-
-        #mini-portfolio {
-            transform: translateY(100%);
-            opacity: 0;
-        }
-
-        #mfg-l4-container {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            pointer-events: none;
-            transition: gap 0.3s ease;
-        }
-
-        .theme-toggle-btn {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: var(--bg-panel);
-            border: 1px solid var(--border);
-            color: var(--text);
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .theme-toggle-btn:hover {
-            border-color: var(--accent);
-            color: var(--accent);
-        }
-
-        .theme-toggle-btn .fa-sun {
-            display: block;
-        }
-
-        .theme-toggle-btn .fa-moon {
-            display: none;
-        }
-
-        :root.dark .theme-toggle-btn .fa-sun {
-            display: none;
-        }
-
-        :root.dark .theme-toggle-btn .fa-moon {
-            display: block;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OSI Model Explorer | Interactive Playground | Jothibasu</title>
+  <meta name="description" content="Send a real HTTPS or DNS request through all seven OSI layers: watch each header wrap the payload with real byte counts, cross a fiber link as light pulses, and unwrap on the other side.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://jothibasuofficial.github.io/experiments/osi-model/index.html">
+  <link rel="icon" href="../../2019/img/favicon.png" type="image/png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="OSI Model Explorer | Jothibasu">
+  <meta property="og:description" content="An interactive protocol stack showing data encapsulation across the seven OSI layers, with animated packet flow between network nodes.">
+  <script>/* JB_THEME_BOOT */(function(){var t='light';try{t=localStorage.getItem('jb-portfolio-theme')||'light'}catch(e){}document.documentElement.classList.add(t==='dark'?'dark':'light')})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../shared/dist/jb.css">
+  <link rel="stylesheet" href="css/osi-model.css">
 </head>
+<body data-playground="osi-model">
+  <div id="jb-chrome"></div>
 
-<body class="h-screen flex flex-col antialiased">
-
-    <!-- Desktop Recommended Overlay -->
-    <style>
-        #mobile-warning {
-            display: none;
-            position: fixed;
-            inset: 0;
-            z-index: 99999;
-            background-color: #020617;
-            color: white;
-            padding: 2rem;
-            text-align: center;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-        }
-
-        @media (max-width: 1023px) {
-            #mobile-warning {
-                display: flex;
-            }
-        }
-
-        .desktop-icon-container {
-            position: relative;
-            margin-bottom: 2rem;
-        }
-
-        .desktop-icon {
-            width: 80px;
-            height: 80px;
-            border: 4px solid #6366f1;
-            border-radius: 1.5rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            animation: bounce 2s infinite ease-in-out;
-            background: rgba(99, 102, 241, 0.1);
-        }
-
-        .desktop-icon i {
-            font-size: 2.5rem;
-            color: #818cf8;
-        }
-
-        .pulse-ring {
-            position: absolute;
-            inset: -8px;
-            border: 4px solid rgba(99, 102, 241, 0.2);
-            border-radius: 2rem;
-            animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
-        }
-
-        @keyframes bounce {
-
-            0%,
-            100% {
-                transform: translateY(0);
-            }
-
-            50% {
-                transform: translateY(-10px);
-            }
-        }
-
-        @keyframes ping {
-
-            75%,
-            100% {
-                transform: scale(1.5);
-                opacity: 0;
-            }
-        }
-
-        .warning-title {
-            font-size: 1.5rem;
-            font-weight: 900;
-            text-transform: uppercase;
-            letter-spacing: -0.025em;
-            margin-bottom: 1rem;
-            background: linear-gradient(to right, #818cf8, #22d3ee);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .warning-text {
-            color: #94a3b8;
-            font-weight: 500;
-            max-width: 20rem;
-            line-height: 1.6;
-            margin-bottom: 2rem;
-            font-size: 0.875rem;
-        }
-
-        .continue-btn {
-            padding: 0.75rem 2rem;
-            border-radius: 9999px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            background: rgba(255, 255, 255, 0.05);
-            color: white;
-            font-size: 0.75rem;
-            font-weight: 900;
-            text-transform: uppercase;
-            letter-spacing: 0.2em;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .continue-btn:hover {
-            background: rgba(255, 255, 255, 0.1);
-            border-color: rgba(255, 255, 255, 0.2);
-            transform: scale(1.05);
-        }
-    </style>
-
-    <div id="mobile-warning">
-        <div class="desktop-icon-container">
-            <div class="desktop-icon">
-                <i class="fa-solid fa-desktop"></i>
-            </div>
-            <div class="pulse-ring"></div>
+  <main class="jb-app fill osi" id="main">
+    <section class="jb-pg-head osi-head">
+      <div class="title">
+        <span class="jb-pg-icon" aria-hidden="true"><i class="fa-solid fa-layer-group"></i></span>
+        <div>
+          <h1>OSI Model Explorer</h1>
+          <p>Send a real request through all seven layers. Watch each header wrap the payload, cross the wire, and unwrap on the other side.</p>
         </div>
-        <h2 class="warning-title">High-Fidelity Experience Detected</h2>
-        <p class="warning-text">
-            This experiment is engineered for precision interaction and cinematic visualization. For the optimal
-            experience, please switch to a <strong>Desktop Environment</strong>.
-        </p>
-        <button class="continue-btn" onclick="document.getElementById('mobile-warning').remove()">
-            Continue Anyway
-        </button>
+      </div>
+      <div class="actions">
+        <span class="jb-badge live osi-status" id="osi-status" data-state="idle"><i aria-hidden="true"></i><span>Nominal</span></span>
+        <div class="jb-seg" id="osi-scenario" role="group" aria-label="Scenario"></div>
+        <button type="button" class="jb-btn primary" id="osi-play" data-tip="Play / pause (Space)"><i class="fa-solid fa-play" aria-hidden="true"></i><span>Send request</span></button>
+      </div>
+    </section>
+
+    <div class="jb-workspace osi-ws">
+      <!-- Left: the reference stack (expandable layer cards) -->
+      <aside class="jb-panel osi-side" aria-label="Protocol stack">
+        <div class="jb-panel-head"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Protocol stack <span class="end jb-muted">1–7 to open</span></div>
+        <ol class="osi-stack jb-scroll" id="osi-stack" role="list"></ol>
+        <div class="osi-bits" id="osi-bits" data-tip="Ethernet preamble + SFD, then frame bits" data-tip-pos="up">
+          <span class="jb-label">Bit stream</span>
+          <code id="osi-bits-text">idle</code>
+        </div>
+      </aside>
+
+      <!-- Centre: playback + network stage + encapsulation view -->
+      <section class="osi-center" aria-label="Network simulation">
+        <div class="jb-toolbar osi-toolbar" role="toolbar" aria-label="Playback">
+          <button type="button" class="jb-icon-btn sm" id="osi-prev" aria-label="Step back" data-tip="Step back (←)" data-tip-pos="up"><i class="fa-solid fa-backward-step" aria-hidden="true"></i></button>
+          <button type="button" class="jb-icon-btn sm" id="osi-next" aria-label="Step forward" data-tip="Step forward (→)" data-tip-pos="up"><i class="fa-solid fa-forward-step" aria-hidden="true"></i></button>
+          <button type="button" class="jb-icon-btn sm" id="osi-reset" aria-label="Reset" data-tip="Reset (R)" data-tip-pos="up"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i></button>
+          <label class="osi-scrub">
+            <span class="jb-sr">Timeline position</span>
+            <input type="range" class="jb-range" id="osi-scrub" min="-1" max="20" step="1" value="-1">
+          </label>
+          <span class="osi-step-count jb-mono" id="osi-step-count" aria-hidden="true">00/21</span>
+          <span class="divider" aria-hidden="true"></span>
+          <div class="jb-seg osi-speed" id="osi-speed" role="group" aria-label="Playback speed"></div>
+          <label class="osi-follow" data-tip="Open the active layer's card while playing">
+            <span class="jb-switch"><input type="checkbox" id="osi-follow" checked><span></span></span>
+            <span>Follow</span>
+          </label>
+        </div>
+        <p class="osi-step-label" id="osi-step-label" aria-live="polite">Ready. Press Send request or Space.</p>
+
+        <div class="jb-stage grid-bg osi-stage" id="osi-stage">
+          <div class="osi-net" id="osi-net">
+            <!-- Host A: client -->
+            <div class="osi-device osi-browser" id="osi-browser" data-state="standby" data-col="client">
+              <div class="osi-browser-bar">
+                <span class="osi-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+                <div class="osi-url"><i class="fa-solid fa-lock" aria-hidden="true"></i><span id="osi-url"></span><span class="osi-caret" aria-hidden="true"></span></div>
+              </div>
+              <div class="osi-browser-view">
+                <div class="osi-view osi-view-standby"><i class="fa-solid fa-earth-americas" aria-hidden="true"></i><span id="osi-standby-text"></span></div>
+                <div class="osi-view osi-view-loading"><span class="osi-spinner" aria-hidden="true"></span><span id="osi-loading-text"></span></div>
+                <div class="osi-view osi-view-page" id="osi-page"></div>
+              </div>
+            </div>
+            <div class="osi-meta" data-col="client">
+              <span class="osi-meta-line"><i class="fa-solid fa-laptop" aria-hidden="true"></i> <span id="osi-client-label">Client</span></span>
+              <span class="osi-meta-line"><b class="jb-mono" id="osi-client-ip">192.0.2.10</b>
+                <button type="button" class="osi-ip-btn" id="osi-ip" aria-label="Look up my public IP address" data-tip="Look up my public IP (ipify.org)"><i class="fa-solid fa-location-crosshairs" aria-hidden="true"></i></button></span>
+            </div>
+            <div class="osi-zone" data-col="client"><i class="fa-solid fa-arrow-down" aria-hidden="true"></i> <span id="osi-zone-client"></span></div>
+            <ol class="osi-ladder" id="osi-ladder-client" data-col="client" role="list" aria-label="Client protocol stack"></ol>
+
+            <!-- Middle: link -->
+            <div class="osi-wire-card" data-col="mid">
+              <span class="jb-label">In flight</span>
+              <b class="osi-flight-name" id="osi-flight-name">Nothing yet</b>
+              <span class="osi-flight-bytes jb-mono" id="osi-flight-bytes">0 B</span>
+              <ul class="osi-lambdas" id="osi-lambdas" role="list" aria-label="DWDM wavelengths"></ul>
+            </div>
+            <div class="osi-link" id="osi-link" data-col="mid"></div>
+
+            <!-- Host B: server -->
+            <div class="osi-device osi-rack" id="osi-rack" data-state="idle" data-col="server">
+              <div class="osi-blade"><span class="osi-leds" aria-hidden="true"><i></i><i></i></span><span class="jb-mono">NODE_01</span><span class="osi-blade-lines" aria-hidden="true"><i></i><i></i><i></i></span></div>
+              <div class="osi-blade"><span class="osi-leds" aria-hidden="true"><i></i><i></i></span><span class="jb-mono">NODE_02</span><span class="osi-blade-lines" aria-hidden="true"><i></i><i></i><i></i></span></div>
+            </div>
+            <div class="osi-meta" data-col="server">
+              <span class="osi-meta-line"><i class="fa-solid fa-server" aria-hidden="true"></i> <span id="osi-server-label">Server</span></span>
+              <span class="osi-meta-line"><b class="jb-mono" id="osi-server-ip">0.0.0.0</b></span>
+            </div>
+            <div class="osi-zone" data-col="server"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i> <span id="osi-zone-server"></span></div>
+            <ol class="osi-ladder" id="osi-ladder-server" data-col="server" role="list" aria-label="Server protocol stack"></ol>
+
+            <!-- The PDU travelling between the stacks -->
+            <div class="osi-packet" id="osi-packet" aria-hidden="true">
+              <span class="osi-token"><i class="fa-solid fa-lock"></i></span>
+              <span class="osi-tag" id="osi-tag">Data</span>
+            </div>
+          </div>
+
+          <div class="osi-pdu">
+            <div class="osi-pdu-head">
+              <span class="jb-label">Encapsulation view</span>
+              <span class="osi-pdu-meta jb-mono" id="osi-pdu-meta">empty</span>
+            </div>
+            <div class="osi-nest" id="osi-nest"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: inspector -->
+      <aside class="osi-insp jb-scroll" aria-label="Inspector">
+        <section class="jb-panel osi-console">
+          <div class="jb-panel-head"><i class="fa-solid fa-terminal" aria-hidden="true"></i> Operations console</div>
+          <div class="jb-panel-body">
+            <div class="osi-status-row"><span class="osi-dot" id="osi-dot" data-tone="idle"></span><b class="jb-mono" id="osi-status-text">ARCHITECTURE_STABLE</b></div>
+            <div class="osi-pdu-id jb-mono" id="osi-pdu-id">SYSTEM_STATE_AWAITING_INITIALIZATION</div>
+            <p class="osi-detail" id="osi-detail" aria-live="polite"></p>
+          </div>
+        </section>
+
+        <section class="jb-panel osi-hdr">
+          <div class="jb-panel-head"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Header inspector <span class="end" id="osi-hdr-badge"></span></div>
+          <div class="jb-panel-body">
+            <div class="osi-hdr-title" id="osi-hdr-title"></div>
+            <dl class="osi-fields" id="osi-fields"></dl>
+            <p class="osi-note" id="osi-note"></p>
+          </div>
+        </section>
+
+        <section class="jb-panel osi-wirep">
+          <div class="jb-panel-head"><i class="fa-solid fa-ruler-horizontal" aria-hidden="true"></i> On the wire</div>
+          <div class="jb-panel-body">
+            <div class="osi-kpis">
+              <div data-tip="Bytes on the medium incl. preamble"><b id="osi-k-bytes">0</b><span>bytes</span></div>
+              <div data-tip="Header + trailer + padding"><b id="osi-k-over">0</b><span>overhead</span></div>
+              <div data-tip="Application bytes / bytes on the wire"><b id="osi-k-eff">–</b><span>efficiency</span></div>
+            </div>
+            <div class="osi-mtu">
+              <div class="osi-mtu-row"><span>IP packet vs MTU</span><span class="jb-mono" id="osi-mtu-text">0 / 1,500 B</span></div>
+              <div class="jb-meter" id="osi-mtu-meter"><i></i></div>
+              <div class="osi-mtu-row jb-muted"><span id="osi-seg-text">No transport header yet</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="jb-panel osi-logp">
+          <div class="jb-panel-head"><i class="fa-solid fa-list-ul" aria-hidden="true"></i> Event log <button type="button" class="jb-btn ghost sm end" id="osi-log-clear">Clear</button></div>
+          <div class="jb-log osi-log jb-scroll" id="osi-log" role="log" aria-label="Event log"></div>
+        </section>
+      </aside>
     </div>
+  </main>
 
-    <header
-        class="h-16 border-b shrink-0 flex items-center justify-between px-8 z-[100] bg-white/80 dark:bg-slate-950/80 backdrop-blur-md border-slate-200 dark:border-slate-800">
-        <div class="flex items-center gap-6">
-            <div class="cursor-pointer group" onclick="location.href='../index.html'">
-                <img src="../../2019/img/logo.png" alt="Jothibasu Logo" class="nav-logo" id="nav-logo">
-            </div>
-            <div>
-                <h1 class="text-base font-extrabold tracking-[0.15em] uppercase text-indigo-500 font-sans">OSI Model
-                    Explorer</h1>
-                <p class="text-[9px] mono font-bold text-slate-500 uppercase tracking-widest">Infrastructure
-                    Visualization Interface</p>
-            </div>
-        </div>
-
-        <div class="flex items-center gap-4">
-            <button id="theme-toggle-btn" class="magnetic-wrap" aria-label="Toggle Theme Mode">
-                <i id="theme-icon" class="fa-solid fa-sun text-amber-500 transition-all"></i>
-            </button>
-            <div
-                class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-[9px] font-black uppercase tracking-widest">
-                <span class="h-1.5 w-1.5 rounded-full bg-indigo-500 animate-pulse"></span>
-                Operational Status: Nominal
-            </div>
-            <button id="play-btn"
-                class="bg-indigo-600 text-white text-[10px] font-black px-10 py-3 rounded-full shadow-2xl shadow-indigo-500/40 hover:bg-indigo-500 active:scale-95 transition-all uppercase tracking-[0.2em] flex items-center gap-3">
-                <i class="fa-solid fa-play"></i> Deploy Protocol Verification
-            </button>
-        </div>
-    </header>
-
-    <main class="flex-1 flex overflow-hidden">
-
-        <aside
-            class="w-[320px] border-r border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 flex flex-col z-[100] shadow-2xl shrink-0">
-            <div class="p-6 border-b border-slate-200 dark:border-slate-800 bg-slate-100/50 dark:bg-slate-900/50">
-                <h3 class="text-[10px] font-black uppercase tracking-[0.3em] text-indigo-500 mb-2">Operations Dashboard
-                </h3>
-                <div id="active-pdu" class="text-[11px] font-bold text-slate-500 dark:text-slate-400">
-                    SYSTEM_STATE_AWAITING_INITIALIZATION</div>
-            </div>
-
-            <div id="stack-items" class="flex-1 overflow-y-auto p-4 space-y-2 custom-scrollbar">
-            </div>
-
-            <div class="p-6 border-t border-slate-200 dark:border-slate-800 bg-slate-100/30 dark:bg-slate-900/30">
-                <div id="bit-stream"
-                    class="font-mono text-[9px] text-emerald-600 dark:text-emerald-500/50 overflow-hidden whitespace-nowrap h-4">
-                </div>
-            </div>
-        </aside>
-
-        <div id="viewport" class="flex-1 relative flex flex-col factory-floor overflow-hidden">
-
-            <div id="stage-dimmer" class="absolute inset-0 bg-white opacity-0 pointer-events-none z-10"></div>
-
-            <div id="stage" class="flex-1 relative">
-
-                <!-- Flow Arrows (Connecting Zones and Pipe) -->
-                <div class="absolute inset-0 pointer-events-none z-0">
-                    <!-- Forward: Zone 1 to Pipe -->
-                    <svg id="arrow-z1-pipe" class="absolute left-[33%] top-[55%] w-16 h-24 opacity-0"
-                        viewBox="0 0 60 100">
-                        <path d="M30 0 L30 80 M15 65 L30 80 L45 65" fill="none" stroke="currentColor" stroke-width="4"
-                            stroke-linecap="round" stroke-linejoin="round" class="text-indigo-500/30" />
-                    </svg>
-                    <!-- Forward: Pipe to Zone 2 -->
-                    <svg id="arrow-pipe-z2" class="absolute left-[61%] top-[55%] w-16 h-24 opacity-0"
-                        viewBox="0 0 60 100">
-                        <path d="M30 100 L30 20 M15 35 L30 20 L45 35" fill="none" stroke="currentColor" stroke-width="4"
-                            stroke-linecap="round" stroke-linejoin="round" class="text-rose-500/30" />
-                    </svg>
-                    <!-- Return: Zone 2 to Pipe -->
-                    <svg id="arrow-z2-pipe" class="absolute left-[61%] top-[55%] w-16 h-24 opacity-0"
-                        viewBox="0 0 60 100">
-                        <path d="M30 0 L30 80 M15 65 L30 80 L45 65" fill="none" stroke="currentColor" stroke-width="4"
-                            stroke-linecap="round" stroke-linejoin="round" class="text-emerald-500/30" />
-                    </svg>
-                    <!-- Return: Pipe to Host A -->
-                    <svg id="arrow-pipe-hosta" class="absolute left-[18%] top-[55%] w-16 h-24 opacity-0"
-                        viewBox="0 0 60 100">
-                        <path d="M30 100 L30 20 M15 35 L30 20 L45 35" fill="none" stroke="currentColor" stroke-width="4"
-                            stroke-linecap="round" stroke-linejoin="round" class="text-emerald-500/30" />
-                    </svg>
-                </div>
-
-                <div id="host-a" class="absolute left-[8%] top-[35%] z-20">
-                    <div class="browser-card w-[420px] rounded-2xl overflow-hidden">
-                        <div class="h-10 bg-slate-100 dark:bg-slate-800/80 flex items-center px-4 gap-2">
-                            <div class="flex gap-1.5">
-                                <div class="w-3 h-3 rounded-full bg-rose-500"></div>
-                                <div class="w-3 h-3 rounded-full bg-amber-500"></div>
-                                <div class="w-3 h-3 rounded-full bg-emerald-500"></div>
-                            </div>
-                            <div
-                                class="flex-1 ml-4 bg-white dark:bg-slate-950/80 rounded-lg h-6 flex items-center px-3 border border-slate-200 dark:border-white/5">
-                                <i class="fa-solid fa-lock text-[10px] text-emerald-500 mr-2"></i>
-                                <span id="url-bar"
-                                    class="text-[11px] font-medium text-slate-600 dark:text-slate-400 font-mono"></span>
-                                <span id="cursor" class="w-0.5 h-3 bg-indigo-500 ml-0.5 opacity-0"></span>
-                            </div>
-                        </div>
-                        <div
-                            class="h-48 bg-white dark:bg-slate-900 relative flex items-center justify-center overflow-hidden">
-                            <!-- Browser Content -->
-                            <div id="browser-loader" class="absolute opacity-0 flex flex-col items-center gap-4">
-                                <div
-                                    class="w-10 h-10 border-2 border-indigo-500/20 border-t-indigo-500 rounded-full animate-spin">
-                                </div>
-                                <span
-                                    class="text-[9px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest">Retrieving
-                                    Resources...</span>
-                            </div>
-
-                            <!-- Mini Portfolio Mockup -->
-                            <div id="mini-portfolio"
-                                class="absolute inset-0 p-6 bg-white dark:bg-slate-950 flex flex-col justify-center">
-                                <div class="text-[8px] text-indigo-500 font-black uppercase mb-1">&lt;developer&gt;
-                                </div>
-                                <h4 class="text-xl font-black text-slate-900 dark:text-white leading-tight">
-                                    Jothibasu<br><span class="text-indigo-500">Official</span></h4>
-                                <p class="text-[10px] text-slate-500 mt-2 max-w-[180px]">Lead Systems Engineer
-                                    specializing in Distributed Architecture & High-Fidelity Infrastructure.</p>
-                                <div class="flex gap-2 mt-4">
-                                    <div class="w-2 h-2 rounded-full bg-slate-200 dark:bg-slate-800"></div>
-                                    <div class="w-2 h-2 rounded-full bg-slate-200 dark:bg-slate-800"></div>
-                                    <div class="w-2 h-2 rounded-full bg-slate-200 dark:bg-slate-800"></div>
-                                </div>
-                            </div>
-
-                            <!-- Initial View -->
-                            <div id="initial-view"
-                                class="absolute flex flex-col items-center text-slate-300 dark:text-slate-700">
-                                <i class="fa-solid fa-earth-americas text-4xl mb-3 opacity-20"></i>
-                                <span class="text-[10px] font-bold uppercase tracking-[0.2em] opacity-30">Standby for
-                                    Inbound Transaction</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="mt-6 flex flex-col items-center">
-                        <span
-                            class="text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500">
-                            Client Origin Endpoint: <span id="client-ip">Loading...</span>
-                        </span>
-                    </div>
-                </div>
-
-                <div class="absolute left-1/2 -translate-x-1/2 top-[45%] flex gap-12 pointer-events-none">
-                    <div id="zone-1"
-                        class="w-64 h-64 border-2 border-dashed border-slate-200 dark:border-slate-800 rounded-[3rem] flex items-center justify-center relative">
-                        <div
-                            class="text-[9px] font-black text-slate-400 dark:text-slate-600 absolute -top-8 uppercase tracking-[0.4em]">
-                            Data Abstraction</div>
-                        <div id="zone-1-active" class="absolute inset-0 bg-indigo-500/5 rounded-[3rem] opacity-0"></div>
-                    </div>
-                    <div id="zone-2"
-                        class="w-64 h-64 border-2 border-dashed border-slate-200 dark:border-slate-800 rounded-[3rem] flex items-center justify-center relative">
-                        <div
-                            class="text-[9px] font-black text-slate-400 dark:text-slate-600 absolute -top-8 uppercase tracking-[0.4em]">
-                            Transactional Logic</div>
-                        <div id="zone-2-active" class="absolute inset-0 bg-rose-500/5 rounded-[3rem] opacity-0"></div>
-                    </div>
-                </div>
-
-                <div class="absolute bottom-[10%] left-[10%] right-[10%] z-10">
-                    <div class="transport-pipe">
-                        <div id="pulses-container" class="absolute inset-0"></div>
-                    </div>
-                </div>
-
-                <div id="host-b" class="absolute right-[8%] top-[35%] z-20">
-                    <div class="flex flex-col items-center gap-4">
-                        <div
-                            class="server-rack w-[160px] h-[240px] rounded-3xl p-4 flex flex-col gap-3 relative overflow-hidden shadow-2xl">
-                            <div
-                                class="flex-1 border border-slate-200 dark:border-slate-700/50 rounded-xl bg-slate-50 dark:bg-slate-900/50 p-3 flex flex-col gap-2 relative">
-                                <div class="flex justify-between">
-                                    <div class="flex gap-1">
-                                        <div class="w-1 h-1 rounded-full bg-emerald-500 led-blink"></div>
-                                        <div class="w-1 h-1 rounded-full bg-slate-300 dark:bg-slate-800"></div>
-                                    </div>
-                                    <div class="text-[8px] text-slate-400 dark:text-slate-600 font-mono">NODE_01</div>
-                                </div>
-                                <div class="flex-1 bg-white dark:bg-slate-950 rounded flex flex-col p-1 gap-1">
-                                    <div class="h-1 bg-slate-100 dark:bg-slate-800 rounded w-full"></div>
-                                    <div class="h-1 bg-slate-100 dark:bg-slate-800 rounded w-[80%]"></div>
-                                    <div class="h-1 bg-slate-100 dark:bg-slate-800 rounded w-full"></div>
-                                </div>
-                            </div>
-                            <div
-                                class="flex-1 border border-slate-200 dark:border-slate-700/50 rounded-xl bg-slate-50 dark:bg-slate-900/50 p-3 flex flex-col gap-2 relative">
-                                <div class="flex justify-between">
-                                    <div class="flex gap-1">
-                                        <div class="w-1 h-1 rounded-full bg-emerald-500 led-blink"></div>
-                                        <div class="w-1 h-1 rounded-full bg-slate-300 dark:bg-slate-800"></div>
-                                    </div>
-                                    <div class="text-[8px] text-slate-400 dark:text-slate-600 font-mono">NODE_02</div>
-                                </div>
-                                <div class="flex-1 bg-white dark:bg-slate-950 rounded flex flex-col p-1 gap-1">
-                                    <div class="h-1 bg-slate-100 dark:bg-slate-800 rounded w-full"></div>
-                                    <div class="h-1 bg-slate-100 dark:bg-slate-800 rounded w-full"></div>
-                                    <div class="h-1 bg-slate-100 dark:bg-slate-800 rounded w-[60%]"></div>
-                                </div>
-                            </div>
-                            <div id="host-b-glow"
-                                class="absolute inset-0 bg-amber-500/20 opacity-0 transition-opacity duration-300">
-                            </div>
-                            <div id="host-b-success"
-                                class="absolute inset-0 bg-emerald-500/20 opacity-0 transition-opacity duration-300">
-                            </div>
-                        </div>
-                        <div class="flex flex-col items-center">
-                            <span
-                                class="text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500">Resource
-                                Destination Node:
-                                199.7.4.3</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div id="packet" class="absolute opacity-0 pointer-events-none flex flex-col items-center">
-                    <div id="packet-assembler-chassis" class="relative w-32 h-32 flex items-center justify-center">
-
-                        <div id="mfg-l7" class="absolute opacity-0 scale-75 -top-12 flex flex-col items-center z-50">
-                            <div
-                                class="bg-indigo-950/90 border border-indigo-400 text-indigo-400 px-2 py-1 rounded text-[7px] font-mono tracking-tighter shadow-[0_0_15px_rgba(99,102,241,0.4)]">
-                                <i class="fa-solid fa-code mr-1"></i>HTTP_REQ
-                            </div>
-                            <div class="w-[1px] h-4 bg-gradient-to-b from-indigo-400 to-transparent"></div>
-                        </div>
-
-                        <div id="mfg-l6-top"
-                            class="absolute top-2 w-20 h-2 bg-purple-600 rounded-full border border-purple-400 shadow-[0_0_10px_rgba(168,85,247,0.5)] transform -translate-y-8 opacity-0">
-                        </div>
-                        <div id="mfg-l6-bottom"
-                            class="absolute bottom-2 w-20 h-2 bg-purple-600 rounded-full border border-purple-400 shadow-[0_0_10px_rgba(168,85,247,0.5)] transform translate-y-8 opacity-0">
-                        </div>
-                        <div id="mfg-l6-lock"
-                            class="absolute text-purple-300 text-xs opacity-0 z-50 pointer-events-none bg-slate-950 p-1 rounded-full border border-purple-500">
-                            <i class="fa-solid fa-shield-halved"></i>
-                        </div>
-
-                        <div id="mfg-l5"
-                            class="absolute w-28 h-28 border-2 border-dotted border-violet-500/0 rounded-full opacity-0 pointer-events-none">
-                            <div
-                                class="absolute -top-1 -left-1 w-2.5 h-2.5 bg-violet-400 rounded-full shadow-[0_0_8px_#a855f7]">
-                            </div>
-                            <div
-                                class="absolute -bottom-1 -right-1 w-2.5 h-2.5 bg-violet-400 rounded-full shadow-[0_0_8px_#a855f7]">
-                            </div>
-                        </div>
-
-                        <div id="mfg-l4-container" class="absolute inset-0 flex items-center justify-center gap-1">
-                            <div id="seg-left"
-                                class="w-8 h-16 bg-gradient-to-br from-fuchsia-500 to-fuchsia-700 rounded-l-xl border-y border-l border-fuchsia-300 shadow-[inset_0_0_10px_rgba(255,255,255,0.2)] flex items-center justify-center overflow-hidden">
-                                <span class="text-[8px] font-black font-mono text-white/40 -rotate-90">SEG_A</span>
-                            </div>
-                            <div id="seg-right"
-                                class="w-8 h-16 bg-gradient-to-br from-fuchsia-500 to-fuchsia-700 rounded-r-xl border-y border-r border-fuchsia-300 shadow-[inset_0_0_10px_rgba(255,255,255,0.2)] flex items-center justify-center overflow-hidden">
-                                <span class="text-[8px] font-black font-mono text-white/40 -rotate-90">SEG_B</span>
-                            </div>
-                        </div>
-
-                        <div id="mfg-l3" class="absolute w-24 h-24 opacity-0 pointer-events-none">
-                            <div class="absolute top-0 left-0 w-3 h-3 border-t-2 border-l-2 border-pink-500"></div>
-                            <div class="absolute top-0 right-0 w-3 h-3 border-t-2 border-r-2 border-pink-500"></div>
-                            <div class="absolute bottom-0 left-0 w-3 h-3 border-b-2 border-l-2 border-pink-500"></div>
-                            <div class="absolute bottom-0 right-0 w-3 h-3 border-b-2 border-r-2 border-pink-500"></div>
-                            <div class="absolute inset-0 flex items-center justify-center">
-                                <span
-                                    class="font-mono text-[6px] text-pink-400 tracking-tighter bg-slate-950 px-1 rounded border border-pink-500/20">IP_SRC:443</span>
-                            </div>
-                        </div>
-
-                        <div id="mfg-l2"
-                            class="absolute w-[110px] h-[110px] border-4 border-dashed border-rose-500/80 rounded-full scale-150 opacity-0 pointer-events-none flex items-center justify-center">
-                            <div class="w-[102px] h-[102px] border border-rose-400 rounded-full animate-pulse"></div>
-                        </div>
-
-                        <div id="mfg-l1"
-                            class="absolute inset-0 bg-gradient-to-r from-amber-500/20 via-amber-400/40 to-amber-500/20 rounded-2xl opacity-0 flex flex-wrap p-2 gap-1 items-center justify-center z-40 overflow-hidden backdrop-blur-[2px]">
-                            <span
-                                class="font-mono text-[7px] text-amber-300 leading-none tracking-widest text-center font-black animate-pulse">01011100101011010011</span>
-                        </div>
-
-                    </div>
-                    <div id="packet-tag"
-                        class="mt-4 text-[9px] font-black bg-indigo-600 text-white px-4 py-1 rounded-full shadow-2xl uppercase tracking-widest text-center border border-white/10">
-                        Resource Bundle</div>
-                </div>
-
-                <div id="narrator"
-                    class="absolute bg-white dark:bg-slate-800 text-slate-950 dark:text-slate-100 px-6 py-4 rounded-3xl font-bold text-sm shadow-2xl opacity-0 z-[100] border-2 border-indigo-500 pointer-events-none">
-                </div>
-
-            </div>
-
-            <footer
-                class="h-20 border-t border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl px-12 flex items-center justify-between z-[100]">
-                <div class="flex items-center gap-6">
-                    <div id="status-dot" class="w-3 h-3 rounded-full bg-slate-300 dark:bg-slate-700"></div>
-                    <div id="status-text"
-                        class="text-[11px] font-black uppercase tracking-[0.4em] text-slate-400 dark:text-slate-500">
-                        ARCHITECTURE_STABLE</div>
-                </div>
-                <div id="detail-pane"
-                    class="text-xs text-slate-500 dark:text-slate-400 font-medium italic max-w-2xl text-right">
-                    "Bootstrapping Global Infrastructure Mapping System..."
-                </div>
-            </footer>
-
-        </div>
-    </main>
-    <script src="../shared.js"></script>
-    <script src="app.js"></script>
+  <script src="../../assets/js/playgrounds.js"></script>
+  <script src="../shared/dist/jb.js"></script>
+  <script src="js/data/layers.js"></script>
+  <script src="js/data/scenarios.js"></script>
+  <script src="js/data/copy.js"></script>
+  <script src="js/core/pdu.js"></script>
+  <script src="js/core/timeline.js"></script>
+  <script src="js/core/transmission.js"></script>
+  <script src="js/core/dwdm.js"></script>
+  <script src="js/ui/seg-control.js"></script>
+  <script src="js/ui/layer-stack.js"></script>
+  <script src="js/ui/fiber-link.js"></script>
+  <script src="js/ui/topology.js"></script>
+  <script src="js/ui/pdu-view.js"></script>
+  <script src="js/ui/inspector.js"></script>
+  <script src="js/main.js"></script>
 </body>
-
 </html>

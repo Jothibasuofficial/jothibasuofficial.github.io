@@ -1,0 +1,45 @@
+/* =============================================================================
+ * JB Motion: declarative animation hooks. JS behaviours in shared/js/motion
+ * toggle these classes / custom properties; CSS owns the actual motion so it
+ * can be tuned (or disabled for reduced motion) in one place.
+ * ========================================================================== */
+
+/* Scroll reveal: add [data-reveal] (optionally ="left|right|zoom|fade"); JB.motion.Reveal adds .is-in */
+[data-reveal] { opacity: 0; transform: translateY(28px); transition: opacity 0.9s var(--jb-ease-out), transform 0.9s var(--jb-ease-out); transition-delay: var(--d, 0ms); }
+[data-reveal='left'] { transform: translateX(-40px); }
+[data-reveal='right'] { transform: translateX(40px); }
+[data-reveal='zoom'] { transform: scale(0.95); }
+[data-reveal='fade'] { transform: none; }
+[data-reveal].is-in { opacity: 1; transform: none; }
+.no-js [data-reveal] { opacity: 1; transform: none; }
+
+/* Magnetic (JB.motion.Magnetic writes the `translate` property, never `transform`) */
+[data-magnetic] { will-change: translate; }
+
+/* 3D tilt + glare (JB.motion.Tilt sets --rx/--ry/--gx/--gy) */
+[data-tilt] { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--lift, 0px)); transform-style: preserve-3d; transition: transform 0.6s var(--jb-ease-out); }
+[data-tilt].tilting { transition: transform 0.12s linear; }
+[data-tilt] .jb-glare { position: absolute; inset: 0; z-index: 2; pointer-events: none; border-radius: inherit; opacity: 0; transition: opacity 0.4s ease;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, 0.22), transparent 55%); mix-blend-mode: overlay; }
+[data-tilt].tilting .jb-glare { opacity: 1; }
+
+/* Interactive letters (JB.motion.Letters): each char lifts toward the cursor */
+.jb-letters { display: inline-block; }
+.jb-letters .ch { display: inline-block; transition: transform 0.35s var(--jb-ease), color 0.35s var(--jb-ease); will-change: transform; }
+
+/* Shimmer text */
+.jb-shimmer { background: linear-gradient(110deg, var(--jb-text) 35%, var(--jb-pink) 50%, var(--jb-text) 65%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: jb-shimmer 6s var(--jb-ease) infinite; }
+@keyframes jb-shimmer { 0% { background-position: 120% 0; } 60%, 100% { background-position: -120% 0; } }
+
+/* Generic keyframes reused by projects */
+@keyframes jb-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes jb-pop { 0% { transform: scale(0.85); opacity: 0; } 60% { transform: scale(1.04); opacity: 1; } 100% { transform: scale(1); } }
+@keyframes jb-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes jb-shake { 10%, 90% { transform: translateX(-1px); } 20%, 80% { transform: translateX(2px); } 30%, 50%, 70% { transform: translateX(-4px); } 40%, 60% { transform: translateX(4px); } }
+@keyframes jb-flash { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--jb-accent) 45%, transparent); } 100% { box-shadow: 0 0 0 14px transparent; } }
+@keyframes jb-spin { to { transform: rotate(360deg); } }
+@keyframes jb-dash { to { stroke-dashoffset: 0; } }
+.jb-anim-rise { animation: jb-rise 0.6s var(--jb-ease-out) both; animation-delay: var(--d, 0ms); }
+.jb-anim-pop { animation: jb-pop 0.45s var(--jb-ease-spring) both; }
+.jb-anim-shake { animation: jb-shake 0.5s var(--jb-ease) both; }
+.jb-anim-flash { animation: jb-flash 0.8s var(--jb-ease-out); }

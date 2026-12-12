@@ -1,440 +1,185 @@
 <!DOCTYPE html>
-<html lang="en" class="light">
-
+<html lang="en" class="no-js">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MongoQuery Architect: Explain Plan Visualizer | Interactive Playground | Jothibasu</title>
+  <meta name="description" content="Visualize MongoDB explain plans as a D3 tree. Spot COLLSCANs, in-memory sorts and missing indexes, get ESR index advice and watch the plan change when you create the index.">
+  <meta name="author" content="Jothibasu">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://jothibasuofficial.github.io/experiments/mongo-architect/">
   <link rel="icon" href="../../2019/img/favicon.png" type="image/png">
-  <title>MongoQuery Architect — Explain Plan Visualizer</title>
-
-  <script>
-    // Immediate Theme Application to prevent FOUC
-    (function() {
-      const theme = localStorage.getItem('jb-portfolio-theme') || 'light';
-      document.documentElement.classList.toggle('dark', theme === 'dark');
-    })();
-  </script>
-
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MongoQuery Architect | Jothibasu">
+  <meta property="og:description" content="An explain-plan tree mapper: spot collection scans and fix missing indexes, in your browser.">
+  <meta property="og:url" content="https://jothibasuofficial.github.io/experiments/mongo-architect/">
+  <script>/* JB_THEME_BOOT */(function(){var t='light';try{t=localStorage.getItem('jb-portfolio-theme')||'light'}catch(e){}document.documentElement.classList.add(t==='dark'?'dark':'light')})();</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap"
-    rel="stylesheet">
-
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="../shared.css">
-
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Plus Jakarta Sans', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace']
-          }
-        }
-      }
-    }
-  </script>
-
-  <style>
-    :root.dark {
-      --bg: #0b0f19;
-      --bg-alt: #121826;
-      --bg-panel: #0f1623;
-      --border: #1e2d45;
-      --text: #f1f5f9;
-      --muted: #64748b;
-      --subtle: #1e293b;
-      --editor-bg: #070c15;
-    }
-
-    :root.light {
-      --bg: #f8fafc;
-      --bg-alt: #ffffff;
-      --bg-panel: #f1f5f9;
-      --border: #cbd5e1;
-      --text: #0f172a;
-      --muted: #475569;
-      --subtle: #e2e8f0;
-      --editor-bg: #f1f5f9;
-    }
-
-    body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      transition: background 0.2s, color 0.2s;
-    }
-
-    .mono {
-      font-family: 'JetBrains Mono', monospace;
-    }
-
-    .brand-grad {
-      background: linear-gradient(135deg, #1345e6 0%, #ed239f 100%);
-    }
-
-    .brand-grad-text {
-      background: linear-gradient(90deg, #1345e6, #ed239f);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    #query-editor {
-      background: var(--editor-bg);
-      color: var(--text);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 13px;
-      line-height: 1.7;
-      resize: none;
-      outline: none;
-      tab-size: 2;
-      border: none;
-      padding: 16px;
-      width: 100%;
-      height: 100%;
-      cursor: not-allowed;
-      opacity: 0.75;
-    }
-
-    .link-path {
-      fill: none;
-      stroke: var(--border);
-      stroke-width: 2.5px;
-      transition: stroke 0.2s;
-    }
-
-    .stat-card {
-      background: var(--bg-alt);
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-    }
-
-    .tooltip-box {
-      position: absolute;
-      pointer-events: none;
-      background: #0b0f19;
-      border: 1.5px solid #1345e6;
-      border-radius: 10px;
-      padding: 12px 16px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      color: #f1f5f9;
-      z-index: 1000;
-      max-width: 300px;
-      opacity: 0;
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
-    }
-
-    .node-text-title {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      font-weight: 800;
-    }
-
-    .light .node-text-title {
-      fill: #0f172a !important;
-    }
-
-    .light .node-text-desc {
-      fill: #475569 !important;
-    }
-    .nav-logo {
-      height: 2rem;
-      transition: transform 0.3s ease;
-    }
-    .magnetic-wrap {
-      display: inline-block;
-      transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
-    }
-  </style>
+  <link rel="stylesheet" href="../shared/dist/jb.css">
+  <link rel="stylesheet" href="css/mongo-architect.css">
 </head>
+<body data-playground="mongo-architect">
+  <div id="jb-chrome"></div>
 
-<body class="h-screen flex flex-col overflow-hidden antialiased">
+  <main class="jb-app fill ma-app" id="main">
+    <div class="jb-pg-head ma-head">
+      <div class="title">
+        <span class="jb-pg-icon" aria-hidden="true"><i class="fa-solid fa-leaf"></i></span>
+        <div>
+          <h1>MongoQuery Architect</h1>
+          <p>Read a MongoDB explain plan like a senior engineer: spot collection scans, in-memory sorts and missing indexes, then create the index and watch the plan change.</p>
+        </div>
+      </div>
+      <div class="actions">
+        <button type="button" class="jb-btn" id="ma-copy" data-tip="Copy simulated explain() JSON (C)"><i class="fa-regular fa-copy" aria-hidden="true"></i> Explain JSON</button>
+        <button type="button" class="jb-btn primary" id="ma-run" data-tip="Re-run the planner (R)"><i class="fa-solid fa-play" aria-hidden="true"></i> Analyze flow</button>
+      </div>
+    </div>
 
-    <!-- Desktop Recommended Overlay -->
-    <style>
-        #mobile-warning {
-            display: none;
-            position: fixed;
-            inset: 0;
-            z-index: 99999;
-            background-color: #020617;
-            color: white;
-            padding: 2rem;
-            text-align: center;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-        }
+    <nav class="ma-presets" aria-label="Example queries">
+      <span class="jb-label">Examples</span>
+      <div class="jb-chips" id="ma-presets" role="group" aria-label="Load an example query"></div>
+    </nav>
 
-        @media (max-width: 1023px) {
-            #mobile-warning {
-                display: flex;
-            }
-        }
+    <div class="jb-workspace ma-ws">
+      <!-- 1. Query -->
+      <section class="jb-panel ma-query" aria-labelledby="ma-q-h">
+        <div class="jb-panel-head">
+          <i class="fa-solid fa-code" aria-hidden="true"></i><span id="ma-q-h">1. Your query</span>
+          <span class="end ma-edit">
+            <span class="jb-badge" id="ma-mode">Read-only</span>
+            <label class="jb-switch" data-tip="Edit the query (E)"><input type="checkbox" id="ma-edit" aria-label="Edit mode"><span></span></label>
+          </span>
+        </div>
+        <div class="ma-editor" id="ma-editor" data-tip="Read-only example. Switch on Edit (E) to change it." data-tip-pos="up">
+          <div class="ma-gutter" aria-hidden="true"></div>
+          <div class="ma-code">
+            <pre class="ma-hl" aria-hidden="true"><code></code></pre>
+            <textarea id="ma-text" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" readonly aria-label="MongoDB query" aria-describedby="ma-status"></textarea>
+          </div>
+        </div>
+        <div class="ma-status" id="ma-status" role="status" aria-live="polite"></div>
+      </section>
 
-        .desktop-icon-container {
-            position: relative;
-            margin-bottom: 2rem;
-        }
+      <!-- Indexes + advice -->
+      <section class="jb-panel ma-indexes" aria-labelledby="ma-ix-h">
+        <div class="jb-panel-head">
+          <i class="fa-solid fa-key" aria-hidden="true"></i><span id="ma-ix-h">Indexes &amp; advice</span>
+          <span class="end"><button type="button" class="jb-btn ghost sm" id="ma-reset-ix" data-tip="Restore the example's indexes (X)"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Reset</button></span>
+        </div>
+        <div class="jb-panel-body jb-scroll ma-ix-body">
+          <div data-ix-list></div>
+          <div data-ix-advice aria-live="polite"></div>
+        </div>
+      </section>
 
-        .desktop-icon {
-            width: 80px;
-            height: 80px;
-            border: 4px solid #10b981;
-            border-radius: 1.5rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            animation: bounce 2s infinite ease-in-out;
-            background: rgba(16, 185, 129, 0.1);
-        }
-
-        .desktop-icon i {
-            font-size: 2.5rem;
-            color: #34d399;
-        }
-
-        .pulse-ring {
-            position: absolute;
-            inset: -8px;
-            border: 4px solid rgba(16, 185, 129, 0.2);
-            border-radius: 2rem;
-            animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
-        }
-
-        @keyframes bounce {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-10px); }
-        }
-
-        @keyframes ping {
-            75%, 100% { transform: scale(1.5); opacity: 0; }
-        }
-
-        .warning-title {
-            font-size: 1.5rem;
-            font-weight: 900;
-            text-transform: uppercase;
-            letter-spacing: -0.025em;
-            margin-bottom: 1rem;
-            background: linear-gradient(to right, #34d399, #6366f1);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .warning-text {
-            color: #94a3b8;
-            font-weight: 500;
-            max-width: 20rem;
-            line-height: 1.6;
-            margin-bottom: 2rem;
-            font-size: 0.875rem;
-        }
-
-        .continue-btn {
-            padding: 0.75rem 2rem;
-            border-radius: 9999px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            background: rgba(255, 255, 255, 0.05);
-            color: white;
-            font-size: 0.75rem;
-            font-weight: 900;
-            text-transform: uppercase;
-            letter-spacing: 0.2em;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .continue-btn:hover {
-            background: rgba(255, 255, 255, 0.1);
-            border-color: rgba(255, 255, 255, 0.2);
-            transform: scale(1.05);
-        }
-    </style>
-
-    <div id="mobile-warning">
-        <div class="desktop-icon-container">
-            <div class="desktop-icon">
-                <i class="fa-solid fa-desktop"></i>
+      <!-- 3 + 4. Plan map and explanation -->
+      <section class="ma-plan" aria-labelledby="ma-map-h">
+        <div class="jb-stage grid-bg ma-stage" id="ma-stage">
+          <div class="ma-stage-bar">
+            <div class="ma-stage-title">
+              <span class="jb-label" id="ma-map-h"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i> 3. Execution flow map</span>
+              <span class="ma-flow-note" data-tip="Leaves read from storage; each parent pulls documents from its child" data-tip-pos="up"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i> Data flows from bottom up</span>
             </div>
-            <div class="pulse-ring"></div>
-        </div>
-        <h2 class="warning-title">High-Fidelity Experience Detected</h2>
-        <p class="warning-text">
-            This database architect tool is engineered for precision interaction and cinematic visualization. For the optimal experience, please switch to a <strong>Desktop Environment</strong>.
-        </p>
-        <button class="continue-btn" onclick="document.getElementById('mobile-warning').remove()">
-            Continue Anyway
-        </button>
-    </div>
-
-  <div id="tooltip" class="tooltip-box"></div>
-
-  <header class="h-16 border-b flex items-center justify-between px-6 shrink-0 z-20 shadow-md"
-    style="background:var(--bg-alt); border-color:var(--border);">
-    <div class="flex items-center cursor-pointer magnetic-wrap" onclick="location.href='../index.html'">
-      <img src="../../2019/img/logo.png" alt="Jothibasu Logo" class="nav-logo" id="nav-logo">
-    </div>
-
-    <div class="flex items-center gap-3">
-      <select id="preset-select"
-        class="mono font-bold text-xs px-3 py-2 rounded-lg border focus:outline-none cursor-pointer shadow-sm transition-all"
-        style="background:var(--bg);color:var(--text);border-color:var(--border);">
-        <option value="ixscan_basic">🟢 Index Scan (Super Fast Query)</option>
-        <option value="collscan_warn">🔴 Collection Scan (Slow Performance Outage Warning)</option>
-        <option value="sort_agg">🟡 Aggregation Sort (High RAM Usage Stage)</option>
-        <option value="complex_lookup">🟣 $lookup Join (Connecting Two Collections Together)</option>
-        <option value="compound_index">🔵 Compound Index (Advanced Multi-Field Strategy)</option>
-      </select>
-
-      <button id="theme-toggle-btn" class="magnetic-wrap" aria-label="Toggle Theme Mode">
-        <i id="theme-icon" class="fa-solid fa-sun text-amber-500 transition-all"></i>
-      </button>
-
-      <button id="run-btn"
-        class="brand-grad text-white text-xs font-extrabold px-5 py-2 rounded-lg shadow-md hover:brightness-110 active:scale-[0.98] transition-all tracking-wide uppercase mono">
-        <i class="fa-solid fa-play mr-1.5"></i> Analyze Flow
-      </button>
-    </div>
-  </header>
-
-  <main class="flex-1 flex flex-col lg:flex-row overflow-hidden">
-
-    <div class="h-1/2 lg:h-full lg:w-[40%] flex flex-col border-b lg:border-b-0 lg:border-r"
-      style="border-color:var(--border);">
-
-      <div class="h-9 flex items-center justify-between px-4 shrink-0 border-b"
-        style="background:var(--bg-alt);border-color:var(--border);">
-        <span class="text-[10px] mono font-bold uppercase tracking-widest text-zinc-400">1. Your Code Snippet (Read
-          Only)</span>
-        <span id="cursor-pos"
-          class="text-[10px] mono font-medium px-2 py-0.5 rounded text-indigo-600 dark:text-indigo-400"
-          style="background:rgba(19,69,230,0.08);">Immutable View</span>
-      </div>
-
-      <div id="editor-container" class="h-[45%] overflow-hidden relative">
-        <div id="line-numbers"
-          class="absolute left-0 top-0 bottom-0 w-12 text-right pr-3.5 pt-4 text-[11px] mono select-none overflow-hidden"
-          style="color:#64748b; background:rgba(0,0,0,0.03); line-height:1.7;"></div>
-        <textarea id="query-editor" readonly spellcheck="false" style="padding-left:60px !important;" autocomplete="off"
-          autocorrect="off"></textarea>
-      </div>
-
-      <div class="flex-1 shrink-0 p-4 border-t flex flex-col overflow-y-auto"
-        style="border-color:var(--border); background:var(--bg-alt);">
-        <div
-          class="text-[10px] mono font-extrabold uppercase tracking-widest mb-2.5 brand-grad-text flex items-center gap-1.5">
-          <i class="fa-solid fa-gauge-high"></i> 2. The Golden Rule Check
-        </div>
-
-        <div id="stats-grid" class="grid grid-cols-3 gap-2.5 mb-3">
-          <div class="stat-card">
-            <div class="text-[9px] mono font-bold uppercase tracking-wider text-zinc-400 mb-0.5">Total Steps</div>
-            <div id="stat-stages" class="text-base font-extrabold text-indigo-600 dark:text-indigo-400">—</div>
-          </div>
-          <div class="stat-card">
-            <div class="text-[9px] mono font-bold uppercase tracking-wider text-zinc-400 mb-0.5">Speed Rating</div>
-            <div id="stat-scan" class="text-[11px] font-black tracking-tight uppercase">—</div>
-          </div>
-          <div class="stat-card">
-            <div class="text-[9px] mono font-bold uppercase tracking-wider text-zinc-400 mb-0.5">Index Used?</div>
-            <div id="stat-index" class="text-[11px] font-bold mono truncate text-zinc-600 dark:text-zinc-300">—</div>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-2 gap-3 h-28 mb-3 min-h-[112px]">
-          <div class="border rounded-xl p-2 flex flex-col justify-center relative bg-black/5"
-            style="border-color:var(--border);">
-            <div class="text-[8px] uppercase mono font-bold text-zinc-500 text-center mb-1">Database Search Efficiency
-              Ratio</div>
-            <div class="flex-1 relative w-full h-full max-h-[85px]">
-              <canvas id="efficiency-chart"></canvas>
+            <div class="ma-legend" id="ma-legend" role="list" aria-label="Step types"></div>
+            <div class="ma-zoom" role="group" aria-label="Zoom">
+              <button type="button" class="jb-icon-btn sm" id="ma-zoom-in" aria-label="Zoom in" data-tip="Zoom in (+)"><i class="fa-solid fa-plus" aria-hidden="true"></i></button>
+              <button type="button" class="jb-icon-btn sm" id="ma-zoom-out" aria-label="Zoom out" data-tip="Zoom out (-)"><i class="fa-solid fa-minus" aria-hidden="true"></i></button>
+              <button type="button" class="jb-btn sm" id="ma-zoom-reset" data-tip="Fit to view (0)"><i class="fa-solid fa-arrows-to-dot" aria-hidden="true"></i> Reset</button>
             </div>
           </div>
-          <div class="border rounded-xl p-2 flex flex-col justify-center relative bg-black/5"
-            style="border-color:var(--border);">
-            <div class="text-[8px] uppercase mono font-bold text-zinc-500 text-center mb-1">Row Scan vs. Row Yield
-              Volumetric</div>
-            <div class="flex-1 relative w-full h-full max-h-[85px]">
-              <canvas id="volume-chart"></canvas>
-            </div>
+          <div class="ma-canvas">
+            <svg id="ma-svg" role="group" aria-label="Execution plan tree. Tab to a stage, arrow keys to move, Enter for details."></svg>
           </div>
+          <div class="ma-tip" id="ma-tip" role="tooltip" hidden></div>
         </div>
 
-        <div id="warnings-area" class="mt-auto"></div>
-      </div>
-    </div>
+        <section class="jb-panel ma-detail" id="ma-detail" aria-live="polite" aria-labelledby="ma-d-h">
+          <div class="jb-panel-head">
+            <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><span id="ma-d-h">4. Friendly code review explanation</span>
+            <span class="end"><button type="button" class="jb-icon-btn sm" data-detail-close aria-label="Close explanation (Esc)" data-tip="Close (Esc)" hidden><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></span>
+          </div>
+          <div class="jb-panel-body jb-scroll" data-detail-body></div>
+        </section>
+      </section>
 
-    <div class="flex-1 flex flex-col overflow-hidden" style="background:var(--bg);">
-
-      <div class="h-9 flex items-center justify-between px-4 shrink-0 border-b"
-        style="background:var(--bg-alt);border-color:var(--border);">
-        <span class="text-[10px] mono font-bold uppercase tracking-widest text-zinc-400">3. Execution Flow Map (Data
-          flows from bottom up)</span>
-        <div class="flex items-center gap-1">
-          <button id="zoom-in"
-            class="text-[10px] mono font-bold px-2 py-1 rounded border hover:bg-zinc-200 dark:hover:bg-zinc-800/20 text-zinc-600 dark:text-zinc-300 shadow-sm"
-            style="border-color:var(--border);"><i class="fa-solid fa-plus"></i></button>
-          <button id="zoom-out"
-            class="text-[10px] mono font-bold px-2 py-1 rounded border hover:bg-zinc-200 dark:hover:bg-zinc-800/20 text-zinc-600 dark:text-zinc-300 shadow-sm"
-            style="border-color:var(--border);"><i class="fa-solid fa-minus"></i></button>
-          <button id="reset-zoom"
-            class="text-[10px] mono font-bold px-2 py-1 rounded border hover:bg-zinc-200 dark:hover:bg-zinc-800/20 text-zinc-600 dark:text-zinc-300 shadow-sm"
-            style="border-color:var(--border);"><i class="fa-solid fa-arrows-to-dot"></i> Reset</button>
+      <!-- 2. Golden rule check -->
+      <aside class="jb-panel ma-metrics" aria-labelledby="ma-m-h">
+        <div class="jb-panel-head">
+          <i class="fa-solid fa-gauge-high" aria-hidden="true"></i><span id="ma-m-h">2. The golden rule check</span>
         </div>
-      </div>
+        <div class="jb-panel-body jb-scroll ma-m-body">
+          <div class="ma-grade-row">
+            <b class="ma-grade" data-m="grade" aria-label="Plan grade">–</b>
+            <div>
+              <div class="ma-speed" data-m="speed">–</div>
+              <div class="ma-time jb-mono" data-m="time" aria-live="polite">–</div>
+            </div>
+            <span class="ma-sim" data-tip="Deterministic cost model, not a live server" data-tip-pos="up"><i class="fa-solid fa-flask" aria-hidden="true"></i> simulated</span>
+          </div>
 
-      <div
-        class="flex items-center gap-3 px-4 py-2 shrink-0 border-b overflow-x-auto scrollbar-none bg-zinc-100 dark:bg-zinc-950/20"
-        style="border-color:var(--border);">
-        <span class="text-[9px] mono font-bold uppercase tracking-wider text-zinc-500 whitespace-nowrap">Step
-          Types:</span>
-        <div class="flex gap-2.5 flex-wrap text-zinc-600 dark:text-zinc-300">
-          <span class="flex items-center gap-1 text-[9px] mono font-bold"><span
-              class="h-2 w-2 rounded bg-red-500 shadow-sm"></span>COLLSCAN (Bad)</span>
-          <span class="flex items-center gap-1 text-[9px] mono font-bold"><span
-              class="h-2 w-2 rounded bg-emerald-500 shadow-sm"></span>IXSCAN (Great)</span>
-          <span class="flex items-center gap-1 text-[9px] mono font-bold"><span
-              class="h-2 w-2 rounded bg-blue-500 shadow-sm"></span>FETCH</span>
-          <span class="flex items-center gap-1 text-[9px] mono font-bold"><span
-              class="h-2 w-2 rounded bg-amber-500 shadow-sm"></span>SORT (Risky)</span>
-          <span class="flex items-center gap-1 text-[9px] mono font-bold"><span
-              class="h-2 w-2 rounded bg-purple-500 shadow-sm"></span>PROJECTION</span>
+          <div class="jb-stats ma-stats" style="--cols:3">
+            <div><b data-m="stages">–</b><span>Total steps</span></div>
+            <div><b class="ma-scan" data-m="scan">–</b><span>Speed rating</span></div>
+            <div><b class="ma-ixname jb-mono" data-m="index">–</b><span>Index used?</span></div>
+          </div>
+
+          <div class="ma-counters" aria-live="polite">
+            <div><span>Returned</span><b data-m="returned">–</b><em data-m="returned-delta" hidden></em></div>
+            <div data-tip="Index entries read (totalKeysExamined)" data-tip-pos="up"><span>Keys examined</span><b data-m="keys">–</b><em data-m="keys-delta" hidden></em></div>
+            <div data-tip="Documents read (totalDocsExamined)" data-tip-pos="up"><span>Docs examined</span><b data-m="docs">–</b><em data-m="docs-delta" hidden></em></div>
+          </div>
+
+          <div class="ma-charts">
+            <figure>
+              <div class="ma-donut-wrap" data-m="donut"><b class="ma-donut-pct jb-mono">–</b></div>
+              <figcaption>Search efficiency ratio</figcaption>
+            </figure>
+            <figure>
+              <div class="ma-bars-wrap" data-m="bars"></div>
+              <figcaption>Examined vs returned <span>(log)</span></figcaption>
+            </figure>
+          </div>
+          <p class="ma-golden"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i><span><b data-m="ratio-note"></b>. Golden rule: nReturned should be close to keys and docs examined; everything read but not returned is wasted work.</span></p>
+
+          <div class="ma-sortmem" data-m="sort" hidden>
+            <div class="ma-sortmem-head"><span><i class="fa-solid fa-memory" aria-hidden="true"></i> In-memory sort</span><b class="jb-mono" data-m="sort-text"></b></div>
+            <div class="jb-meter" role="meter" aria-label="Sort memory of the 100 MB limit" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+          </div>
+
+          <h3 class="jb-label ma-sub"><i class="fa-solid fa-user-tie" aria-hidden="true"></i> Senior dev review</h3>
+          <ul class="ma-review jb-list" data-m="review" aria-live="polite"></ul>
+
+          <h3 class="jb-label ma-sub"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i> Run history</h3>
+          <div class="jb-log ma-log" data-m="log"></div>
         </div>
-      </div>
-
-      <div id="svg-container" class="flex-1 overflow-hidden relative select-none bg-zinc-950/5">
-        <svg id="plan-svg" class="w-full h-full"></svg>
-      </div>
-
-      <div id="stage-detail" class="shrink-0 border-t px-6 py-4 shadow-2xl relative bg-zinc-50 dark:bg-zinc-900/40"
-        style="border-color:var(--border); min-height:160px;">
-        <div
-          class="text-[10px] mono font-extrabold uppercase tracking-widest mb-2 text-indigo-600 dark:text-indigo-400 flex items-center gap-1.5">
-          <i class="fa-solid fa-graduation-cap"></i> 4. Friendly Code Review Explanation
-        </div>
-        <div id="stage-detail-content" class="text-xs transition-all">
-          <p class="text-zinc-500 dark:text-zinc-400 leading-relaxed italic">Click any stage box inside the map grid
-            path above. A senior developer plain-English code review breakdown statement will instantly populate right
-            here.</p>
-        </div>
-      </div>
-
+      </aside>
     </div>
   </main>
 
-  <script src="../shared.js"></script>
-  <script src="app.js"></script>
+  <script src="../../assets/js/playgrounds.js"></script>
+  <script src="../shared/dist/jb.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js" integrity="sha512-M7nHCiNUOwFt6Us3r8alutZLm9qMt4s9951uo8jqO4UwJ1hziseL6O3ndFyigx6+LREfZqnhHxYjKRJ8ZQ69DQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="js/data/stages.js"></script>
+  <script src="js/data/presets.js"></script>
+  <script src="js/data/copy.js"></script>
+  <script src="js/core/literal.js"></script>
+  <script src="js/core/query-parser.js"></script>
+  <script src="js/core/cost.js"></script>
+  <script src="js/core/planner.js"></script>
+  <script src="js/core/advisor.js"></script>
+  <script src="js/core/architect.js"></script>
+  <script src="js/ui/tween.js"></script>
+  <script src="js/ui/charts.js"></script>
+  <script src="js/ui/preset-bar.js"></script>
+  <script src="js/ui/query-editor.js"></script>
+  <script src="js/ui/plan-tree.js"></script>
+  <script src="js/ui/stage-detail.js"></script>
+  <script src="js/ui/index-panel.js"></script>
+  <script src="js/ui/metrics-panel.js"></script>
+  <script src="js/main.js"></script>
 </body>
-
 </html>

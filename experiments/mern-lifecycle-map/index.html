@@ -1,344 +1,120 @@
 <!DOCTYPE html>
-<html lang="en" class="light">
-
+<html lang="en" class="no-js">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MERN Lifecycle Map | Interactive Playground | Jothibasu</title>
+  <meta name="description" content="Follow one HTTP request end to end through a MERN stack: React state change, HTTPS, Express middleware, a MongoDB write or index seek, and back to the UI. Play, pause, step and scrub every hop.">
+  <meta name="author" content="Jothibasu">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://jothibasuofficial.github.io/experiments/mern-lifecycle-map/">
   <link rel="icon" href="../../2019/img/favicon.png" type="image/png">
-  <title>MERN Lifecycle Map — Cinematic Architect Trace</title>
-  <link rel="stylesheet" href="../shared.css">
-
+  <script>/* JB_THEME_BOOT */(function(){var t='light';try{t=localStorage.getItem('jb-portfolio-theme')||'light'}catch(e){}document.documentElement.classList.add(t==='dark'?'dark':'light')})();</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Plus Jakarta Sans', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace']
-          }
-        }
-      }
-    }
-  </script>
-
-  <style>
-    :root.dark {
-      --bg: #030712;
-      --bg-alt: #111827;
-      --border: #1f2937;
-      --text: #f9fafb;
-      --text-muted: #9ca3af;
-      --accent: #6366f1;
-      --accent-secondary: #ec4899;
-      --node-bg: #111827;
-    }
-
-    :root.light {
-      --bg: #f8fafc;
-      --bg-alt: #ffffff;
-      --border: #e2e8f0;
-      --text: #0f172a;
-      --text-muted: #64748b;
-      --node-bg: #ffffff;
-      --accent: #4f46e5;
-      --accent-secondary: #db2777;
-    }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      transition: background 0.4s ease;
-    }
-
-    .brand-text {
-      background: linear-gradient(90deg, var(--accent), var(--accent-secondary));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    #main-svg {
-      filter: drop-shadow(0 0 20px rgba(0,0,0,0.05));
-    }
-
-    .browser-input {
-      fill: #f3f4f6;
-      stroke: #d1d5db;
-    }
-    .dark .browser-input {
-      fill: #1f2937;
-      stroke: #374151;
-    }
-
-    .db-record {
-      fill: var(--accent-secondary);
-      opacity: 0;
-      transition: opacity 0.3s;
-    }
-
-    .server-log {
-      font-size: 8px;
-      font-family: 'JetBrains Mono', monospace;
-      fill: #10b981;
-    }
-
-    .shimmer-bg {
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.03), transparent);
-      background-size: 200% 100%;
-      animation: shimmer 3s infinite linear;
-    }
-    @keyframes shimmer {
-      0% { background-position: -200% 0; }
-      100% { background-position: 200% 0; }
-    }
-
-    .terminal-line {
-      animation: slideIn 0.3s ease-out forwards;
-    }
-    @keyframes slideIn {
-      from { transform: translateX(-10px); opacity: 0; }
-      to { transform: translateX(0); opacity: 1; }
-    }
-
-    ::-webkit-scrollbar { width: 4px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
-  </style>
+  <link rel="stylesheet" href="../shared/dist/jb.css">
+  <link rel="stylesheet" href="css/mern-lifecycle-map.css">
 </head>
+<body data-playground="mern-lifecycle-map" data-ambient="off">
+  <div id="jb-chrome"></div>
 
-<body class="h-screen flex flex-col overflow-hidden select-none antialiased">
-
-    <!-- Desktop Recommended Overlay -->
-    <style>
-        #mobile-warning {
-            display: none;
-            position: fixed;
-            inset: 0;
-            z-index: 99999;
-            background-color: #020617;
-            color: white;
-            padding: 2rem;
-            text-align: center;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-        }
-
-        @media (max-width: 1023px) {
-            #mobile-warning {
-                display: flex;
-            }
-        }
-
-        .desktop-icon-container {
-            position: relative;
-            margin-bottom: 2rem;
-        }
-
-        .desktop-icon {
-            width: 80px;
-            height: 80px;
-            border: 4px solid #6366f1;
-            border-radius: 1.5rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            animation: bounce 2s infinite ease-in-out;
-            background: rgba(99, 102, 241, 0.1);
-        }
-
-        .desktop-icon i {
-            font-size: 2.5rem;
-            color: #818cf8;
-        }
-
-        .pulse-ring {
-            position: absolute;
-            inset: -8px;
-            border: 4px solid rgba(99, 102, 241, 0.2);
-            border-radius: 2rem;
-            animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
-        }
-
-        @keyframes bounce {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-10px); }
-        }
-
-        @keyframes ping {
-            75%, 100% { transform: scale(1.5); opacity: 0; }
-        }
-
-        .warning-title {
-            font-size: 1.5rem;
-            font-weight: 900;
-            text-transform: uppercase;
-            letter-spacing: -0.025em;
-            margin-bottom: 1rem;
-            background: linear-gradient(to right, #818cf8, #22d3ee);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .warning-text {
-            color: #94a3b8;
-            font-weight: 500;
-            max-width: 20rem;
-            line-height: 1.6;
-            margin-bottom: 2rem;
-            font-size: 0.875rem;
-        }
-
-        .continue-btn {
-            padding: 0.75rem 2rem;
-            border-radius: 9999px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            background: rgba(255, 255, 255, 0.05);
-            color: white;
-            font-size: 0.75rem;
-            font-weight: 900;
-            text-transform: uppercase;
-            letter-spacing: 0.2em;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .continue-btn:hover {
-            background: rgba(255, 255, 255, 0.1);
-            border-color: rgba(255, 255, 255, 0.2);
-            transform: scale(1.05);
-        }
-    </style>
-
-    <div id="mobile-warning">
-        <div class="desktop-icon-container">
-            <div class="desktop-icon">
-                <i class="fa-solid fa-desktop"></i>
-            </div>
-            <div class="pulse-ring"></div>
-        </div>
-        <h2 class="warning-title">High-Fidelity Experience Detected</h2>
-        <p class="warning-text">
-            This lifecycle simulation is engineered for precision interaction and cinematic visualization. For the optimal experience, please switch to a <strong>Desktop Environment</strong>.
-        </p>
-        <button class="continue-btn" onclick="document.getElementById('mobile-warning').remove()">
-            Continue Anyway
-        </button>
-    </div>
-
-  <header class="h-16 border-b shrink-0 flex items-center justify-between px-8 z-50 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md"
-    style="border-color:var(--border);">
-    <div class="flex items-center gap-6">
-      <div class="cursor-pointer group" onclick="location.href='../index.html'">
-        <img src="../../2019/img/logo.png" alt="Jothibasu Logo" class="nav-logo" id="nav-logo">
-      </div>
-      <div>
-        <h1 class="text-sm font-black tracking-tighter uppercase brand-text">Lifecycle Cinema</h1>
-        <p class="text-[9px] mono font-bold text-muted dark:text-white uppercase tracking-widest">Real-time Stack Simulation</p>
-      </div>
-    </div>
-
-    <div class="flex items-center gap-4">
-      <select id="preset-select"
-        class="bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-2 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-indigo-500/20 transition-all cursor-pointer dark:text-white">
-        <option value="registration">🎬 Scenario: User Registration Pipeline</option>
-      </select>
-
-      <button id="theme-toggle-btn" class="magnetic-wrap" aria-label="Toggle Theme Mode">
-        <i id="theme-icon" class="fa-solid fa-sun text-amber-500 transition-all"></i>
-      </button>
-
-      <button id="play-trigger" class="bg-indigo-600 text-white text-[10px] font-black px-6 py-2.5 rounded-xl shadow-lg shadow-indigo-500/20 hover:bg-indigo-500 active:scale-95 transition-all uppercase tracking-widest flex items-center gap-2">
-        <i class="fa-solid fa-play"></i> Run Simulation
-      </button>
-    </div>
-  </header>
-
-  <main class="flex-1 flex flex-col lg:flex-row overflow-hidden">
-    <!-- Left: Debugger Console -->
-    <div class="h-1/3 lg:h-full lg:w-[450px] border-r flex flex-col bg-white dark:bg-slate-950" style="border-color:var(--border);">
-      <div class="h-10 border-b flex items-center px-5 bg-slate-50/50 dark:bg-slate-900/50 justify-between" style="border-color:var(--border);">
-        <div class="flex items-center gap-2">
-          <i class="fa-solid fa-terminal text-[10px] text-indigo-500"></i>
-          <span class="text-[10px] mono font-bold text-muted dark:text-white uppercase tracking-widest">System Runtime Debugger</span>
-        </div>
-        <div id="status-badge" class="text-[9px] font-black bg-slate-500/10 text-slate-500 px-2 py-0.5 rounded border border-slate-500/20 uppercase">Standby</div>
-      </div>
-      
-      <div class="flex-1 flex flex-col p-6 overflow-hidden">
-        <div class="mb-6 h-1/2 flex flex-col">
-          <div class="text-[9px] font-black text-indigo-500 uppercase mb-2 flex items-center gap-2">
-            <i class="fa-solid fa-code"></i> Active Logic Snippet
-          </div>
-          <div class="flex-1 bg-slate-50 dark:bg-slate-900/50 rounded-xl p-4 border border-slate-200 dark:border-slate-800 relative overflow-hidden">
-            <pre id="code-block" class="text-[11px] font-mono leading-relaxed text-slate-500 dark:text-slate-400 h-full overflow-y-auto scrollbar-hide"></pre>
-          </div>
-        </div>
-        
-        <div class="flex-1 flex flex-col h-1/2">
-          <div class="text-[9px] font-black text-emerald-500 uppercase mb-2 flex items-center gap-2">
-            <i class="fa-solid fa-microchip"></i> Live Simulation Logs
-          </div>
-          <div id="log-terminal" class="flex-1 bg-slate-900 rounded-xl p-4 font-mono text-[10px] text-emerald-400 overflow-y-auto shadow-inner border border-white/5">
-            <div class="opacity-40">> CPU Thread Pool Initialized</div>
-            <div class="opacity-40">> MERN Sandbox Listening...</div>
-          </div>
+  <main class="jb-app fill mlm" id="main">
+    <section class="jb-pg-head">
+      <div class="title">
+        <span class="jb-pg-icon" aria-hidden="true"><i class="fa-solid fa-arrows-spin"></i></span>
+        <div>
+          <h1>MERN Lifecycle Map</h1>
+          <p>Follow one request end to end: a React state change, the Express API, a MongoDB document, and back to the UI.</p>
         </div>
       </div>
-    </div>
-
-    <!-- Right: Cinematic Canvas -->
-    <div class="flex-1 relative flex flex-col overflow-hidden bg-slate-50/30 dark:bg-slate-50/30">
-      <div class="absolute inset-0 shimmer-bg pointer-events-none"></div>
-      
-      <div id="viz-container" class="flex-1 relative">
-        <svg id="main-svg" class="w-full h-full">
-          <defs>
-            <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
-              <feGaussianBlur stdDeviation="3" result="blur" />
-              <feComposite in="SourceGraphic" in2="blur" operator="over" />
-            </filter>
-            <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--border)" opacity="0.5" />
-            </marker>
-          </defs>
-        </svg>
+      <div class="actions">
+        <div class="jb-chips mlm-scenarios" id="scenarios" role="group" aria-label="Scenario"></div>
       </div>
+    </section>
 
-      <!-- Bottom Overlay: Architectural Review -->
-      <div id="insight-panel" class="h-40 border-t bg-white/95 dark:bg-slate-950/90 backdrop-blur-md p-8 transition-all duration-500 transform translate-y-0">
-        <div class="max-w-5xl mx-auto flex gap-10 items-center">
-          <div class="shrink-0">
-            <div class="h-16 w-16 rounded-3xl brand-grad flex items-center justify-center text-black dark:text-white text-2xl shadow-2xl shadow-indigo-500/40 relative">
-              <i class="fa-solid fa-shield-halved"></i>
-              <div class="absolute -top-1 -right-1 h-4 w-4 bg-emerald-500 rounded-full border-2 border-white dark:border-slate-950 animate-pulse"></div>
-            </div>
+    <div class="jb-workspace mlm-ws">
+      <!-- Centre: map, transport, insight -->
+      <section class="mlm-center" aria-label="Lifecycle map">
+        <div class="jb-stage grid-bg mlm-stage" id="stage">
+          <div class="mlm-hud">
+            <span class="jb-badge" id="status" aria-live="polite">Standby</span>
+            <span class="mlm-http" id="http" data-tip="Request line and response status" data-tip-pos="up"><b id="http-method">POST</b><span id="http-url">/api/auth/register</span><em id="http-status" hidden></em></span>
+            <span class="mlm-count jb-mono" id="step-count" aria-live="polite">Step 0 / 0</span>
           </div>
-          <div class="flex-1">
-            <div class="flex items-center gap-3 mb-2">
-              <span id="insight-label" class="text-[10px] font-black uppercase tracking-widest text-indigo-500 bg-indigo-500/10 px-2 py-0.5 rounded">Core Logic</span>
-              <h3 id="insight-title" class="text-sm font-black text-slate-900 dark:text-white uppercase tracking-tight">Architectural Awareness Node</h3>
-            </div>
-            <p id="insight-body" class="text-xs text-slate-500 dark:text-slate-400 font-medium leading-relaxed italic max-w-3xl">
-              "System on standby. Trigger the simulation to deconstruct the real-time data journey from React rendering cycles to physical MongoDB disk persistence."
-            </p>
-          </div>
+          <svg id="map" class="mlm-map" role="group" aria-label="Request map: React client, HTTPS, Node and Express, MongoDB"></svg>
+          <div class="mlm-tip" id="node-tip" role="tooltip" hidden></div>
         </div>
-      </div>
+
+        <div class="jb-toolbar mlm-transport" id="transport" role="toolbar" aria-label="Playback">
+          <button type="button" class="jb-icon-btn sm" data-act="restart" aria-label="Restart" data-tip="Restart (R)" data-tip-pos="up"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i></button>
+          <button type="button" class="jb-icon-btn sm" data-act="back" aria-label="Step back" data-tip="Step back (←)" data-tip-pos="up"><i class="fa-solid fa-backward-step" aria-hidden="true"></i></button>
+          <button type="button" class="jb-btn primary sm mlm-play" id="play" data-act="play" data-tip="Play / pause (Space)" data-tip-pos="up"><i class="fa-solid fa-play" aria-hidden="true"></i><span>Run simulation</span></button>
+          <button type="button" class="jb-icon-btn sm" data-act="forward" aria-label="Step forward" data-tip="Step forward (→)" data-tip-pos="up"><i class="fa-solid fa-forward-step" aria-hidden="true"></i></button>
+          <div class="mlm-scrub">
+            <input type="range" class="jb-range" id="scrub" min="0" max="1000" step="10" value="0" aria-label="Timeline">
+            <div class="mlm-ticks" id="ticks" aria-hidden="true"></div>
+          </div>
+          <span class="mlm-time jb-mono" id="time" aria-label="Elapsed simulated time">0.0s / 0.0s</span>
+          <div class="jb-seg mlm-speed" id="speed" role="group" aria-label="Playback speed"></div>
+          <label class="mlm-auto" data-tip="Stop after every hop (P)" data-tip-pos="up">
+            <span class="jb-switch"><input type="checkbox" id="autopause"><span></span></span>
+            <span>Pause each step</span>
+          </label>
+        </div>
+
+        <section class="jb-panel mlm-insight" id="insight" aria-live="polite" aria-atomic="true">
+          <div class="mlm-insight-icon" id="insight-icon" aria-hidden="true"><i class="fa-solid fa-shield-halved"></i><span class="dot"></span></div>
+          <div class="mlm-insight-text">
+            <div class="mlm-insight-meta"><span class="jb-badge accent" id="insight-label">Core logic</span><span class="jb-badge" id="insight-kind" hidden></span></div>
+            <h2 id="insight-title">Architectural awareness</h2>
+            <p id="insight-body"></p>
+            <p class="mlm-done" id="insight-done" hidden></p>
+          </div>
+        </section>
+      </section>
+
+      <!-- Right: payload inspector and step list -->
+      <aside class="mlm-right" aria-label="Inspector">
+        <section class="jb-panel mlm-payload">
+          <div class="jb-panel-head"><i class="fa-solid fa-box-open" aria-hidden="true"></i> Payload <span class="end jb-mono" id="payload-label">waiting</span></div>
+          <pre class="mlm-json jb-scroll" id="payload" tabindex="0" aria-label="Current payload as JSON"></pre>
+        </section>
+        <section class="jb-panel mlm-steps">
+          <div class="jb-panel-head"><i class="fa-solid fa-list-ol" aria-hidden="true"></i> Lifecycle steps <span class="end jb-mono" id="steps-meta"></span></div>
+          <ol class="mlm-steplist jb-scroll" id="steps"></ol>
+        </section>
+      </aside>
+
+      <!-- Left: debugger (code + logs) -->
+      <aside class="mlm-left" aria-label="Runtime debugger">
+        <section class="jb-panel mlm-code">
+          <div class="jb-panel-head"><i class="fa-solid fa-code" aria-hidden="true"></i> Active logic <span class="end jb-mono" id="code-file"></span></div>
+          <pre class="mlm-src jb-scroll" id="code" tabindex="0" aria-label="Source code for this scenario"></pre>
+        </section>
+        <section class="jb-panel mlm-logs">
+          <div class="jb-panel-head"><i class="fa-solid fa-terminal" aria-hidden="true"></i> Live logs <span class="end jb-mono" id="log-meta"></span></div>
+          <div class="jb-log mlm-log jb-scroll" id="log" role="log" aria-live="polite" tabindex="0"></div>
+        </section>
+      </aside>
     </div>
   </main>
 
-  <script src="../shared.js"></script>
-  <script src="app.js"></script>
+  <script src="../../assets/js/playgrounds.js"></script>
+  <script src="../shared/dist/jb.js"></script>
+  <script src="js/data/nodes.js"></script>
+  <script src="js/data/copy.js"></script>
+  <script src="js/data/scenarios.js"></script>
+  <script src="js/core/timeline.js"></script>
+  <script src="js/core/world.js"></script>
+  <script src="js/core/geometry.js"></script>
+  <script src="js/core/format.js"></script>
+  <script src="js/core/lifecycle.js"></script>
+  <script src="js/ui/map-view.js"></script>
+  <script src="js/ui/panels.js"></script>
+  <script src="js/ui/step-list.js"></script>
+  <script src="js/ui/transport.js"></script>
+  <script src="js/main.js"></script>
 </body>
-
 </html>

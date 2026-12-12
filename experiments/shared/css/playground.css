@@ -1,0 +1,49 @@
+/* =============================================================================
+ * JB Playground shell: the layout primitives every interactive playground page
+ * shares (full-height app below the header, title bar, toolbars, stage, docks).
+ * Project stylesheets only add what is unique to that simulation.
+ * ========================================================================== */
+.jb-pg body, body.jb-pg { display: flex; flex-direction: column; min-height: 100vh; }
+.jb-app { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.jb-app.fill { flex: none; height: calc(100vh - var(--jb-header-h)); height: calc(100dvh - var(--jb-header-h)); overflow: hidden; }
+
+/* Intro strip at the top of a playground: title, one-line pitch, primary actions */
+.jb-pg-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--jb-s4) var(--jb-s6); padding: var(--jb-s5) var(--jb-s6) var(--jb-s4); }
+.jb-pg-head .title { display: flex; align-items: center; gap: var(--jb-s3); min-width: 0; }
+.jb-pg-icon { width: 44px; height: 44px; flex: none; display: grid; place-items: center; border-radius: var(--jb-r-md); font-size: 1.05rem; color: var(--pg-color, var(--jb-accent)); background: color-mix(in srgb, var(--pg-color, var(--jb-accent)) 13%, transparent); border: 1px solid color-mix(in srgb, var(--pg-color, var(--jb-accent)) 28%, transparent); }
+.jb-pg-head h1 { font-size: clamp(1.25rem, 2.4vw, 1.7rem); line-height: 1.15; }
+.jb-pg-head p { font-size: var(--jb-fs-sm); color: var(--jb-muted); font-weight: 500; max-width: 60ch; }
+.jb-pg-head .actions { margin-left: auto; display: flex; flex-wrap: wrap; gap: var(--jb-s2); }
+
+/* Toolbar row */
+.jb-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--jb-s2); padding: var(--jb-s2) var(--jb-s3); border-radius: var(--jb-r-lg); background: var(--jb-surface); border: 1px solid var(--jb-line); box-shadow: var(--jb-shadow-1); }
+.jb-toolbar .spacer { flex: 1; }
+.jb-toolbar .divider { width: 1px; align-self: stretch; background: var(--jb-line); margin-inline: 4px; }
+
+/* Workspace grid: sidebar | stage | inspector (collapses on small screens) */
+.jb-workspace { flex: 1; min-height: 0; display: grid; gap: var(--jb-s4); padding: 0 var(--jb-s6) var(--jb-s6); grid-template-columns: var(--ws-cols, 300px minmax(0, 1fr) 320px); }
+.jb-workspace > * { min-width: 0; min-height: 0; }
+.jb-stage { position: relative; overflow: hidden; border-radius: var(--jb-r-xl); background: var(--jb-surface); border: 1px solid var(--jb-line); box-shadow: var(--jb-shadow-1); }
+.jb-stage.grid-bg { background-image: radial-gradient(circle, color-mix(in srgb, var(--jb-text) 12%, transparent) 1px, transparent 1.5px); background-size: 22px 22px; background-color: var(--jb-surface); }
+.jb-scroll { overflow: auto; overscroll-behavior: contain; }
+@media (max-width: 1100px) { .jb-workspace { grid-template-columns: var(--ws-cols-md, minmax(0, 1fr) 300px); } }
+@media (max-width: 820px) {
+  .jb-app.fill { height: auto; overflow: visible; }
+  .jb-workspace { grid-template-columns: 1fr; padding: 0 var(--jb-s4) var(--jb-s4); }
+  .jb-pg-head { padding: var(--jb-s4); }
+  .jb-pg-head .actions { margin-left: 0; width: 100%; }
+}
+
+/* Console / log list */
+.jb-log { display: grid; gap: 4px; font: 500 0.75rem/1.5 var(--jb-mono); }
+.jb-log > div { display: flex; gap: 8px; padding: 6px 8px; border-radius: var(--jb-r-xs); animation: jb-rise 0.35s var(--jb-ease-out) both; }
+.jb-log time { color: var(--jb-subtle); flex: none; }
+.jb-log .ok { color: var(--jb-success); } .jb-log .warn { color: var(--jb-warning); } .jb-log .err { color: var(--jb-danger); } .jb-log .info { color: var(--jb-accent); }
+
+/* Empty state */
+.jb-empty { display: grid; place-items: center; gap: 10px; padding: 40px 20px; text-align: center; color: var(--jb-muted); font-size: var(--jb-fs-sm); }
+.jb-empty i { font-size: 1.6rem; opacity: 0.6; }
+
+/* Meter */
+.jb-meter { height: 8px; border-radius: 8px; background: var(--jb-line); overflow: hidden; }
+.jb-meter > i { display: block; height: 100%; width: var(--v, 0%); border-radius: inherit; background: var(--meter, var(--jb-accent)); transition: width 0.5s var(--jb-ease-out), background-color 0.3s; }

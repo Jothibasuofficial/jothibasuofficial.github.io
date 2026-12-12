@@ -1,0 +1,78 @@
+/* =============================================================================
+ * JB Base: reset, typography, ambient background and accessibility defaults.
+ * Depends on tokens.css.
+ * ========================================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  min-height: 100vh;
+  font-family: var(--jb-font);
+  font-size: 16px;
+  line-height: 1.6;
+  letter-spacing: -0.005em;
+  color: var(--jb-text);
+  background: var(--jb-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.4s ease, color 0.4s ease;
+  overflow-x: hidden;
+}
+img, svg, video, canvas { display: block; max-width: 100%; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; padding: 0; }
+a { color: inherit; text-decoration: none; }
+ul[role='list'], ol[role='list'], .jb-list { list-style: none; padding: 0; }
+h1, h2, h3, h4 { letter-spacing: -0.03em; line-height: 1.1; font-weight: 800; text-wrap: balance; }
+p { text-wrap: pretty; }
+code, kbd, pre, samp { font-family: var(--jb-mono); }
+::selection { background: color-mix(in srgb, var(--jb-pink) 22%, transparent); }
+[hidden] { display: none !important; }
+
+:focus-visible { outline: 2px solid var(--jb-accent); outline-offset: 3px; border-radius: 6px; }
+
+/* Thin themed scrollbars */
+* { scrollbar-width: thin; scrollbar-color: var(--jb-line-strong) transparent; }
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-thumb { background: var(--jb-line-strong); border-radius: 10px; border: 3px solid transparent; background-clip: content-box; }
+
+/* ---------- Utilities ---------- */
+.jb-wrap { width: 100%; max-width: var(--jb-maxw); margin-inline: auto; padding-inline: var(--jb-s6); }
+.jb-sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.jb-mono { font-family: var(--jb-mono); }
+.jb-muted { color: var(--jb-muted); }
+.jb-grad-text { background: var(--jb-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.jb-skip { position: absolute; left: -999px; top: 8px; z-index: 200; padding: 8px 14px; border-radius: var(--jb-r-sm); background: var(--jb-accent); color: var(--jb-on-accent); font-weight: 700; }
+.jb-skip:focus { left: 12px; }
+
+/* ---------- Ambient background (grid + orbs + cursor glow) ----------
+ * Markup is injected by JB.chrome (or written by hand):
+ *   <div class="jb-ambient" aria-hidden="true"><i class="jb-orb a"></i><i class="jb-orb b"></i><div class="jb-grid-glow"></div></div>
+ */
+.jb-ambient { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.jb-ambient::before {
+  content: ''; position: absolute; inset: 0; opacity: 0.5;
+  background-image: linear-gradient(var(--jb-line) 1px, transparent 1px), linear-gradient(90deg, var(--jb-line) 1px, transparent 1px);
+  background-size: var(--jb-grid-size) var(--jb-grid-size);
+  -webkit-mask-image: radial-gradient(ellipse 70% 55% at 50% 0%, #000 0%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 55% at 50% 0%, #000 0%, transparent 75%);
+}
+.jb-orb { position: absolute; width: 70%; height: 70%; border-radius: 50%; filter: blur(140px); opacity: 0.55; will-change: transform; }
+.jb-orb.a { top: -10%; left: -10%; background: var(--jb-orb-blue); animation: jb-orb 15s ease-in-out infinite; }
+.jb-orb.b { bottom: -10%; right: -10%; background: var(--jb-orb-pink); animation: jb-orb 18s ease-in-out infinite reverse; }
+@keyframes jb-orb { 0%, 100% { translate: 0 0; scale: 1; } 50% { translate: 2% 3%; scale: 1.05; } }
+.jb-grid-glow {
+  position: absolute; inset: 0; opacity: 0; transition: opacity 0.6s ease;
+  background-image: linear-gradient(color-mix(in srgb, var(--jb-pink) 50%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--jb-blue) 55%, transparent) 1px, transparent 1px);
+  background-size: var(--jb-grid-size) var(--jb-grid-size);
+  -webkit-mask-image: radial-gradient(circle 240px at var(--gx, -999px) var(--gy, -999px), #000 0%, rgba(0, 0, 0, 0.45) 45%, transparent 100%);
+  mask-image: radial-gradient(circle 240px at var(--gx, -999px) var(--gy, -999px), #000 0%, rgba(0, 0, 0, 0.45) 45%, transparent 100%);
+}
+.jb-glow-on .jb-grid-glow { opacity: 1; }
+.jb-app, .jb-page { position: relative; z-index: 1; }
+
+@media (hover: none) { .jb-grid-glow { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  .jb-grid-glow { display: none; }
+}

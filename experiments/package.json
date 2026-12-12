@@ -1,0 +1,16 @@
+{
+  "name": "jb-playgrounds",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Interactive engineering playgrounds by Jothibasu. Static, zero-runtime-dependency site; Node is only used to build bundles and run tests.",
+  "license": "UNLICENSED",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "check": "node tools/build.mjs --check",
+    "test": "npm run check && npm run test:unit && npm run test:e2e",
+    "test:unit": "node tools/test-unit.mjs",
+    "test:e2e": "node tests/e2e/run.mjs",
+    "serve": "python3 -m http.server 8080 --directory .."
+  }
+}

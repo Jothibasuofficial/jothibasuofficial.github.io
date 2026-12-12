@@ -1,5 +1,5 @@
 // ===== PORTFOLIO DATA =====
-// All content mirrors the main portfolio (../../index.html, ../../2019/*, ../app.js).
+// All content mirrors the main portfolio (../../index.html, ../../2019/*, ../../assets/js/*).
 // Paths are relative to experiments/os-portfolio/index.html. ROOT points at the site root.
 var ROOT = '../../';
 var PERSON = {
@@ -46,99 +46,13 @@ var PROJECTS = PROJECT_CATALOG.map(function (c) {
   };
 });
 
-// Interactive playgrounds from ../index.html (live ones only). Each opens inside the OS Safari.
-var LABS = [
-  {
-    "id": "js-visualizer",
-    "name": "JS-Visualizer Pro",
-    "glyph": "⚙️",
-    "c1": "#FFB800",
-    "c2": "#FF8A00",
-    "topic": "Runtime",
-    "desc": "An advanced runtime analyzer mapping micro/macro task event loops, call stacks, and target memory heap updates. Built to deconstruct asynchronous JavaScript logic step-by-step.",
-    "path": "experiments/js-visualize/index.html"
-  },
-  {
-    "id": "mongo-architect",
-    "name": "MongoQuery Architect",
-    "glyph": "🍃",
-    "c1": "#34C759",
-    "c2": "#00A86B",
-    "topic": "Database",
-    "desc": "A D3.js powered execution-plan mapper. Visualizes the \"Explain Plan\" tree structures to help engineering teams instantly catch slow collection sweeps and fix database indexing gaps.",
-    "path": "experiments/mongo-architect/index.html"
-  },
-  {
-    "id": "stack-vs-heap",
-    "name": "Stack vs Heap Arena",
-    "glyph": "🧊",
-    "c1": "#FF6B6B",
-    "c2": "#FF3B30",
-    "topic": "Memory",
-    "desc": "A visual baseline memory tracker showing how fixed values sit in the fast stack while complex objects get reference pointers inside the dynamic heap matrix.",
-    "path": "experiments/stack-vs-heap/index.html"
-  },
-  {
-    "id": "earth-axis",
-    "name": "Earth Axis Explorer",
-    "glyph": "🌍",
-    "c1": "#32ADE6",
-    "c2": "#0A84FF",
-    "topic": "3D Simulation",
-    "desc": "A high-fidelity 3D planetary simulation mapping Geographic vs. Magnetic poles. Deconstructs axial tilt, magnetic drift, and polar phenomena based on systemic geographic data.",
-    "path": "experiments/earth-axis/index.html"
-  },
-  {
-    "id": "mern-lifecycle",
-    "name": "MERN Lifecycle Map",
-    "glyph": "🔄",
-    "c1": "#FF9F0A",
-    "c2": "#FF6A00",
-    "topic": "Architecture",
-    "desc": "An illustrative lifecycle track showing how data flows from React state modifications, down through Express APIs, to final MongoDB document hooks.",
-    "path": "experiments/mern-lifecycle-map/index.html"
-  },
-  {
-    "id": "osi-model",
-    "name": "OSI Model Explorer",
-    "glyph": "🌐",
-    "c1": "#BF5AF2",
-    "c2": "#7D3CFF",
-    "topic": "Networking",
-    "desc": "An interactive protocol stack visualizer. Deconstructs data encapsulation across the 7-layer OSI model with cinematic packet flow simulations between network nodes.",
-    "path": "experiments/osi-model/index.html"
-  },
-  {
-    "id": "devops-tycoon",
-    "name": "DevOps Load Simulator",
-    "glyph": "🛰️",
-    "c1": "#FFD60A",
-    "c2": "#FF9F0A",
-    "topic": "SRE",
-    "desc": "An interactive SRE playground. Simulate global traffic spikes, manage regional node capacities, and execute emergency infrastructure commands across a distributed matrix.",
-    "path": "experiments/devops-tycoon/index.html"
-  },
-  {
-    "id": "kinetic-xox",
-    "name": "Kinetic XOX Arena",
-    "glyph": "⭕",
-    "c1": "#40E0D0",
-    "c2": "#00B3A4",
-    "topic": "Interaction",
-    "desc": "A high-fidelity interaction study. Features a spring-physics grid that warps under cursor magnetic fields, procedurally rendered vector markers, and a custom Web Audio synth engine.",
-    "path": "experiments/kinetic-xox/index.html"
-  },
-  {
-    "id": "attention-sandbox",
-    "name": "Transformer Attention Map",
-    "glyph": "🧠",
-    "c1": "#FF5C8A",
-    "c2": "#FF2D55",
-    "topic": "AI",
-    "desc": "A granular tokenization and attention-weight visualizer. Watch input text split into tokens, map to a high-dimensional vector space, and compute self-attention vectors in real time.",
-    "path": "experiments/attention-sandbox/index.html"
-  }
-];
+// Playgrounds (each opens inside the OS Safari) come from the site-wide catalogue (../../assets/js/playgrounds.js), the single
+// source of truth shared with experiments/index.html. Only live entries with macOS folder art appear here.
+var LABS = (typeof PLAYGROUND_CATALOG !== 'undefined' ? PLAYGROUND_CATALOG : [])
+  .filter(function (p) { return p.status === 'live' && p.os; })
+  .map(function (p) {
+    return { id: p.os.id, name: p.name, glyph: p.os.glyph, c1: p.os.c1, c2: p.os.c2, topic: p.os.topic, desc: p.summary, path: 'experiments/' + p.path };
+  });
 
 var ARTICLES = [
   { id: 'eng', title: 'Engineering: Computer Science — Is it the right career?', topic: 'Career Strategy', source: 'LinkedIn', cover: ROOT + '2019/img/blog/engineering.jpeg', url: 'https://www.linkedin.com/pulse/engineering-computer-science-what-good-choose-your-career-jothi-basu/', desc: 'Application of scientific, economic, and practical knowledge in order to design and maintain structures.' },
