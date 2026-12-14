@@ -164,7 +164,7 @@ test('memory snapshots: scopes like DevTools, heap objects with stable ids, TDZ 
   assert.equal(start[0].scopes[0].vars.find((v) => v.name === 'a').tdz, true);
   const inF = start.find((s) => s.type === 'call');
   assert.deepEqual(inF.scopes.map((s) => s.kind), ['local', 'global']);
-  const clo = run('function outer() { const secret = 42; return () => secret }\nconst fn = outer();\nfn()').steps.find((s) => s.type === 'call' && s.params.name === 'fn()');
+  const clo = run('function outer() { const secret = 42; return () => secret }\nconst fn = outer();\nfn()').steps.find((s) => s.type === 'call' && s.params.name === '(anonymous)');
   assert.deepEqual(clo.scopes.map((s) => s.kind), ['closure', 'global']);
 });
 
@@ -207,7 +207,7 @@ test('every step type of every preset has narration in both languages', () => {
 test('highlighter: escapes everything, classifies tokens, survives broken code', () => {
   const html = P.highlight.highlight('const a = "<b>"; // hi\nfoo(1)');
   assert.match(html, /<span class="tk-kw">const<\/span>/);
-  assert.match(html, /<span class="tk-str">"&lt;b&gt;"<\/span>/);
+  assert.match(html, /<span class="tk-str">&quot;&lt;b&gt;&quot;<\/span>/);
   assert.match(html, /<span class="tk-com">\/\/ hi<\/span>/);
   assert.match(html, /<span class="tk-fn">foo<\/span>/);
   assert.match(html, /<span class="tk-num">1<\/span>/);
@@ -229,7 +229,7 @@ test('session: load, navigate, clamp, clear and report errors', () => {
   s.last(); assert.equal(s.atEnd, true); assert.equal(s.next(), false);
   s.go(-5); assert.equal(s.index, 0);
   s.clear(); assert.equal(s.loaded, false);
-  const bad = s.load('let = 1');
+  const bad = s.load('let x = ;');
   assert.equal(bad.ok, false); assert.equal(bad.error.name, 'SyntaxError');
 });
 

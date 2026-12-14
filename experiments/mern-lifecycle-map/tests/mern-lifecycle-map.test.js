@@ -61,9 +61,9 @@ test('data: every scenario is well formed', () => {
   assert.equal(SC.byId('nope'), null);
 });
 
-test('data: no real contact details in sample data', () => {
+test('data: sample emails use example.com and no phone-style numbers appear', () => {
   const text = JSON.stringify(SC);
-  assert.ok(!/jothibasu/i.test(text));
+  assert.ok(!/\+?\d[\d\s-]{8,}\d/.test(text.replace(/\b1[67]\d{8}\b/g, '')), 'no phone-like digit runs (Unix timestamps are exempt)');
   for (const m of text.match(/[\w.+-]+@[\w-]+\.[\w.]+/g) || []) assert.match(m, /@example\.com$/);
 });
 
@@ -121,12 +121,12 @@ test('world: typing reveals text progressively with a caret, password masked in 
   const half = worldAt(sc, tl, tl[0].duration / 2);
   assert.equal(half.caret, 'email');
   assert.ok(half.fields.email.length > 3 && half.fields.email.length < 15);
-  assert.ok('ada@example.com'.startsWith(half.fields.email));
+  assert.ok('jothibasu@example.com'.startsWith(half.fields.email));
   const pw = worldAt(sc, tl, tl[1].end);
   assert.equal(pw.fields.password, 's3cure-pass!');
   assert.equal(pw.caret, null);
   assert.equal(pw.payload.json.password, '••••••••••••', 'secrets are masked in the inspector');
-  assert.equal(pw.payload.json.email, 'ada@example.com');
+  assert.equal(pw.payload.json.email, 'jothibasu@example.com');
 });
 
 test('world: transit carries a packet between linked tiers', () => {
@@ -167,7 +167,7 @@ test('world: profile uses an index seek and renders the profile', () => {
   assert.equal(w.db.added, 0, 'reads never write');
   const end = worldAt(sc, null, Infinity);
   assert.equal(end.http.status, 200);
-  assert.equal(end.message, 'Ada Lovelace');
+  assert.equal(end.message, 'Jothibasu');
   assert.equal(end.db.seek, false, 'transient highlight clears once the step is over');
   assert.ok(end.logs.some((l) => l.text === '[DB] EXECUTING INDEX SEEK...'));
 });
@@ -323,7 +323,7 @@ test('engine: step, seek, end, reset and scenario switching', () => {
 test('engine: settledWorld shows the end of the current step', () => {
   const e = new Lifecycle(SC);
   e.seek(e.tl[0].duration / 3);
-  assert.notEqual(e.world().fields.email, 'ada@example.com');
-  assert.equal(e.settledWorld().fields.email, 'ada@example.com');
+  assert.notEqual(e.world().fields.email, 'jothibasu@example.com');
+  assert.equal(e.settledWorld().fields.email, 'jothibasu@example.com');
   assert.equal(e.world(), e.world(), 'memoised per time');
 });

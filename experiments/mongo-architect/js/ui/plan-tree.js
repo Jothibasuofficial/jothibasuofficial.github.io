@@ -48,6 +48,9 @@
           .on('zoom', (e) => { this.view.attr('transform', e.transform); if (e.sourceEvent) { this.userZoomed = true; this.hideTip(); } this.el.dataset.zoom = e.transform.k.toFixed(3); });
         this.svg.call(this.zoom).on('dblclick.zoom', null);
         this.observe(new ResizeObserver(() => { if (this.bounds && !this.userZoomed) this.fit(false); })).observe(this.host);
+        this.visible = true;
+        this.observe(new IntersectionObserver((es) => { this.visible = es.some((e) => e.isIntersecting); })).observe(this.host);
+        this.flowAcc = 0;
         this.every((dt) => this.tickFlow(dt));
         this.listen(this.svgEl, 'keydown', (e) => this.onKey(e));
         this.listen(this.svgEl, 'click', (e) => { if (!e.target.closest('.ma-node')) this.select(null); });
@@ -84,6 +87,7 @@
           .style('--d', (d) => (this.reduce ? 0 : (maxDepth - d.depth) * 110) + 'ms');
         const inner = enter.append('g').attr('class', 'ma-node-in');
         inner.append('rect').attr('class', 'ma-node-ring').attr('x', -5).attr('y', -5).attr('width', W + 10).attr('height', H + 10).attr('rx', 16);
+        inner.append('rect').attr('class', 'ma-node-shadow').attr('x', 2).attr('y', 5).attr('width', W - 4).attr('height', H).attr('rx', 12);
         inner.append('rect').attr('class', 'ma-node-card').attr('width', W).attr('height', H).attr('rx', 12);
         inner.append('rect').attr('class', 'ma-node-tile').attr('x', 10).attr('y', 12).attr('width', 40).attr('height', 42).attr('rx', 9);
         inner.append('text').attr('class', 'ma-node-glyph').attr('x', 30).attr('y', 38).attr('text-anchor', 'middle');
@@ -200,7 +204,11 @@
       }
 
       tickFlow(dt) {
-        if (!this.flows || !this.flows.length || this.reduce) return;
+        if (!this.flows || !this.flows.length || this.reduce || !this.visible) return;
+        this.flowAcc += dt;
+        if (this.flowAcc < 1 / 30) return; // ~30 fps is plenty for ambient particles and halves repaint cost
+        dt = this.flowAcc;
+        this.flowAcc = 0;
         this.flows.forEach((f) => {
           if (!f.path.isConnected) return;
           f.dots.forEach((d) => {

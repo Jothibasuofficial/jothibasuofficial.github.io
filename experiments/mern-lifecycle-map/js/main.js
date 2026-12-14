@@ -69,13 +69,14 @@
       if (stopTick) return;
       last = 0;
       stopTick = JB.core.ticker.add((dt, now) => {
-        const ms = last ? Math.min(250, now - last) : dt * 1000;
+        const ms = last ? Math.min(1000, now - last) : dt * 1000;
         last = now;
         engine.advance(ms);
       });
     };
     const stopClock = () => { if (stopTick) { stopTick(); stopTick = null; } };
 
+    document.addEventListener('visibilitychange', () => { last = 0; });
     engine.on('load', loadScenario);
     engine.on('change', render);
     engine.on('play', startClock);

@@ -70,7 +70,7 @@
         this.steps = []; this.logs = []; this.stack = [];
         this.micro = []; this.macro = []; this.webapis = [];
         this.rejections = [];
-        this.now = 0; this.phase = 'script';
+        this.now = 0; this.phase = 'script'; Env.seq = 0;
         this.seq = { frame: 0, job: 0, timer: 0, log: 0, heap: 0, promise: 0, timerOrder: 0 };
         this.stats = { micro: 0, macro: 0, maxDepth: 0, calls: 0 };
         this.ids = new WeakMap();

@@ -293,3 +293,8 @@
 @media (prefers-reduced-motion: reduce) {
   .ea-map-mag-halo, .ea-tilt-rays line, .ea-play[aria-pressed='true']::before { animation: none; }
 }
+
+/* clip (not hidden): clipped regions must not become programmatic scroll containers,
+   otherwise focus / scrollIntoView can shift the whole fixed-height app */
+@media (min-width: 1101px) { .ea-app.fill { overflow: clip; } }
+.ea-stage { overflow: clip; }

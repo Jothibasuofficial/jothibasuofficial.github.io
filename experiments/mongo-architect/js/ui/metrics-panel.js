@@ -88,6 +88,7 @@
         row.innerHTML = '<time>' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds()) + '</time><span class="' + (level || 'info') + '"></span>';
         row.lastChild.textContent = text;
         this.log.prepend(row);
+        this.log.dataset.count = String((+this.log.dataset.count || 0) + 1);
         while (this.log.children.length > 12) this.log.lastChild.remove();
       }
 

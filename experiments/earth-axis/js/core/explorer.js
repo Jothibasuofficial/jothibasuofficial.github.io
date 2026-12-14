@@ -77,7 +77,7 @@
           year: s.year,
           yearInt: Math.round(s.year),
           day: s.day,
-          date: sun.dateLabel(s.day, Math.floor(s.year)),
+          date: sun.dateLabel(s.day), // day-of-year is labelled on a common (non-leap) calendar so presets read the same every year
           obliquity,
           subsolarLat: decl,
           circles: sun.circles(obliquity),

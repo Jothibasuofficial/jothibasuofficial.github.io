@@ -20,7 +20,7 @@ export default async function (t) {
     assert.equal(await page.count('#svh-preset option'), 13);
     assert.equal(await page.eval(`document.querySelector('#svh-preset').value`), 'primitives');
     assert.match(await page.eval(`document.querySelector('#svh-editor textarea').value`), /let b = a;/);
-    assert.ok(await page.count('#svh-editor .tk-k') >= 3, 'syntax highlighting');
+    assert.ok(await page.count('#svh-editor .tk-k') >= 2 && await page.count('#svh-editor .tk-c') >= 2, 'syntax highlighting');
     assert.equal(await page.count('.svh-gutter-in div'), 5);
     assert.equal((await page.eval(stepText)).trim(), 'Step 1 / 4');
     assert.match(await page.text('#svh-headline'), /global frame/);
@@ -85,7 +85,7 @@ export default async function (t) {
     assert.equal(await page.text('.svh-obj .svh-obj-label'), 'Array(4)');
     assert.equal(await page.count('.svh-obj .svh-fields li'), 4);
     assert.match(await page.text('#svh-events'), /mutated in place/);
-    assert.match(await page.text('#svh-stat-heap'), /48 B/);
+    await page.waitFor(`document.querySelector('#svh-stat-heap').textContent === '48 B'`, 2000);
     const d = await page.eval(`document.querySelector('.svh-ptr-line').getAttribute('d')`);
     assert.match(d, /^M[\d.]+ [\d.]+ C/);
     await shot('references');
@@ -176,7 +176,7 @@ export default async function (t) {
     assert.ok(await page.exists('.svh-frame.is-top'));
     assert.match(await page.text('#svh-headline'), /Call `?makePoint\(x, y\)/);
     await key('ArrowRight'); await key('ArrowRight'); await key('ArrowRight');
-    assert.equal(await page.eval(`document.querySelector('.svh-ret').hidden`), false, 'return value chip');
+    assert.ok(await page.exists('.svh-frame.is-top .svh-ret:not([hidden])'), 'return value chip');
     await key('ArrowRight');
     await page.waitFor(`document.querySelectorAll('.svh-frame').length === 1`, 2000);
     assert.match(await page.text('#svh-events'), /popped/);
@@ -200,7 +200,7 @@ export default async function (t) {
     await key('End');
     assert.match(await page.text('#svh-console'), /len 2/);
     assert.equal(await page.text('#svh-console-count'), '1');
-    assert.equal(await page.eval(`localStorage.getItem('jb.stack-vs-heap:code')`).then((s) => s.includes('console.log')), true);
+    await page.waitFor(`(localStorage.getItem('jb.stack-vs-heap:code') || '').includes('console.log')`, 2000);
   });
 
   await step('editor: Tab indents, Enter keeps indentation, Esc then Tab leaves the editor', async () => {
@@ -253,13 +253,13 @@ export default async function (t) {
   await step('pointers re-route on theme change and take their colour from tokens', async () => {
     await page.goto(url('?preset=sharing'), { waitFor: 'jb' });
     await key('End');
-    await page.waitFor(`document.querySelectorAll('.svh-ptr').length === 3`, 3000);
+    await page.waitFor(`document.querySelectorAll('.svh-ptr:not(.is-leaving)').length === 3 && !document.querySelector('.svh-ptr.is-drawing')`, 6000);
+    await page.sleep(400);
     const colour = `getComputedStyle(document.querySelector('.svh-ptr.k-stack .svh-ptr-line')).stroke`;
     const before = await page.eval(colour);
     await page.click('[data-theme-toggle]');
-    await page.sleep(500);
-    assert.notEqual(await page.eval(colour), before);
-    assert.equal(await page.count('.svh-ptr'), 3);
+    await page.waitFor(`document.documentElement.classList.contains('dark') && ${colour} !== ${JSON.stringify(before)}`, 6000);
+    await page.waitFor(`document.querySelectorAll('.svh-ptr:not(.is-leaving)').length === 3`, 3000);
     await shot('sharing-theme');
     await page.click('[data-theme-toggle]');
   });

@@ -142,9 +142,9 @@ export default async function ({ page, url, assert, shot, step }) {
     await page.press('End');
     await page.waitFor(`/Sword/.test((document.querySelector('.jsv-obj[data-kind="array"]:not([data-leaving])') || {}).textContent)`, 2000);
     assert.match(await page.text('.jsv-obj[data-kind="array"]:not([data-leaving])'), /Elixir/);
-    await page.hover('.jsv-var .jsv-ref');
+    await page.hover('.jsv-scope:not([data-leaving]) .jsv-var:not([data-leaving]) .jsv-ref');
     await page.waitFor(`document.querySelector('.jsv-obj.is-linked')`, 2000);
-    await page.click('.jsv-var .jsv-ref');
+    await page.click('.jsv-scope:not([data-leaving]) .jsv-var:not([data-leaving]) .jsv-ref');
   });
 
   await step('closures example: var shares one binding, let gets one per iteration', async () => {

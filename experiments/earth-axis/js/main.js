@@ -94,9 +94,11 @@
     function schedule(changed) {
       const flags = { animate: fx.animate, pop: fx.pop, changed: new Set(changed) };
       fx = { animate: false, pop: false };
-      if (queued) { flags.changed.forEach((c) => queued.changed.add(c)); queued.animate = queued.animate || flags.animate; queued.pop = queued.pop || flags.pop; return; }
-      queued = flags;
-      requestAnimationFrame(() => { const q = queued; queued = null; render(q); });
+      if (queued) { flags.changed.forEach((c) => queued.changed.add(c)); queued.animate = queued.animate || flags.animate; queued.pop = queued.pop || flags.pop; }
+      else queued = flags;
+      // discrete user actions answer immediately; continuous updates (camera, playback) coalesce per frame
+      if (flags.pop) { const q = queued; queued = null; render(q); return; }
+      if (queued === flags) requestAnimationFrame(() => { const q = queued; queued = null; if (q) render(q); });
     }
 
     function render(q) {
@@ -261,13 +263,15 @@
 
     /* ------------------------------------------------------------ shortcuts */
     const sc = JB.shortcuts;
-    sc.register({ key: 'space', label: 'Play / pause magnetic drift', run: () => timeline.toggle() });
-    sc.register({ key: 'arrowright', label: 'Next year', run: () => stepYear(1) });
-    sc.register({ key: 'arrowleft', label: 'Previous year', run: () => stepYear(-1) });
-    sc.register({ key: 'shift+arrowright', label: 'Forward 10 years', run: () => stepYear(10) });
-    sc.register({ key: 'shift+arrowleft', label: 'Back 10 years', run: () => stepYear(-10) });
-    sc.register({ key: 'home', label: 'First year of the span', run: () => { timeline.pause(); act(true, true); timeline.setYear(timeline.from); } });
-    sc.register({ key: 'end', label: 'Latest year (2025)', run: () => { timeline.pause(); act(true, true); timeline.setYear(timeline.to); } });
+    // focused sliders / switches keep their native keys (arrows, Home/End, Space)
+    const notOnControl = () => { const a = document.activeElement; return !(a && a.tagName === 'INPUT' && (a.type === 'range' || a.type === 'checkbox')); };
+    sc.register({ key: 'space', when: notOnControl, label: 'Play / pause magnetic drift', run: () => timeline.toggle() });
+    sc.register({ key: 'arrowright', when: notOnControl, label: 'Next year', run: () => stepYear(1) });
+    sc.register({ key: 'arrowleft', when: notOnControl, label: 'Previous year', run: () => stepYear(-1) });
+    sc.register({ key: 'shift+arrowright', when: notOnControl, label: 'Forward 10 years', run: () => stepYear(10) });
+    sc.register({ key: 'shift+arrowleft', when: notOnControl, label: 'Back 10 years', run: () => stepYear(-10) });
+    sc.register({ key: 'home', when: notOnControl, label: 'First year of the span', run: () => { timeline.pause(); act(true, true); timeline.setYear(timeline.from); } });
+    sc.register({ key: 'end', when: notOnControl, label: 'Latest year (2025)', run: () => { timeline.pause(); act(true, true); timeline.setYear(timeline.to); } });
     places.list.forEach((p) => sc.register({ key: p.key, label: 'Fly to ' + p.name, run: () => selectPlace(p.id) }));
     sc.register({ key: '0', label: 'Reset view', run: resetView });
     sc.register({ key: 'v', label: 'Switch 3D globe / polar map', run: () => setView(view === 'globe' ? 'map' : 'globe') });
@@ -291,7 +295,9 @@
         const features = (value && value.features) || [];
         index = new E.CountryIndex(features);
         search.setIndex(index);
-        globe.setCountries(features);
+        // borders are progressive enhancement: build the 177 polygon meshes once the globe is up and the page is idle
+        const addBorders = () => { const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 600)); idle(() => globe.setCountries(features), { timeout: 4000 }); };
+        if (globeStatus === 'ready') addBorders(); else globe.once('ready', addBorders);
       }).catch(() => search.setState('error'));
     }
 
@@ -328,6 +334,6 @@
     else window.addEventListener('load', () => setTimeout(startGlobe, 0), { once: true });
 
     // handle for e2e tests and the console
-    E.app = { explorer, timeline, globe, map, readouts, search, get view() { return view; }, get status() { return globeStatus; }, get layers() { return layers; }, get selectedCountry() { return selectedCountry; }, selectPlace, selectCountry, setView, setLayer, setSpan, resetView };
+    E.app = { get pending() { return !!queued; }, explorer, timeline, globe, map, readouts, search, get view() { return view; }, get status() { return globeStatus; }, get layers() { return layers; }, get selectedCountry() { return selectedCountry; }, selectPlace, selectCountry, setView, setLayer, setSpan, resetView };
   });
 })(globalThis.JB);

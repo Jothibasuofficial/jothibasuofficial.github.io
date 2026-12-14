@@ -70,7 +70,7 @@
 
       draw() {
         const c = this.content.getBoundingClientRect();
-        const w = this.content.scrollWidth, hgt = this.content.scrollHeight;
+        const w = this.content.clientWidth, hgt = this.content.scrollHeight;   // clientWidth: never feed the svg's own width back
         this.el.setAttribute('width', w); this.el.setAttribute('height', hgt);
         this.el.setAttribute('viewBox', '0 0 ' + w + ' ' + hgt);
         const rel = (r) => ({ left: r.left - c.left, top: r.top - c.top, right: r.right - c.left, bottom: r.bottom - c.top, width: r.width, height: r.height });

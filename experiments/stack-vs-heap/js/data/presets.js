@@ -22,7 +22,7 @@
       },
       {
         id: 'sharing', title: 'Object sharing', icon: 'fa-handshake',
-        code: L('// 3. Object Sharing & Mutation', 'let person = { name: "Bob", age: 30 };', 'let job = { person: person, title: "Dev" };', '', 'person.age = 31;', '// job.person.age also becomes 31'),
+        code: L('// 3. Object Sharing & Mutation', 'let person = { name: "Jothibasu", age: 30 };', 'let job = { person: person, title: "Dev" };', '', 'person.age = 31;', '// job.person.age also becomes 31'),
         lesson: 'A heap object can hold references to other heap objects. `job.person` and `person` point at the same block, so changing `age` once is seen through both paths.',
       },
       {
@@ -62,7 +62,7 @@
       },
       {
         id: 'sharingArgs', title: 'Passing objects', icon: 'fa-right-left',
-        code: L('// 11. Passing objects to functions (pass by sharing)', 'function rename(user, newName) {', '  user.name = newName;       // mutates the shared object', '  user = { name: "Ghost" };  // rebinds only the local copy', '  return user;', '}', '', 'let me = { name: "Ada" };', 'let result = rename(me, "Grace");', '// me.name is now "Grace", but me still points at the original object.'),
+        code: L('// 11. Passing objects to functions (pass by sharing)', 'function rename(user, newName) {', '  user.name = newName;       // mutates the shared object', '  user = { name: "Ghost" };  // rebinds only the local copy', '  return user;', '}', '', 'let me = { name: "Jothibasu" };', 'let result = rename(me, "Grace");', '// me.name is now "Grace", but me still points at the original object.'),
         lesson: 'JavaScript passes a copy of the reference ("pass by sharing"). Mutating through the parameter changes the caller\'s object; reassigning the parameter only changes the local copy inside the frame.',
       },
       {

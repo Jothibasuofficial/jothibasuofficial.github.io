@@ -16,7 +16,7 @@
       const parts = [];
       if (e.metaKey || e.ctrlKey) parts.push('mod');
       if (e.altKey) parts.push('alt');
-      if (e.shiftKey && e.key.length > 1) parts.push('shift');
+      if (e.shiftKey && (e.key.length > 1 || /^[a-z]$/i.test(e.key))) parts.push('shift');
       let k = e.key === ' ' ? 'space' : e.key.toLowerCase();
       if (k === 'esc') k = 'escape';
       parts.push(k);

@@ -60,7 +60,7 @@
 .ma-ix-body { flex: 1; min-height: 0; padding: var(--jb-s3); }
 .ma-plan { grid-area: plan; display: flex; flex-direction: column; gap: var(--jb-s4); }
 .ma-metrics { grid-area: metrics; display: flex; flex-direction: column; }
-.ma-m-body { flex: 1; min-height: 0; }
+.ma-m-body { flex: 1; min-height: 0; overflow-x: hidden; }
 .ma-edit { display: inline-flex; align-items: center; gap: var(--jb-s2); }
 .ma-edit .jb-badge.accent { color: var(--jb-accent); }
 
@@ -149,9 +149,9 @@ mark.ma-err { color: inherit; background: color-mix(in srgb, var(--jb-danger) 18
 .ma-legend-item[aria-pressed='true'] { border-color: var(--c); }
 .ma-swatch { width: 8px; height: 8px; border-radius: 3px; background: var(--c); }
 .ma-zoom { display: flex; align-items: center; gap: 4px; margin-left: auto; }
-.ma-canvas { position: relative; flex: 1; min-height: 0; transition: opacity var(--jb-t), filter var(--jb-t); }
+.ma-canvas { position: relative; flex: 1; min-height: 0; contain: layout paint; transition: opacity var(--jb-t), filter var(--jb-t); }
 .ma-stage.is-stale .ma-canvas { opacity: 0.45; filter: grayscale(0.7); }
-.ma-canvas svg { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; cursor: grab; touch-action: pan-y; }
+.ma-canvas svg { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; cursor: grab; touch-action: pan-y; will-change: transform; /* own layer: particle frames repaint only the SVG */ }
 .ma-canvas svg:active { cursor: grabbing; }
 
 /* nodes */
@@ -162,8 +162,12 @@ mark.ma-err { color: inherit; background: color-mix(in srgb, var(--jb-danger) 18
 .ma-node.is-entering .ma-node-in { animation: ma-grow 0.6s var(--jb-ease-spring) both; animation-delay: var(--d, 0ms); }
 .ma-node.is-leaving { pointer-events: none; }
 @keyframes ma-grow { from { opacity: 0; transform: translateY(16px) scale(0.6); } to { opacity: 1; transform: none; } }
-.ma-node-card { fill: var(--jb-elevated); stroke: color-mix(in srgb, var(--c) 65%, transparent); stroke-width: 1.5; filter: drop-shadow(0 6px 12px rgba(15, 23, 42, 0.07)); transition: stroke var(--jb-t-fast), stroke-width var(--jb-t-fast); }
-.dark .ma-node-card { filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.45)); }
+.ma-node-card { fill: var(--jb-elevated); stroke: color-mix(in srgb, var(--c) 65%, transparent); stroke-width: 1.5; transition: stroke var(--jb-t-fast), stroke-width var(--jb-t-fast); }
+/* cheap offset shadow instead of an SVG drop-shadow filter (filters made every particle frame repaint expensive) */
+.ma-node-shadow { fill: color-mix(in srgb, var(--jb-text) 6%, transparent); transition: transform var(--jb-t) var(--jb-ease); }
+.dark .ma-node-shadow { fill: rgba(0, 0, 0, 0.45); }
+.ma-node:hover .ma-node-shadow { transform: translateY(2px); }
+.ma-node.is-inner .ma-node-shadow { display: none; }
 .ma-node:hover .ma-node-card, .ma-node.is-selected .ma-node-card, .ma-node.is-hl .ma-node-card { stroke: var(--c); stroke-width: 2.25; }
 .ma-node-ring { fill: none; stroke: var(--c); stroke-width: 2; opacity: 0; transition: opacity var(--jb-t-fast); }
 .ma-node:focus-visible .ma-node-ring { opacity: 0.45; }
@@ -248,7 +252,7 @@ svg.ma-dim .ma-link, svg.ma-dim .ma-flow-label, svg.ma-dim .ma-dot-flow { opacit
 .ma-counters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: var(--jb-s3) 0; }
 .ma-counters > div { position: relative; padding: 8px 10px; border-radius: var(--jb-r-md); border: 1px solid var(--jb-line); background: var(--jb-bg); min-width: 0; transition: border-color var(--jb-t); }
 .ma-counters > div:hover { border-color: var(--jb-line-strong); }
-.ma-counters span { display: block; font-size: 0.56rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--jb-muted); white-space: nowrap; }
+.ma-counters span { display: block; font-size: 0.56rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--jb-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ma-counters b { display: block; font: 800 1rem var(--jb-mono); font-variant-numeric: tabular-nums; }
 .ma-delta { display: inline-flex; align-items: center; gap: 3px; margin-top: 2px; padding: 1px 6px; border-radius: var(--jb-r-pill); font: 700 0.6rem var(--jb-mono); font-style: normal; }
 .ma-delta.good { color: var(--jb-success); background: color-mix(in srgb, var(--jb-success) 12%, transparent); }
@@ -318,3 +322,7 @@ svg.ma-dim .ma-link, svg.ma-dim .ma-flow-label, svg.ma-dim .ma-dot-flow { opacit
   .ma-detail-facts { padding-right: 0; border-right: 0; padding-bottom: 12px; border-bottom: 1px solid var(--jb-line); }
   .ma-head .actions .jb-btn { flex: 1; }
 }
+
+/* The "simulated" badge sits at the panel's right edge: anchor its tooltip to the right so it never overflows. */
+.ma-sim[data-tip]::after { left: auto; right: 0; transform: translateY(4px); }
+.ma-sim[data-tip]:hover::after, .ma-sim[data-tip]:focus-visible::after { transform: none; }

@@ -74,7 +74,7 @@
         if (!W || !Hh) return;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         ctx.clearRect(0, 0, W, Hh);
-        const pad = { l: 40, r: 12, t: 10, b: 22 };
+        const pad = { l: 48, r: 12, t: 10, b: 22 };
         const pw = W - pad.l - pad.r, ph = Hh - pad.t - pad.b;
         if (pw <= 0 || ph <= 0) return;
         const max = this.max || this.opts.minMax;

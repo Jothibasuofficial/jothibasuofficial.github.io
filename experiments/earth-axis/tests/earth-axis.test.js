@@ -243,6 +243,7 @@ test('Explorer state emits only real changes and derives every readout', () => {
   near(s.north.lat, 85.778, 0.001);
   near(s.subsolarLat, 23.44, 0.06);
   assert.equal(s.date, 'Jun 21');
+  ex.set({ year: 1904 }); assert.equal(ex.snapshot().date, 'Jun 21', 'labels ignore leap years'); ex.set({ year: 2025 });
   assert.equal(s.observer.phenomenon, 'day');
   ex.set({ observer: { lat: 75, lng: 20 } });
   assert.equal(ex.snapshot().observer.phenomenon, 'polar-day');

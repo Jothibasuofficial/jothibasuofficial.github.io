@@ -20,8 +20,11 @@ export default async function ({ page, url, assert, shot, step }) {
   });
 
   await step('topic chip filters (FLIP) and syncs the URL', async () => {
-    await page.click('#filters [data-cat="AI & ML"]');
-    await page.sleep(200);
+    await page.waitFor(`!!(window.JB && JB.home && JB.home.app)`, 5000);
+    for (let attempt = 0; attempt < 3; attempt++) { // a click can be swallowed while the page is still busy
+      await page.click('#filters [data-cat="AI & ML"]');
+      try { await page.waitFor(`document.querySelectorAll('#grid > li:not([hidden])').length === 3`, 4000); break; } catch (e) { if (attempt === 2) throw e; }
+    }
     assert.deepEqual(await page.eval(visibleIds), ['attention-sandbox', 'convnet-matrix', 'agent-swarm']);
     assert.match(await page.eval('location.search'), /topic=AI/);
     assert.equal(await page.eval(`document.querySelector('#filters [data-cat="AI & ML"]').getAttribute('aria-pressed')`), 'true');
@@ -87,6 +90,7 @@ export default async function ({ page, url, assert, shot, step }) {
 
   await step('visiting a playground marks it "Visited" and fills the Continue strip', async () => {
     await page.goto(url('index.html'), { waitFor: 'jb' });
+    await page.waitFor(`!!(window.JB && JB.home && JB.home.app) && !document.querySelector('#continue').hidden`, 8000);
     assert.equal(await page.eval(`document.querySelector('#continue').hidden`), false);
     assert.match(await page.text('#continue'), /OSI Model Explorer/);
     assert.ok(await page.exists('[data-id="osi-model"] .pg-visited'));

@@ -5,7 +5,7 @@
  * ========================================================================== */
 .jb-pg body, body.jb-pg { display: flex; flex-direction: column; min-height: 100vh; }
 .jb-app { flex: 1; display: flex; flex-direction: column; min-height: 0; }
-.jb-app.fill { flex: none; height: calc(100vh - var(--jb-header-h)); height: calc(100dvh - var(--jb-header-h)); overflow: hidden; }
+.jb-app.fill { flex: none; height: calc(100vh - var(--jb-header-h)); height: calc(100dvh - var(--jb-header-h)); overflow: hidden; overflow: clip; }
 
 /* Intro strip at the top of a playground: title, one-line pitch, primary actions */
 .jb-pg-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--jb-s4) var(--jb-s6); padding: var(--jb-s5) var(--jb-s6) var(--jb-s4); }

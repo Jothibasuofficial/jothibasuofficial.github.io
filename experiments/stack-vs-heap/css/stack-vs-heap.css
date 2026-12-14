@@ -12,10 +12,6 @@
   --svh-fs: 0.8rem;
 }
 
-/* Shared-layer workaround: `.jb-app { flex: 1 }` (basis 0%) overrides `.jb-app.fill`'s height when content
-   is taller than the viewport, so the page grew instead of the columns scrolling. Keep the fixed height. */
-.jb-app.fill.svh { flex: none; }
-
 /* ---------- Head ---------- */
 .svh-head .actions { align-items: center; }
 .svh-preset-wrap { position: relative; display: flex; align-items: center; min-width: 0; }
@@ -81,7 +77,7 @@
 .svh-switch { display: inline-flex; align-items: center; gap: 8px; font-size: var(--jb-fs-xs); font-weight: 700; color: var(--jb-muted); cursor: pointer; }
 .svh-pending { animation: svh-pulse 1.8s ease-in-out infinite; }
 @keyframes svh-pulse { 50% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--jb-warning) 14%, transparent); } }
-.svh-arena-scroll { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; }
+.svh-arena-scroll { flex: 1; min-height: 0; overflow: hidden auto; overscroll-behavior: contain; }
 .svh-content { position: relative; display: grid; grid-template-columns: minmax(190px, 230px) minmax(0, 1fr); min-height: 100%; padding: 14px; }
 .svh-arrows { position: absolute; top: 0; left: 0; z-index: 4; overflow: visible; pointer-events: none; }
 .svh-col { position: relative; z-index: 1; min-width: 0; }
@@ -199,7 +195,7 @@
 .svh-key.k-ptr i::after { content: ''; position: absolute; right: -2px; top: -4px; border: 3.5px solid transparent; border-left: 6px solid var(--svh-stack); }
 
 /* ---------- Analysis column ---------- */
-.svh-side { display: flex; flex-direction: column; gap: 14px; overflow: auto; overscroll-behavior: contain; padding-bottom: 2px; }
+.svh-side { display: flex; flex-direction: column; gap: 14px; overflow: hidden auto; overscroll-behavior: contain; padding-bottom: 2px; }
 .svh-side > .jb-panel { flex: none; }
 .svh-headline { font-weight: 700; font-size: 0.9rem; line-height: 1.45; color: var(--jb-text); overflow-wrap: anywhere; }
 .svh-headline.tone-error { color: var(--jb-danger); }

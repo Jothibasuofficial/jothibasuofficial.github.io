@@ -30,7 +30,18 @@
       browser: {
         standby: 'Standby for Inbound Transaction',
         loading: 'Retrieving Resources...',
-        portfolio: { eyebrow: '<developer>', name: 'Jothibasu', accent: 'Official', blurb: 'Lead Systems Engineer specializing in Distributed Architecture & High-Fidelity Infrastructure.' },
+        /** Mirrors the live portfolio hero (index.html) so the "rendered page" is recognisably the real site. */
+        portfolio: {
+          logo: '../../2019/img/logo.png',
+          nav: ['Focus', 'Projects', 'Playgrounds', 'Contact'],
+          role: 'Co-Founder & CTSO \u00b7 Smart Audit \u00b7 2x Founder',
+          lead: 'Engineering',
+          name: 'Jothibasu',
+          blurb: 'Co-Founder & CTSO at Smart Audit. 2x founder building AI-driven, audit-ready platforms with enterprise-grade security and global scale.',
+          primary: 'Selected Ecosystems',
+          secondary: 'Download CV',
+          stats: [['10+', 'Years building'], ['2x', 'Founder'], ['7', 'Production ecosystems'], ['10', 'Live playgrounds']],
+        },
       },
 
       /** DWDM channels on the 100 GHz ITU grid; colours come from these tokens. */

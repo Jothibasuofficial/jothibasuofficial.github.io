@@ -18,6 +18,7 @@
     const { esc, qs, qsa, replay, prefersReducedMotion } = JB.require('dom');
     const { clamp, ease, formatNumber } = JB.require('math');
 
+    const SITE_W = 460; // px: design width of the mini portfolio page
     const BUSY = { decap: 'busy' };
     const OK = { process: 1, respond: 1, return: 1, deliver: 1, render: 1 };
 
@@ -47,6 +48,11 @@
         this.addCleanup(() => this.link.destroy());
         this.dirty = true;
         this.observe(new ResizeObserver(() => { this.dirty = true; this.render(this.step, this.t); })).observe(this.el);
+        // The rendered page is laid out at a fixed desktop width, then scaled to the browser viewport (like a real zoomed-out preview).
+        const view = this.$('osi-page').parentElement, page = this.$('osi-page');
+        const fit = () => page.style.setProperty('--osi-s', String(Math.max(0.2, view.clientWidth / SITE_W)));
+        this.observe(new ResizeObserver(fit)).observe(view);
+        fit();
         this.keys = {};
       }
 
@@ -56,9 +62,19 @@
         this.$('osi-server-label').textContent = s.server.label;
         this.$('osi-server-ip').textContent = s.server.ip;
         const p = this.opts.copy.browser.portfolio;
+        this.$('osi-page').dataset.kind = s.id === 'dns' ? 'answer' : 'site';
         this.$('osi-page').innerHTML = s.id === 'dns'
           ? '<div class="osi-dns-answer"><span class="jb-label">Answer · NOERROR</span><b class="jb-mono">' + esc(s.url) + '</b><span class="osi-dns-a"><span class="jb-tag">A</span><b class="jb-mono">185.199.108.153</b></span><small class="jb-mono">TTL 3600 s · ' + esc(s.server.ip) + '</small></div>'
-          : '<div class="osi-mini"><span class="osi-mini-eyebrow jb-mono">' + esc(p.eyebrow) + '</span><h4>' + esc(p.name) + '<br><span>' + esc(p.accent) + '</span></h4><p>' + esc(p.blurb) + '</p><span class="osi-mini-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>';
+          : '<div class="osi-site">' +
+              '<div class="osi-site-nav"><img src="' + esc(p.logo) + '" alt="" width="62" height="20"><span>' + p.nav.map((n) => '<i>' + esc(n) + '</i>').join('') + '</span></div>' +
+              '<div class="osi-site-hero">' +
+                '<span class="osi-site-role"><i></i>' + esc(p.role) + '</span>' +
+                '<h4>' + esc(p.lead) + '<br><b>' + esc(p.name) + '</b></h4>' +
+                '<p>' + esc(p.blurb) + '</p>' +
+                '<span class="osi-site-cta"><u>' + esc(p.primary) + '</u><u class="alt">' + esc(p.secondary) + ' <i class="fa-solid fa-file-pdf" aria-hidden="true"></i></u></span>' +
+              '</div>' +
+              '<div class="osi-site-stats">' + p.stats.map((x) => '<div><b>' + esc(x[0]) + '</b><span>' + esc(x[1]) + '</span></div>').join('') + '</div>' +
+            '</div>';
         this.keys = {};
         this.render(null, 0);
       }

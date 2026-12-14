@@ -140,7 +140,7 @@ img, svg, video, canvas { display: block; max-width: 100%; }
 button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; background: none; border: 0; padding: 0; }
 a { color: inherit; text-decoration: none; }
-ul[role='list'], ol[role='list'], .jb-list { list-style: none; padding: 0; }
+:where(ul[role='list'], ol[role='list'], .jb-list) { list-style: none; padding: 0; }
 h1, h2, h3, h4 { letter-spacing: -0.03em; line-height: 1.1; font-weight: 800; text-wrap: balance; }
 p { text-wrap: pretty; }
 code, kbd, pre, samp { font-family: var(--jb-mono); }
@@ -175,9 +175,9 @@ code, kbd, pre, samp { font-family: var(--jb-mono); }
   -webkit-mask-image: radial-gradient(ellipse 70% 55% at 50% 0%, #000 0%, transparent 75%);
   mask-image: radial-gradient(ellipse 70% 55% at 50% 0%, #000 0%, transparent 75%);
 }
-.jb-orb { position: absolute; width: 70%; height: 70%; border-radius: 50%; filter: blur(140px); opacity: 0.55; will-change: transform; }
-.jb-orb.a { top: -10%; left: -10%; background: var(--jb-orb-blue); animation: jb-orb 15s ease-in-out infinite; }
-.jb-orb.b { bottom: -10%; right: -10%; background: var(--jb-orb-pink); animation: jb-orb 18s ease-in-out infinite reverse; }
+.jb-orb { position: absolute; width: 70%; height: 70%; border-radius: 50%; opacity: 0.55; will-change: transform; /* radial falloff instead of filter: blur() — same look, no per-frame blur pass */ }
+.jb-orb.a { top: -10%; left: -10%; background: radial-gradient(closest-side, var(--jb-orb-blue), transparent); animation: jb-orb 15s ease-in-out infinite; }
+.jb-orb.b { bottom: -10%; right: -10%; background: radial-gradient(closest-side, var(--jb-orb-pink), transparent); animation: jb-orb 18s ease-in-out infinite reverse; }
 @keyframes jb-orb { 0%, 100% { translate: 0 0; scale: 1; } 50% { translate: 2% 3%; scale: 1.05; } }
 .jb-grid-glow {
   position: absolute; inset: 0; opacity: 0; transition: opacity 0.6s ease;
@@ -460,7 +460,7 @@ code, kbd, pre, samp { font-family: var(--jb-mono); }
  * ========================================================================== */
 .jb-pg body, body.jb-pg { display: flex; flex-direction: column; min-height: 100vh; }
 .jb-app { flex: 1; display: flex; flex-direction: column; min-height: 0; }
-.jb-app.fill { flex: none; height: calc(100vh - var(--jb-header-h)); height: calc(100dvh - var(--jb-header-h)); overflow: hidden; }
+.jb-app.fill { flex: none; height: calc(100vh - var(--jb-header-h)); height: calc(100dvh - var(--jb-header-h)); overflow: hidden; overflow: clip; }
 
 /* Intro strip at the top of a playground: title, one-line pitch, primary actions */
 .jb-pg-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--jb-s4) var(--jb-s6); padding: var(--jb-s5) var(--jb-s6) var(--jb-s4); }

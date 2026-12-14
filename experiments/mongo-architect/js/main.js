@@ -57,7 +57,7 @@
       status.className = 'ma-status';
       status.innerHTML = '<i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>' + esc(result.summary) + '</span>';
       const m = result.metrics;
-      const label = reason === 'preset' ? 'Loaded ' + (engine.preset ? engine.preset.label : 'query') : { create: 'Index created', drop: 'Index dropped', enable: 'Index re-created', reset: 'Indexes reset', edit: 'Query edited', run: 'Re-analyzed' }[reason] || 'Analyzed';
+      const label = reason === 'preset' ? 'Loaded ' + (engine.preset ? engine.preset.label : 'query') : { create: 'Index created', drop: 'Index dropped', enable: 'Index re-created', reset: 'Indexes reset', edit: 'Query edited', run: 'Re-analyzed', shortcut: 'Re-analyzed' }[reason] || 'Analyzed';
       metrics.addLog(label + ': ' + (m.collscan ? 'COLLSCAN' : 'IXSCAN ' + m.indexUsed) + ', ' + compact(m.examined) + ' read → ' + compact(m.nReturned) + ' (' + ms(m.estMs) + ')', m.grade === 'A' || m.grade === 'B' ? 'ok' : m.grade === 'C' ? 'warn' : 'err');
       if (detail.current) {
         const same = result.plan.nodes.find((n) => n.id === detail.current.id);

@@ -28,11 +28,15 @@
 /* ---------- Workspace ---------- */
 .jsv-ws { --ws-cols: minmax(0, 5fr) minmax(0, 7fr); --ws-cols-md: minmax(0, 1fr) minmax(0, 1.25fr); }
 .jsv-col { display: flex; flex-direction: column; gap: var(--jb-s3); min-height: 0; }
-.jsv-right { overflow: auto; overscroll-behavior: contain; padding: 2px 6px 2px 2px; margin: -2px -6px -2px -2px; scrollbar-gutter: stable; }
+.jsv-right { overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; padding: 2px 6px 2px 2px; margin: -2px -6px -2px -2px; scrollbar-gutter: stable; }
 .jsv .jb-panel { display: flex; flex-direction: column; min-height: 0; }
 .jsv .jb-panel-head { padding: 10px var(--jb-s4); gap: 10px; }
 .jsv-head-end { display: inline-flex; align-items: center; gap: 8px; }
 .jsv-line b { font-family: var(--jb-mono); min-width: 1.6em; text-align: right; }
+
+/* Tooltips on right-edge badges open leftwards so they never widen the scroll area */
+.jsv .end [data-tip]::after { left: auto; right: 0; transform: translateY(-4px); }
+.jsv .end [data-tip]:hover::after, .jsv .end [data-tip]:focus-visible::after { transform: none; }
 
 /* ---------- Editor ---------- */
 .jsv-editor-panel { flex: 1 1 auto; }
@@ -214,7 +218,7 @@
 .jsv-wheel.is-spinning .jsv-wheel-spin { animation: jb-spin 2.2s linear infinite; }
 .jsv-wheel.is-spinning .jsv-wheel-track { opacity: 1; }
 .jsv-wheel-node circle { fill: var(--jb-surface); stroke: var(--jb-line-strong); stroke-width: 1.5; transition: fill var(--jb-t), stroke var(--jb-t), r var(--jb-t) var(--jb-ease-spring); }
-.jsv-wheel-node text { font: 800 7px var(--jb-font); letter-spacing: 0.06em; text-transform: uppercase; fill: var(--jb-subtle); text-anchor: middle; transition: fill var(--jb-t); }
+.jsv-wheel-node text { font: 800 6.5px var(--jb-font); letter-spacing: 0.06em; text-transform: uppercase; fill: var(--jb-subtle); text-anchor: middle; transition: fill var(--jb-t); }
 .jsv-wheel-node[data-node='stack'] { --c: var(--jsv-stack); }
 .jsv-wheel-node[data-node='micro'] { --c: var(--jsv-micro); }
 .jsv-wheel-node[data-node='macro'] { --c: var(--jsv-macro); }
@@ -255,12 +259,12 @@
 .is-entering { animation: jsv-in 0.5s var(--jb-ease-out) both; animation-delay: var(--d, 0ms); }
 @keyframes jsv-in { from { opacity: 0; transform: translateY(-8px) scale(0.97); } }
 .jsv-queue .is-entering, .jsv-heap .is-entering { animation-name: jsv-in-x; }
-@keyframes jsv-in-x { from { opacity: 0; transform: translateX(14px) scale(0.96); } }
+@keyframes jsv-in-x { from { opacity: 0; transform: translateY(8px) scale(0.96); } }
 .is-leaving { animation: jsv-out 0.3s var(--jb-ease) forwards; pointer-events: none; overflow: hidden; }
 @keyframes jsv-out {
   0% { opacity: 1; max-height: var(--h, 60px); }
-  55% { opacity: 0; transform: translateX(16px) scale(0.96); max-height: var(--h, 60px); }
-  100% { opacity: 0; transform: translateX(16px) scale(0.96); max-height: 0; padding-top: 0; padding-bottom: 0; margin-top: 0; margin-bottom: 0; border-width: 0; }
+  55% { opacity: 0; transform: translateX(-12px) scale(0.96); max-height: var(--h, 60px); }
+  100% { opacity: 0; transform: translateX(-12px) scale(0.96); max-height: 0; padding-top: 0; padding-bottom: 0; margin-top: 0; margin-bottom: 0; border-width: 0; }
 }
 .jsv-var.is-changed, .jsv-task.is-changed, .jsv-obj.is-changed { animation: jsv-flash 0.9s var(--jb-ease-out); }
 @keyframes jsv-flash { from { background-color: color-mix(in srgb, var(--jb-pink) 18%, transparent); } }
@@ -298,3 +302,6 @@
   .jsv-wheel.is-spinning .jsv-wheel-spin, .jsv-auto { animation: none; }
   .jsv-ed-band, .jsv-wheel-needle { transition: none; }
 }
+
+/* Tamil: tracking breaks up conjunct glyphs, so headings drop letter-spacing */
+.jsv[lang='ta'] .jb-panel-head, .jsv[lang='ta'] .jsv-narr-title, .jsv[lang='ta'] .jsv-lane-head b, .jsv[lang='ta'] .jsv-scope-head, .jsv[lang='ta'] .jsv-clock > span { letter-spacing: 0; }

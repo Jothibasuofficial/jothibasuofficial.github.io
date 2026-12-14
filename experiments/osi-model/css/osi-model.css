@@ -16,7 +16,7 @@
   --osi-l2: color-mix(in oklab, var(--jb-pink) 30%, var(--jb-warning));
   --osi-l1: var(--jb-warning);
   --osi-rung: 30px;
-  --osi-device-h: 128px;
+  --osi-device-h: 190px;
   --osi-token: 22px;
 }
 
@@ -85,12 +85,29 @@
 .osi-browser[data-state='standby'] .osi-view-standby, .osi-browser[data-state='loading'] .osi-view-loading, .osi-browser[data-state='page'] .osi-view-page { opacity: 1; transform: none; }
 .osi-spinner { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--jb-accent-soft); border-top-color: var(--jb-accent); animation: jb-spin 0.8s linear infinite; }
 .osi-view-page { transform: translateY(100%); place-content: center start; justify-items: start; text-align: left; text-transform: none; letter-spacing: 0; padding: 12px 16px; background: var(--jb-bg); transition: opacity 0.3s, transform 0.7s var(--jb-ease-out); }
-.osi-mini-eyebrow { font-size: 0.58rem; color: var(--jb-accent); font-weight: 700; }
-.osi-mini h4 { font-size: 1.05rem; color: var(--jb-text); margin: 2px 0 4px; }
-.osi-mini h4 span { color: var(--jb-accent); }
-.osi-mini p { font-size: 0.6rem; line-height: 1.4; font-weight: 500; color: var(--jb-muted); max-width: 26ch; }
-.osi-mini-dots { display: flex; gap: 5px; margin-top: 8px; }
-.osi-mini-dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--jb-line-strong); }
+/* Mini portfolio page: a scaled-down copy of the live hero (index.html), laid out at 460px and zoomed to fit. */
+.osi-view-page[data-kind='site'] { padding: 0; place-content: start; justify-items: start; overflow: hidden; }
+.osi-site { width: 460px; transform-origin: 0 0; scale: var(--osi-s, 0.7); color: var(--jb-text); font-family: var(--jb-font); text-align: center; }
+.osi-site-nav { display: flex; align-items: center; justify-content: space-between; height: 34px; padding: 0 16px; border-bottom: 1px solid var(--jb-line); background: color-mix(in srgb, var(--jb-bg) 88%, transparent); }
+.osi-site-nav img { display: block; height: 20px; width: auto; }
+.osi-site-nav span { display: inline-flex; gap: 14px; }
+.osi-site-nav i { font-style: normal; font-size: 8px; font-weight: 900; letter-spacing: 0.2em; text-transform: uppercase; color: var(--jb-subtle); }
+.osi-site-hero { display: grid; justify-items: center; gap: 8px; padding: 18px 28px 14px; }
+.osi-site-role { display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border-radius: 999px; border: 1px solid var(--jb-line); background: var(--jb-surface); box-shadow: var(--jb-shadow-1); font-size: 9px; font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--jb-muted); }
+.osi-site-role i { width: 6px; height: 6px; border-radius: 50%; background: var(--jb-success); box-shadow: 0 0 0 3px color-mix(in srgb, var(--jb-success) 20%, transparent); }
+.osi-site h4 { margin: 0; font-size: 38px; line-height: 1; letter-spacing: -0.045em; font-weight: 800; text-transform: none; }
+.osi-site h4 b { font-weight: 800; }
+.osi-site p { margin: 0; max-width: 360px; font-size: 11px; line-height: 1.5; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--jb-muted); }
+.osi-site-cta { display: inline-flex; gap: 8px; margin-top: 4px; }
+.osi-site-cta u { text-decoration: none; padding: 7px 13px; border-radius: 8px; background: var(--jb-accent); color: #fff; font-size: 9.5px; font-weight: 800; letter-spacing: 0; box-shadow: 0 8px 16px -10px var(--jb-accent); }
+.dark .osi-site-cta u { color: #0b0b12; }
+.osi-site-cta u.alt { background: transparent; color: var(--jb-text); border: 1px solid var(--jb-line-strong); box-shadow: none; }
+.osi-site-cta u.alt i { opacity: 0.5; }
+.osi-site-stats { display: grid; grid-template-columns: repeat(4, 1fr); margin: 6px 28px 0; border: 1px solid var(--jb-line); border-radius: 10px; background: var(--jb-surface); overflow: hidden; }
+.osi-site-stats div { display: grid; gap: 1px; padding: 8px 4px; border-left: 1px solid var(--jb-line); }
+.osi-site-stats div:first-child { border-left: 0; }
+.osi-site-stats b { font-size: 16px; font-weight: 800; letter-spacing: -0.03em; background: var(--jb-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.osi-site-stats span { font-size: 7.5px; font-weight: 700; letter-spacing: 0.04em; text-transform: none; color: var(--jb-subtle); }
 .osi-dns-answer { display: grid; gap: 4px; }
 .osi-dns-answer b { font-size: 0.7rem; color: var(--jb-text); overflow-wrap: anywhere; }
 .osi-dns-a { display: inline-flex; align-items: center; gap: 6px; }
@@ -293,14 +310,13 @@
   .osi-scrub { order: 10; flex-basis: 100%; padding: 6px 4px 4px; }
 }
 @media (max-width: 560px) {
-  .osi { --osi-rung: 30px; --osi-device-h: 118px; --osi-token: 18px; }
-  .osi-mini h4 { font-size: 0.9rem; }
+  .osi { --osi-rung: 30px; --osi-device-h: 150px; --osi-token: 18px; }
   .osi-net { padding: 12px 10px 10px; grid-template-columns: minmax(0, 1fr) 84px minmax(0, 1fr); }
   .osi-rung { gap: 5px; padding: 0 5px 0 3px; }
   .osi-rung-num { width: 20px; height: 20px; font-size: 0.56rem; }
   .osi-rung-name { font-size: 0.66rem; }
   .osi-token { margin: 10px; }
-  .osi-lambdas, .osi-mini p, .osi-zone i { display: none; }
+  .osi-lambdas, .osi-zone i { display: none; }
   .osi-zone { font-size: 0.55rem; letter-spacing: 0.08em; }
   .osi-zone-name { display: none; }
   .osi-flight-name { font-size: 0.82rem; }

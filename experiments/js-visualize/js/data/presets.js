@@ -41,8 +41,8 @@
       {
         id: 'asyncawait', icon: 'fa-hourglass-half',
         label: { en: 'async / await', ta: 'async / await இயக்கம்' },
-        code: '// 6. await pauses the function, not the whole program\nasync function loadProfile() {\n  console.log("2. loadProfile starts");\n  const user = await Promise.resolve("Ada");\n  console.log("4. resumed with " + user);\n  return user.toUpperCase();\n}\n\nconsole.log("1. script start");\nloadProfile().then((name) => console.log("5. then got " + name));\nconsole.log("3. script end: await gave control back");',
-        output: ['1. script start', '2. loadProfile starts', '3. script end: await gave control back', '4. resumed with Ada', '5. then got ADA'],
+        code: '// 6. await pauses the function, not the whole program\nasync function loadProfile() {\n  console.log("2. loadProfile starts");\n  const user = await Promise.resolve("Jothibasu");\n  console.log("4. resumed with " + user);\n  return user.toUpperCase();\n}\n\nconsole.log("1. script start");\nloadProfile().then((name) => console.log("5. then got " + name));\nconsole.log("3. script end: await gave control back");',
+        output: ['1. script start', '2. loadProfile starts', '3. script end: await gave control back', '4. resumed with Jothibasu', '5. then got JOTHIBASU'],
       },
       {
         id: 'closures', icon: 'fa-lock',

@@ -14,7 +14,7 @@
 (function (JB) {
   'use strict';
   var api = JB.module('pg.mernLifecycleMap.scenarios', function () {
-    const EMAIL = 'ada@example.com';
+    const EMAIL = 'jothibasu@example.com';
     const MASK = '••••••••••••';
     const OID = '665f1c2e9b1d4a0012ab34cd';
     const HASH = '$2b$12$Q9t…(60 chars)';
@@ -55,7 +55,7 @@
     const register = {
       id: 'register', name: 'User registration', short: 'Register', icon: 'fa-user-plus', method: 'POST', url: '/api/auth/register',
       summary: 'POST a sign-up form: React state → Express → bcrypt → insert into MongoDB → 201 → success UI.',
-      screen: { url: 'app.local/signup', heading: 'Create account', button: 'Create account', busy: 'Creating…',
+      screen: { url: 'jothibasuofficial.github.io/signup', heading: 'Create account', button: 'Create account', busy: 'Creating…',
         fields: [{ id: 'email', label: 'Email' }, { id: 'password', label: 'Password', mask: true }] },
       db: { collection: 'users', docs: 2 },
       code: [
@@ -145,7 +145,7 @@
     const profile = {
       id: 'profile', name: 'Load a profile', short: 'Load profile', icon: 'fa-id-card', method: 'GET', url: '/api/users/me',
       summary: 'GET with a JWT: auth middleware → findById on the _id index → 200 → profile card.',
-      screen: { url: 'app.local/profile', heading: 'My profile', button: 'Load profile', busy: 'Loading…', fields: [] },
+      screen: { url: 'jothibasuofficial.github.io/profile', heading: 'My profile', button: 'Load profile', busy: 'Loading…', fields: [] },
       db: { collection: 'users', docs: 3, target: 1 },
       code: [
         '// [CLIENT] Profile.jsx (React)',
@@ -199,19 +199,19 @@
           title: 'The document comes back',
           log: { text: '[DRIVER] 1 document returned', level: 'ok' },
           insight: 'The database returns the projected document in a single batch. Because of .lean(), the handler receives a plain JavaScript object, which is cheaper than a full Mongoose document.',
-          payload: { label: 'Query result', json: { _id: 'ObjectId("' + OID + '")', name: 'Ada Lovelace', email: EMAIL } } },
+          payload: { label: 'Query result', json: { _id: 'ObjectId("' + OID + '")', name: 'Jothibasu', email: EMAIL } } },
         { id: 'respond', kind: 'handle', node: 'server', stage: 'respond', status: 200, statusText: 'OK', duration: 1000, code: [22, 22],
           title: 'Send 200 OK',
           log: { text: '[SERVER] 200 OK', level: 'ok' },
           insight: 'res.json() serialises the object with JSON.stringify, sets Content-Type: application/json and keeps the default 200 OK status.',
-          payload: { label: 'HTTP response', json: { status: 200, statusText: 'OK', body: { _id: OID, name: 'Ada Lovelace', email: EMAIL } } } },
+          payload: { label: 'HTTP response', json: { status: 200, statusText: 'OK', body: { _id: OID, name: 'Jothibasu', email: EMAIL } } } },
         responseOut('200'),
         responseIn('200'),
-        { id: 'render', kind: 'render', node: 'browser', outcome: 'success', message: 'Ada Lovelace', detail: EMAIL, duration: 1500, code: [10, 10],
+        { id: 'render', kind: 'render', node: 'browser', outcome: 'success', message: 'Jothibasu', detail: EMAIL, duration: 1500, code: [10, 10],
           title: 'React renders the profile',
           log: { text: '[BROWSER] setUser(data) → profile rendered', level: 'ok' },
           insight: 'React 18 batches setUser() and setStatus() into one re-render, even after an await. The skeleton is replaced by the profile card, and reconciliation leaves the rest of the page untouched.',
-          payload: { label: 'React state', json: { status: 'success', user: { name: 'Ada Lovelace', email: EMAIL } } } },
+          payload: { label: 'React state', json: { status: 'success', user: { name: 'Jothibasu', email: EMAIL } } } },
       ],
     };
 
@@ -219,7 +219,7 @@
     const duplicate = {
       id: 'duplicate', name: 'Duplicate email', short: 'Duplicate (409)', icon: 'fa-triangle-exclamation', method: 'POST', url: '/api/auth/register',
       summary: 'The unique email index rejects the insert: E11000 → 409 Conflict → inline error in React.',
-      screen: { url: 'app.local/signup', heading: 'Create account', button: 'Create account', busy: 'Creating…',
+      screen: { url: 'jothibasuofficial.github.io/signup', heading: 'Create account', button: 'Create account', busy: 'Creating…',
         fields: [{ id: 'email', label: 'Email' }, { id: 'password', label: 'Password', mask: true }] },
       db: { collection: 'users', docs: 3, target: 0 },
       code: [

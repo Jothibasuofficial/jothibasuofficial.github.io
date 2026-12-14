@@ -57,7 +57,9 @@
     /** True while the user is typing in a field (shortcuts should stand down). */
     const isTyping = (el) => {
       el = el || (typeof document !== 'undefined' ? document.activeElement : null);
-      return !!el && (/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName) || el.isContentEditable);
+      if (!el) return false;
+      if (el.tagName === 'INPUT') return !/^(checkbox|radio|range|button|submit|reset|color|file|image)$/i.test(el.type);
+      return /^(TEXTAREA|SELECT)$/.test(el.tagName) || !!el.isContentEditable;
     };
 
     /** Restart a CSS animation class on an element (e.g. a "pop" on value change). */

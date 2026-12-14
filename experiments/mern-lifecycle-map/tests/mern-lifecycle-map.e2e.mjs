@@ -31,16 +31,18 @@ export default async function ({ page, url, assert, shot, step }) {
     assert.equal((await st()).status, 'running');
     await page.waitFor(`document.querySelector('#map .caret.on')`, 3000);
     await page.waitFor(`${E}.index >= 3 && document.querySelector('#map .mlm-packet.on')`, 8000);
-    const a = await page.eval(`document.querySelector('#map .mlm-packet').getAttribute('transform')`);
-    await page.sleep(120);
-    const b = await page.eval(`document.querySelector('#map .mlm-packet').getAttribute('transform')`);
-    assert.notEqual(a, b, 'packet travels');
     assert.ok(await page.exists('#map .mlm-node.is-active'));
+    await shot('running');
+    // packet position is eased along the lane: sample it deterministically at 20% / 50% / 80%
+    const at = (f) => page.eval(`(() => { const e = ${E}, s = e.tl[3]; e.pause(); e.seek(s.start + s.duration * ${f}); return +document.querySelector('#map .mlm-packet').getAttribute('transform').match(/translate\\(([\\d.]+)/)[1]; })()`);
+    const [x1, x2, x3] = [await at(0.2), await at(0.5), await at(0.8)];
+    assert.ok(x1 < x2 && x2 < x3, 'packet travels browser → network');
+    assert.ok(Math.abs((x2 - x1) - (x3 - x2)) < 0.01, 'symmetric in-out easing around the midpoint');
+    await page.eval(`${E}.play()`);
     assert.ok(await page.exists('#map .mlm-flow.on.request'));
     assert.equal((await page.text('#status')).trim(), 'Running');
     assert.ok(await page.count('#log > div:not(.boot)') >= 4, 'logs stream in');
     assert.ok(await page.exists('#code .ln.hot') || (await st()).index === 3);
-    await shot('running');
   });
 
   await step('Space pauses and resumes; the play button reflects the state', async () => {
@@ -64,7 +66,7 @@ export default async function ({ page, url, assert, shot, step }) {
     assert.equal((await page.text('#insight-title')).trim(), 'Type the email');
     assert.equal((await page.text('#insight-kind')).trim(), 'onChange event');
     assert.equal((await page.text('#payload-label')).trim(), 'React state · form');
-    assert.match(await page.text('#payload'), /ada@example\.com/);
+    assert.match(await page.text('#payload'), /jothibasu@example\.com/);
     await blur();
     await page.press('ArrowRight');
     await page.press('ArrowRight');
@@ -183,7 +185,7 @@ export default async function ({ page, url, assert, shot, step }) {
     await blur();
     await page.press('End');
     assert.equal((await page.text('#http-status')).trim(), '200');
-    assert.match(await page.text('#map .name'), /Ada Lovelace/);
+    assert.match(await page.text('#map .name'), /Jothibasu/);
   });
 
   await step('scenario "Duplicate" (key 3): unique index rejects, 409, inline error, danger states', async () => {
@@ -226,7 +228,7 @@ export default async function ({ page, url, assert, shot, step }) {
     await page.waitFor(`window.${APP}`);
     assert.equal(await page.eval(`${APP}.reduced`), true);
     await page.eval(`${E}.seek(${E}.tl[0].duration / 3)`);
-    assert.equal(await page.text('#map .val'), 'ada@example.com', 'typing shown complete, not animated');
+    assert.equal(await page.text('#map .val'), 'jothibasu@example.com', 'typing shown complete, not animated');
     await page.viewport({ width: 1440, height: 900, reducedMotion: false });
   });
 

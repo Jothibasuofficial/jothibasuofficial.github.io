@@ -312,7 +312,7 @@
   .dt-scenarios .jb-seg button { padding-inline: 0.4rem; font-size: 0.7rem; }
   .dt-scenarios .jb-seg button i { display: none; }
   .dt-head .hide-xs { display: none; }
-  .dt-head .actions .jb-btn { flex: 1; }
+  .dt-head .actions .jb-btn { flex: 1; min-width: 0; padding-inline: 0.6rem; }
   .dt-board-list li:not(.jb-empty) { grid-template-columns: auto 1fr auto; }
   .dt-rank-date { display: none; }
   .dt-legend { gap: 8px; }

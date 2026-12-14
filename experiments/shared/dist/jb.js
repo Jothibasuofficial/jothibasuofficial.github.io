@@ -165,7 +165,9 @@
     /** True while the user is typing in a field (shortcuts should stand down). */
     const isTyping = (el) => {
       el = el || (typeof document !== 'undefined' ? document.activeElement : null);
-      return !!el && (/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName) || el.isContentEditable);
+      if (!el) return false;
+      if (el.tagName === 'INPUT') return !/^(checkbox|radio|range|button|submit|reset|color|file|image)$/i.test(el.type);
+      return /^(TEXTAREA|SELECT)$/.test(el.tagName) || !!el.isContentEditable;
     };
 
     /** Restart a CSS animation class on an element (e.g. a "pop" on value change). */
@@ -648,7 +650,7 @@
       const parts = [];
       if (e.metaKey || e.ctrlKey) parts.push('mod');
       if (e.altKey) parts.push('alt');
-      if (e.shiftKey && e.key.length > 1) parts.push('shift');
+      if (e.shiftKey && (e.key.length > 1 || /^[a-z]$/i.test(e.key))) parts.push('shift');
       let k = e.key === ' ' ? 'space' : e.key.toLowerCase();
       if (k === 'esc') k = 'escape';
       parts.push(k);
