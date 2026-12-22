@@ -1,69 +1,21 @@
 /**
- * Sim: the logic behind every lesson picture. `act(id)` returns beats, small
- * steps the stage plays one after another:
- *   { say, move: [from, to], carry, icon, n, land, result, snap }
- * Node 0 is the person or app and the last node is the original source. `snap`
- * is the whole picture after the beat, so the view never has to work anything
- * out. Pure and deterministic; times are illustrative.
+ * Sim: the caching lessons' logic, on top of course.Sim. Node 0 is the person or
+ * app and the last node is the original source. Times are illustrative.
  */
 (function (JB) {
   'use strict';
   var api = JB.module('pg.caching.Sim', function (JB) {
     const { WORDS, ITEMS } = JB.require('pg.caching.lessons');
+    const Base = JB.require('course.Sim');
     const LETTERS = ['a', 'b', 'c', 'd', 'e', 'f'];
 
-    class Sim {
-      constructor(lesson, view, mode) {
-        this.lesson = lesson;
-        this.view = view || 'real';
-        this.words = Object.assign({}, WORDS[this.view], (lesson.words || {})[this.view]);
-        this.mode = mode || (lesson.modes ? lesson.modes[0][0] : null);
-        this.reset();
-      }
-
-      reset() {
-        this.now = 0; this.version = 1; this.tries = 0; this.hits = 0; this.trips = 0; this.seq = 0;
-        this.stores = {}; this.tags = {}; this.off = []; this.meter = ''; this.found = new Set(); this.step = 0; this.done = false;
-        const seed = SEED[this.lesson.id];
-        if (seed) seed(this);
-      }
-
-      setMode(mode) {
-        if (!(this.lesson.modes || []).some((m) => m[0] === mode)) throw new RangeError('Unknown mode "' + mode + '"');
-        this.mode = mode;
-        if (!this.lesson.keep) this.reset();
-      }
-
-      act(id) {
-        const known = this.lesson.actions.some((a) => a[0] === id);
-        if (!known) throw new RangeError('Unknown action "' + id + '"');
-        this.beats = [];
-        RULES[this.lesson.id](this, id);
-        return { beats: this.beats, done: this.done };
-      }
-
-      /* ---------- helpers used by the rules ---------- */
+    class Sim extends Base {
+      static get config() { return { words: WORDS, seed: SEED, rules: RULES }; }
+      start() { this.version = 1; this.tries = 0; this.hits = 0; this.trips = 0; this.found = new Set(); }
+      setMode(mode) { super.setMode(mode); if (this.lesson.id === 'full') mark(this); }
       item(key) { return ITEMS[this.view][key] || ITEMS[this.view].a; }
       get icon() { return (this.lesson.icon || {})[this.view] || this.item('a')[1]; }
-      text(s) { return s.replace(/\{(\w+)\}/g, (m, w) => (this.words[w] != null ? this.words[w] : m)); }
-      beat(say, o) { this.beats.push(Object.assign({ say: this.text(say || ''), snap: this.snap() }, { icon: this.icon }, o)); }
       result(fast, ok, label) { return { fast, ok: ok !== false, label: label || (fast ? this.words.fast : this.words.slow) }; }
-
-      put(node, key, o) {
-        const s = (this.stores[node] = this.stores[node] || new Map());
-        s.set(key, Object.assign({ key, icon: this.icon, text: '', until: Infinity, ttl: 0 }, o));
-      }
-      get(node, key) { return (this.stores[node] && this.stores[node].get(key)) || null; }
-      drop(node, key) { if (this.stores[node]) { if (key == null) this.stores[node].clear(); else this.stores[node].delete(key); } }
-      old(e) { return this.now >= e.until; }
-
-      snap() {
-        const stores = {};
-        Object.keys(this.stores).forEach((n) => {
-          stores[n] = [...this.stores[n].values()].map((e) => ({ key: e.key, icon: e.icon, text: e.text, note: e.note || '', old: this.old(e), left: e.ttl ? Math.max(0, Math.min(1, (e.until - this.now) / e.ttl)) : null }));
-        });
-        return { stores, tags: Object.assign({}, this.tags), off: this.off.slice(), meter: this.text(this.meter) };
-      }
 
       /** The everyday read: look nearby, else make the long trip and keep a copy. */
       read(key, o) {
@@ -368,8 +320,6 @@
       return all.sort((a, b) => rank(a) - rank(b))[0];
     }
     function mark(s) { const v = victim(s); (s.stores[1] || new Map()).forEach((e) => { e.note = e === v ? 'next out' : ''; }); }
-    const baseSetMode = Sim.prototype.setMode;
-    Sim.prototype.setMode = function (mode) { baseSetMode.call(this, mode); if (this.lesson.id === 'full') mark(this); };
 
     return Sim;
   });

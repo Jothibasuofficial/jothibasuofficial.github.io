@@ -1,0 +1,8 @@
+/* AI Agents course: only what is unique to it, the robots and the weather. The rest is in shared/course/course.css. */
+.cx-art .ink { fill: var(--jb-text); stroke: none; }
+.cx-art .eyes { transform-origin: 0 29px; animation: ag-blink 4.5s infinite; }
+.cx-art .beacon { animation: ag-beacon 2.4s ease-in-out infinite; }
+.cx-art .rain { animation: ag-rain 1.4s linear infinite; }
+@keyframes ag-blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.1); } }
+@keyframes ag-beacon { 50% { opacity: 0.4; } }
+@keyframes ag-rain { from { transform: translateY(-3px); opacity: 0; } 50% { opacity: 1; } to { transform: translateY(4px); opacity: 0; } }

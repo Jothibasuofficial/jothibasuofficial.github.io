@@ -1,6 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const JB = require('../../tests/helpers/jb');
+require('../../shared/course/sim.js');
 require('../js/data/lessons.js');
 require('../js/core/cache.js');
 require('../js/core/lab.js');

@@ -1,7 +1,7 @@
-/** Player: one lesson, one step on screen at a time. Emits 'done' when the recap is reached. */
+/** course.Player: one lesson, one step on screen at a time. Emits 'done' when the recap is reached. */
 (function (JB) {
   'use strict';
-  var api = JB.module('pg.caching.Player', function (JB) {
+  var api = JB.module('course.Player', function (JB) {
     const Component = JB.require('core.Component');
     const NAMES = { story: 'Picture it', try: 'Try it', check: 'Check', recap: 'Recap' };
     const esc = (s) => JB.dom.esc(s);
@@ -54,12 +54,12 @@
       }
 
       stage(view) {
-        const { lesson } = this.opts, M = JB.pg.caching;
+        const { lesson, course } = this.opts;
         const box = JB.dom.h('div');
         this.body.append(box);
-        this.part = new M.Stage(box).mount();
-        this.part.setNodes(lesson.nodes[view], { spaces: lesson.id === 'full' ? 3 : 0, lastIsCache: lesson.id === 'servers' });
-        this.sim = new M.Sim(lesson, view);
+        this.part = new JB.course.Stage(box).mount();
+        this.part.setNodes(lesson.nodes[view], lesson);
+        this.sim = new course.Sim(lesson, view);
         this.part.apply(this.sim.snap());
         return this.part;
       }
@@ -110,7 +110,7 @@
         if (l.live) {
           const box = JB.dom.h('div', { class: 'cx-liveview' });
           this.body.append(box);
-          this.part = new JB.pg.caching.LiveView(box).mount();
+          this.part = new this.opts.course.Live(box).mount();
           this.part.on('goal', () => this.reach());
         } else {
           const stage = this.stage('real'), sim = this.sim;
@@ -162,7 +162,7 @@
         const more = (title, inner) => '<details><summary>' + title + '<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>' + inner + '</details>';
         this.body.innerHTML = '<svg class="cx-tick" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l8 8 15-17"/></svg><h1>' + esc(l.recap) + '</h1>' +
           '<p class="cx-term">Engineers call this <b>' + esc(l.term) + '</b></p>' +
-          '<div class="cx-more">' + more('See it in code', '<pre><code>' + esc(l.code) + '</code></pre>') + more('If you build screens', '<p>' + esc(l.ui) + '</p>') + more('If you build servers', '<p>' + esc(l.backend) + '</p>') + '</div>';
+          '<div class="cx-more">' + more('See it in code', '<pre><code>' + esc(l.code) + '</code></pre>') + l.tips.map(([who, tip]) => more(who, '<p>' + esc(tip) + '</p>')).join('') + '</div>';
         this.setNext(this.opts.nextLabel, true);
         this.emit('done', l.id);
       }

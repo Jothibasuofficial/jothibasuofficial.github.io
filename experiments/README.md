@@ -21,6 +21,7 @@ experiments/
 ├── shared/                   the design system + runtime every page uses
 │   ├── css/                  tokens → base → components → motion → playground   (source)
 │   ├── js/                   core/ · data/ · services/ · motion/ · layout/ · boot.js   (source)
+│   ├── course/               the course kit: Sim base, drawings, animated stage, lesson player, routing, styles
 │   └── dist/jb.css, jb.js    GENERATED bundles (one request each); never edit by hand
 ├── tools/build.mjs           bundler + catalogue generator (`--check` fails on drift)
 ├── tools/test-unit.mjs       collects every *.test.js (Node 20 has no --test globs)
@@ -122,3 +123,15 @@ Page skeleton (script order matters; everything is `defer`-free and at the end o
 1. Add an entry to `assets/js/playgrounds.js` (status `live`, `path: '<id>/index.html'`).
 2. Create the folder from the structure above.
 3. `npm run build && npm test`. The smoke suite automatically covers the new page; add `tests/<id>.e2e.mjs` for its features.
+
+## Courses
+
+`caching/` and `ai-agents/` are courses: a page of levels, then lessons with four steps (story, try, check, recap). They share `shared/course/`, so a new course is mostly content:
+
+1. `js/data/lessons.js`: `LEVELS`, the lesson list and `WORDS`. Each lesson names its places (`nodes`, everyday and real), a `demo`, `modes`, `actions`, one question and a recap with `tips`.
+2. `js/core/lab.js`: a class that extends `JB.course.Sim` with one rule for each lesson. A rule calls `sim.beat(caption, { move, carry, land, result })` and sets `sim.done` when the goal is met.
+3. `js/ui/art.js`: extra drawings, added with `JB.course.art.add()`.
+4. In `assets/js/playgrounds.js`, add `course: true` to the entry. The build puts the lesson list on its card, and the experiments page shows the visitor's progress. It reads `jb.<id>.course`, so use that as `key` below.
+5. `js/main.js`: `JB.course.start({ key, name, title, intro, lessons, Sim, Live, hello })`. `Live` is optional and only needed for a lesson with `live: true`.
+
+Test that every goal can be reached the right way and not the wrong way; `ai-agents/tests/ai-agents.test.js` is a good model.

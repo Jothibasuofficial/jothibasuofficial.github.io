@@ -90,8 +90,10 @@
     }
     qs('[data-surprise]').addEventListener('click', surprise);
 
-    /* ---------- continue strip + visited marks ---------- */
-    const cont = new JB.home.ContinueStrip(qs('#continue'), { catalog, visits: JB.visits }).mount();
+    /* ---------- course progress, continue strip, visited marks ---------- */
+    const courses = new JB.home.CourseCards(qs('#grid')).mount();
+    const cont = new JB.home.ContinueStrip(qs('#continue'), { catalog, visits: JB.visits, courses }).mount();
+    courses.on('change', () => cont.render());
     grid.markVisited(Object.keys(JB.visits.all()));
     cont.on('cleared', () => { qsa('.pg-visited').forEach((b) => b.remove()); JB.toast('History cleared', { type: 'success' }); });
 
@@ -121,6 +123,6 @@
     qs('#year').textContent = new Date().getFullYear();
     render({ skipUrl: !location.search });
     window.addEventListener('popstate', () => { view.set(CatalogView.fromQuery(location.search, categories)); render({ skipUrl: true }); });
-    JB.home.app = { view, grid, palette, render, update, surprise };
+    JB.home.app = { view, grid, courses, palette, render, update, surprise };
   });
 })(globalThis.JB);

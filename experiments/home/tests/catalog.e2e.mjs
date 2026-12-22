@@ -16,7 +16,7 @@ export default async function ({ page, url, assert, shot, step }) {
   await step('hero headline splits into interactive letters; stats count up to catalogue values', async () => {
     assert.ok(await page.count('[data-letters] .ch') > 5);
     await page.eval(`document.querySelector('.home-stats').scrollIntoView()`);
-    await page.waitFor(`document.querySelector('.home-stats b').textContent === '11'`, 4000);
+    await page.waitFor(`document.querySelector('.home-stats b').textContent === '12'`, 4000);
   });
 
   await step('topic chip filters (FLIP) and syncs the URL', async () => {
@@ -25,7 +25,7 @@ export default async function ({ page, url, assert, shot, step }) {
       await page.click('#filters [data-cat="AI & ML"]');
       try { await page.waitFor(`document.querySelectorAll('#grid > li:not([hidden])').length === 3`, 4000); break; } catch (e) { if (attempt === 2) throw e; }
     }
-    assert.deepEqual(await page.eval(visibleIds), ['attention-sandbox', 'convnet-matrix', 'agent-swarm']);
+    assert.deepEqual(await page.eval(visibleIds), ['ai-agents', 'attention-sandbox', 'convnet-matrix']);
     assert.match(await page.eval('location.search'), /topic=AI/);
     assert.equal(await page.eval(`document.querySelector('#filters [data-cat="AI & ML"]').getAttribute('aria-pressed')`), 'true');
   });
@@ -97,6 +97,23 @@ export default async function ({ page, url, assert, shot, step }) {
     await page.click('[data-forget]');
     await page.sleep(100);
     assert.equal(await page.eval(`document.querySelector('#continue').hidden`), true);
+  });
+
+  await step('course cards follow the visitor’s progress and lead to the next lesson', async () => {
+    const card = '[data-id="caching"]';
+    assert.match(await page.text(card + ' .pg-course small'), /17 short lessons in 4 levels/);
+    await page.eval(`localStorage.setItem('jb.caching.course:done', JSON.stringify(['what', 'hit'])); localStorage.setItem('jb.playgrounds:visits', JSON.stringify({ caching: Date.now() }))`);
+    await page.goto(url('index.html'), { waitFor: 'jb' });
+    await page.waitFor(`!!(window.JB && JB.home && JB.home.app)`, 5000);
+    assert.match(await page.text(card + ' .pg-course small'), /2 of 17 lessons done. Next: Best before/);
+    assert.match(await page.text(card + ' .pg-cta'), /Continue the course/i);
+    assert.match(await page.eval(`document.querySelector('${card} a').href`), /caching\/index\.html#fresh$/);
+    assert.match(await page.text('#continue'), /2 of 17 lessons/);
+    await shot('course-progress');
+    await page.eval(`JB.home.app.courses.cards.forEach((c) => localStorage.setItem('jb.' + c.id + '.course:done', JSON.stringify(c.levels.flatMap((l) => l.lessons.map((x) => x[0]))))); JB.home.app.courses.refresh()`);
+    assert.match(await page.text(card + ' .pg-course small'), /All 17 lessons done/);
+    await page.eval(`localStorage.removeItem('jb.caching.course:done'); localStorage.removeItem('jb.ai-agents.course:done'); JB.visits.clear(); JB.home.app.courses.refresh()`);
+    assert.match(await page.text(card + ' .pg-cta'), /Start the course/i);
   });
 
   await step('theme toggle flips the whole page', async () => {

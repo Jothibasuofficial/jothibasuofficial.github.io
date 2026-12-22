@@ -4,7 +4,8 @@ const assert = require('node:assert/strict');
 const JB = require('../helpers/jb');
 require('../../home/js/core/catalog-view.js');
 require('../../home/js/core/fuzzy.js');
-const { CatalogView, fuzzy } = JB.home;
+require('../../home/js/core/course-progress.js');
+const { CatalogView, fuzzy, courseProgress } = JB.home;
 const list = globalThis.PLAYGROUND_CATALOG;
 
 test('CatalogView: featured order is the curated catalogue order', () => {
@@ -59,4 +60,20 @@ test('fuzzy: subsequence match with useful ranking', () => {
 test('fuzzy: highlight escapes HTML and marks hits', () => {
   const html = fuzzy.highlight('<a>b', [3], JB.dom.esc);
   assert.equal(html, '&lt;a&gt;<mark>b</mark>');
+});
+
+test('courseProgress: counts per level, finds the next lesson, ignores unknown ids', () => {
+  const levels = [{ name: 'Basic', lessons: [['a', 'A'], ['b', 'B']] }, { name: 'Expert', lessons: [['c', 'C']] }];
+  assert.deepEqual(courseProgress(levels, []), { levels: [{ name: 'Basic', total: 2, done: 0 }, { name: 'Expert', total: 1, done: 0 }], done: 0, total: 3, next: { id: 'a', title: 'A' }, state: 'new' });
+  const some = courseProgress(levels, ['a', 'c', 'gone']);
+  assert.deepEqual([some.done, some.state, some.next.id, some.levels[1].done], [2, 'started', 'b', 1]);
+  assert.deepEqual([courseProgress(levels, ['a', 'b', 'c']).state, courseProgress(levels, ['a', 'b', 'c']).next], ['finished', null]);
+  assert.equal(courseProgress(levels, 'broken').state, 'new');
+});
+
+test('courses: every one saves its progress where the catalogue looks for it', () => {
+  const fs = require('node:fs'), path = require('node:path');
+  const courses = list.filter((e) => e.course);
+  assert.ok(courses.length >= 2);
+  courses.forEach((e) => assert.match(fs.readFileSync(path.join(__dirname, '..', '..', e.id, 'js', 'main.js'), 'utf8'), new RegExp("key: '" + courseProgress.storeKey(e.id).replace(/\./g, '\\.') + "'"), e.id));
 });

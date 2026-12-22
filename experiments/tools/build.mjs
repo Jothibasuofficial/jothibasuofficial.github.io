@@ -54,6 +54,21 @@ function loadCatalog() {
   return new Catalog(list);
 }
 
+/** Levels and lessons of a course, read from the course itself: [{ name, lessons: [[id, title], …] }, …] */
+export function courseLevels(e) {
+  const lessons = require(join(ROOT, e.id, 'js/data/lessons.js'));
+  const levels = lessons.LEVELS.map((lv, i) => ({ name: lv.name, lessons: lessons.inLevel(i).map((l) => [l.id, l.title]) }));
+  if (!levels.length || levels.some((lv) => !lv.lessons.length)) throw new Error(`${e.id}: every course level needs lessons`);
+  return levels;
+}
+
+/** Progress bar of a course card, as a first-time visitor sees it. home/js/ui/course-cards.js fills it in. */
+function courseHTML(e) {
+  const levels = courseLevels(e);
+  const count = levels.reduce((n, lv) => n + lv.lessons.length, 0);
+  return `<span class="pg-course" data-course="${esc(JSON.stringify(levels))}"><span class="pg-bar" aria-hidden="true">${levels.map((lv) => `<i style="--w:${lv.lessons.length}"></i>`).join('')}</span><small>${count} short lessons in ${levels.length} levels</small></span>\n    `;
+}
+
 export function cardHTML(e) {
   const live = e.status === 'live';
   const label = { live: 'Live', soon: 'Coming soon', planned: 'Planned' }[e.status];
@@ -64,7 +79,7 @@ export function cardHTML(e) {
     <h3>${esc(e.name)}</h3>
     <p>${esc(e.summary)}</p>
     <ul class="pg-tags" role="list">${e.tags.map((t) => `<li class="jb-tag">${esc(t)}</li>`).join('')}</ul>
-    ${live ? `<span class="pg-cta">${esc(e.cta)} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>` : '<span class="pg-cta off"><i class="fa-solid fa-flask" aria-hidden="true"></i> In the lab</span>'}`;
+    ${live && e.course ? courseHTML(e) : ''}${live ? `<span class="pg-cta">${esc(e.cta)} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>` : '<span class="pg-cta off"><i class="fa-solid fa-flask" aria-hidden="true"></i> In the lab</span>'}`;
   const body = live
     ? `<a class="pg-card" href="${esc(e.path)}" data-spotlight data-tilt="3" aria-label="${esc(e.name)}: ${esc(e.cta)}">${inner}\n  </a>`
     : `<div class="pg-card soon" data-spotlight aria-label="${esc(e.name)} (${label})">${inner}\n  </div>`;

@@ -1,14 +1,14 @@
 /**
- * Stage: draws one lesson picture and plays beats from the Sim. Places stand on
+ * course.Stage: draws one lesson picture and plays beats from the Sim. Places stand on
  * a road, near ones close together and the source far away, so distance reads as
  * waiting time. Starting a new play always finishes the previous one first.
  */
 (function (JB) {
   'use strict';
-  var api = JB.module('pg.caching.Stage', function (JB) {
+  var api = JB.module('course.Stage', function (JB) {
     const Component = JB.require('core.Component');
     const X = { 3: [11, 37, 87], 4: [10, 37, 63, 89], 5: [8, 28, 49, 71, 92] };
-    const CARRY = { ask: 'fa-magnifying-glass', note: 'fa-comment-dots', bin: 'fa-trash-can', box: 'fa-box' };
+    const CARRY = { ask: 'fa-magnifying-glass', note: 'fa-comment-dots', bin: 'fa-trash-can', box: 'fa-box', say: 'fa-comment', act: 'fa-hand-pointer', done: 'fa-check', bad: 'fa-xmark', job: 'fa-briefcase', link: 'fa-link' };
     const CROWD = 14; // most tokens drawn for one trip
 
     class Stage extends Component {
@@ -17,21 +17,25 @@
         this.el.classList.add('cx-stagebox');
         this.scene = h('div', { class: 'cx-scene' });
         this.caption = h('p', { class: 'cx-caption', 'aria-live': 'polite' });
-        this.trips = h('ol', { class: 'cx-trips', role: 'list', 'aria-label': 'How long the last answers took' });
+        this.trips = h('ol', { class: 'cx-trips', role: 'list', 'aria-label': 'Latest results' });
         this.el.append(this.scene, this.caption, this.trips);
-        this.token = 0; this.pending = null; this.moving = [];
+        this.token = 0; this.pending = null; this.moving = []; this.timers = new Set();
         this.addCleanup(() => this.stop());
       }
 
-      /** nodes: [[art, name], …]; opts.spaces draws that many empty slots. */
+      /** nodes: [[art, name], …]. opts: spaces (empty slots to draw), holds (nodes with a shelf), empty (its text when bare), talks (room for thought bubbles). */
       setNodes(nodes, opts) {
         this.stop();
-        this.spaces = (opts && opts.spaces) || 0;
-        const xs = X[nodes.length], esc = JB.dom.esc, last = nodes.length - 1;
+        const o = opts || {}, xs = X[nodes.length], esc = JB.dom.esc;
+        const holds = o.holds || nodes.map((n, i) => i).slice(1, -1);
+        this.spaces = o.spaces || 0;
+        this.scene.classList.toggle('talks', !!o.talks);
+        this.scene.classList.toggle('bare', !holds.length);
+        this.scene.classList.toggle('roomy', this.spaces > 3);
         this.scene.style.setProperty('--n', nodes.length);
         this.scene.innerHTML = '<div class="cx-meter"></div><div class="cx-road"></div>' + nodes.map(([art, name], i) =>
-          '<div class="cx-node" style="--x:' + xs[i] + '%;--i:' + i + '"><div class="cx-tag"></div><div class="cx-art">' + JB.pg.caching.art.svg(art) + '</div><b>' + esc(name) + '</b>' +
-          (i > 0 && i < last + (opts && opts.lastIsCache ? 1 : 0) ? '<ul class="cx-shelf" role="list"></ul>' : '') + '</div>').join('');
+          '<div class="cx-node" style="--x:' + xs[i] + '%;--i:' + i + '"><div class="cx-tag"></div><div class="cx-art">' + JB.course.art.svg(art) + '</div><b>' + esc(name) + '</b>' +
+          (holds.includes(i) ? '<ul class="cx-shelf" role="list" data-empty="' + esc(o.empty == null ? 'empty' : o.empty) + '"></ul>' : '') + '</div>').join('');
         this.nodes = JB.dom.qsa('.cx-node', this.scene);
         this.say(''); this.trips.innerHTML = '';
       }
@@ -47,8 +51,8 @@
         const esc = JB.dom.esc;
         this.nodes.forEach((node, i) => {
           node.classList.toggle('off', snap.off.includes(i));
-          const tag = node.querySelector('.cx-tag'), text = snap.tags[i] || '';
-          if (tag.textContent !== text) { tag.textContent = text; if (text) JB.dom.replay(tag, 'pop'); }
+          const tag = node.querySelector('.cx-tag'), raw = snap.tags[i] || '', text = raw.think || raw;
+          if (tag.textContent !== text) { tag.textContent = text; tag.classList.toggle('think', !!raw.think); if (text) JB.dom.replay(tag, 'pop'); }
           const shelf = node.querySelector('.cx-shelf');
           if (!shelf) return;
           const items = snap.stores[i] || [], keep = new Set(items.map((s) => s.key));
@@ -71,6 +75,11 @@
       }
 
       addTrip(r) {
+        if (r.mark) {
+          this.trips.append(JB.dom.h('li', { class: 'mark' + (r.ok ? '' : ' wrong') }, JB.dom.h('b', { class: 'fa-solid ' + (r.ok ? 'fa-circle-check' : 'fa-circle-xmark'), 'aria-hidden': 'true' }), JB.dom.h('span', null, r.label)));
+          while (this.trips.children.length > (window.innerWidth < 600 ? 2 : 4)) this.trips.firstChild.remove();
+          return;
+        }
         const li = JB.dom.h('li', { class: (r.fast ? 'fast' : 'slow') + (r.ok ? '' : ' wrong') }, JB.dom.h('i', { 'aria-hidden': 'true' }), JB.dom.h('span', null, r.label + (r.ok ? '' : ', ' + (r.problem || 'wrong'))));
         this.trips.append(li);
         while (this.trips.children.length > (window.innerWidth < 600 ? 3 : 5)) this.trips.firstChild.remove();
@@ -78,6 +87,7 @@
 
       land(beat) {
         if (!beat.land) return;
+        if (beat.moves) { beat.moves.forEach(([, to]) => JB.dom.replay(this.nodes[to], 'land-' + beat.land)); return; }
         const node = this.nodes[beat.at != null ? beat.at : beat.move ? beat.move[1] : 1];
         JB.dom.replay(node, 'land-' + beat.land);
       }
@@ -85,7 +95,7 @@
       /** Everything a beat leaves behind, without the movement. */
       settle(beat) { this.apply(beat.snap); this.land(beat); if (beat.result) this.addTrip(beat.result); }
 
-      wait(ms) { return new Promise((r) => { this.timer = setTimeout(r, ms); }); }
+      wait(ms) { return new Promise((r) => { this.timers.add(setTimeout(r, ms)); }); }
 
       /** Play beats in order. `pace` 1 is reading speed; smaller is quicker. Resolves false if interrupted. */
       async play(beats, pace) {
@@ -97,7 +107,8 @@
           const b = this.pending[0];
           if (b.say) this.say(b.say);
           if (b.wrong) JB.dom.replay(this.scene, 'shake');
-          if (b.move) await this.travel(b);
+          if (b.moves) await Promise.all(b.moves.map((move) => this.travel(Object.assign({}, b, { move }))));
+          else if (b.move) await this.travel(b);
           if (run !== this.token) return false;
           this.pending.shift();
           this.settle(b);
@@ -119,7 +130,7 @@
 
       stop() {
         this.token++;
-        clearTimeout(this.timer);
+        this.timers.forEach(clearTimeout); this.timers.clear();
         this.pending = null;
         (this.moving || []).splice(0).forEach((m) => m.remove());
         if (this.nodes) this.nodes.forEach((n) => n.classList.remove('open'));

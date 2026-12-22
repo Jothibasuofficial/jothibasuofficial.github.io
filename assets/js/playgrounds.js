@@ -7,6 +7,7 @@
  *   - experiments/shared/js/layout/chrome.js   each playground's header, breadcrumb and prev/next links
  *   - experiments/os-portfolio            maps live entries into LABS (Finder, Spotlight, Safari, Terminal)
  *
+ * `course: true` shows lesson progress on the card; the build reads the lessons from <id>/js/data/lessons.js.
  * Order matters: it is the Featured order and the previous / next order. Keep topics together, live ones first.
  * Add or edit a playground here, then run `npm run build` in experiments/. Never copy these fields elsewhere.
  * `path` is relative to experiments/. `os` carries the macOS view's folder art (its ids predate this file).
@@ -15,7 +16,21 @@
   'use strict';
   var PLAYGROUND_CATALOG = [
     {
-      id: 'caching', name: 'Caching Course', path: 'caching/index.html', category: 'Full-Stack', status: 'live', isNew: true,
+      id: 'ai-agents', name: 'AI Agents Course', path: 'ai-agents/index.html', category: 'AI & ML', status: 'live', isNew: true, course: true,
+      icon: 'fa-robot', color: '#7c3aed', cta: 'Start the course',
+      summary: 'Learn AI agents from zero in 17 short animated lessons: tools, memory, MCP, safety and testing, ending with a live team of agents in 3D.',
+      tags: ['Course', 'AI agents', 'MCP', 'Evals'],
+      os: { id: 'ai-agents', glyph: '🤖', c1: '#A78BFA', c2: '#7C3AED', topic: 'AI' }
+    },
+    {
+      id: 'attention-sandbox', name: 'Transformer Attention Map', path: 'attention-sandbox/index.html', category: 'AI & ML', status: 'live',
+      icon: 'fa-bolt', color: '#7c3aed', cta: 'Open the attention map',
+      summary: 'A tokenization and attention-weight visualizer: watch text split into tokens, map into vector space and compute self-attention in real time.',
+      tags: ['Transformers', 'Tokenization', 'Self-attention', 'LLMs'],
+      os: { id: 'attention-sandbox', glyph: '🧠', c1: '#FF5C8A', c2: '#FF2D55', topic: 'AI' }
+    },
+    {
+      id: 'caching', name: 'Caching Course', path: 'caching/index.html', category: 'Full-Stack', status: 'live', isNew: true, course: true,
       icon: 'fa-bolt-lightning', color: '#0284c7', cta: 'Start the course',
       summary: 'Learn caching from zero in 17 short animated lessons, from a loaf of bread in the cupboard to a busy live system in 3D.',
       tags: ['Course', 'CDN', 'Redis', 'Three.js'],
@@ -64,13 +79,6 @@
       os: { id: 'devops-tycoon', glyph: '🛰️', c1: '#FFD60A', c2: '#FF9F0A', topic: 'SRE' }
     },
     {
-      id: 'attention-sandbox', name: 'Transformer Attention Map', path: 'attention-sandbox/index.html', category: 'AI & ML', status: 'live',
-      icon: 'fa-bolt', color: '#7c3aed', cta: 'Open the attention map',
-      summary: 'A tokenization and attention-weight visualizer: watch text split into tokens, map into vector space and compute self-attention in real time.',
-      tags: ['Transformers', 'Tokenization', 'Self-attention', 'LLMs'],
-      os: { id: 'attention-sandbox', glyph: '🧠', c1: '#FF5C8A', c2: '#FF2D55', topic: 'AI' }
-    },
-    {
       id: 'earth-axis', name: 'Earth Axis Explorer', path: 'earth-axis/index.html', category: 'Science', status: 'live',
       icon: 'fa-earth-americas', color: '#3b82f6', cta: 'Open the planet',
       summary: 'A 3D planetary simulation of geographic versus magnetic poles that explains axial tilt, magnetic drift and polar phenomena.',
@@ -96,12 +104,6 @@
       icon: 'fa-brain', color: '#06b6d4',
       summary: 'A WebGL playground for convolutional networks. Draw a digit and watch kernel filtering, max-pooling and dense-layer activations.',
       tags: ['CNN', 'WebGL', 'Computer vision']
-    },
-    {
-      id: 'agent-swarm', name: 'Agent Swarm Simulator', category: 'AI & ML', status: 'soon',
-      icon: 'fa-network-wired', color: '#14b8a6',
-      summary: 'A state-machine sandbox for multi-agent orchestration: dispatch Critic, Coder and Tester agents to solve concurrent debugging loops.',
-      tags: ['Agents', 'Orchestration', 'State machines']
     },
     {
       id: 'sorting-lab', name: 'Sorting Algorithm Lab', category: 'Foundations', status: 'planned',

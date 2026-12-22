@@ -1,7 +1,7 @@
-/** Art: small line drawings for the course, one per kind of place. All stand on y = 76 of an 80 x 80 box. */
+/** course.art: small line drawings, one per kind of place. All stand on y = 76 of an 80 x 80 box. A course adds its own with add(). */
 (function (JB) {
   'use strict';
-  var api = JB.module('pg.caching.art', function () {
+  var api = JB.module('course.art', function () {
     const person = (x, c, s) => '<g transform="translate(' + x + ' ' + (76 - 76 * s) + ') scale(' + s + ')"><path class="' + c + '" d="M-20 76c0-19 7-33 20-33s20 14 20 33z"/><circle class="skin" cx="0" cy="27" r="13"/><path class="hair" d="M-13 27c0-20 26-20 26 0-5-7-19-9-26 0z"/></g>';
     const awning = (x, w, y, c) => { const n = 5, s = w / n; let o = ''; for (let i = 0; i < n; i++) o += '<path class="' + (i % 2 ? 'paper' : c) + '" d="M' + (x + i * s) + ' ' + y + 'h' + s + 'v10a' + s / 2 + ' 5 0 0 1 -' + s + ' 0z"/>'; return o; };
     const rack = [18, 37, 56].map((y) => '<rect class="paper" x="14" y="' + y + '" width="52" height="16" rx="4"/><path class="line" d="M21 ' + (y + 8) + 'h14"/><circle class="led" cx="50" cy="' + (y + 8) + '" r="2.5"/><circle class="led two" cx="58" cy="' + (y + 8) + '" r="2.5"/>').join('');
@@ -23,7 +23,7 @@
       server: rack,
       db: '<path class="blue" d="M12 22v42c0 16 56 16 56 0V22z"/><ellipse class="paper" cx="40" cy="22" rx="28" ry="10"/><path class="line" d="M12 37c0 15 56 15 56 0M12 51c0 15 56 15 56 0"/>',
     };
-    return { svg: (name) => '<svg viewBox="0 0 80 80" aria-hidden="true" class="art-' + name + '">' + ART[name] + '</svg>', names: Object.keys(ART) };
+    return { person, add: (more) => Object.assign(ART, more), svg: (name) => '<svg viewBox="0 0 80 80" aria-hidden="true" class="art-' + name + '">' + ART[name] + '</svg>', has: (name) => name in ART };
   });
   JB.export(typeof module !== 'undefined' ? module : null, api);
 })(globalThis.JB);

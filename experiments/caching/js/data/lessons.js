@@ -119,7 +119,7 @@
         code: 'await db.setPrice(id, 12);\nawait cache.del(`price:${id}`);',
         ui: 'After a save, refresh what is on screen, or people think the save failed.', backend: 'Change the database first, then delete the copy.' },
 
-      { id: 'full', level: 1, title: 'When the cupboard is full', term: 'Eviction: LRU, LFU, FIFO',
+      { id: 'full', level: 1, spaces: 3, title: 'When the cupboard is full', term: 'Eviction: LRU, LFU, FIFO',
         story: 'There are only three spaces. To fit something new, something has to go. Which one would you miss least?',
         demo: ['a', 'b', 'c', 'a', 'd'],
         try: 'This cache holds three things. The tag shows what leaves next.', goal: 'Open four different things. Try another rule and watch the tag move.',
@@ -220,7 +220,7 @@
         code: 'const page = await db.find(id);\nawait cache.set(id, page ?? "NOT_FOUND",\n  { EX: page ? 300 : 30 });',
         ui: 'Check obvious mistakes in the form before you send them.', backend: 'For attacks with endless made-up ids, add rate limits or a Bloom filter.' },
 
-      { id: 'servers', level: 3, title: 'One cache is not enough', term: 'Sharding and consistent hashing',
+      { id: 'servers', level: 3, holds: [1, 2, 3], title: 'One cache is not enough', term: 'Sharding and consistent hashing',
         story: 'Two cupboards are full, so you buy a third. Do you re-sort everything, or move only a few things over?',
         nodes: { story: [['person', 'You'], ['cupboard', 'Cupboard A'], ['cupboard', 'Cupboard B'], ['cupboard', 'Cupboard C']], real: [['server', 'Your app'], ['cache', 'Cache A'], ['cache', 'Cache B'], ['cache', 'Cache C']] },
         demo: [{ mode: 'split' }, 'add', { mode: 'ring', say: 'Now move only what you must.' }, 'add'],
@@ -240,7 +240,7 @@
         code: 'cache_hits_total\ncache_misses_total\ncache_evictions_total\ndb_queries_per_second',
         ui: 'Measure what people feel: how long until the page is useful.', backend: 'Track hit rate, slowest requests, evictions and database load together.' },
     ];
-    list.forEach((l) => { l.nodes = Object.assign({}, NODES, l.nodes); l.steps = l.live ? ['try', 'check', 'recap'] : ['story', 'try', 'check', 'recap']; });
+    list.forEach((l) => { l.nodes = Object.assign({}, NODES, l.nodes); l.tips = [['If you build screens', l.ui], ['If you build servers', l.backend]]; l.steps = l.live ? ['try', 'check', 'recap'] : ['story', 'try', 'check', 'recap']; });
     const byId = (id) => list.find((l) => l.id === id) || null;
     const inLevel = (n) => list.filter((l) => l.level === n);
     return { LEVELS, WORDS, ITEMS, list, byId, inLevel };

@@ -80,6 +80,12 @@ a.pg-card:hover .pg-ic { transform: rotate(-8deg) scale(1.1); }
 .pg-card h3 { font-size: 1.2rem; margin: 4px 0 8px; letter-spacing: -0.02em; }
 .pg-card p { font-size: 0.88rem; color: var(--jb-muted); line-height: 1.6; flex: 1; }
 .pg-tags { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0 18px; }
+.pg-course { display: block; margin: 0 0 16px; }
+.pg-bar { display: flex; gap: 4px; }
+.pg-bar i { flex: var(--w) 1 0; height: 6px; border-radius: 6px; background: linear-gradient(var(--c), var(--c)) left / var(--v, 0%) 100% no-repeat color-mix(in srgb, var(--c) 16%, var(--jb-line)); transition: background-size 0.8s var(--jb-ease-out); }
+.pg-course small { display: block; margin-top: 8px; font-size: 0.78rem; font-weight: 600; color: var(--jb-muted); }
+.pg-course small b { color: var(--jb-text); }
+.pg-course[data-state='finished'] small { color: var(--jb-success); }
 .pg-cta { display: inline-flex; align-items: center; gap: 8px; font-size: 0.76rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--jb-accent); }
 .pg-cta i { transition: transform 0.35s var(--jb-ease); }
 a.pg-card:hover .pg-cta i { transform: translateX(6px); }
