@@ -186,6 +186,11 @@ var PROJECT_KEYWORDS = {
 };
 PROJECT_CATALOG.forEach(function (p) { p.keywords = PROJECT_KEYWORDS[p.id] || []; });
 
+/* Path of the right-sized WebP copy of an image, made by tools/build.mjs (widths: 480, 960, and 2000 for screens). */
+function webImage(src, width) {
+  return 'assets/images/web/' + src.replace(/^(2019\/img|assets\/images)\/(projects\/)?/, '').replace(/\.\w+$/, '').replace(/[^\w-]+|_/g, '-').toLowerCase() + '-' + width + '.webp';
+}
+
 /* Technology icons: 'svg' = file in 2019/img/brands, 'fa' = Font Awesome class (classic site only).
  * The macOS view uses the svg when present and a monogram otherwise. */
 var TECH_META = {

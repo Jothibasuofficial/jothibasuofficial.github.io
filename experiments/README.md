@@ -87,8 +87,8 @@ Page skeleton (script order matters; everything is `defer`-free and at the end o
 <html lang="en" class="no-js"><head>
   … meta …
   <script>/* JB_THEME_BOOT */(function(){var t='light';try{t=localStorage.getItem('jb-portfolio-theme')||'light'}catch(e){}document.documentElement.classList.add(t==='dark'?'dark':'light')})();</script>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="preload" href="../../assets/fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/css/fonts-icons.css">
   <link rel="stylesheet" href="../shared/dist/jb.css">
   <link rel="stylesheet" href="css/<id>.css">
 </head>

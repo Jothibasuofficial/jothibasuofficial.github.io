@@ -1,0 +1,45 @@
+#!/bin/sh
+# Keeps the generated files (CSS, fonts, icons, WebP images) in step with what you commit.
+# Switched on by `npm install` in tools/. Skip it once with: git commit --no-verify
+
+cd "$(git rev-parse --show-toplevel)" || exit 0
+
+# Only commits that can change the generated files need a build
+git diff --cached --name-only | grep -qE '^(index\.html$|assets/(js|css|fonts|images)/|2019/img/|experiments/.*\.(html|js|css)$|tools/)' || exit 0
+
+# Git apps (VS Code, GitHub Desktop) may not know where Node is
+if ! command -v node >/dev/null 2>&1; then
+  for d in /opt/homebrew/bin /usr/local/bin "$HOME/.volta/bin" "$HOME/.fnm/aliases/default/bin" "$HOME"/.nvm/versions/node/*/bin; do
+    [ -x "$d/node" ] && PATH="$d:$PATH"
+  done
+fi
+if ! command -v node >/dev/null 2>&1 || [ ! -d tools/node_modules ]; then
+  echo "Site build skipped: run 'npm install' in the tools folder once. Committing without it."
+  exit 0
+fi
+
+OUT="index.html assets/css/fonts-icons.css assets/fonts assets/images/web assets/images/favicon.png tools/images.json"
+
+# Edits to index.html left out of this commit on purpose must stay out of it
+git diff --quiet -- index.html; held=$?
+before=$(git hash-object index.html)
+
+log=$(node tools/build.mjs 2>&1) || {
+  echo "Site build failed, so nothing was committed:"
+  echo "$log" | grep -E '^[A-Za-z]*Error' | head -5
+  echo "Fix it and commit again, or use: git commit --no-verify"
+  exit 1
+}
+
+if [ "$held" -ne 0 ]; then
+  if [ "$before" != "$(git hash-object index.html)" ]; then
+    echo "The build refreshed index.html, but it also has edits you have not staged."
+    echo "Stage index.html (git add index.html) and commit again."
+    exit 1
+  fi
+  OUT=${OUT#index.html }
+fi
+
+git add -- $OUT
+case "$log" in *Wrote*) echo "Site build: refreshed files added to this commit." ;; esac
+exit 0

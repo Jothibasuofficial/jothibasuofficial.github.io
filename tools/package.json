@@ -1,0 +1,24 @@
+{
+  "name": "jothibasu-site-build",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Makes the light versions the site serves: CSS, fonts, icons and images. Only needed after a change; the site itself has no build step at runtime.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "node build.mjs --check",
+    "prepare": "git config core.hooksPath .githooks || true"
+  },
+  "devDependencies": {
+    "@fontsource-variable/jetbrains-mono": "^5.0.0",
+    "@fontsource-variable/plus-jakarta-sans": "^5.0.0",
+    "@fortawesome/fontawesome-free": "6.4.0",
+    "@tailwindcss/cli": "^4.3.0",
+    "postcss": "^8.5.0",
+    "sharp": "^0.35.0",
+    "subset-font": "^2.4.0",
+    "tailwindcss": "^4.3.0"
+  }
+}

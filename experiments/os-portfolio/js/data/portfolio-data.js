@@ -42,7 +42,7 @@ var PROJECTS = PROJECT_CATALOG.map(function (c) {
     keywords: c.keywords || [], domain: c.domain, platform: c.platform, role: c.role, tagline: c.tagline, desc: c.summary,
     features: c.features, responsibilities: c.responsibilities, engineering: c.engineering, stack: c.stack, tech: _flat(c.stack),
     link: c.link || '', linkLabel: c.linkLabel || '', altLink: c.altLink || '', altLabel: c.altLabel || '', demo: c.demo || '',
-    thumb: pre(c.cover), images: c.images.map(pre)
+    thumb: pre(webImage(c.cover, 960)), images: c.images.map(pre)
   };
 });
 
