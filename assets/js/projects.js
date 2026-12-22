@@ -9,16 +9,16 @@ var PROJECT_CATALOG = [
     tagline: 'Smart AI embedded audit workflow software',
     summary: 'Cloud audit software for accounting firms that runs the whole engagement (planning, risk, fieldwork, review and reporting) in one paperless file. ISA-aligned methodology, Smart AI for trial-balance mapping, journal-entry analytics and evidence review, and an archived, locked file at sign-off. ISO 27001 certified and used by audit firms, networks and institutes globally.',
     features: [
-      ['ISA-aligned methodology', 'Customisable audit workflows and templates built around the International Standards on Auditing.'],
-      ['Smart AI trial-balance import', 'Bring in Excel, CSV, QuickBooks, Xero, Zoho Books or SAF-T and auto-map accounts using AI plus historical mapping.'],
-      ['Risk & controls assessment', 'Built-in risk library to assess risks and link them to responses.'],
-      ['AI-assisted data analytics', 'Journal-entry testing with risk scores, hit types and sampling, tied back to the trial balance.'],
-      ['AI-assisted substantive testing', 'Document analysis and evidence extraction to speed up testing.'],
-      ['Materiality & sampling', 'Materiality calculator and statistical or non-statistical sampling with system-calculated sizes.'],
-      ['Working trial balance to financials', 'Trial balance flows to lead schedules, financial statements and notes, with automated misstatement tracking.'],
-      ['Review & e-signature', 'Review management with raised and cleared points, plus integrated e-signature.'],
-      ['Client portal & confirmations', 'Request documents and manage confirmations with clients in one place.'],
-      ['Reporting & practice tools', 'Audit report and letter drafting, ISQM and ISCA content, internal audit module and practice management.']
+      ['ISA-aligned methodology', 'Customisable audit workflows and templates built around the International Standards on Auditing.', 'checklist|ISA workflow|Planning,Risk assessment,Fieldwork,Conclusion'],
+      ['Smart AI trial-balance import', 'Bring in Excel, CSV, QuickBooks, Xero, Zoho Books or SAF-T and auto-map accounts using AI plus historical mapping.', 'mapping|Your file|Bank,Sales,Rent|Accounts|Revenue,Cash,Occupancy'],
+      ['Risk & controls assessment', 'Built-in risk library to assess risks and link them to responses.', 'mapping|Risks|Fraud,Estimates,Revenue|Responses|Recalculate,Test entries,Cut-off test'],
+      ['AI-assisted data analytics', 'Journal-entry testing with risk scores, hit types and sampling, tied back to the trial balance.', 'scatter'],
+      ['AI-assisted substantive testing', 'Document analysis and evidence extraction to speed up testing.', 'docscan|Date,Supplier,Amount'],
+      ['Materiality & sampling', 'Materiality calculator and statistical or non-statistical sampling with system-calculated sizes.', 'sampling|All transactions|In the sample'],
+      ['Working trial balance to financials', 'Trial balance flows to lead schedules, financial statements and notes, with automated misstatement tracking.', 'flow|Trial balance,Lead schedules,Financials'],
+      ['Review & e-signature', 'Review management with raised and cleared points, plus integrated e-signature.', 'signature|Audit report|Partner'],
+      ['Client portal & confirmations', 'Request documents and manage confirmations with clients in one place.', 'request|Bank letter, please|letter.pdf|Confirmed'],
+      ['Reporting & practice tools', 'Audit report and letter drafting, ISQM and ISCA content, internal audit module and practice management.', 'report|Audit report']
     ],
     responsibilities: ['Architecture, full-stack development and production deployment', 'Technology leadership as CTO (2020–2025)', 'Technology, AI and security leadership as Co-Founder & CTSO (2025–present)'],
     engineering: ['ISO 27001 certified, with SOC 2 controls, daily backups and redundant infrastructure', 'Hosted on AWS in isolated VPCs with role-based access control and a web application firewall', 'TLS everywhere with HSTS, plus multi-factor authentication', 'MongoDB Atlas with dual redundancy; Node.js services, Redis for caching', 'Smart AI features for mapping, analytics and evidence review', 'Secure-by-design and DevSecOps practices across the delivery pipeline'],
@@ -34,16 +34,16 @@ var PROJECT_CATALOG = [
     tagline: 'Smart customer due diligence (CDD) platform',
     summary: 'Customer due diligence software for regulated firms. It guides a team through KYC and KYB checks, AML screening, risk assessment and sign-off in one client file, then keeps watch as the client’s risk changes. Built from scratch to production on the MERN stack and AWS, for accountants, company secretaries, solicitors, fund administrators, real estate agents and jewellers.',
     features: [
-      ['KYC and KYB onboarding', 'A guided workflow for individuals and companies, including identity checks and verification of ultimate owners.'],
-      ['AML screening', 'Screen clients against PEP, sanctions, regulatory watchlist and adverse-media data, as part of onboarding.'],
-      ['Smart match resolution', 'Work through possible matches quickly, with missed matches kept to a minimum.'],
-      ['Risk-based assessment', 'Rate each client high, medium or low across customer, geography, service, industry and delivery-channel risk.'],
-      ['Enhanced due diligence', 'Risk indicators raise alerts, so higher-risk clients get a closer look.'],
-      ['Ongoing monitoring', 'Continual screening, with alerts for new matches, checks that are due and IDs about to expire.'],
-      ['Supporting documents', 'Attach the evidence behind each detail and see what is still missing.'],
-      ['CDD reports and signature', 'Preview the full CDD form, download it as a PDF and send it for client signature.'],
-      ['Review and sign-off', 'Prepared, reviewed and signed-off stages, with a log of who did what.'],
-      ['Compliance dashboard', 'Clients, screenings, monitored cases and upcoming actions on one screen.']
+      ['KYC and KYB onboarding', 'A guided workflow for individuals and companies, including identity checks and verification of ultimate owners.', 'idcheck'],
+      ['AML screening', 'Screen clients against PEP, sanctions, regulatory watchlist and adverse-media data, as part of onboarding.', 'screening'],
+      ['Smart match resolution', 'Work through possible matches quickly, with missed matches kept to a minimum.', 'match'],
+      ['Risk-based assessment', 'Rate each client high, medium or low across customer, geography, service, industry and delivery-channel risk.', 'gauge|Customer,Geography,Service|Low risk'],
+      ['Enhanced due diligence', 'Risk indicators raise alerts, so higher-risk clients get a closer look.', 'alert'],
+      ['Ongoing monitoring', 'Continual screening, with alerts for new matches, checks that are due and IDs about to expire.', 'monitor|New match,Check due,ID expiring|Watching'],
+      ['Supporting documents', 'Attach the evidence behind each detail and see what is still missing.', 'slots|Passport,Address proof,Company file,Bank letter'],
+      ['CDD reports and signature', 'Preview the full CDD form, download it as a PDF and send it for client signature.', 'signature|CDD form|Client'],
+      ['Review and sign-off', 'Prepared, reviewed and signed-off stages, with a log of who did what.', 'stages|Prepared,Reviewed,Signed off'],
+      ['Compliance dashboard', 'Clients, screenings, monitored cases and upcoming actions on one screen.', 'dashboard|Clients,Screenings,Monitoring,Upcoming']
     ],
     responsibilities: ['Built from scratch to production', 'Architecture, full-stack development and AWS deployment', 'Product design in Sketch, handed off through Zeplin'],
     engineering: ['MERN stack end to end: MongoDB, Express, React and Node.js', 'Hosted on AWS and running in production', 'Refinitiv World-Check One integration for screening', 'Monitoring service that re-checks clients and raises alerts when something changes', 'Credit-based scanning, with a history of every search', 'CDD reports generated as PDF documents', 'Enterprise-ready workflow with review stages, sign-off and activity logs', 'Interface designed in Sketch and specified in Zeplin'],
@@ -59,12 +59,12 @@ var PROJECT_CATALOG = [
     tagline: 'Organize all your health reports in a single place',
     summary: 'A health management platform that helps people with diabetes manage their health better. It tracks health constantly and keeps every record in one place, with visual reports, live lab status updates and a community of friends and family.',
     features: [
-      ['Medical record management', 'Keep every medical record in a single, organised place.'],
-      ['Visual reports', 'Turn lab values into charts that are easy to read at a glance.'],
-      ['Family and community', 'Invite friends and family and build a supportive community.'],
-      ['Live lab status', 'Live updates on the status of your lab reports.'],
-      ['Secure sharing', 'Share reports with the people you choose.'],
-      ['Diabetes tracking', 'Track diabetic markers over time.']
+      ['Medical record management', 'Keep every medical record in a single, organised place.', 'library|Blood test,Scan,Prescription|All records'],
+      ['Visual reports', 'Turn lab values into charts that are easy to read at a glance.', 'chart'],
+      ['Family and community', 'Invite friends and family and build a supportive community.', 'community|You'],
+      ['Live lab status', 'Live updates on the status of your lab reports.', 'status|Sample collected,In the lab,Report ready'],
+      ['Secure sharing', 'Share reports with the people you choose.', 'share'],
+      ['Diabetes tracking', 'Track diabetic markers over time.', 'glucose|Healthy range']
     ],
     responsibilities: ['Full-stack development', 'Production deployment'],
     engineering: ['Real-time communication with WebRTC', 'Redis for session and cache performance', 'HAProxy load balancing in front of the application tier', 'Hosted on DigitalOcean', 'Motion and brand assets produced in After Effects and Illustrator'],
@@ -80,10 +80,10 @@ var PROJECT_CATALOG = [
     tagline: 'Organize all your health reports in a single place',
     summary: 'The mobile companion to Glukoin. Labs powered by Glukoin push live report status to patients, who can collect lab reports or create manual ones and keep all of their health data organised in one app.',
     features: [
-      ['Live status from labs', 'Glukoin-powered labs push live report status so you can plan your day.'],
-      ['One place for every report', 'Collect lab reports or create manual ones and keep them organised.'],
-      ['Visual risk indications', 'Lab tests and risk levels are shown visually, so insight takes seconds.'],
-      ['Glucose timeline', 'Track glucose levels across a timeline and see how they fluctuate.']
+      ['Live status from labs', 'Glukoin-powered labs push live report status so you can plan your day.', 'status|Sample collected,In the lab,Report ready'],
+      ['One place for every report', 'Collect lab reports or create manual ones and keep them organised.', 'library|Lab report,Manual entry,Lab report|All reports'],
+      ['Visual risk indications', 'Lab tests and risk levels are shown visually, so insight takes seconds.', 'gauge|Glucose,HbA1c,Lipids|Low risk'],
+      ['Glucose timeline', 'Track glucose levels across a timeline and see how they fluctuate.', 'glucose|Healthy range']
     ],
     responsibilities: ['Full-stack development', 'Built from scratch to publishing', 'Managed releases on Google Play and the App Store'],
     engineering: ['One React Native codebase shipped to iOS and Android', 'Visual risk indicators that turn lab values into at-a-glance insight', 'Node.js and MySQL back end', 'Design hand-off with Sketch and Zeplin'],
@@ -100,12 +100,12 @@ var PROJECT_CATALOG = [
     tagline: 'Cloud-based lab management software',
     summary: 'A simple, smart lab workflow management system. It handles billing, staff access, print layouts and revenue reporting for laboratories, including those that operate across multiple branches.',
     features: [
-      ['Smart billing', 'Fast, accurate billing for every test and order.'],
-      ['Workflow management', 'Move samples and reports through the lab with less friction.'],
-      ['Role-based staff access', 'Give each person access to only what their role needs.'],
-      ['Dynamic print configuration', 'Configure report and invoice layouts to match the lab.'],
-      ['Revenue reports', 'Smart, easy revenue reporting for owners and managers.'],
-      ['Multi-branch management', 'Run several branches from a single system.']
+      ['Smart billing', 'Fast, accurate billing for every test and order.', 'invoice|Invoice|Blood panel,Glucose,Report|Paid'],
+      ['Workflow management', 'Move samples and reports through the lab with less friction.', 'kanban|Received,In lab,Reported'],
+      ['Role-based staff access', 'Give each person access to only what their role needs.', 'roles|Front desk,Technician,Manager|Billing,Tests,Reports'],
+      ['Dynamic print configuration', 'Configure report and invoice layouts to match the lab.', 'layout'],
+      ['Revenue reports', 'Smart, easy revenue reporting for owners and managers.', 'chart'],
+      ['Multi-branch management', 'Run several branches from a single system.', 'community|HQ|places']
     ],
     responsibilities: ['Full-stack development', 'Production deployment'],
     engineering: ['MariaDB Galera cluster for a highly available multi-node database', 'Role-based access control across staff and branches', 'Cloud hosting on DigitalOcean'],
@@ -121,11 +121,11 @@ var PROJECT_CATALOG = [
     tagline: 'End-to-end conference booking solution',
     summary: 'A complete solution to automate conference booking and QR validation. The mobile app is designed for conference staff to monitor booking status, scan QR codes to validate tickets and get an instant attendance report.',
     features: [
-      ['Paperless QR ticketing', 'Go paperless with QR-based tickets and mobile validation.'],
-      ['Booking summary', 'See registrations and the total amount collected at a glance.'],
-      ['Booking history & invoices', 'Review past bookings and previous invoices.'],
-      ['Live ticket status', 'Know the status of every ticket in real time.'],
-      ['Instant attendance report', 'Scan on entry and get attendance reports straight away.']
+      ['Paperless QR ticketing', 'Go paperless with QR-based tickets and mobile validation.', 'qr|Come in'],
+      ['Booking summary', 'See registrations and the total amount collected at a glance.', 'dashboard|Registered,Paid,Pending,Refunded'],
+      ['Booking history & invoices', 'Review past bookings and previous invoices.', 'invoice|Booking|Entry pass,Workshop,Lunch|Paid'],
+      ['Live ticket status', 'Know the status of every ticket in real time.', 'status|Booked,Paid,Checked in'],
+      ['Instant attendance report', 'Scan on entry and get attendance reports straight away.', 'sampling|Registered guests|Checked in|most']
     ],
     responsibilities: ['Requirements gathering', 'Design and development of the React Native application', 'Managed releases on Google Play and the App Store'],
     engineering: ['Single React Native codebase for iOS and Android', 'On-device QR scanning for fast ticket validation at the door', 'UI assets created in Adobe Illustrator'],
@@ -142,9 +142,9 @@ var PROJECT_CATALOG = [
     tagline: 'Manage a client’s developer subscriptions',
     summary: 'A client portal for a financial data provider. Developers subscribe to the client’s different financial data products and see their API usage, while an admin portal lets the client manage every subscription.',
     features: [
-      ['Developer subscription management', 'Subscriptions for the client’s different financial data service products.'],
-      ['API usage statistics', 'Usage stats so developers can see how they consume each API.'],
-      ['Admin portal', 'The client manages developer subscriptions from one place.']
+      ['Developer subscription management', 'Subscriptions for the client’s different financial data service products.', 'subs'],
+      ['API usage statistics', 'Usage stats so developers can see how they consume each API.', 'chart|Mon,Tue,Wed,Thu,Fri,Sat'],
+      ['Admin portal', 'The client manages developer subscriptions from one place.', 'roles|Developer,Support,Admin|Usage,Plans,Users']
     ],
     responsibilities: ['Full-stack development', 'Delivered from scratch to deployment'],
     engineering: ['Tyk API gateway in front of the data products', 'Containerised with Docker and orchestrated on Kubernetes on Google Cloud', 'Java and Spring Boot services alongside the Node.js server'],
@@ -160,9 +160,9 @@ var PROJECT_CATALOG = [
     tagline: 'Company portfolio website',
     summary: 'The company website for Strakin Technologies, designed and developed end to end: brand-led visual design, a clear services story and a showcase of the company’s work.',
     features: [
-      ['Brand-led design', 'A visual identity carried consistently across the site.'],
-      ['Portfolio showcase', 'The company’s projects presented clearly.'],
-      ['Responsive layout', 'Built to work across screen sizes.']
+      ['Brand-led design', 'A visual identity carried consistently across the site.', 'brand'],
+      ['Portfolio showcase', 'The company’s projects presented clearly.', 'gallery'],
+      ['Responsive layout', 'Built to work across screen sizes.', 'responsive']
     ],
     responsibilities: ['Design and front-end development'],
     engineering: ['Responsive layout on Bootstrap', 'Graphics produced in Photoshop and Illustrator'],

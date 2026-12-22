@@ -469,25 +469,8 @@
     .cs-find input { width: 100%; height: 44px; border-radius: 12px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-main); padding: 0 1rem 0 2.5rem; font: 500 .9rem inherit; font-family: inherit; }
     .cs-find input:focus { outline: none; border-color: var(--accent-blue); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-blue) 12%, transparent); }
     .cs-find i { position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: .8rem; }
-    .cs-caps { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
-    .cs-cap { padding: 1.1rem 1.2rem; border-radius: 14px; border: 1px solid var(--border-color); background: var(--bg-card); transition: all .3s var(--ease-pro); }
-    .cs-cap:hover { border-color: var(--accent-pink); transform: translateY(-2px); }
-    .cs-cap b { display: flex; gap: .6rem; align-items: flex-start; line-height: 1.35; font-size: .92rem; font-weight: 800; margin-bottom: .3rem; }
-    .cs-cap b i { color: var(--accent-blue); font-size: .8rem; margin-top: .22rem; flex: none; }
-    .cs-cap span { font-size: .84rem; color: var(--text-muted); line-height: 1.55; }
-    .cs-cap mark, .cs-eng mark { background: color-mix(in srgb, var(--accent-blue) 25%, transparent); color: inherit; border-radius: 3px; padding: 0 2px; }
-    .cs-cap[hidden] { display: none; }
     .cs-none { color: var(--text-muted); font-size: .9rem; padding: .5rem 0; }
-    .cs-eng { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; counter-reset: eng; }
-    .cs-eng li { position: relative; display: flex; flex-direction: column; gap: .9rem; padding: 1.15rem 1.2rem 1.2rem; border-radius: 16px; border: 1px solid var(--border-color); background: var(--bg-card); overflow: hidden; transition: transform .35s var(--ease-pro), border-color .35s var(--ease-pro), box-shadow .35s var(--ease-pro); }
-    .cs-eng li::before { counter-increment: eng; content: counter(eng, decimal-leading-zero); position: absolute; top: .9rem; right: 1.1rem; font: 700 .7rem 'JetBrains Mono', monospace; letter-spacing: .08em; color: var(--text-muted); opacity: .55; }
-    .cs-eng li::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: linear-gradient(90deg, var(--accent-blue), transparent 70%); transform: scaleX(0); transform-origin: left; transition: transform .5s var(--ease-pro); }
-    .cs-eng li:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--accent-blue) 45%, var(--border-color)); box-shadow: var(--shadow-2); }
-    .cs-eng li:hover::after { transform: scaleX(1); }
-    .cs-eng .ei { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-size: .95rem; color: var(--accent-blue); background: color-mix(in srgb, var(--accent-blue) 11%, var(--bg-card)); border: 1px solid color-mix(in srgb, var(--accent-blue) 22%, var(--border-color)); flex: none; }
-    .cs-eng .t { font-size: .9rem; font-weight: 600; line-height: 1.6; color: var(--text-main); text-wrap: pretty; }
-    .cs-eng li[hidden] { display: none; }
-    @media (max-width: 640px) { .cs-eng { grid-template-columns: 1fr; } .cs-eng li { flex-direction: row; align-items: flex-start; } .cs-eng .t { padding-right: 1.8rem; } .cs-shots:not(.mob) { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) { .cs-shots:not(.mob) { grid-template-columns: 1fr; } }
     .cs-stack { display: grid; gap: 1.1rem; }
     .cs-layer h3 { font-size: .7rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--text-muted); margin-bottom: .55rem; }
     .cs-tech { display: flex; flex-wrap: wrap; gap: .5rem; }
@@ -527,7 +510,7 @@
     .lb-x { top: 20px; right: 20px; } .lb-p { left: 20px; top: 50%; } .lb-n { right: 20px; top: 50%; }
     .lb-cap { position: absolute; bottom: 22px; left: 0; right: 0; text-align: center; color: #cbd5e1; font-size: .8rem; font-weight: 600; }
     @media (max-width: 960px) { .cs-grid { grid-template-columns: 1fr; } .cs-side { position: static; order: -1; } .cs-spy { display: none; } .cs-rel { grid-template-columns: 1fr; } .cs-shots { grid-template-columns: 1fr 1fr; } }
-    @media (max-width: 640px) { .cs-caps { grid-template-columns: 1fr; } .cs-pn { grid-template-columns: 1fr; } .cs-stage.mob img { height: 44vh; } .cs-lb { padding: 1rem; } }
+    @media (max-width: 640px) { .cs-pn { grid-template-columns: 1fr; } .cs-stage.mob img { height: 44vh; } .cs-lb { padding: 1rem; } }
 
     /* ===== Enterprise design layer ===== */
     :root { --shadow-1: 0 1px 2px rgba(17,17,28,.05), 0 1px 1px rgba(17,17,28,.03); --shadow-2: 0 14px 34px -14px rgba(60,20,120,.25); --soft: color-mix(in srgb, var(--accent-blue) 9%, transparent); --soft-pink: color-mix(in srgb, var(--accent-pink) 10%, transparent); }
@@ -635,9 +618,11 @@
     .btn-cv:hover i { transform: translateX(2px) scale(1.08); }
     .view-switch button.active { transition: all .35s var(--ease-pro); }
     #theme-toggle-btn:hover i { transform: rotate(18deg); } #theme-toggle-btn i { transition: transform .5s var(--ease-pro); }
+    @media (max-width: 1280px) { main { overflow-x: clip; } }
     @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition-duration: .01ms !important; } }
     :focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 3px; border-radius: 6px; }
   </style>
+  <link rel="stylesheet" href="assets/css/case-study.css">
 </head>
 
 <body class="min-h-screen w-screen relative overflow-x-hidden selection:bg-pink-500/20">
@@ -1021,6 +1006,8 @@
 
   <script src="assets/js/projects.js"></script>
   <script src="assets/js/story-art.js"></script>
+  <script src="assets/js/case-art.js"></script>
+  <script src="assets/js/case-sections.js"></script>
   <script>
     function switchView(v) {
       try { localStorage.setItem('jb-view', v); } catch (e) {}
@@ -1086,8 +1073,8 @@
     let curId = null, lastFocus = null, spyObs = null, lbIdx = 0, lbImgs = [];
     const SECTIONS = [['cs-overview', 'Overview', 'fa-circle-info'], ['cs-caps', 'Capabilities', 'fa-list-check'], ['cs-eng', 'Engineering', 'fa-gears'], ['cs-stack', 'Stack', 'fa-layer-group'], ['cs-shots', 'Screens', 'fa-image']];
 
-    const ENG_ICONS = [[/iso 27001|encrypt|\btls\b|devsecops|secure-by-design/i, 'fa-shield-halved'], [/aws|cloud|digitalocean|hosted|\bs3\b|cloudfront/i, 'fa-cloud'], [/kubernetes|container|docker|orchestrat/i, 'fa-cubes'], [/\bai\b|smart ai|machine/i, 'fa-wand-magic-sparkles'], [/mongo|mysql|sql|database/i, 'fa-database'], [/redis|cach|latency/i, 'fa-bolt'], [/webrtc|real-time|realtime|socket/i, 'fa-tower-broadcast'], [/load balanc|haproxy|scal|queue/i, 'fa-scale-balanced'], [/isolat|firewall|access control|multi-tenant/i, 'fa-lock'], [/api|gateway|integration|portal/i, 'fa-plug'], [/after effects|illustrator|motion|design|brand/i, 'fa-pen-ruler'], [/mobile|react native|ios|android/i, 'fa-mobile-screen'], [/pdf|report|document/i, 'fa-file-lines'], [/pipeline|deploy|release/i, 'fa-code-branch']];
-    function engIcon(t) { for (const [re, ic] of ENG_ICONS) if (re.test(t)) return ic; return 'fa-gears'; }
+    const TECH_NAMES = [...new Set([].concat(...P.map(techsOf)))].sort((a, b) => b.length - a.length);
+    const techIn = { icon: techIcon, find: s => TECH_NAMES.filter(n => { const re = new RegExp('(^|[^\\w])' + n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![\\w])', 'i'), hit = re.test(s); if (hit) s = s.replace(re, '$1'); return hit; }).slice(0, 4) };
     function techIcon(t) { const m = TECH_META[t] || {}; return m.svg ? `<img src="2019/img/brands/${m.svg}.svg" alt="" loading="lazy" decoding="async">` : m.fa ? `<i class="${m.fa} ti"></i>` : `<span class="mono">${esc(t.charAt(0))}</span>`; }
     function techChip(t) {
       const n = usage(t);
@@ -1128,12 +1115,10 @@
             <div class="cs-kw" aria-label="Keywords">${p.keywords.map(k => `<button type="button" data-kw="${esc(k)}"><i class="fa-solid fa-hashtag"></i>${esc(k)}</button>`).join('')}</div>
           </section>
           <section class="cs-sec" id="cs-caps"><h2><i class="fa-solid fa-list-check"></i> Capabilities</h2>
-            <div class="cs-find"><i class="fa-solid fa-magnifying-glass"></i><input id="cs-q" type="search" placeholder="Find within this case study…" aria-label="Find within this case study" autocomplete="off"></div>
-            <div class="cs-caps" id="cs-capgrid">${p.features.map(f => `<div class="cs-cap"><b><i class="fa-solid fa-circle-check"></i><span class="t">${esc(f[0])}</span></b><span class="d">${esc(f[1])}</span></div>`).join('')}</div>
-            <p class="cs-none" id="cs-none" hidden>Nothing matches that search.</p>
+            ${CaseSections.caps(p, esc)}
           </section>
           <section class="cs-sec" id="cs-eng"><h2><i class="fa-solid fa-gears"></i> Engineering highlights</h2>
-            <ul class="cs-eng" id="cs-enggrid">${p.engineering.map(e => `<li><span class="ei"><i class="fa-solid ${engIcon(e)}"></i></span><span class="t">${esc(e)}</span></li>`).join('')}</ul>
+            ${CaseSections.eng(p, esc, techIn)}
           </section>
           <section class="cs-sec" id="cs-stack"><h2><i class="fa-solid fa-layer-group"></i> Technology stack</h2>
             <div class="cs-stack">${Object.entries(p.stack).map(([k, v]) => `<div class="cs-layer"><h3>${esc(k)}</h3><div class="cs-tech">${v.map(techChip).join('')}</div></div>`).join('')}</div>
@@ -1181,8 +1166,8 @@
       document.body.style.overflow = 'hidden';
       scroller.scrollTo({ top: 0, behavior: 'auto' });
       document.title = `${p.name} · Case Study | Jothibasu`;
-      if (!fromHistory) { const h = '#project/' + id; if (wasOpen) history.replaceState({ cs: id }, '', h); else history.pushState({ cs: id }, '', h); }
-      setupSpy(); updateProgress();
+      if (!fromHistory) { const h = '#project/' + id; if (wasOpen) history.replaceState(history.state && { cs: id }, '', h); else history.pushState({ cs: id }, '', h); }
+      setupSpy(); CaseSections.mount(scroller); updateProgress();
       if (!wasOpen) setTimeout(() => document.getElementById('cs-close').focus({ preventScroll: true }), 60);
     }
     function closeCaseStudy(fromHistory) {
@@ -1190,6 +1175,7 @@
       modal.classList.remove('active'); modal.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = ''; document.title = 'Jothibasu | Co-Founder & CTSO';
       if (spyObs) spyObs.disconnect();
+      CaseSections.unmount();
       if (!fromHistory && history.state && history.state.cs) history.back(); else if (!fromHistory) history.replaceState(null, '', location.pathname + location.search);
       curId = null;
       if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
@@ -1208,15 +1194,8 @@
     }
     scroller.addEventListener('scroll', updateProgress, { passive: true });
 
-    // In-modal smart find (filters capabilities + engineering, highlights matches)
-    function hl(el, q) { const t = el.dataset.raw || (el.dataset.raw = el.textContent); el.innerHTML = q ? esc(t).replace(new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'ig'), '<mark>$1</mark>') : esc(t); }
-    content.addEventListener('input', e => {
-      if (e.target.id !== 'cs-q') return;
-      const q = e.target.value.trim(); let shown = 0;
-      document.querySelectorAll('#cs-capgrid .cs-cap').forEach(c => { const txt = c.textContent.toLowerCase(), ok = !q || txt.includes(q.toLowerCase()); c.hidden = !ok; if (ok) shown++; c.querySelectorAll('.t,.d').forEach(n => hl(n, ok ? q : '')); });
-      document.querySelectorAll('#cs-enggrid li').forEach(l => { const ok = !q || l.textContent.toLowerCase().includes(q.toLowerCase()); l.hidden = !ok; l.querySelectorAll('.t').forEach(n => hl(n, ok ? q : '')); });
-      document.getElementById('cs-none').hidden = shown > 0 || !q;
-    });
+    // In-modal find: filters both sections and marks the matches
+    content.addEventListener('input', e => { if (e.target.id === 'cs-q') CaseSections.find(e.target.value.trim()); });
 
     // Delegated clicks
     modal.addEventListener('click', e => {

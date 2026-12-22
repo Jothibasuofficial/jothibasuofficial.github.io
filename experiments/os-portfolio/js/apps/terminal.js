@@ -215,7 +215,7 @@ function termRun(cmd) {
 }
 
 function termCat(item) {
-  if (item.kind === 'project') { var p = item.ref; return tHead('# ' + esc(p.name)) + '  <span class="t-dim">' + esc(p.category) + '</span>\n\n' + esc(p.desc) + '\n\n' + tHead('Role') + '  ' + esc(p.role) + '\n' + tHead('Stack') + ' ' + esc(p.tech.join(', ')) + '\n' + tHead('Features') + '\n' + p.features.map(function (f) { return '  • ' + esc(f); }).join('\n') + (p.link ? '\n\n' + '<span class="t-blue">' + p.link + '</span>' : ''); }
+  if (item.kind === 'project') { var p = item.ref; return tHead('# ' + esc(p.name)) + '  <span class="t-dim">' + esc(p.category) + '</span>\n\n' + esc(p.desc) + '\n\n' + tHead('Role') + '  ' + esc(p.role) + '\n' + tHead('Stack') + ' ' + esc(p.tech.join(', ')) + '\n' + tHead('Features') + '\n' + p.features.map(function (f) { return '  • ' + esc(f[0] + ': ' + f[1]); }).join('\n') + (p.link ? '\n\n' + '<span class="t-blue">' + p.link + '</span>' : ''); }
   if (item.kind === 'lab') return tHead(esc(item.ref.name)) + '\n' + esc(item.ref.desc) + '\n\n<span class="t-dim">open ' + slug(item.ref.name) + '</span>';
   if (item.kind === 'article') return tHead(esc(item.ref.title)) + '\n' + esc(item.ref.desc) + '\n\n<span class="t-blue">' + item.ref.url + '</span>';
   if (item.kind === 'readme') return tHead('# Hello 👋') + '\nThis is an interactive macOS-style portfolio built with vanilla HTML, CSS & JS.\nTry: <span class="t-green">projects</span>, <span class="t-green">open messages</span>, <span class="t-green">sudo hire jothibasu</span>';
