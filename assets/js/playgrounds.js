@@ -7,6 +7,7 @@
  *   - experiments/shared/js/layout/chrome.js   each playground's header, breadcrumb and prev/next links
  *   - experiments/os-portfolio            maps live entries into LABS (Finder, Spotlight, Safari, Terminal)
  *
+ * Order matters: it is the Featured order and the previous / next order. Keep topics together, live ones first.
  * Add or edit a playground here, then run `npm run build` in experiments/. Never copy these fields elsewhere.
  * `path` is relative to experiments/. `os` carries the macOS view's folder art (its ids predate this file).
  */
@@ -14,11 +15,25 @@
   'use strict';
   var PLAYGROUND_CATALOG = [
     {
-      id: 'os-portfolio', name: 'macOS Desktop Portfolio', path: 'os-portfolio/index.html', category: 'Interface', status: 'live', isNew: true,
-      icon: 'fa-desktop', color: '#4f46e5', cta: 'Open the desktop',
-      summary: 'This portfolio as a working macOS-style desktop: draggable and snappable windows, Finder with Quick Look, Safari, Messages, Mail, Notes, Terminal, System Settings, Spotlight search, Control Center, and light/dark themes.',
-      tags: ['Vanilla JS', 'Window manager', 'Spotlight', 'Dark mode'],
-      shell: false
+      id: 'caching', name: 'Caching Course', path: 'caching/index.html', category: 'Full-Stack', status: 'live', isNew: true,
+      icon: 'fa-bolt-lightning', color: '#0284c7', cta: 'Start the course',
+      summary: 'Learn caching from zero in 17 short animated lessons, from a loaf of bread in the cupboard to a busy live system in 3D.',
+      tags: ['Course', 'CDN', 'Redis', 'Three.js'],
+      os: { id: 'caching', glyph: '⚡', c1: '#38BDF8', c2: '#0284C7', topic: 'Performance' }
+    },
+    {
+      id: 'mern-lifecycle-map', name: 'MERN Lifecycle Map', path: 'mern-lifecycle-map/index.html', category: 'Full-Stack', status: 'live',
+      icon: 'fa-arrows-spin', color: '#f97316', cta: 'Open the lifecycle map',
+      summary: 'Follow a request end to end: React state change, Express API, down to the MongoDB document, and back to the UI.',
+      tags: ['React', 'Express', 'MongoDB', 'Data flow'],
+      os: { id: 'mern-lifecycle', glyph: '🔄', c1: '#FF9F0A', c2: '#FF6A00', topic: 'Architecture' }
+    },
+    {
+      id: 'mongo-architect', name: 'MongoQuery Architect', path: 'mongo-architect/index.html', category: 'Databases', status: 'live',
+      icon: 'fa-leaf', color: '#10b981', cta: 'Open the plan visualizer',
+      summary: 'A D3.js execution-plan mapper that draws the explain-plan tree so you can spot slow collection scans and fix missing indexes.',
+      tags: ['MongoDB', 'Explain plan', 'Indexing', 'D3.js'],
+      os: { id: 'mongo-architect', glyph: '🍃', c1: '#34C759', c2: '#00A86B', topic: 'Database' }
     },
     {
       id: 'js-visualize', name: 'JS-Visualizer Pro', path: 'js-visualize/index.html', category: 'Runtime & Memory', status: 'live',
@@ -33,20 +48,6 @@
       summary: 'A visual memory tracker showing how fixed values sit in the fast stack while complex objects get reference pointers into the dynamic heap.',
       tags: ['Stack', 'Heap', 'References', 'Memory model'],
       os: { id: 'stack-vs-heap', glyph: '🧊', c1: '#FF6B6B', c2: '#FF3B30', topic: 'Memory' }
-    },
-    {
-      id: 'mongo-architect', name: 'MongoQuery Architect', path: 'mongo-architect/index.html', category: 'Databases', status: 'live',
-      icon: 'fa-leaf', color: '#10b981', cta: 'Open the plan visualizer',
-      summary: 'A D3.js execution-plan mapper that draws the explain-plan tree so you can spot slow collection scans and fix missing indexes.',
-      tags: ['MongoDB', 'Explain plan', 'Indexing', 'D3.js'],
-      os: { id: 'mongo-architect', glyph: '🍃', c1: '#34C759', c2: '#00A86B', topic: 'Database' }
-    },
-    {
-      id: 'mern-lifecycle-map', name: 'MERN Lifecycle Map', path: 'mern-lifecycle-map/index.html', category: 'Full-Stack', status: 'live',
-      icon: 'fa-arrows-spin', color: '#f97316', cta: 'Open the lifecycle map',
-      summary: 'Follow a request end to end: React state change, Express API, down to the MongoDB document, and back to the UI.',
-      tags: ['React', 'Express', 'MongoDB', 'Data flow'],
-      os: { id: 'mern-lifecycle', glyph: '🔄', c1: '#FF9F0A', c2: '#FF6A00', topic: 'Architecture' }
     },
     {
       id: 'osi-model', name: 'OSI Model Explorer', path: 'osi-model/index.html', category: 'Networking & DevOps', status: 'live',
@@ -70,18 +71,25 @@
       os: { id: 'attention-sandbox', glyph: '🧠', c1: '#FF5C8A', c2: '#FF2D55', topic: 'AI' }
     },
     {
-      id: 'kinetic-xox', name: 'Kinetic XOX Arena', path: 'kinetic-xox/index.html', category: 'Interface', status: 'live',
-      icon: 'fa-xmarks-lines', color: '#0d9488', cta: 'Enter the arena',
-      summary: 'An interaction study: a spring-physics grid that warps under the cursor, procedurally drawn vector marks and a custom Web Audio synth.',
-      tags: ['Spring physics', 'Web Audio', 'Canvas', 'Motion design'],
-      os: { id: 'kinetic-xox', glyph: '⭕', c1: '#40E0D0', c2: '#00B3A4', topic: 'Interaction' }
-    },
-    {
       id: 'earth-axis', name: 'Earth Axis Explorer', path: 'earth-axis/index.html', category: 'Science', status: 'live',
       icon: 'fa-earth-americas', color: '#3b82f6', cta: 'Open the planet',
       summary: 'A 3D planetary simulation of geographic versus magnetic poles that explains axial tilt, magnetic drift and polar phenomena.',
       tags: ['3D', 'Geomagnetism', 'Axial tilt', 'Simulation'],
       os: { id: 'earth-axis', glyph: '🌍', c1: '#32ADE6', c2: '#0A84FF', topic: '3D Simulation' }
+    },
+    {
+      id: 'os-portfolio', name: 'macOS Desktop Portfolio', path: 'os-portfolio/index.html', category: 'Interface', status: 'live',
+      icon: 'fa-desktop', color: '#4f46e5', cta: 'Open the desktop',
+      summary: 'This portfolio as a working macOS-style desktop: draggable and snappable windows, Finder with Quick Look, Safari, Messages, Mail, Notes, Terminal, System Settings, Spotlight search, Control Center, and light/dark themes.',
+      tags: ['Vanilla JS', 'Window manager', 'Spotlight', 'Dark mode'],
+      shell: false
+    },
+    {
+      id: 'kinetic-xox', name: 'Kinetic XOX Arena', path: 'kinetic-xox/index.html', category: 'Interface', status: 'live',
+      icon: 'fa-xmarks-lines', color: '#0d9488', cta: 'Enter the arena',
+      summary: 'An interaction study: a spring-physics grid that warps under the cursor, procedurally drawn vector marks and a custom Web Audio synth.',
+      tags: ['Spring physics', 'Web Audio', 'Canvas', 'Motion design'],
+      os: { id: 'kinetic-xox', glyph: '⭕', c1: '#40E0D0', c2: '#00B3A4', topic: 'Interaction' }
     },
     {
       id: 'convnet-matrix', name: 'ConvNet Layer Matrix', category: 'AI & ML', status: 'soon',

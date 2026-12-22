@@ -206,3 +206,6 @@
 @media (hover: none) { [data-tip]::after { display: none; } }
 [data-tip]:hover::after, [data-tip]:focus-visible::after { opacity: 1; transform: translate(-50%, 0); transition-delay: 0.35s; }
 [data-tip-pos='up']::after { top: auto; bottom: calc(100% + 8px); }
+/* The last header button sits at the page edge: keep its tooltip inside. */
+.jb-top-actions > [data-tip]:last-child::after { left: auto; right: 0; transform: translateY(-4px); }
+.jb-top-actions > [data-tip]:last-child:is(:hover, :focus-visible)::after { transform: none; }

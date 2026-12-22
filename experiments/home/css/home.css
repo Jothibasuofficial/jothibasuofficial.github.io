@@ -3,7 +3,7 @@
  * buttons, chips, cards, inputs, motion come from shared/dist/jb.css.
  * ========================================================================== */
 .jb-home { display: flex; flex-direction: column; }
-.jb-home main { flex: 1; }
+.jb-home main { flex: 1; overflow-x: clip; } /* parts that slide in from the side must not widen the page */
 
 /* Header command button */
 .home-cmd { display: inline-flex; align-items: center; gap: 10px; height: 40px; padding: 0 8px 0 14px; border-radius: var(--jb-r-md); border: 1px solid var(--jb-line); background: var(--jb-surface); color: var(--jb-muted); font-size: 0.8rem; font-weight: 600; box-shadow: var(--jb-shadow-1); transition: border-color var(--jb-t) var(--jb-ease), color var(--jb-t), transform var(--jb-t) var(--jb-ease); }
@@ -56,7 +56,8 @@
 .home-section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; margin-bottom: 22px; }
 .home-search { width: min(100%, 380px); }
 .home-tools { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }
-.home-count { font-size: 0.8rem; color: var(--jb-muted); font-weight: 600; margin-bottom: 18px; min-height: 1.4em; }
+.home-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 16px; margin-bottom: 18px; }
+.home-count { font-size: 0.8rem; color: var(--jb-muted); font-weight: 600; min-height: 1.4em; }
 
 /* ---------- Cards ---------- */
 .home-grid { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }

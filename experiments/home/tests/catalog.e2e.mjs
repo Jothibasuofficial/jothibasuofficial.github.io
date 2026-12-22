@@ -7,8 +7,8 @@ export default async function ({ page, url, assert, shot, step }) {
     await page.goto(url('index.html'), { waitFor: 'jb' });
     await page.sleep(400);
     assert.deepEqual(page.errors, [], page.errors.join('\n'));
-    assert.equal(await page.count('#grid > li'), 14);
-    assert.equal((await page.text('#count')).trim(), '14 playgrounds');
+    assert.equal(await page.count('#grid > li'), 15);
+    assert.equal((await page.text('#count')).trim(), '15 playgrounds');
     assert.equal(await page.count('script[src*="tailwind"]'), 0);
   });
   await shot('desktop');
@@ -16,7 +16,7 @@ export default async function ({ page, url, assert, shot, step }) {
   await step('hero headline splits into interactive letters; stats count up to catalogue values', async () => {
     assert.ok(await page.count('[data-letters] .ch') > 5);
     await page.eval(`document.querySelector('.home-stats').scrollIntoView()`);
-    await page.waitFor(`document.querySelector('.home-stats b').textContent === '10'`, 4000);
+    await page.waitFor(`document.querySelector('.home-stats b').textContent === '11'`, 4000);
   });
 
   await step('topic chip filters (FLIP) and syncs the URL', async () => {
@@ -37,7 +37,7 @@ export default async function ({ page, url, assert, shot, step }) {
     await page.type('#q', 'zzzzqx');
     await page.waitFor(`!document.querySelector('#empty').hidden`, 2000);
     await page.click('#reset');
-    await page.waitFor(`document.querySelectorAll('#grid > li:not([hidden])').length === 14`, 2000);
+    await page.waitFor(`document.querySelectorAll('#grid > li:not([hidden])').length === 15`, 2000);
   });
 
   await step('sort control orders A–Z and moves its thumb', async () => {
@@ -85,7 +85,7 @@ export default async function ({ page, url, assert, shot, step }) {
     await page.type(null, 'osi');
     await page.sleep(100);
     await page.press('Enter');
-    await page.waitFor(`location.pathname.endsWith('/osi-model/index.html')`, 8000);
+    await page.waitFor(`location.pathname.endsWith('/osi-model/index.html') && window.JB && JB.boot && JB.boot.booted`, 8000); // the visit is saved on boot
   });
 
   await step('visiting a playground marks it "Visited" and fills the Continue strip', async () => {

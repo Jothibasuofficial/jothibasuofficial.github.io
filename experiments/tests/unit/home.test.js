@@ -31,7 +31,7 @@ test('CatalogView: set() reports changes and rejects unknown sorts', () => {
 test('CatalogView: summary wording', () => {
   const v = new CatalogView(list, { category: 'AI & ML', query: ' token ' });
   assert.equal(v.summary(1), '1 playground in AI & ML matching “token”');
-  assert.equal(new CatalogView(list).summary(14), '14 playgrounds');
+  assert.equal(new CatalogView(list).summary(15), '15 playgrounds');
 });
 
 test('CatalogView: URL round-trip and sanitisation', () => {
