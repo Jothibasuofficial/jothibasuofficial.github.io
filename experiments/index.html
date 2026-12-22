@@ -36,7 +36,6 @@
 </head>
 <body class="jb-home">
   <a class="jb-skip" href="#playgrounds">Skip to playgrounds</a>
-  <div class="jb-ambient" data-ambient aria-hidden="true"><i class="jb-orb a"></i><i class="jb-orb b"></i><div class="jb-grid-glow"></div></div>
 
   <header class="jb-top contained">
     <div class="jb-top-in">
@@ -56,6 +55,8 @@
   </header>
 
   <main class="jb-page" id="main">
+    <div class="home-hero-band">
+    <canvas class="home-lab" id="lab-bench" aria-hidden="true"></canvas>
     <section class="home-hero jb-wrap" aria-labelledby="hero-h">
       <p class="jb-eyebrow pill" data-reveal><span class="jb-live-dot" aria-hidden="true"></span> Interactive playgrounds · runs in your browser</p>
       <h1 id="hero-h" data-reveal="zoom">Learn how software really works, <span class="home-hl" data-letters>by poking at it.</span></h1>
@@ -71,6 +72,7 @@
 <!-- /gen:stats -->
       </div>
     </section>
+    </div>
 
     <section class="home-continue jb-wrap" id="continue" aria-label="Recently opened" hidden></section>
 
@@ -282,6 +284,7 @@
   <script src="home/js/ui/card-grid.js"></script>
   <script src="home/js/ui/command-palette.js"></script>
   <script src="home/js/ui/continue-strip.js"></script>
+  <script src="home/js/ui/lab-bench.js"></script>
   <script src="home/js/main.js"></script>
 </body>
 </html>

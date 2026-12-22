@@ -163,9 +163,9 @@ code, kbd, pre, samp { font-family: var(--jb-mono); }
 .jb-skip { position: absolute; left: -999px; top: 8px; z-index: 200; padding: 8px 14px; border-radius: var(--jb-r-sm); background: var(--jb-accent); color: var(--jb-on-accent); font-weight: 700; }
 .jb-skip:focus { left: 12px; }
 
-/* ---------- Ambient background (grid + orbs + cursor glow) ----------
+/* ---------- Ambient background (grid + orbs) ----------
  * Markup is injected by JB.chrome (or written by hand):
- *   <div class="jb-ambient" aria-hidden="true"><i class="jb-orb a"></i><i class="jb-orb b"></i><div class="jb-grid-glow"></div></div>
+ *   <div class="jb-ambient" aria-hidden="true"><i class="jb-orb a"></i><i class="jb-orb b"></i></div>
  */
 .jb-ambient { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
 .jb-ambient::before {
@@ -179,20 +179,10 @@ code, kbd, pre, samp { font-family: var(--jb-mono); }
 .jb-orb.a { top: -10%; left: -10%; background: radial-gradient(closest-side, var(--jb-orb-blue), transparent); animation: jb-orb 15s ease-in-out infinite; }
 .jb-orb.b { bottom: -10%; right: -10%; background: radial-gradient(closest-side, var(--jb-orb-pink), transparent); animation: jb-orb 18s ease-in-out infinite reverse; }
 @keyframes jb-orb { 0%, 100% { translate: 0 0; scale: 1; } 50% { translate: 2% 3%; scale: 1.05; } }
-.jb-grid-glow {
-  position: absolute; inset: 0; opacity: 0; transition: opacity 0.6s ease;
-  background-image: linear-gradient(color-mix(in srgb, var(--jb-pink) 50%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--jb-blue) 55%, transparent) 1px, transparent 1px);
-  background-size: var(--jb-grid-size) var(--jb-grid-size);
-  -webkit-mask-image: radial-gradient(circle 240px at var(--gx, -999px) var(--gy, -999px), #000 0%, rgba(0, 0, 0, 0.45) 45%, transparent 100%);
-  mask-image: radial-gradient(circle 240px at var(--gx, -999px) var(--gy, -999px), #000 0%, rgba(0, 0, 0, 0.45) 45%, transparent 100%);
-}
-.jb-glow-on .jb-grid-glow { opacity: 1; }
 .jb-app, .jb-page { position: relative; z-index: 1; }
 
-@media (hover: none) { .jb-grid-glow { display: none; } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
-  .jb-grid-glow { display: none; }
 }
 
 /* ---- shared/css/components.css ---- */

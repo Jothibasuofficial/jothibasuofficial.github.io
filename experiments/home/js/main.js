@@ -14,6 +14,7 @@
     /* ---------- state ---------- */
     const categories = catalog.categories().map((c) => c.name);
     const view = new CatalogView(catalog.all(), CatalogView.fromQuery(location.search, categories));
+    new JB.home.LabBench(qs('#lab-bench')).mount();
     const grid = new JB.home.CardGrid(qs('#grid')).mount();
     const input = qs('#q');
     const chips = qsa('#filters .jb-chip');
