@@ -184,6 +184,7 @@ function safariLoaded(frame) {
 function safariStart() {
   var fav = [
     { n: 'Smart Audit', k: 'smartaudit.co', c: '#0A84FF', t: 'S' },
+    { n: 'Compliance Box', k: 'compliancebox.co', c: '#0E179E', t: 'CB' },
     { n: 'Glukoin', k: 'glukoin.com', c: '#FF375F', t: 'G' },
     { n: 'Strakin', k: 'strakin.com', c: '#BF5AF2', t: 'S' },
     { n: 'Portfolio', k: 'jothibasuofficial.github.io', c: '#30B94D', t: '🏠' },

@@ -40,7 +40,7 @@
           blurb: 'Co-Founder & CTSO at Smart Audit. 2x founder building AI-driven, audit-ready platforms with enterprise-grade security and global scale.',
           primary: 'Selected Ecosystems',
           secondary: 'Download CV',
-          stats: [['10+', 'Years building'], ['2x', 'Founder'], ['7', 'Production ecosystems'], ['10', 'Live playgrounds']],
+          stats: [['10+', 'Years building'], ['2x', 'Founder'], ['8', 'Production ecosystems'], ['12', 'Live playgrounds']],
         },
       },
 

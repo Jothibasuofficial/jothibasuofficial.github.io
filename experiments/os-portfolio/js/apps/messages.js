@@ -193,7 +193,7 @@ function msgAnswer(q) {
   var cur = EXPERIENCE[0];
   if (has(/\b(hi|hello|hey|hola|yo|sup)\b/)) return { text: 'Hey there! 👋 Great to meet you. Want a quick tour of my work, my stack, or how to reach me?' };
   if (has(/project|build|built|ship|product|portfolio|work on|case stud/)) return {
-    text: 'I’ve shipped ' + PROJECTS.length + ' production ecosystems — ' + PROJECTS.slice(0, 4).map(function (p) { return p.name; }).join(', ') + ' and more — across fintech, healthcare and event-tech. I’ve also built ' + LABS.length + ' interactive playgrounds.',
+    text: 'I’ve shipped ' + PROJECTS.length + ' production ecosystems — ' + PROJECTS.slice(0, 4).map(function (p) { return p.name; }).join(', ') + ' and more — across audit, compliance, fintech, healthcare and event-tech. I’ve also built ' + LABS.length + ' interactive playgrounds.',
     chip: [{ label: 'Open Projects', run: "openOrFocusWindow('finder',{loc:'projects'})" }, { label: 'Open Playgrounds', run: "openOrFocusWindow('finder',{loc:'playgrounds'})" }] };
   if (has(/stack|tech|skill|language|framework|tool|cloud|react|node|angular|mongo|docker/)) return {
     text: 'Day to day: React / React Native / Angular on the front, Node.js + MongoDB / MySQL / Redis behind it, deployed on Docker & Kubernetes across GCP, AWS and DigitalOcean. I also design in Sketch and Adobe XD.',

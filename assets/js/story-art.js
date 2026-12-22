@@ -64,6 +64,31 @@
       return scene(o, ['Import', 'Map with AI', 'Review', 'Sign off']);
     },
 
+    compliancebox: function () {
+      var OK = '#0ACF97', WARN = '#FFB020', BAD = '#F4496D', tint = 'color-mix(in srgb,' + C + ' 12%,' + CARD + ')', o = '';
+      // 1. who is the client?
+      o += g(0, box(30, 40, 200, 262, 16) + t(50, 72, 'Client', 15, 700) + '<circle cx="74" cy="116" r="24" fill="' + tint + '"/><circle cx="74" cy="109" r="9" fill="' + C + '"/><path d="M58 131c0-18 32-18 32 0" fill="' + C + '"/>' + t(110, 112, 'Jothibasu', 15, 700) + t(110, 131, 'Director', 12, 500, MUT));
+      ['Identity', 'Address', 'Owners'].forEach(function (l, i) { o += g(6 + i * 4, '<circle cx="62" cy="' + (176 + i * 40) + '" r="11" fill="' + OK + '"/>' + check(62, 177 + i * 40, '#fff', .65) + t(84, 181 + i * 40, l, 14, 600)); });
+      o += path('M230 170C252 170 252 170 272 170', 20, C, 2.5);
+      // 2. screen against the lists
+      o += g(24, box(274, 40, 236, 262, 16) + t(294, 72, 'Screening', 15, 700) + '<g class="float"><circle cx="478" cy="66" r="10" fill="none" stroke="' + C + '" stroke-width="3"/><path d="M485 73l8 8" stroke="' + C + '" stroke-width="3" stroke-linecap="round"/></g>');
+      [['PEPs', 'Clear', OK], ['Sanctions', 'Clear', OK], ['Watchlists', 'Clear', OK], ['Adverse media', '1 match', WARN]].forEach(function (r, i) {
+        var y = 92 + i * 38;
+        o += g(28 + i * 4, '<line x1="294" x2="490" y1="' + y + '" y2="' + y + '" stroke="' + LINE + '"/>' + t(294, y + 25, r[0], 14, 600) + '<rect x="412" y="' + (y + 8) + '" width="78" height="23" rx="11.5" fill="' + r[2] + '" fill-opacity=".2"/><circle cx="425" cy="' + (y + 19.5) + '" r="4" fill="' + r[2] + '"/>' + t(435, y + 24, r[1], 12, 700));
+      });
+      o += g(44, '<rect x="294" y="252" width="196" height="32" rx="9" fill="' + tint + '"/>' + check(312, 268, C, .7) + t(328, 273, 'Match reviewed, cleared', 13, 700));
+      o += path('M510 170C532 170 532 170 552 170', 46, C, 2.5);
+      // 3. how risky?
+      o += g(50, box(554, 40, 216, 262, 16) + t(574, 72, 'Risk', 15, 700) + '<g fill="none" stroke-width="15"><path d="M610 158A52 52 0 0 1 634 114" stroke="' + OK + '"/><path d="M641 110A52 52 0 0 1 683 110" stroke="' + WARN + '"/><path d="M690 114A52 52 0 0 1 714 158" stroke="' + BAD + '"/></g>');
+      o += g(56, '<path d="M662 158L640 124" stroke="' + TXT + '" stroke-width="5" stroke-linecap="round"/><circle cx="662" cy="158" r="7" fill="' + TXT + '"/>' + t(662, 188, 'Low', 18, 800, TXT, 'middle'));
+      ['Customer', 'Geography', 'Industry'].forEach(function (l, i) { o += g(60 + i * 2, t(574, 218 + i * 28, l, 12, 600, MUT) + '<rect x="650" y="' + (210 + i * 28) + '" width="100" height="8" rx="4" fill="' + LINE + '"/>') + bar(650, 210 + i * 28, [32, 54, 24][i], 62 + i * 2, [OK, WARN, OK][i]); });
+      // 4. keep watching
+      o += g(72, box(30, 322, 740, 56, 14, tint, C) + '<path d="M58 334l14 5v10c0 9-6 15-14 18-8-3-14-9-14-18v-10z" fill="' + C + '"/>' + check(58, 349, '#fff', .8) + t(86, 346, 'Ongoing monitoring', 14, 700) + t(86, 364, 'Signed off · still being watched', 12, 500, MUT));
+      o += path('M330 350H384L394 334 408 366 420 344 426 350H478L488 334 502 366 514 344 520 350H566', 74, C, 2.5);
+      o += g(80, '<circle class="blink" cx="594" cy="350" r="6" fill="' + WARN + '"/>' + t(608, 355, 'ID expires in 30 days', 13, 700));
+      return scene(o, ['Identify', 'Screen', 'Assess risk', 'Monitor']);
+    },
+
     'glukoin-web': function () {
       var o = g(0, box(40, 56, 150, 210, 14) + t(58, 88, 'Lab report', 14, 700) + bar(58, 104, 110, 2) + bar(58, 124, 80, 4) + bar(58, 144, 100, 6) + bar(58, 164, 70, 8) + bar(58, 184, 110, 10) + pill(58, 220, 72, 'HbA1c', C));
       o += path('M190 160C215 160 215 160 238 160', 12, C, 2.5);
