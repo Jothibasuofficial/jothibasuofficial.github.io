@@ -11,7 +11,7 @@ The site is made of small files, each with one job and under 100 lines. A build 
 | Case study drawings and sections | `assets/js/story-art/`, `case-art/`, `eng-art.js`, `case-sections/`, `assets/css/case-study/` |
 | Labs | `experiments/`, see its [README](experiments/README.md) |
 
-`bundle.json` lists which parts make which file, in order. `2018/` and `2019/` are the earlier sites and stay as they are.
+`bundle.json` lists which parts make which file, in order. Generated pages are also squeezed: notes and extra spacing in the parts never reach visitors, so write them freely. The home page loads `assets/css/home-base.css` (fonts, icons, Tailwind), `assets/dist/home.css` and `assets/dist/home.js`. `2018/` and `2019/` are the earlier sites and stay as they are.
 
 ## Site build
 

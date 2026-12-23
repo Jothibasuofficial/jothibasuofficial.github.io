@@ -2,166 +2,36 @@
 <!-- Built from the parts listed in bundle.json. Edit those, then run "npm run build". -->
 <html lang="en" class="no-js">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MongoQuery Architect: Explain Plan Visualizer | Interactive Playground | Jothibasu</title>
-  <meta name="description" content="Visualize MongoDB explain plans as a D3 tree. Spot COLLSCANs, in-memory sorts and missing indexes, get ESR index advice and watch the plan change when you create the index.">
-  <meta name="author" content="Jothibasu">
-  <meta name="theme-color" content="#ffffff">
-  <link rel="canonical" href="https://jothibasuofficial.github.io/experiments/mongo-architect/">
-  <link rel="icon" href="../../assets/images/favicon.png" type="image/png">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="MongoQuery Architect | Jothibasu">
-  <meta property="og:description" content="An explain-plan tree mapper: spot collection scans and fix missing indexes, in your browser.">
-  <meta property="og:url" content="https://jothibasuofficial.github.io/experiments/mongo-architect/">
-  <script>/* JB_THEME_BOOT */(function(){var t='light';try{t=localStorage.getItem('jb-portfolio-theme')||'light'}catch(e){}document.documentElement.classList.add(t==='dark'?'dark':'light')})();</script>
-  <link rel="preload" href="../../assets/fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../assets/css/fonts-icons.css">
-  <link rel="stylesheet" href="../shared/dist/jb.css">
-  <link rel="stylesheet" href="dist/app.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MongoQuery Architect: Explain Plan Visualizer | Interactive Playground | Jothibasu</title>
+<meta name="description" content="Visualize MongoDB explain plans as a D3 tree. Spot COLLSCANs, in-memory sorts and missing indexes, get ESR index advice and watch the plan change when you create the index.">
+<meta name="author" content="Jothibasu">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://jothibasuofficial.github.io/experiments/mongo-architect/">
+<link rel="icon" href="../../assets/images/favicon.png" type="image/png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MongoQuery Architect | Jothibasu">
+<meta property="og:description" content="An explain-plan tree mapper: spot collection scans and fix missing indexes, in your browser.">
+<meta property="og:url" content="https://jothibasuofficial.github.io/experiments/mongo-architect/">
+<script>/* JB_THEME_BOOT */(function(){var t='light';try{t=localStorage.getItem('jb-portfolio-theme')||'light'}catch(e){}document.documentElement.classList.add(t==='dark'?'dark':'light')})();</script>
+<link rel="preload" href="../../assets/fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/fonts-icons.css">
+<link rel="stylesheet" href="../shared/dist/jb.css">
+<link rel="stylesheet" href="dist/app.css">
 </head>
-<body data-playground="mongo-architect">
-  <div id="jb-chrome"></div>
-
-  <main class="jb-app fill ma-app" id="main">
-    <div class="jb-pg-head ma-head">
-      <div class="title">
-        <span class="jb-pg-icon" aria-hidden="true"><i class="fa-solid fa-leaf"></i></span>
-        <div>
-          <h1>MongoQuery Architect</h1>
-          <p>Read a MongoDB explain plan like a senior engineer: spot collection scans, in-memory sorts and missing indexes, then create the index and watch the plan change.</p>
-        </div>
-      </div>
-      <div class="actions">
-        <button type="button" class="jb-btn" id="ma-copy" data-tip="Copy simulated explain() JSON (C)"><i class="fa-regular fa-copy" aria-hidden="true"></i> Explain JSON</button>
-        <button type="button" class="jb-btn primary" id="ma-run" data-tip="Re-run the planner (R)"><i class="fa-solid fa-play" aria-hidden="true"></i> Analyze flow</button>
-      </div>
-    </div>
-
-    <nav class="ma-presets" aria-label="Example queries">
-      <span class="jb-label">Examples</span>
-      <div class="jb-chips" id="ma-presets" role="group" aria-label="Load an example query"></div>
-    </nav>
-
-    <div class="jb-workspace ma-ws">
-      <!-- 1. Query -->
-      <section class="jb-panel ma-query" aria-labelledby="ma-q-h">
-        <div class="jb-panel-head">
-          <i class="fa-solid fa-code" aria-hidden="true"></i><span id="ma-q-h">1. Your query</span>
-          <span class="end ma-edit">
-            <span class="jb-badge" id="ma-mode">Read-only</span>
-            <label class="jb-switch" data-tip="Edit the query (E)"><input type="checkbox" id="ma-edit" aria-label="Edit mode"><span></span></label>
-          </span>
-        </div>
-        <div class="ma-editor" id="ma-editor" data-tip="Read-only example. Switch on Edit (E) to change it." data-tip-pos="up">
-          <div class="ma-gutter" aria-hidden="true"></div>
-          <div class="ma-code">
-            <pre class="ma-hl" aria-hidden="true"><code></code></pre>
-            <textarea id="ma-text" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" readonly aria-label="MongoDB query" aria-describedby="ma-status"></textarea>
-          </div>
-        </div>
-        <div class="ma-status" id="ma-status" role="status" aria-live="polite"></div>
-      </section>
-
-      <!-- Indexes + advice -->
-      <section class="jb-panel ma-indexes" aria-labelledby="ma-ix-h">
-        <div class="jb-panel-head">
-          <i class="fa-solid fa-key" aria-hidden="true"></i><span id="ma-ix-h">Indexes &amp; advice</span>
-          <span class="end"><button type="button" class="jb-btn ghost sm" id="ma-reset-ix" data-tip="Restore the example's indexes (X)"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Reset</button></span>
-        </div>
-        <div class="jb-panel-body jb-scroll ma-ix-body">
-          <div data-ix-list></div>
-          <div data-ix-advice aria-live="polite"></div>
-        </div>
-      </section>
-
-      <!-- 3 + 4. Plan map and explanation -->
-      <section class="ma-plan" aria-labelledby="ma-map-h">
-        <div class="jb-stage grid-bg ma-stage" id="ma-stage">
-          <div class="ma-stage-bar">
-            <div class="ma-stage-title">
-              <span class="jb-label" id="ma-map-h"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i> 3. Execution flow map</span>
-              <span class="ma-flow-note" data-tip="Leaves read from storage; each parent pulls documents from its child" data-tip-pos="up"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i> Data flows from bottom up</span>
-            </div>
-            <div class="ma-legend" id="ma-legend" role="list" aria-label="Step types"></div>
-            <div class="ma-zoom" role="group" aria-label="Zoom">
-              <button type="button" class="jb-icon-btn sm" id="ma-zoom-in" aria-label="Zoom in" data-tip="Zoom in (+)"><i class="fa-solid fa-plus" aria-hidden="true"></i></button>
-              <button type="button" class="jb-icon-btn sm" id="ma-zoom-out" aria-label="Zoom out" data-tip="Zoom out (-)"><i class="fa-solid fa-minus" aria-hidden="true"></i></button>
-              <button type="button" class="jb-btn sm" id="ma-zoom-reset" data-tip="Fit to view (0)"><i class="fa-solid fa-arrows-to-dot" aria-hidden="true"></i> Reset</button>
-            </div>
-          </div>
-          <div class="ma-canvas">
-            <svg id="ma-svg" role="group" aria-label="Execution plan tree. Tab to a stage, arrow keys to move, Enter for details."></svg>
-          </div>
-          <div class="ma-tip" id="ma-tip" role="tooltip" hidden></div>
-        </div>
-
-        <section class="jb-panel ma-detail" id="ma-detail" aria-live="polite" aria-labelledby="ma-d-h">
-          <div class="jb-panel-head">
-            <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><span id="ma-d-h">4. Friendly code review explanation</span>
-            <span class="end"><button type="button" class="jb-icon-btn sm" data-detail-close aria-label="Close explanation (Esc)" data-tip="Close (Esc)" hidden><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></span>
-          </div>
-          <div class="jb-panel-body jb-scroll" data-detail-body></div>
-        </section>
-      </section>
-
-      <!-- 2. Golden rule check -->
-      <aside class="jb-panel ma-metrics" aria-labelledby="ma-m-h">
-        <div class="jb-panel-head">
-          <i class="fa-solid fa-gauge-high" aria-hidden="true"></i><span id="ma-m-h">2. The golden rule check</span>
-        </div>
-        <div class="jb-panel-body jb-scroll ma-m-body">
-          <div class="ma-grade-row">
-            <b class="ma-grade" data-m="grade" aria-label="Plan grade">–</b>
-            <div>
-              <div class="ma-speed" data-m="speed">–</div>
-              <div class="ma-time jb-mono" data-m="time" aria-live="polite">–</div>
-            </div>
-            <span class="ma-sim" data-tip="Deterministic cost model, not a live server" data-tip-pos="up"><i class="fa-solid fa-flask" aria-hidden="true"></i> simulated</span>
-          </div>
-
-          <div class="jb-stats ma-stats" style="--cols:3">
-            <div><b data-m="stages">–</b><span>Total steps</span></div>
-            <div><b class="ma-scan" data-m="scan">–</b><span>Speed rating</span></div>
-            <div><b class="ma-ixname jb-mono" data-m="index">–</b><span>Index used?</span></div>
-          </div>
-
-          <div class="ma-counters" aria-live="polite">
-            <div><span>Returned</span><b data-m="returned">–</b><em data-m="returned-delta" hidden></em></div>
-            <div title="Index entries read (totalKeysExamined)"><span>Keys examined</span><b data-m="keys">–</b><em data-m="keys-delta" hidden></em></div>
-            <div title="Documents read (totalDocsExamined)"><span>Docs examined</span><b data-m="docs">–</b><em data-m="docs-delta" hidden></em></div>
-          </div>
-
-          <div class="ma-charts">
-            <figure>
-              <div class="ma-donut-wrap" data-m="donut"><b class="ma-donut-pct jb-mono">–</b></div>
-              <figcaption>Search efficiency ratio</figcaption>
-            </figure>
-            <figure>
-              <div class="ma-bars-wrap" data-m="bars"></div>
-              <figcaption>Examined vs returned <span>(log)</span></figcaption>
-            </figure>
-          </div>
-          <p class="ma-golden"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i><span><b data-m="ratio-note"></b>. Golden rule: nReturned should be close to keys and docs examined; everything read but not returned is wasted work.</span></p>
-
-          <div class="ma-sortmem" data-m="sort" hidden>
-            <div class="ma-sortmem-head"><span><i class="fa-solid fa-memory" aria-hidden="true"></i> In-memory sort</span><b class="jb-mono" data-m="sort-text"></b></div>
-            <div class="jb-meter" role="meter" aria-label="Sort memory of the 100 MB limit" aria-valuemin="0" aria-valuemax="100"><i></i></div>
-          </div>
-
-          <h3 class="jb-label ma-sub"><i class="fa-solid fa-user-tie" aria-hidden="true"></i> Senior dev review</h3>
-          <ul class="ma-review jb-list" data-m="review" aria-live="polite"></ul>
-
-          <h3 class="jb-label ma-sub"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i> Run history</h3>
-          <div class="jb-log ma-log" data-m="log"></div>
-        </div>
-      </aside>
-    </div>
-  </main>
-
-  <script src="../../assets/dist/playgrounds.js"></script>
-  <script src="../shared/dist/jb.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js" integrity="sha512-M7nHCiNUOwFt6Us3r8alutZLm9qMt4s9951uo8jqO4UwJ1hziseL6O3ndFyigx6+LREfZqnhHxYjKRJ8ZQ69DQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  <script src="dist/app.js"></script>
+<body data-playground="mongo-architect"> <div id="jb-chrome"></div>
+<main class="jb-app fill ma-app" id="main"> <div class="jb-pg-head ma-head"> <div class="title"> <span class="jb-pg-icon" aria-hidden="true"><i class="fa-solid fa-leaf"></i></span> <div> <h1>MongoQuery Architect</h1> <p>Read a MongoDB explain plan like a senior engineer: spot collection scans, in-memory sorts and missing indexes, then create the index and watch the plan change.</p> </div> </div> <div class="actions"> <button type="button" class="jb-btn" id="ma-copy" data-tip="Copy simulated explain() JSON (C)"><i class="fa-regular fa-copy" aria-hidden="true"></i> Explain JSON</button> <button type="button" class="jb-btn primary" id="ma-run" data-tip="Re-run the planner (R)"><i class="fa-solid fa-play" aria-hidden="true"></i> Analyze flow</button> </div> </div>
+<nav class="ma-presets" aria-label="Example queries"> <span class="jb-label">Examples</span> <div class="jb-chips" id="ma-presets" role="group" aria-label="Load an example query"></div> </nav> <div class="jb-workspace ma-ws">
+<section class="jb-panel ma-query" aria-labelledby="ma-q-h"> <div class="jb-panel-head"> <i class="fa-solid fa-code" aria-hidden="true"></i><span id="ma-q-h">1. Your query</span> <span class="end ma-edit"> <span class="jb-badge" id="ma-mode">Read-only</span> <label class="jb-switch" data-tip="Edit the query (E)"><input type="checkbox" id="ma-edit" aria-label="Edit mode"><span></span></label> </span> </div> <div class="ma-editor" id="ma-editor" data-tip="Read-only example. Switch on Edit (E) to change it." data-tip-pos="up"> <div class="ma-gutter" aria-hidden="true"></div> <div class="ma-code"> <pre class="ma-hl" aria-hidden="true"><code></code></pre> <textarea id="ma-text" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" readonly aria-label="MongoDB query" aria-describedby="ma-status"></textarea> </div> </div> <div class="ma-status" id="ma-status" role="status" aria-live="polite"></div> </section>
+<section class="jb-panel ma-indexes" aria-labelledby="ma-ix-h"> <div class="jb-panel-head"> <i class="fa-solid fa-key" aria-hidden="true"></i><span id="ma-ix-h">Indexes &amp; advice</span> <span class="end"><button type="button" class="jb-btn ghost sm" id="ma-reset-ix" data-tip="Restore the example's indexes (X)"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Reset</button></span> </div> <div class="jb-panel-body jb-scroll ma-ix-body"> <div data-ix-list></div> <div data-ix-advice aria-live="polite"></div> </div> </section>
+<section class="ma-plan" aria-labelledby="ma-map-h"> <div class="jb-stage grid-bg ma-stage" id="ma-stage"> <div class="ma-stage-bar"> <div class="ma-stage-title"> <span class="jb-label" id="ma-map-h"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i> 3. Execution flow map</span> <span class="ma-flow-note" data-tip="Leaves read from storage; each parent pulls documents from its child" data-tip-pos="up"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i> Data flows from bottom up</span> </div> <div class="ma-legend" id="ma-legend" role="list" aria-label="Step types"></div> <div class="ma-zoom" role="group" aria-label="Zoom"> <button type="button" class="jb-icon-btn sm" id="ma-zoom-in" aria-label="Zoom in" data-tip="Zoom in (+)"><i class="fa-solid fa-plus" aria-hidden="true"></i></button> <button type="button" class="jb-icon-btn sm" id="ma-zoom-out" aria-label="Zoom out" data-tip="Zoom out (-)"><i class="fa-solid fa-minus" aria-hidden="true"></i></button> <button type="button" class="jb-btn sm" id="ma-zoom-reset" data-tip="Fit to view (0)"><i class="fa-solid fa-arrows-to-dot" aria-hidden="true"></i> Reset</button> </div> </div> <div class="ma-canvas"> <svg id="ma-svg" role="group" aria-label="Execution plan tree. Tab to a stage, arrow keys to move, Enter for details."></svg> </div> <div class="ma-tip" id="ma-tip" role="tooltip" hidden></div> </div>
+<section class="jb-panel ma-detail" id="ma-detail" aria-live="polite" aria-labelledby="ma-d-h"> <div class="jb-panel-head"> <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><span id="ma-d-h">4. Friendly code review explanation</span> <span class="end"><button type="button" class="jb-icon-btn sm" data-detail-close aria-label="Close explanation (Esc)" data-tip="Close (Esc)" hidden><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></span> </div> <div class="jb-panel-body jb-scroll" data-detail-body></div> </section> </section>
+<aside class="jb-panel ma-metrics" aria-labelledby="ma-m-h"> <div class="jb-panel-head"> <i class="fa-solid fa-gauge-high" aria-hidden="true"></i><span id="ma-m-h">2. The golden rule check</span> </div> <div class="jb-panel-body jb-scroll ma-m-body"> <div class="ma-grade-row"> <b class="ma-grade" data-m="grade" aria-label="Plan grade">–</b> <div> <div class="ma-speed" data-m="speed">–</div> <div class="ma-time jb-mono" data-m="time" aria-live="polite">–</div> </div> <span class="ma-sim" data-tip="Deterministic cost model, not a live server" data-tip-pos="up"><i class="fa-solid fa-flask" aria-hidden="true"></i> simulated</span> </div> <div class="jb-stats ma-stats" style="--cols:3"> <div><b data-m="stages">–</b><span>Total steps</span></div> <div><b class="ma-scan" data-m="scan">–</b><span>Speed rating</span></div> <div><b class="ma-ixname jb-mono" data-m="index">–</b><span>Index used?</span></div> </div> <div class="ma-counters" aria-live="polite"> <div><span>Returned</span><b data-m="returned">–</b><em data-m="returned-delta" hidden></em></div> <div title="Index entries read (totalKeysExamined)"><span>Keys examined</span><b data-m="keys">–</b><em data-m="keys-delta" hidden></em></div> <div title="Documents read (totalDocsExamined)"><span>Docs examined</span><b data-m="docs">–</b><em data-m="docs-delta" hidden></em></div> </div> <div class="ma-charts"> <figure> <div class="ma-donut-wrap" data-m="donut"><b class="ma-donut-pct jb-mono">–</b></div> <figcaption>Search efficiency ratio</figcaption> </figure> <figure> <div class="ma-bars-wrap" data-m="bars"></div> <figcaption>Examined vs returned <span>(log)</span></figcaption> </figure> </div> <p class="ma-golden"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i><span><b data-m="ratio-note"></b>. Golden rule: nReturned should be close to keys and docs examined; everything read but not returned is wasted work.</span></p> <div class="ma-sortmem" data-m="sort" hidden> <div class="ma-sortmem-head"><span><i class="fa-solid fa-memory" aria-hidden="true"></i> In-memory sort</span><b class="jb-mono" data-m="sort-text"></b></div> <div class="jb-meter" role="meter" aria-label="Sort memory of the 100 MB limit" aria-valuemin="0" aria-valuemax="100"><i></i></div> </div> <h3 class="jb-label ma-sub"><i class="fa-solid fa-user-tie" aria-hidden="true"></i> Senior dev review</h3> <ul class="ma-review jb-list" data-m="review" aria-live="polite"></ul> <h3 class="jb-label ma-sub"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i> Run history</h3> <div class="jb-log ma-log" data-m="log"></div> </div> </aside> </div>
+</main>
+<script src="../../assets/dist/playgrounds.js"></script>
+<script src="../shared/dist/jb.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js" integrity="sha512-M7nHCiNUOwFt6Us3r8alutZLm9qMt4s9951uo8jqO4UwJ1hziseL6O3ndFyigx6+LREfZqnhHxYjKRJ8ZQ69DQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="dist/app.js"></script>
 </body>
 </html>

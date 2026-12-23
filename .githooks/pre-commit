@@ -43,7 +43,7 @@ log=$(node tools/build.mjs 2>&1) || {
   exit 1
 }
 
-git add -- index.html assets/dist assets/css/fonts-icons.css assets/fonts assets/images/web assets/images/favicon.png tools/images.json \
+git add -- index.html assets/dist assets/css/fonts-icons.css assets/css/home-base.css assets/fonts assets/images/web assets/images/favicon.png tools/images.json \
   experiments/index.html experiments/*/index.html experiments/*/dist
 case "$log" in *Wrote*) echo "Site build: refreshed files added to this commit." ;; esac
 exit 0

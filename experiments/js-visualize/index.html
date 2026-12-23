@@ -2,179 +2,30 @@
 <!-- Built from the parts listed in bundle.json. Edit those, then run "npm run build". -->
 <html lang="en" class="no-js">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>JS-Visualizer Pro: Event Loop, Call Stack &amp; Heap | Interactive Playground | Jothibasu</title>
-  <meta name="description" content="Step through JavaScript one tick at a time: watch the call stack, scopes and heap, Web API timers, the microtask and macrotask queues and the event loop, with narration in English and Tamil.">
-  <meta name="theme-color" content="#ffffff">
-  <link rel="icon" href="../../assets/images/favicon.png" type="image/png">
-  <script>/* JB_THEME_BOOT */(function(){var t='light';try{t=localStorage.getItem('jb-portfolio-theme')||'light'}catch(e){}document.documentElement.classList.add(t==='dark'?'dark':'light')})();</script>
-  <link rel="preload" href="../../assets/fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../assets/css/fonts-icons.css">
-  <link rel="stylesheet" href="../shared/dist/jb.css">
-  <link rel="stylesheet" href="dist/app.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JS-Visualizer Pro: Event Loop, Call Stack &amp; Heap | Interactive Playground | Jothibasu</title>
+<meta name="description" content="Step through JavaScript one tick at a time: watch the call stack, scopes and heap, Web API timers, the microtask and macrotask queues and the event loop, with narration in English and Tamil.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../../assets/images/favicon.png" type="image/png">
+<script>/* JB_THEME_BOOT */(function(){var t='light';try{t=localStorage.getItem('jb-portfolio-theme')||'light'}catch(e){}document.documentElement.classList.add(t==='dark'?'dark':'light')})();</script>
+<link rel="preload" href="../../assets/fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/fonts-icons.css">
+<link rel="stylesheet" href="../shared/dist/jb.css">
+<link rel="stylesheet" href="dist/app.css">
 </head>
-<body data-playground="js-visualize">
-  <div id="jb-chrome"></div>
-
-  <main class="jb-app fill jsv" id="main">
-    <!-- Title + primary actions -->
-    <section class="jb-pg-head jsv-head" aria-labelledby="jsv-title">
-      <div class="title">
-        <span class="jb-pg-icon" aria-hidden="true"><i class="fa-solid fa-code-branch"></i></span>
-        <div>
-          <h1 id="jsv-title">JS-Visualizer Pro</h1>
-          <p data-i18n="pitch">Step through real JavaScript one tick at a time.</p>
-        </div>
-      </div>
-      <div class="actions">
-        <label class="jsv-preset">
-          <span class="jb-sr" data-i18n="example">Example</span>
-          <i class="fa-solid fa-book-open" aria-hidden="true"></i>
-          <select id="preset" class="jb-select" data-i18n-label="example"></select>
-        </label>
-        <div class="jb-seg jsv-lang" id="lang" role="group" data-i18n-label="language" aria-label="Language">
-          <button type="button" data-value="en" lang="en">EN</button>
-          <button type="button" data-value="ta" lang="ta">தமிழ்</button>
-        </div>
-        <button type="button" class="jb-btn primary" id="visualize" data-tip="Ctrl/⌘ + Enter">
-          <i class="fa-solid fa-play" aria-hidden="true"></i><span data-i18n="visualize">Visualize</span>
-        </button>
-      </div>
-    </section>
-
-    <div class="jb-workspace jsv-ws">
-      <!-- Left: editor + console -->
-      <section class="jsv-col jsv-left" aria-label="Code and console">
-        <div class="jb-panel jsv-editor-panel">
-          <div class="jb-panel-head">
-            <i class="fa-solid fa-code" aria-hidden="true"></i><span data-i18n="editorHead">Source code</span>
-            <span class="end jsv-head-end">
-              <span class="jb-badge new" id="stale" hidden><i class="fa-solid fa-pen" aria-hidden="true"></i> <span data-i18n="edited">Edited</span></span>
-              <span class="jb-badge accent jsv-line" id="line-indicator" aria-live="polite"><span data-i18n="line">Line</span> <b id="line-no">--</b></span>
-              <button type="button" class="jb-icon-btn sm" id="reset-code" data-i18n-tip="resetCode" data-i18n-label="resetCode" data-tip="Restore the example code"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i></button>
-            </span>
-          </div>
-          <div id="editor" class="jsv-editor"></div>
-        </div>
-
-        <div class="jb-panel jsv-console-panel">
-          <div class="jb-panel-head">
-            <i class="fa-solid fa-terminal" aria-hidden="true"></i><span data-i18n="consoleHead">Console</span>
-            <span class="end"><span class="jb-badge" id="log-count" data-tip="Lines printed">0</span></span>
-          </div>
-          <div class="jsv-console jb-scroll" id="console" role="log" aria-live="polite" tabindex="0"></div>
-        </div>
-      </section>
-
-      <!-- Right: transport, narration, runtime state -->
-      <section class="jsv-col jsv-right jb-scroll" aria-label="Runtime state">
-        <div class="jb-toolbar jsv-transport" id="transport">
-          <div class="jsv-tbtns">
-            <button type="button" class="jb-icon-btn sm" data-act="first" data-i18n-tip="first" data-i18n-label="first" data-tip="First step"><i class="fa-solid fa-backward-step" aria-hidden="true"></i></button>
-            <button type="button" class="jb-btn sm" data-act="prev" id="prev-btn"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i><span data-i18n="back">Back</span></button>
-            <button type="button" class="jb-btn sm primary jsv-play" data-act="toggle" id="play-btn" aria-pressed="false"><i class="fa-solid fa-play" aria-hidden="true"></i><span data-label>Play</span></button>
-            <button type="button" class="jb-btn sm" data-act="next" id="next-btn"><span data-i18n="next">Next</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
-            <button type="button" class="jb-icon-btn sm" data-act="last" data-i18n-tip="last" data-i18n-label="last" data-tip="Last step"><i class="fa-solid fa-forward-step" aria-hidden="true"></i></button>
-          </div>
-          <div class="jsv-scrub">
-            <span class="jsv-counter" id="step-counter"><span data-i18n="step">Step</span> <b data-step-now>0</b>/<span data-step-total>0</span></span>
-            <input type="range" class="jb-range" data-scrub id="scrub" min="0" max="0" value="0" step="1" data-i18n-label="scrub" aria-label="Timeline">
-          </div>
-          <div class="jb-seg jsv-speed" data-speed role="group" data-i18n-label="speed" aria-label="Speed">
-            <button type="button" data-value="0.5">0.5×</button>
-            <button type="button" data-value="1">1×</button>
-            <button type="button" data-value="2">2×</button>
-            <button type="button" data-value="4">4×</button>
-          </div>
-          <span class="jb-badge live jsv-auto" data-auto id="auto-badge" hidden><i aria-hidden="true"></i><span data-i18n="autoRun">Auto run</span></span>
-        </div>
-
-        <section class="jb-panel jsv-narration" id="narration" aria-live="polite" aria-atomic="true">
-          <span class="jsv-narr-ic" aria-hidden="true"><i data-narr-icon class="fa-solid fa-lightbulb"></i></span>
-          <div class="jsv-narr-body">
-            <div class="jsv-narr-head">
-              <span class="jsv-narr-title" data-i18n="narrationHead">What just happened</span>
-              <span class="jsv-phase" data-phase hidden></span>
-            </div>
-            <p class="jsv-narr-text" data-narr-text id="action-desc"></p>
-          </div>
-        </section>
-
-        <div class="jsv-grid">
-          <section class="jb-panel jsv-stack-panel" aria-labelledby="stack-h">
-            <div class="jb-panel-head">
-              <i class="fa-solid fa-layer-group" aria-hidden="true"></i><span id="stack-h" data-i18n="stackHead">Call stack</span>
-              <span class="end"><span class="jb-badge accent" data-i18n-tip="lifo" data-tip="LIFO: last in, first out">LIFO</span></span>
-            </div>
-            <ol class="jsv-stack" id="call-stack" role="list"></ol>
-          </section>
-
-          <section class="jb-panel jsv-memory-panel" id="memory" aria-labelledby="mem-h">
-            <div class="jb-panel-head">
-              <i class="fa-solid fa-memory" aria-hidden="true"></i><span id="mem-h" data-i18n="memoryHead">Memory</span>
-              <span class="end"><span class="jb-badge" data-tip="Objects in the heap"><span data-i18n="heapHead">Heap</span> <b data-heap-count>0</b></span></span>
-            </div>
-            <div class="jsv-mem jb-scroll">
-              <div class="jsv-scopes" data-scopes id="scopes"></div>
-              <div class="jsv-heap" data-heap id="heap"></div>
-            </div>
-          </section>
-        </div>
-
-        <section class="jb-panel jsv-loop" id="event-loop" aria-labelledby="loop-h">
-          <div class="jb-panel-head">
-            <i class="fa-solid fa-arrows-spin" aria-hidden="true"></i><span id="loop-h" data-i18n="loopHead">Event loop</span>
-            <span class="end jsv-loop-stats">
-              <span data-tip="Microtasks run so far"><i class="fa-solid fa-bolt" aria-hidden="true"></i> <b data-micro-run>0</b></span>
-              <span data-tip="Macrotasks run so far"><i class="fa-solid fa-clock" aria-hidden="true"></i> <b data-macro-run>0</b></span>
-            </span>
-          </div>
-          <div class="jsv-loop-body">
-            <div class="jsv-lane" data-lane="webapi" id="webapi-lane">
-              <div class="jsv-lane-head"><i class="fa-solid fa-globe" aria-hidden="true"></i><b data-i18n="webapis">Web APIs</b><span class="jsv-count" data-count>0</span></div>
-              <p class="jsv-lane-sub" data-i18n="webapisSub">timers run here, off the stack</p>
-              <ul class="jsv-queue" data-list id="webapi-queue" role="list"></ul>
-            </div>
-
-            <div class="jsv-hub">
-              <svg class="jsv-wheel" data-wheel viewBox="0 0 140 140" role="img" aria-label="Event loop wheel">
-                <g class="jsv-wheel-spin"><circle class="jsv-wheel-track" cx="70" cy="70" r="52"></circle></g>
-                <circle class="jsv-wheel-ring" cx="70" cy="70" r="52"></circle>
-                <g class="jsv-wheel-node" data-node="stack"><circle cx="70" cy="18" r="6"></circle><text x="70" y="35" data-node-label="stack">Stack</text></g>
-                <g class="jsv-wheel-node" data-node="micro"><circle cx="122" cy="70" r="6"></circle><text x="99" y="73" data-node-label="micro">Micro</text></g>
-                <g class="jsv-wheel-node" data-node="macro"><circle cx="70" cy="122" r="6"></circle><text x="70" y="111" data-node-label="macro">Macro</text></g>
-                <g class="jsv-wheel-node" data-node="timer"><circle cx="18" cy="70" r="6"></circle><text x="41" y="73" data-node-label="timer">Timers</text></g>
-                <g class="jsv-wheel-needle" data-needle><line x1="70" y1="70" x2="70" y2="53"></line><circle cx="70" cy="53" r="2.6"></circle></g>
-                <circle class="jsv-wheel-core" cx="70" cy="70" r="12"></circle>
-                <text class="jsv-wheel-core-t" x="70" y="73.5">EV</text>
-              </svg>
-              <div class="jsv-clock" data-tip="Virtual time: timers fire when the clock reaches their delay">
-                <span data-i18n="clock">Virtual clock</span>
-                <b>t = <span data-clock>0</span> ms</b>
-              </div>
-            </div>
-
-            <div class="jsv-lanes">
-              <div class="jsv-lane" data-lane="micro" id="micro-lane">
-                <div class="jsv-lane-head"><i class="fa-solid fa-bolt" aria-hidden="true"></i><b data-i18n="micro">Microtask queue</b><span class="jsv-count" data-count>0</span></div>
-                <p class="jsv-lane-sub" data-i18n="microSub">promises, await, queueMicrotask</p>
-                <ol class="jsv-queue" data-list id="microtask-queue" role="list"></ol>
-              </div>
-              <div class="jsv-lane" data-lane="macro" id="macro-lane">
-                <div class="jsv-lane-head"><i class="fa-solid fa-clock" aria-hidden="true"></i><b data-i18n="macro">Macrotask queue</b><span class="jsv-count" data-count>0</span></div>
-                <p class="jsv-lane-sub" data-i18n="macroSub">setTimeout / setInterval callbacks</p>
-                <ol class="jsv-queue" data-list id="macrotask-queue" role="list"></ol>
-              </div>
-            </div>
-          </div>
-        </section>
-      </section>
-    </div>
-  </main>
-
-  <script src="../../assets/dist/playgrounds.js"></script>
-  <script src="../shared/dist/jb.js"></script>
-  <script src="dist/app.js"></script>
+<body data-playground="js-visualize"> <div id="jb-chrome"></div>
+<main class="jb-app fill jsv" id="main">
+<section class="jb-pg-head jsv-head" aria-labelledby="jsv-title"> <div class="title"> <span class="jb-pg-icon" aria-hidden="true"><i class="fa-solid fa-code-branch"></i></span> <div> <h1 id="jsv-title">JS-Visualizer Pro</h1> <p data-i18n="pitch">Step through real JavaScript one tick at a time.</p> </div> </div> <div class="actions"> <label class="jsv-preset"> <span class="jb-sr" data-i18n="example">Example</span> <i class="fa-solid fa-book-open" aria-hidden="true"></i> <select id="preset" class="jb-select" data-i18n-label="example"></select> </label> <div class="jb-seg jsv-lang" id="lang" role="group" data-i18n-label="language" aria-label="Language"> <button type="button" data-value="en" lang="en">EN</button> <button type="button" data-value="ta" lang="ta">தமிழ்</button> </div> <button type="button" class="jb-btn primary" id="visualize" data-tip="Ctrl/⌘ + Enter"> <i class="fa-solid fa-play" aria-hidden="true"></i><span data-i18n="visualize">Visualize</span> </button> </div> </section> <div class="jb-workspace jsv-ws">
+<section class="jsv-col jsv-left" aria-label="Code and console"> <div class="jb-panel jsv-editor-panel"> <div class="jb-panel-head"> <i class="fa-solid fa-code" aria-hidden="true"></i><span data-i18n="editorHead">Source code</span> <span class="end jsv-head-end"> <span class="jb-badge new" id="stale" hidden><i class="fa-solid fa-pen" aria-hidden="true"></i> <span data-i18n="edited">Edited</span></span> <span class="jb-badge accent jsv-line" id="line-indicator" aria-live="polite"><span data-i18n="line">Line</span> <b id="line-no">--</b></span> <button type="button" class="jb-icon-btn sm" id="reset-code" data-i18n-tip="resetCode" data-i18n-label="resetCode" data-tip="Restore the example code"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i></button> </span> </div> <div id="editor" class="jsv-editor"></div> </div> <div class="jb-panel jsv-console-panel"> <div class="jb-panel-head"> <i class="fa-solid fa-terminal" aria-hidden="true"></i><span data-i18n="consoleHead">Console</span> <span class="end"><span class="jb-badge" id="log-count" data-tip="Lines printed">0</span></span> </div> <div class="jsv-console jb-scroll" id="console" role="log" aria-live="polite" tabindex="0"></div> </div> </section>
+<section class="jsv-col jsv-right jb-scroll" aria-label="Runtime state"> <div class="jb-toolbar jsv-transport" id="transport"> <div class="jsv-tbtns"> <button type="button" class="jb-icon-btn sm" data-act="first" data-i18n-tip="first" data-i18n-label="first" data-tip="First step"><i class="fa-solid fa-backward-step" aria-hidden="true"></i></button> <button type="button" class="jb-btn sm" data-act="prev" id="prev-btn"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i><span data-i18n="back">Back</span></button> <button type="button" class="jb-btn sm primary jsv-play" data-act="toggle" id="play-btn" aria-pressed="false"><i class="fa-solid fa-play" aria-hidden="true"></i><span data-label>Play</span></button> <button type="button" class="jb-btn sm" data-act="next" id="next-btn"><span data-i18n="next">Next</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button> <button type="button" class="jb-icon-btn sm" data-act="last" data-i18n-tip="last" data-i18n-label="last" data-tip="Last step"><i class="fa-solid fa-forward-step" aria-hidden="true"></i></button> </div> <div class="jsv-scrub"> <span class="jsv-counter" id="step-counter"><span data-i18n="step">Step</span> <b data-step-now>0</b>/<span data-step-total>0</span></span> <input type="range" class="jb-range" data-scrub id="scrub" min="0" max="0" value="0" step="1" data-i18n-label="scrub" aria-label="Timeline"> </div> <div class="jb-seg jsv-speed" data-speed role="group" data-i18n-label="speed" aria-label="Speed"> <button type="button" data-value="0.5">0.5×</button> <button type="button" data-value="1">1×</button> <button type="button" data-value="2">2×</button> <button type="button" data-value="4">4×</button> </div> <span class="jb-badge live jsv-auto" data-auto id="auto-badge" hidden><i aria-hidden="true"></i><span data-i18n="autoRun">Auto run</span></span> </div>
+<section class="jb-panel jsv-narration" id="narration" aria-live="polite" aria-atomic="true"> <span class="jsv-narr-ic" aria-hidden="true"><i data-narr-icon class="fa-solid fa-lightbulb"></i></span> <div class="jsv-narr-body"> <div class="jsv-narr-head"> <span class="jsv-narr-title" data-i18n="narrationHead">What just happened</span> <span class="jsv-phase" data-phase hidden></span> </div> <p class="jsv-narr-text" data-narr-text id="action-desc"></p> </div> </section> <div class="jsv-grid">
+<section class="jb-panel jsv-stack-panel" aria-labelledby="stack-h"> <div class="jb-panel-head"> <i class="fa-solid fa-layer-group" aria-hidden="true"></i><span id="stack-h" data-i18n="stackHead">Call stack</span> <span class="end"><span class="jb-badge accent" data-i18n-tip="lifo" data-tip="LIFO: last in, first out">LIFO</span></span> </div> <ol class="jsv-stack" id="call-stack" role="list"></ol> </section>
+<section class="jb-panel jsv-memory-panel" id="memory" aria-labelledby="mem-h"> <div class="jb-panel-head"> <i class="fa-solid fa-memory" aria-hidden="true"></i><span id="mem-h" data-i18n="memoryHead">Memory</span> <span class="end"><span class="jb-badge" data-tip="Objects in the heap"><span data-i18n="heapHead">Heap</span> <b data-heap-count>0</b></span></span> </div> <div class="jsv-mem jb-scroll"> <div class="jsv-scopes" data-scopes id="scopes"></div> <div class="jsv-heap" data-heap id="heap"></div> </div> </section> </div>
+<section class="jb-panel jsv-loop" id="event-loop" aria-labelledby="loop-h"> <div class="jb-panel-head"> <i class="fa-solid fa-arrows-spin" aria-hidden="true"></i><span id="loop-h" data-i18n="loopHead">Event loop</span> <span class="end jsv-loop-stats"> <span data-tip="Microtasks run so far"><i class="fa-solid fa-bolt" aria-hidden="true"></i> <b data-micro-run>0</b></span> <span data-tip="Macrotasks run so far"><i class="fa-solid fa-clock" aria-hidden="true"></i> <b data-macro-run>0</b></span> </span> </div> <div class="jsv-loop-body"> <div class="jsv-lane" data-lane="webapi" id="webapi-lane"> <div class="jsv-lane-head"><i class="fa-solid fa-globe" aria-hidden="true"></i><b data-i18n="webapis">Web APIs</b><span class="jsv-count" data-count>0</span></div> <p class="jsv-lane-sub" data-i18n="webapisSub">timers run here, off the stack</p> <ul class="jsv-queue" data-list id="webapi-queue" role="list"></ul> </div> <div class="jsv-hub"> <svg class="jsv-wheel" data-wheel viewBox="0 0 140 140" role="img" aria-label="Event loop wheel"> <g class="jsv-wheel-spin"><circle class="jsv-wheel-track" cx="70" cy="70" r="52"></circle></g> <circle class="jsv-wheel-ring" cx="70" cy="70" r="52"></circle> <g class="jsv-wheel-node" data-node="stack"><circle cx="70" cy="18" r="6"></circle><text x="70" y="35" data-node-label="stack">Stack</text></g> <g class="jsv-wheel-node" data-node="micro"><circle cx="122" cy="70" r="6"></circle><text x="99" y="73" data-node-label="micro">Micro</text></g> <g class="jsv-wheel-node" data-node="macro"><circle cx="70" cy="122" r="6"></circle><text x="70" y="111" data-node-label="macro">Macro</text></g> <g class="jsv-wheel-node" data-node="timer"><circle cx="18" cy="70" r="6"></circle><text x="41" y="73" data-node-label="timer">Timers</text></g> <g class="jsv-wheel-needle" data-needle><line x1="70" y1="70" x2="70" y2="53"></line><circle cx="70" cy="53" r="2.6"></circle></g> <circle class="jsv-wheel-core" cx="70" cy="70" r="12"></circle> <text class="jsv-wheel-core-t" x="70" y="73.5">EV</text> </svg> <div class="jsv-clock" data-tip="Virtual time: timers fire when the clock reaches their delay"> <span data-i18n="clock">Virtual clock</span> <b>t = <span data-clock>0</span> ms</b> </div> </div> <div class="jsv-lanes"> <div class="jsv-lane" data-lane="micro" id="micro-lane"> <div class="jsv-lane-head"><i class="fa-solid fa-bolt" aria-hidden="true"></i><b data-i18n="micro">Microtask queue</b><span class="jsv-count" data-count>0</span></div> <p class="jsv-lane-sub" data-i18n="microSub">promises, await, queueMicrotask</p> <ol class="jsv-queue" data-list id="microtask-queue" role="list"></ol> </div> <div class="jsv-lane" data-lane="macro" id="macro-lane"> <div class="jsv-lane-head"><i class="fa-solid fa-clock" aria-hidden="true"></i><b data-i18n="macro">Macrotask queue</b><span class="jsv-count" data-count>0</span></div> <p class="jsv-lane-sub" data-i18n="macroSub">setTimeout / setInterval callbacks</p> <ol class="jsv-queue" data-list id="macrotask-queue" role="list"></ol> </div> </div> </div> </section> </section> </div>
+</main>
+<script src="../../assets/dist/playgrounds.js"></script>
+<script src="../shared/dist/jb.js"></script>
+<script src="dist/app.js"></script>
 </body>
 </html>

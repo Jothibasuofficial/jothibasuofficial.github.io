@@ -2,106 +2,34 @@
 <!-- Built from the parts listed in bundle.json. Edit those, then run "npm run build". -->
 <html lang="en" class="no-js">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MERN Lifecycle Map | Interactive Playground | Jothibasu</title>
-  <meta name="description" content="Follow one HTTP request end to end through a MERN stack: React state change, HTTPS, Express middleware, a MongoDB write or index seek, and back to the UI. Play, pause, step and scrub every hop.">
-  <meta name="author" content="Jothibasu">
-  <meta name="theme-color" content="#ffffff">
-  <link rel="canonical" href="https://jothibasuofficial.github.io/experiments/mern-lifecycle-map/">
-  <link rel="icon" href="../../assets/images/favicon.png" type="image/png">
-  <script>/* JB_THEME_BOOT */(function(){var t='light';try{t=localStorage.getItem('jb-portfolio-theme')||'light'}catch(e){}document.documentElement.classList.add(t==='dark'?'dark':'light')})();</script>
-  <link rel="preload" href="../../assets/fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../assets/css/fonts-icons.css">
-  <link rel="stylesheet" href="../shared/dist/jb.css">
-  <link rel="stylesheet" href="dist/app.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MERN Lifecycle Map | Interactive Playground | Jothibasu</title>
+<meta name="description" content="Follow one HTTP request end to end through a MERN stack: React state change, HTTPS, Express middleware, a MongoDB write or index seek, and back to the UI. Play, pause, step and scrub every hop.">
+<meta name="author" content="Jothibasu">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://jothibasuofficial.github.io/experiments/mern-lifecycle-map/">
+<link rel="icon" href="../../assets/images/favicon.png" type="image/png">
+<script>/* JB_THEME_BOOT */(function(){var t='light';try{t=localStorage.getItem('jb-portfolio-theme')||'light'}catch(e){}document.documentElement.classList.add(t==='dark'?'dark':'light')})();</script>
+<link rel="preload" href="../../assets/fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/fonts-icons.css">
+<link rel="stylesheet" href="../shared/dist/jb.css">
+<link rel="stylesheet" href="dist/app.css">
 </head>
-<body data-playground="mern-lifecycle-map" data-ambient="off">
-  <div id="jb-chrome"></div>
-
-  <main class="jb-app fill mlm" id="main">
-    <section class="jb-pg-head">
-      <div class="title">
-        <span class="jb-pg-icon" aria-hidden="true"><i class="fa-solid fa-arrows-spin"></i></span>
-        <div>
-          <h1>MERN Lifecycle Map</h1>
-          <p>Follow one request end to end: a React state change, the Express API, a MongoDB document, and back to the UI.</p>
-        </div>
-      </div>
-      <div class="actions">
-        <div class="jb-chips mlm-scenarios" id="scenarios" role="group" aria-label="Scenario"></div>
-      </div>
-    </section>
-
-    <div class="jb-workspace mlm-ws">
-      <!-- Centre: map, transport, insight -->
-      <section class="mlm-center" aria-label="Lifecycle map">
-        <div class="jb-stage grid-bg mlm-stage" id="stage">
-          <div class="mlm-hud">
-            <span class="jb-badge" id="status" aria-live="polite">Standby</span>
-            <span class="mlm-http" id="http" data-tip="Request line and response status" data-tip-pos="up"><b id="http-method">POST</b><span id="http-url">/api/auth/register</span><em id="http-status" hidden></em></span>
-            <span class="mlm-count jb-mono" id="step-count" aria-live="polite">Step 0 / 0</span>
-          </div>
-          <svg id="map" class="mlm-map" role="group" aria-label="Request map: React client, HTTPS, Node and Express, MongoDB"></svg>
-          <div class="mlm-tip" id="node-tip" role="tooltip" hidden></div>
-        </div>
-
-        <div class="jb-toolbar mlm-transport" id="transport" role="toolbar" aria-label="Playback">
-          <button type="button" class="jb-icon-btn sm" data-act="restart" aria-label="Restart" data-tip="Restart (R)" data-tip-pos="up"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i></button>
-          <button type="button" class="jb-icon-btn sm" data-act="back" aria-label="Step back" data-tip="Step back (←)" data-tip-pos="up"><i class="fa-solid fa-backward-step" aria-hidden="true"></i></button>
-          <button type="button" class="jb-btn primary sm mlm-play" id="play" data-act="play" data-tip="Play / pause (Space)" data-tip-pos="up"><i class="fa-solid fa-play" aria-hidden="true"></i><span>Run simulation</span></button>
-          <button type="button" class="jb-icon-btn sm" data-act="forward" aria-label="Step forward" data-tip="Step forward (→)" data-tip-pos="up"><i class="fa-solid fa-forward-step" aria-hidden="true"></i></button>
-          <div class="mlm-scrub">
-            <input type="range" class="jb-range" id="scrub" min="0" max="1000" step="10" value="0" aria-label="Timeline">
-            <div class="mlm-ticks" id="ticks" aria-hidden="true"></div>
-          </div>
-          <span class="mlm-time jb-mono" id="time" aria-label="Elapsed simulated time">0.0s / 0.0s</span>
-          <div class="jb-seg mlm-speed" id="speed" role="group" aria-label="Playback speed"></div>
-          <label class="mlm-auto" data-tip="Stop after every hop (P)" data-tip-pos="up">
-            <span class="jb-switch"><input type="checkbox" id="autopause"><span></span></span>
-            <span>Pause each step</span>
-          </label>
-        </div>
-
-        <section class="jb-panel mlm-insight" id="insight" aria-live="polite" aria-atomic="true">
-          <div class="mlm-insight-icon" id="insight-icon" aria-hidden="true"><i class="fa-solid fa-shield-halved"></i><span class="dot"></span></div>
-          <div class="mlm-insight-text">
-            <div class="mlm-insight-meta"><span class="jb-badge accent" id="insight-label">Core logic</span><span class="jb-badge" id="insight-kind" hidden></span></div>
-            <h2 id="insight-title">Architectural awareness</h2>
-            <p id="insight-body"></p>
-            <p class="mlm-done" id="insight-done" hidden></p>
-          </div>
-        </section>
-      </section>
-
-      <!-- Right: payload inspector and step list -->
-      <aside class="mlm-right" aria-label="Inspector">
-        <section class="jb-panel mlm-payload">
-          <div class="jb-panel-head"><i class="fa-solid fa-box-open" aria-hidden="true"></i> Payload <span class="end jb-mono" id="payload-label">waiting</span></div>
-          <pre class="mlm-json jb-scroll" id="payload" tabindex="0" aria-label="Current payload as JSON"></pre>
-        </section>
-        <section class="jb-panel mlm-steps">
-          <div class="jb-panel-head"><i class="fa-solid fa-list-ol" aria-hidden="true"></i> Lifecycle steps <span class="end jb-mono" id="steps-meta"></span></div>
-          <ol class="mlm-steplist jb-scroll" id="steps"></ol>
-        </section>
-      </aside>
-
-      <!-- Left: debugger (code + logs) -->
-      <aside class="mlm-left" aria-label="Runtime debugger">
-        <section class="jb-panel mlm-code">
-          <div class="jb-panel-head"><i class="fa-solid fa-code" aria-hidden="true"></i> Active logic <span class="end jb-mono" id="code-file"></span></div>
-          <pre class="mlm-src jb-scroll" id="code" tabindex="0" aria-label="Source code for this scenario"></pre>
-        </section>
-        <section class="jb-panel mlm-logs">
-          <div class="jb-panel-head"><i class="fa-solid fa-terminal" aria-hidden="true"></i> Live logs <span class="end jb-mono" id="log-meta"></span></div>
-          <div class="jb-log mlm-log jb-scroll" id="log" role="log" aria-live="polite" tabindex="0"></div>
-        </section>
-      </aside>
-    </div>
-  </main>
-
-  <script src="../../assets/dist/playgrounds.js"></script>
-  <script src="../shared/dist/jb.js"></script>
-  <script src="dist/app.js"></script>
+<body data-playground="mern-lifecycle-map" data-ambient="off"> <div id="jb-chrome"></div>
+<main class="jb-app fill mlm" id="main">
+<section class="jb-pg-head"> <div class="title"> <span class="jb-pg-icon" aria-hidden="true"><i class="fa-solid fa-arrows-spin"></i></span> <div> <h1>MERN Lifecycle Map</h1> <p>Follow one request end to end: a React state change, the Express API, a MongoDB document, and back to the UI.</p> </div> </div> <div class="actions"> <div class="jb-chips mlm-scenarios" id="scenarios" role="group" aria-label="Scenario"></div> </div> </section> <div class="jb-workspace mlm-ws">
+<section class="mlm-center" aria-label="Lifecycle map"> <div class="jb-stage grid-bg mlm-stage" id="stage"> <div class="mlm-hud"> <span class="jb-badge" id="status" aria-live="polite">Standby</span> <span class="mlm-http" id="http" data-tip="Request line and response status" data-tip-pos="up"><b id="http-method">POST</b><span id="http-url">/api/auth/register</span><em id="http-status" hidden></em></span> <span class="mlm-count jb-mono" id="step-count" aria-live="polite">Step 0 / 0</span> </div> <svg id="map" class="mlm-map" role="group" aria-label="Request map: React client, HTTPS, Node and Express, MongoDB"></svg> <div class="mlm-tip" id="node-tip" role="tooltip" hidden></div> </div> <div class="jb-toolbar mlm-transport" id="transport" role="toolbar" aria-label="Playback"> <button type="button" class="jb-icon-btn sm" data-act="restart" aria-label="Restart" data-tip="Restart (R)" data-tip-pos="up"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i></button> <button type="button" class="jb-icon-btn sm" data-act="back" aria-label="Step back" data-tip="Step back (←)" data-tip-pos="up"><i class="fa-solid fa-backward-step" aria-hidden="true"></i></button> <button type="button" class="jb-btn primary sm mlm-play" id="play" data-act="play" data-tip="Play / pause (Space)" data-tip-pos="up"><i class="fa-solid fa-play" aria-hidden="true"></i><span>Run simulation</span></button> <button type="button" class="jb-icon-btn sm" data-act="forward" aria-label="Step forward" data-tip="Step forward (→)" data-tip-pos="up"><i class="fa-solid fa-forward-step" aria-hidden="true"></i></button> <div class="mlm-scrub"> <input type="range" class="jb-range" id="scrub" min="0" max="1000" step="10" value="0" aria-label="Timeline"> <div class="mlm-ticks" id="ticks" aria-hidden="true"></div> </div> <span class="mlm-time jb-mono" id="time" aria-label="Elapsed simulated time">0.0s / 0.0s</span> <div class="jb-seg mlm-speed" id="speed" role="group" aria-label="Playback speed"></div> <label class="mlm-auto" data-tip="Stop after every hop (P)" data-tip-pos="up"> <span class="jb-switch"><input type="checkbox" id="autopause"><span></span></span> <span>Pause each step</span> </label> </div>
+<section class="jb-panel mlm-insight" id="insight" aria-live="polite" aria-atomic="true"> <div class="mlm-insight-icon" id="insight-icon" aria-hidden="true"><i class="fa-solid fa-shield-halved"></i><span class="dot"></span></div> <div class="mlm-insight-text"> <div class="mlm-insight-meta"><span class="jb-badge accent" id="insight-label">Core logic</span><span class="jb-badge" id="insight-kind" hidden></span></div> <h2 id="insight-title">Architectural awareness</h2> <p id="insight-body"></p> <p class="mlm-done" id="insight-done" hidden></p> </div> </section> </section>
+<aside class="mlm-right" aria-label="Inspector">
+<section class="jb-panel mlm-payload"> <div class="jb-panel-head"><i class="fa-solid fa-box-open" aria-hidden="true"></i> Payload <span class="end jb-mono" id="payload-label">waiting</span></div> <pre class="mlm-json jb-scroll" id="payload" tabindex="0" aria-label="Current payload as JSON"></pre> </section>
+<section class="jb-panel mlm-steps"> <div class="jb-panel-head"><i class="fa-solid fa-list-ol" aria-hidden="true"></i> Lifecycle steps <span class="end jb-mono" id="steps-meta"></span></div> <ol class="mlm-steplist jb-scroll" id="steps"></ol> </section> </aside>
+<aside class="mlm-left" aria-label="Runtime debugger">
+<section class="jb-panel mlm-code"> <div class="jb-panel-head"><i class="fa-solid fa-code" aria-hidden="true"></i> Active logic <span class="end jb-mono" id="code-file"></span></div> <pre class="mlm-src jb-scroll" id="code" tabindex="0" aria-label="Source code for this scenario"></pre> </section>
+<section class="jb-panel mlm-logs"> <div class="jb-panel-head"><i class="fa-solid fa-terminal" aria-hidden="true"></i> Live logs <span class="end jb-mono" id="log-meta"></span></div> <div class="jb-log mlm-log jb-scroll" id="log" role="log" aria-live="polite" tabindex="0"></div> </section> </aside> </div>
+</main>
+<script src="../../assets/dist/playgrounds.js"></script>
+<script src="../shared/dist/jb.js"></script>
+<script src="dist/app.js"></script>
 </body>
 </html>

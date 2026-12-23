@@ -13,6 +13,7 @@ import { existsSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { outputsOf, save } from '../../tools/lib/bundle.mjs';
+import { squeeze } from '../../tools/lib/page.mjs';
 import { loadCatalog } from './lib/catalogue.mjs';
 import { cardHTML, filtersHTML, statsHTML, inject } from './lib/markup.mjs';
 import { jsonLd } from './lib/json-ld.mjs';
@@ -22,14 +23,13 @@ const SITE = join(EXP, '..');
 
 function fillIn(html, catalog) {
   const regions = { jsonld: jsonLd(catalog), stats: statsHTML(catalog), filters: filtersHTML(catalog), cards: catalog.all().map(cardHTML).join('\n') };
-  return Object.entries(regions).reduce((page, [name, content]) => inject(page, name, content), html);
+  return squeeze(Object.entries(regions).reduce((page, [name, content]) => inject(page, name, content), html));
 }
 
 /** Write (or, with check, compare) every generated file. Returns the stale ones and the catalogue. */
 export function build({ check = false, log } = {}) {
   const opts = { root: SITE, check, log };
-  const assets = new Map([...outputsOf(SITE)].filter(([file]) => file.includes('dist'))); // index.html of the site: ../../tools/build.mjs
-  const stale = save(assets, opts); // first: the catalogue is one of them
+  const stale = save(outputsOf(SITE), opts); // first: the catalogue is one of them
   for (const d of readdirSync(EXP).sort()) if (d !== 'home' && existsSync(join(EXP, d, 'bundle.json'))) stale.push(...save(outputsOf(join(EXP, d)), opts));
   const catalog = loadCatalog();
   const home = outputsOf(join(EXP, 'home')), index = join(EXP, 'index.html');

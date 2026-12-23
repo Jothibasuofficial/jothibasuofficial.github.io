@@ -1,91 +1,91 @@
-    .reveal-content.reveal {
-      opacity: 1;
-      transform: translateY(0);
-    }
+.reveal-content.reveal {
+  opacity: 1;
+  transform: translateY(0);
+}
 
-    .reveal-slide-up {
-      opacity: 0;
-      transform: translateY(50px);
-      transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .reveal-slide-up.reveal {
-      opacity: 1;
-      transform: translateY(0);
-    }
+.reveal-slide-up {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal-slide-up.reveal {
+  opacity: 1;
+  transform: translateY(0);
+}
 
-    .reveal-slide-left {
-      opacity: 0;
-      transform: translateX(-50px);
-      transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .reveal-slide-left.reveal {
-      opacity: 1;
-      transform: translateX(0);
-    }
+.reveal-slide-left {
+  opacity: 0;
+  transform: translateX(-50px);
+  transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal-slide-left.reveal {
+  opacity: 1;
+  transform: translateX(0);
+}
 
-    .reveal-slide-right {
-      opacity: 0;
-      transform: translateX(50px);
-      transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .reveal-slide-right.reveal {
-      opacity: 1;
-      transform: translateX(0);
-    }
+.reveal-slide-right {
+  opacity: 0;
+  transform: translateX(50px);
+  transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal-slide-right.reveal {
+  opacity: 1;
+  transform: translateX(0);
+}
 
-    .reveal-zoom-in {
-      opacity: 0;
-      transform: scale(0.95);
-      transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .reveal-zoom-in.reveal {
-      opacity: 1;
-      transform: scale(1);
-    }
+.reveal-zoom-in {
+  opacity: 0;
+  transform: scale(0.95);
+  transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal-zoom-in.reveal {
+  opacity: 1;
+  transform: scale(1);
+}
 
-    .stagger-item {
-      opacity: 0;
-      transform: translateY(20px);
-      transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .stagger-item.reveal {
-      opacity: 1;
-      transform: translateY(0);
-    }
+.stagger-item {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.stagger-item.reveal {
+  opacity: 1;
+  transform: translateY(0);
+}
 
-    .theme-card {
-      position: relative;
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-color);
-      transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.4s ease;
-      overflow: hidden;
-    }
+.theme-card {
+  position: relative;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.4s ease;
+  overflow: hidden;
+}
 
-    .theme-card::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(800px circle at var(--mouse-x) var(--mouse-y), rgba(255, 255, 255, 0.06), transparent 40%);
-      opacity: 0;
-      transition: opacity 0.5s ease;
-      pointer-events: none;
-      z-index: 1;
-    }
-    .dark .theme-card::before {
-      background: radial-gradient(800px circle at var(--mouse-x) var(--mouse-y), rgba(129, 140, 248, 0.15), transparent 40%);
-    }
-    .theme-card:hover::before {
-      opacity: 1;
-    }
+.theme-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(800px circle at var(--mouse-x) var(--mouse-y), rgba(255, 255, 255, 0.06), transparent 40%);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+.dark .theme-card::before {
+  background: radial-gradient(800px circle at var(--mouse-x) var(--mouse-y), rgba(129, 140, 248, 0.15), transparent 40%);
+}
+.theme-card:hover::before {
+  opacity: 1;
+}
 
-    .magnetic-wrap {
-      display: inline-block;
-      transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
-    }
+.magnetic-wrap {
+  display: inline-block;
+  transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+}
 
-    .animate-orb, .animate-orb-delayed {
-      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-    }
+.animate-orb, .animate-orb-delayed {
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
 
-    .theme-text-main { color: var(--text-main); }
-    .theme-text-muted { color: var(--text-muted); }
+.theme-text-main { color: var(--text-main); }
+.theme-text-muted { color: var(--text-muted); }

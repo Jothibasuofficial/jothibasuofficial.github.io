@@ -42,8 +42,7 @@
     "assets/css/case-study/engineering-highlights.css",
     "assets/css/case-study/motion.css"
   ],
-  "index.html": [
-    "src/home/html/head.html",
+  "assets/dist/home.css": [
     "src/home/css/tokens.css",
     "src/home/css/buttons.css",
     "src/home/css/reveal.css",
@@ -51,7 +50,20 @@
     "src/home/css/small-screens.css",
     "src/home/css/case-study-modal.css",
     "src/home/css/enterprise-design-layer.css",
-    "src/home/css/refined-button-motion.css",
+    "src/home/css/refined-button-motion.css"
+  ],
+  "assets/dist/home.js": [
+    "src/home/js/page.js",
+    "src/home/js/projects.js",
+    "src/home/js/project-filters.js",
+    "src/home/js/case-study-markup.js",
+    "src/home/js/case-study.js",
+    "src/home/js/case-study-events.js",
+    "src/home/js/hero.js",
+    "src/home/js/theme.js"
+  ],
+  "index.html": [
+    "src/home/html/head.html",
     "src/home/html/header.html",
     "src/home/html/hero.html",
     "src/home/html/projects.html",
@@ -60,14 +72,6 @@
     "src/home/html/about.html",
     "src/home/html/testimonials.html",
     "src/home/html/footer.html",
-    "src/home/js/page.js",
-    "src/home/js/projects.js",
-    "src/home/js/project-filters.js",
-    "src/home/js/case-study-markup.js",
-    "src/home/js/case-study.js",
-    "src/home/js/case-study-events.js",
-    "src/home/js/hero.js",
-    "src/home/js/theme.js",
     "src/home/html/end.html"
   ]
 }

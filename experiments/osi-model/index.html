@@ -2,178 +2,35 @@
 <!-- Built from the parts listed in bundle.json. Edit those, then run "npm run build". -->
 <html lang="en" class="no-js">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>OSI Model Explorer | Interactive Playground | Jothibasu</title>
-  <meta name="description" content="Send a real HTTPS or DNS request through all seven OSI layers: watch each header wrap the payload with real byte counts, cross a fiber link as light pulses, and unwrap on the other side.">
-  <meta name="theme-color" content="#ffffff">
-  <link rel="canonical" href="https://jothibasuofficial.github.io/experiments/osi-model/index.html">
-  <link rel="icon" href="../../assets/images/favicon.png" type="image/png">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="OSI Model Explorer | Jothibasu">
-  <meta property="og:description" content="An interactive protocol stack showing data encapsulation across the seven OSI layers, with animated packet flow between network nodes.">
-  <script>/* JB_THEME_BOOT */(function(){var t='light';try{t=localStorage.getItem('jb-portfolio-theme')||'light'}catch(e){}document.documentElement.classList.add(t==='dark'?'dark':'light')})();</script>
-  <link rel="preload" href="../../assets/fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../assets/css/fonts-icons.css">
-  <link rel="stylesheet" href="../shared/dist/jb.css">
-  <link rel="stylesheet" href="dist/app.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OSI Model Explorer | Interactive Playground | Jothibasu</title>
+<meta name="description" content="Send a real HTTPS or DNS request through all seven OSI layers: watch each header wrap the payload with real byte counts, cross a fiber link as light pulses, and unwrap on the other side.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://jothibasuofficial.github.io/experiments/osi-model/index.html">
+<link rel="icon" href="../../assets/images/favicon.png" type="image/png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="OSI Model Explorer | Jothibasu">
+<meta property="og:description" content="An interactive protocol stack showing data encapsulation across the seven OSI layers, with animated packet flow between network nodes.">
+<script>/* JB_THEME_BOOT */(function(){var t='light';try{t=localStorage.getItem('jb-portfolio-theme')||'light'}catch(e){}document.documentElement.classList.add(t==='dark'?'dark':'light')})();</script>
+<link rel="preload" href="../../assets/fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/fonts-icons.css">
+<link rel="stylesheet" href="../shared/dist/jb.css">
+<link rel="stylesheet" href="dist/app.css">
 </head>
-<body data-playground="osi-model">
-  <div id="jb-chrome"></div>
-
-  <main class="jb-app fill osi" id="main">
-    <section class="jb-pg-head osi-head">
-      <div class="title">
-        <span class="jb-pg-icon" aria-hidden="true"><i class="fa-solid fa-layer-group"></i></span>
-        <div>
-          <h1>OSI Model Explorer</h1>
-          <p>Send a real request through all seven layers. Watch each header wrap the payload, cross the wire, and unwrap on the other side.</p>
-        </div>
-      </div>
-      <div class="actions">
-        <span class="jb-badge live osi-status" id="osi-status" data-state="idle"><i aria-hidden="true"></i><span>Nominal</span></span>
-        <div class="jb-seg" id="osi-scenario" role="group" aria-label="Scenario"></div>
-        <button type="button" class="jb-btn primary" id="osi-play" data-tip="Play / pause (Space)"><i class="fa-solid fa-play" aria-hidden="true"></i><span>Send request</span></button>
-      </div>
-    </section>
-
-    <div class="jb-workspace osi-ws">
-      <!-- Left: the reference stack (expandable layer cards) -->
-      <aside class="jb-panel osi-side" aria-label="Protocol stack">
-        <div class="jb-panel-head"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Protocol stack <span class="end jb-muted">1–7 to open</span></div>
-        <ol class="osi-stack jb-scroll" id="osi-stack" role="list"></ol>
-        <div class="osi-bits" id="osi-bits" data-tip="Ethernet preamble + SFD, then frame bits" data-tip-pos="up">
-          <span class="jb-label">Bit stream</span>
-          <code id="osi-bits-text">idle</code>
-        </div>
-      </aside>
-
-      <!-- Centre: playback + network stage + encapsulation view -->
-      <section class="osi-center" aria-label="Network simulation">
-        <div class="jb-toolbar osi-toolbar" role="toolbar" aria-label="Playback">
-          <button type="button" class="jb-icon-btn sm" id="osi-prev" aria-label="Step back" data-tip="Step back (←)" data-tip-pos="up"><i class="fa-solid fa-backward-step" aria-hidden="true"></i></button>
-          <button type="button" class="jb-icon-btn sm" id="osi-next" aria-label="Step forward" data-tip="Step forward (→)" data-tip-pos="up"><i class="fa-solid fa-forward-step" aria-hidden="true"></i></button>
-          <button type="button" class="jb-icon-btn sm" id="osi-reset" aria-label="Reset" data-tip="Reset (R)" data-tip-pos="up"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i></button>
-          <label class="osi-scrub">
-            <span class="jb-sr">Timeline position</span>
-            <input type="range" class="jb-range" id="osi-scrub" min="-1" max="20" step="1" value="-1">
-          </label>
-          <span class="osi-step-count jb-mono" id="osi-step-count" aria-hidden="true">00/21</span>
-          <span class="divider" aria-hidden="true"></span>
-          <div class="jb-seg osi-speed" id="osi-speed" role="group" aria-label="Playback speed"></div>
-          <label class="osi-follow" data-tip="Open the active layer's card while playing">
-            <span class="jb-switch"><input type="checkbox" id="osi-follow" checked><span></span></span>
-            <span>Follow</span>
-          </label>
-        </div>
-        <p class="osi-step-label" id="osi-step-label" aria-live="polite">Ready. Press Send request or Space.</p>
-
-        <div class="jb-stage grid-bg osi-stage" id="osi-stage">
-          <div class="osi-net" id="osi-net">
-            <!-- Host A: client -->
-            <div class="osi-device osi-browser" id="osi-browser" data-state="standby" data-col="client">
-              <div class="osi-browser-bar">
-                <span class="osi-lights" aria-hidden="true"><i></i><i></i><i></i></span>
-                <div class="osi-url"><i class="fa-solid fa-lock" aria-hidden="true"></i><span id="osi-url"></span><span class="osi-caret" aria-hidden="true"></span></div>
-              </div>
-              <div class="osi-browser-view">
-                <div class="osi-view osi-view-standby"><i class="fa-solid fa-earth-americas" aria-hidden="true"></i><span id="osi-standby-text"></span></div>
-                <div class="osi-view osi-view-loading"><span class="osi-spinner" aria-hidden="true"></span><span id="osi-loading-text"></span></div>
-                <div class="osi-view osi-view-page" id="osi-page"></div>
-              </div>
-            </div>
-            <div class="osi-meta" data-col="client">
-              <span class="osi-meta-line"><i class="fa-solid fa-laptop" aria-hidden="true"></i> <span id="osi-client-label">Client</span></span>
-              <span class="osi-meta-line"><b class="jb-mono" id="osi-client-ip">192.0.2.10</b>
-                <button type="button" class="osi-ip-btn" id="osi-ip" aria-label="Look up my public IP address" data-tip="Look up my public IP (ipify.org)"><i class="fa-solid fa-location-crosshairs" aria-hidden="true"></i></button></span>
-            </div>
-            <div class="osi-zone" data-col="client"><i class="fa-solid fa-arrow-down" aria-hidden="true"></i> <span id="osi-zone-client"></span></div>
-            <ol class="osi-ladder" id="osi-ladder-client" data-col="client" role="list" aria-label="Client protocol stack"></ol>
-
-            <!-- Middle: link -->
-            <div class="osi-wire-card" data-col="mid">
-              <span class="jb-label">In flight</span>
-              <b class="osi-flight-name" id="osi-flight-name">Nothing yet</b>
-              <span class="osi-flight-bytes jb-mono" id="osi-flight-bytes">0 B</span>
-              <ul class="osi-lambdas" id="osi-lambdas" role="list" aria-label="DWDM wavelengths"></ul>
-            </div>
-            <div class="osi-link" id="osi-link" data-col="mid"></div>
-
-            <!-- Host B: server -->
-            <div class="osi-device osi-rack" id="osi-rack" data-state="idle" data-col="server">
-              <div class="osi-blade"><span class="osi-leds" aria-hidden="true"><i></i><i></i></span><span class="jb-mono">NODE_01</span><span class="osi-blade-lines" aria-hidden="true"><i></i><i></i><i></i></span></div>
-              <div class="osi-blade"><span class="osi-leds" aria-hidden="true"><i></i><i></i></span><span class="jb-mono">NODE_02</span><span class="osi-blade-lines" aria-hidden="true"><i></i><i></i><i></i></span></div>
-            </div>
-            <div class="osi-meta" data-col="server">
-              <span class="osi-meta-line"><i class="fa-solid fa-server" aria-hidden="true"></i> <span id="osi-server-label">Server</span></span>
-              <span class="osi-meta-line"><b class="jb-mono" id="osi-server-ip">0.0.0.0</b></span>
-            </div>
-            <div class="osi-zone" data-col="server"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i> <span id="osi-zone-server"></span></div>
-            <ol class="osi-ladder" id="osi-ladder-server" data-col="server" role="list" aria-label="Server protocol stack"></ol>
-
-            <!-- The PDU travelling between the stacks -->
-            <div class="osi-packet" id="osi-packet" aria-hidden="true">
-              <span class="osi-token"><i class="fa-solid fa-lock"></i></span>
-              <span class="osi-tag" id="osi-tag">Data</span>
-            </div>
-          </div>
-
-          <div class="osi-pdu">
-            <div class="osi-pdu-head">
-              <span class="jb-label">Encapsulation view</span>
-              <span class="osi-pdu-meta jb-mono" id="osi-pdu-meta">empty</span>
-            </div>
-            <div class="osi-nest" id="osi-nest"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Right: inspector -->
-      <aside class="osi-insp jb-scroll" aria-label="Inspector">
-        <section class="jb-panel osi-console">
-          <div class="jb-panel-head"><i class="fa-solid fa-terminal" aria-hidden="true"></i> Operations console</div>
-          <div class="jb-panel-body">
-            <div class="osi-status-row"><span class="osi-dot" id="osi-dot" data-tone="idle"></span><b class="jb-mono" id="osi-status-text">ARCHITECTURE_STABLE</b></div>
-            <div class="osi-pdu-id jb-mono" id="osi-pdu-id">SYSTEM_STATE_AWAITING_INITIALIZATION</div>
-            <p class="osi-detail" id="osi-detail" aria-live="polite"></p>
-          </div>
-        </section>
-
-        <section class="jb-panel osi-hdr">
-          <div class="jb-panel-head"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Header inspector <span class="end" id="osi-hdr-badge"></span></div>
-          <div class="jb-panel-body">
-            <div class="osi-hdr-title" id="osi-hdr-title"></div>
-            <dl class="osi-fields" id="osi-fields"></dl>
-            <p class="osi-note" id="osi-note"></p>
-          </div>
-        </section>
-
-        <section class="jb-panel osi-wirep">
-          <div class="jb-panel-head"><i class="fa-solid fa-ruler-horizontal" aria-hidden="true"></i> On the wire</div>
-          <div class="jb-panel-body">
-            <div class="osi-kpis">
-              <div data-tip="Bytes on the medium incl. preamble"><b id="osi-k-bytes">0</b><span>bytes</span></div>
-              <div data-tip="Header + trailer + padding"><b id="osi-k-over">0</b><span>overhead</span></div>
-              <div data-tip="Application bytes / bytes on the wire"><b id="osi-k-eff">–</b><span>efficiency</span></div>
-            </div>
-            <div class="osi-mtu">
-              <div class="osi-mtu-row"><span>IP packet vs MTU</span><span class="jb-mono" id="osi-mtu-text">0 / 1,500 B</span></div>
-              <div class="jb-meter" id="osi-mtu-meter"><i></i></div>
-              <div class="osi-mtu-row jb-muted"><span id="osi-seg-text">No transport header yet</span></div>
-            </div>
-          </div>
-        </section>
-
-        <section class="jb-panel osi-logp">
-          <div class="jb-panel-head"><i class="fa-solid fa-list-ul" aria-hidden="true"></i> Event log <button type="button" class="jb-btn ghost sm end" id="osi-log-clear">Clear</button></div>
-          <div class="jb-log osi-log jb-scroll" id="osi-log" role="log" aria-label="Event log"></div>
-        </section>
-      </aside>
-    </div>
-  </main>
-
-  <script src="../../assets/dist/playgrounds.js"></script>
-  <script src="../shared/dist/jb.js"></script>
-  <script src="dist/app.js"></script>
+<body data-playground="osi-model"> <div id="jb-chrome"></div>
+<main class="jb-app fill osi" id="main">
+<section class="jb-pg-head osi-head"> <div class="title"> <span class="jb-pg-icon" aria-hidden="true"><i class="fa-solid fa-layer-group"></i></span> <div> <h1>OSI Model Explorer</h1> <p>Send a real request through all seven layers. Watch each header wrap the payload, cross the wire, and unwrap on the other side.</p> </div> </div> <div class="actions"> <span class="jb-badge live osi-status" id="osi-status" data-state="idle"><i aria-hidden="true"></i><span>Nominal</span></span> <div class="jb-seg" id="osi-scenario" role="group" aria-label="Scenario"></div> <button type="button" class="jb-btn primary" id="osi-play" data-tip="Play / pause (Space)"><i class="fa-solid fa-play" aria-hidden="true"></i><span>Send request</span></button> </div> </section> <div class="jb-workspace osi-ws">
+<aside class="jb-panel osi-side" aria-label="Protocol stack"> <div class="jb-panel-head"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Protocol stack <span class="end jb-muted">1–7 to open</span></div> <ol class="osi-stack jb-scroll" id="osi-stack" role="list"></ol> <div class="osi-bits" id="osi-bits" data-tip="Ethernet preamble + SFD, then frame bits" data-tip-pos="up"> <span class="jb-label">Bit stream</span> <code id="osi-bits-text">idle</code> </div> </aside>
+<section class="osi-center" aria-label="Network simulation"> <div class="jb-toolbar osi-toolbar" role="toolbar" aria-label="Playback"> <button type="button" class="jb-icon-btn sm" id="osi-prev" aria-label="Step back" data-tip="Step back (←)" data-tip-pos="up"><i class="fa-solid fa-backward-step" aria-hidden="true"></i></button> <button type="button" class="jb-icon-btn sm" id="osi-next" aria-label="Step forward" data-tip="Step forward (→)" data-tip-pos="up"><i class="fa-solid fa-forward-step" aria-hidden="true"></i></button> <button type="button" class="jb-icon-btn sm" id="osi-reset" aria-label="Reset" data-tip="Reset (R)" data-tip-pos="up"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i></button> <label class="osi-scrub"> <span class="jb-sr">Timeline position</span> <input type="range" class="jb-range" id="osi-scrub" min="-1" max="20" step="1" value="-1"> </label> <span class="osi-step-count jb-mono" id="osi-step-count" aria-hidden="true">00/21</span> <span class="divider" aria-hidden="true"></span> <div class="jb-seg osi-speed" id="osi-speed" role="group" aria-label="Playback speed"></div> <label class="osi-follow" data-tip="Open the active layer's card while playing"> <span class="jb-switch"><input type="checkbox" id="osi-follow" checked><span></span></span> <span>Follow</span> </label> </div> <p class="osi-step-label" id="osi-step-label" aria-live="polite">Ready. Press Send request or Space.</p> <div class="jb-stage grid-bg osi-stage" id="osi-stage"> <div class="osi-net" id="osi-net"> <div class="osi-device osi-browser" id="osi-browser" data-state="standby" data-col="client"> <div class="osi-browser-bar"> <span class="osi-lights" aria-hidden="true"><i></i><i></i><i></i></span> <div class="osi-url"><i class="fa-solid fa-lock" aria-hidden="true"></i><span id="osi-url"></span><span class="osi-caret" aria-hidden="true"></span></div> </div> <div class="osi-browser-view"> <div class="osi-view osi-view-standby"><i class="fa-solid fa-earth-americas" aria-hidden="true"></i><span id="osi-standby-text"></span></div> <div class="osi-view osi-view-loading"><span class="osi-spinner" aria-hidden="true"></span><span id="osi-loading-text"></span></div> <div class="osi-view osi-view-page" id="osi-page"></div> </div> </div> <div class="osi-meta" data-col="client"> <span class="osi-meta-line"><i class="fa-solid fa-laptop" aria-hidden="true"></i> <span id="osi-client-label">Client</span></span> <span class="osi-meta-line"><b class="jb-mono" id="osi-client-ip">192.0.2.10</b> <button type="button" class="osi-ip-btn" id="osi-ip" aria-label="Look up my public IP address" data-tip="Look up my public IP (ipify.org)"><i class="fa-solid fa-location-crosshairs" aria-hidden="true"></i></button></span> </div> <div class="osi-zone" data-col="client"><i class="fa-solid fa-arrow-down" aria-hidden="true"></i> <span id="osi-zone-client"></span></div> <ol class="osi-ladder" id="osi-ladder-client" data-col="client" role="list" aria-label="Client protocol stack"></ol> <div class="osi-wire-card" data-col="mid"> <span class="jb-label">In flight</span> <b class="osi-flight-name" id="osi-flight-name">Nothing yet</b> <span class="osi-flight-bytes jb-mono" id="osi-flight-bytes">0 B</span> <ul class="osi-lambdas" id="osi-lambdas" role="list" aria-label="DWDM wavelengths"></ul> </div> <div class="osi-link" id="osi-link" data-col="mid"></div> <div class="osi-device osi-rack" id="osi-rack" data-state="idle" data-col="server"> <div class="osi-blade"><span class="osi-leds" aria-hidden="true"><i></i><i></i></span><span class="jb-mono">NODE_01</span><span class="osi-blade-lines" aria-hidden="true"><i></i><i></i><i></i></span></div> <div class="osi-blade"><span class="osi-leds" aria-hidden="true"><i></i><i></i></span><span class="jb-mono">NODE_02</span><span class="osi-blade-lines" aria-hidden="true"><i></i><i></i><i></i></span></div> </div> <div class="osi-meta" data-col="server"> <span class="osi-meta-line"><i class="fa-solid fa-server" aria-hidden="true"></i> <span id="osi-server-label">Server</span></span> <span class="osi-meta-line"><b class="jb-mono" id="osi-server-ip">0.0.0.0</b></span> </div> <div class="osi-zone" data-col="server"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i> <span id="osi-zone-server"></span></div> <ol class="osi-ladder" id="osi-ladder-server" data-col="server" role="list" aria-label="Server protocol stack"></ol> <div class="osi-packet" id="osi-packet" aria-hidden="true"> <span class="osi-token"><i class="fa-solid fa-lock"></i></span> <span class="osi-tag" id="osi-tag">Data</span> </div> </div> <div class="osi-pdu"> <div class="osi-pdu-head"> <span class="jb-label">Encapsulation view</span> <span class="osi-pdu-meta jb-mono" id="osi-pdu-meta">empty</span> </div> <div class="osi-nest" id="osi-nest"></div> </div> </div> </section>
+<aside class="osi-insp jb-scroll" aria-label="Inspector">
+<section class="jb-panel osi-console"> <div class="jb-panel-head"><i class="fa-solid fa-terminal" aria-hidden="true"></i> Operations console</div> <div class="jb-panel-body"> <div class="osi-status-row"><span class="osi-dot" id="osi-dot" data-tone="idle"></span><b class="jb-mono" id="osi-status-text">ARCHITECTURE_STABLE</b></div> <div class="osi-pdu-id jb-mono" id="osi-pdu-id">SYSTEM_STATE_AWAITING_INITIALIZATION</div> <p class="osi-detail" id="osi-detail" aria-live="polite"></p> </div> </section>
+<section class="jb-panel osi-hdr"> <div class="jb-panel-head"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Header inspector <span class="end" id="osi-hdr-badge"></span></div> <div class="jb-panel-body"> <div class="osi-hdr-title" id="osi-hdr-title"></div> <dl class="osi-fields" id="osi-fields"></dl> <p class="osi-note" id="osi-note"></p> </div> </section>
+<section class="jb-panel osi-wirep"> <div class="jb-panel-head"><i class="fa-solid fa-ruler-horizontal" aria-hidden="true"></i> On the wire</div> <div class="jb-panel-body"> <div class="osi-kpis"> <div data-tip="Bytes on the medium incl. preamble"><b id="osi-k-bytes">0</b><span>bytes</span></div> <div data-tip="Header + trailer + padding"><b id="osi-k-over">0</b><span>overhead</span></div> <div data-tip="Application bytes / bytes on the wire"><b id="osi-k-eff">–</b><span>efficiency</span></div> </div> <div class="osi-mtu"> <div class="osi-mtu-row"><span>IP packet vs MTU</span><span class="jb-mono" id="osi-mtu-text">0 / 1,500 B</span></div> <div class="jb-meter" id="osi-mtu-meter"><i></i></div> <div class="osi-mtu-row jb-muted"><span id="osi-seg-text">No transport header yet</span></div> </div> </div> </section>
+<section class="jb-panel osi-logp"> <div class="jb-panel-head"><i class="fa-solid fa-list-ul" aria-hidden="true"></i> Event log <button type="button" class="jb-btn ghost sm end" id="osi-log-clear">Clear</button></div> <div class="jb-log osi-log jb-scroll" id="osi-log" role="log" aria-label="Event log"></div> </section> </aside> </div>
+</main>
+<script src="../../assets/dist/playgrounds.js"></script>
+<script src="../shared/dist/jb.js"></script>
+<script src="dist/app.js"></script>
 </body>
 </html>

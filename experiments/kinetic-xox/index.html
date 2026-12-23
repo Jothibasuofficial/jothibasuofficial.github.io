@@ -2,141 +2,35 @@
 <!-- Built from the parts listed in bundle.json. Edit those, then run "npm run build". -->
 <html lang="en" class="no-js">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kinetic XOX Arena | Interactive Playground | Jothibasu</title>
-  <meta name="description" content="Kinetic XOX Arena: tic-tac-toe as an interaction study. A spring-physics grid that warps under your cursor, procedurally drawn vector marks, a minimax opponent and a custom Web Audio synth.">
-  <meta name="theme-color" content="#ffffff">
-  <link rel="canonical" href="https://jothibasuofficial.github.io/experiments/kinetic-xox/">
-  <link rel="icon" href="../../assets/images/favicon.png" type="image/png">
-  <script>/* JB_THEME_BOOT */(function(){var t='light';try{t=localStorage.getItem('jb-portfolio-theme')||'light'}catch(e){}document.documentElement.classList.add(t==='dark'?'dark':'light')})();</script>
-  <link rel="preload" href="../../assets/fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../assets/css/fonts-icons.css">
-  <link rel="stylesheet" href="../shared/dist/jb.css">
-  <link rel="stylesheet" href="dist/app.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kinetic XOX Arena | Interactive Playground | Jothibasu</title>
+<meta name="description" content="Kinetic XOX Arena: tic-tac-toe as an interaction study. A spring-physics grid that warps under your cursor, procedurally drawn vector marks, a minimax opponent and a custom Web Audio synth.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://jothibasuofficial.github.io/experiments/kinetic-xox/">
+<link rel="icon" href="../../assets/images/favicon.png" type="image/png">
+<script>/* JB_THEME_BOOT */(function(){var t='light';try{t=localStorage.getItem('jb-portfolio-theme')||'light'}catch(e){}document.documentElement.classList.add(t==='dark'?'dark':'light')})();</script>
+<link rel="preload" href="../../assets/fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/fonts-icons.css">
+<link rel="stylesheet" href="../shared/dist/jb.css">
+<link rel="stylesheet" href="dist/app.css">
 </head>
-<body data-playground="kinetic-xox">
-  <div id="jb-chrome"></div>
-
-  <main class="jb-app fill kx" id="main">
-    <section class="jb-pg-head">
-      <div class="title">
-        <span class="jb-pg-icon" aria-hidden="true"><i class="fa-solid fa-xmarks-lines"></i></span>
-        <div>
-          <h1>Kinetic XOX Arena</h1>
-          <p>Tic-tac-toe as an interaction study: a spring grid that warps under your cursor, hand-drawn vector marks and a live Web Audio synth.</p>
-        </div>
-      </div>
-      <div class="actions">
-        <div class="jb-seg" id="kx-mode" role="group" aria-label="Game mode">
-          <button type="button" data-value="pvp" aria-pressed="true" data-tip="Pass and play on one device (G)"><i class="fa-solid fa-user-group" aria-hidden="true"></i>2 players</button>
-          <button type="button" data-value="ai" aria-pressed="false" data-tip="Play X against a minimax AI (G)"><i class="fa-solid fa-robot" aria-hidden="true"></i>vs AI</button>
-        </div>
-        <div class="jb-seg" id="kx-level" role="group" aria-label="AI level" hidden>
-          <button type="button" data-value="casual" aria-pressed="false" data-tip="Blunders half the time (L)">Casual</button>
-          <button type="button" data-value="sharp" aria-pressed="false" data-tip="Occasionally slips (L)">Sharp</button>
-          <button type="button" data-value="unbeatable" aria-pressed="true" data-tip="Perfect minimax play (L)">Unbeatable</button>
-        </div>
-        <button type="button" class="jb-btn sm" id="kx-undo" data-tip="Undo (U)" disabled><i class="fa-solid fa-rotate-left" aria-hidden="true"></i>Undo</button>
-        <button type="button" class="jb-btn sm primary" id="kx-new" data-tip="New round (N)"><i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i>New round</button>
-      </div>
-    </section>
-
-    <div class="jb-workspace kx-ws">
-      <section class="jb-stage grid-bg kx-stage" id="kx-stage" aria-label="Arena">
-        <canvas id="kx-board" tabindex="0" role="application" aria-roledescription="game board" aria-label="Tic-tac-toe board. Arrow keys move the focus cell, Enter places a mark, or press 1 to 9." aria-describedby="kx-status"></canvas>
-
-        <div class="kx-status" id="kx-status" data-state="turn">
-          <span class="kx-glyph" data-mark="X" aria-hidden="true"></span>
-          <span data-text>Player X to move</span>
-          <button type="button" class="jb-btn sm primary kx-again" id="kx-again" hidden><i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i>Next round</button>
-        </div>
-
-        <div class="kx-hint" aria-hidden="true">
-          <span class="pointer-hint"><i class="fa-solid fa-hand-pointer"></i>Click a cell</span>
-          <span class="kbd-hint"><kbd class="jb-kbd">1</kbd>–<kbd class="jb-kbd">9</kbd> or <kbd class="jb-kbd">←</kbd><kbd class="jb-kbd">→</kbd> + <kbd class="jb-kbd">↵</kbd></span>
-          <span class="kbd-hint"><kbd class="jb-kbd">N</kbd> new round</span>
-        </div>
-
-        <div class="kx-scanline" aria-hidden="true"></div>
-
-        <div class="kx-gate" id="kx-gate">
-          <div class="kx-gate-card">
-            <span class="jb-eyebrow"><i class="fa-solid fa-wave-square" aria-hidden="true"></i>Interaction study</span>
-            <h2 class="kx-gate-title">Kinetic Arena</h2>
-            <p class="kx-gate-sub">Engage neural interface · click to start</p>
-            <button type="button" class="jb-btn primary lg" id="kx-enter">Enter the arena <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
-            <p class="kx-gate-note">Sound starts when you enter · <kbd class="jb-kbd">M</kbd> mutes</p>
-          </div>
-        </div>
-
-        <div class="jb-sr" id="kx-live" aria-live="polite"></div>
-      </section>
-
-      <aside class="kx-side jb-scroll" aria-label="Arena controls and readouts">
-        <section class="jb-panel" aria-labelledby="kx-score-h">
-          <div class="jb-panel-head" id="kx-score-h"><i class="fa-solid fa-trophy" aria-hidden="true"></i>Scoreboard
-            <span class="end"><button type="button" class="jb-btn ghost sm" id="kx-reset-scores" data-tip="Reset scores for this mode"><i class="fa-solid fa-eraser" aria-hidden="true"></i>Reset</button></span>
-          </div>
-          <div class="jb-panel-body">
-            <div class="kx-score" aria-live="polite">
-              <div data-side="X" class="active"><span class="kx-glyph" data-mark="X" aria-hidden="true"></span><b data-score="X">0</b><span data-label="X">Player X</span></div>
-              <div data-side="draw"><span class="kx-glyph" data-mark="draw" aria-hidden="true"></span><b data-score="draw">0</b><span>Draws</span></div>
-              <div data-side="O"><span class="kx-glyph" data-mark="O" aria-hidden="true"></span><b data-score="O">0</b><span data-label="O">Player O</span></div>
-            </div>
-            <p class="kx-round">Round <b id="kx-round">1</b> · <span id="kx-moves">0</span> moves</p>
-          </div>
-        </section>
-
-        <section class="jb-panel" id="kx-synth" aria-labelledby="kx-synth-h">
-          <div class="jb-panel-head" id="kx-synth-h"><i class="fa-solid fa-wave-square" aria-hidden="true"></i>Arena synth
-            <span class="end"><span class="jb-badge accent" data-fx data-mode="idle">Idle</span></span>
-          </div>
-          <div class="jb-panel-body">
-            <div class="kx-scope" aria-hidden="true">
-              <canvas></canvas>
-              <div class="kx-swaras" data-swaras></div>
-            </div>
-            <div class="kx-rows">
-              <div class="kx-row pair">
-                <div class="kx-toggle">
-                  <label for="kx-sound"><i class="fa-solid fa-volume-high" aria-hidden="true"></i>Sound</label>
-                  <span class="jb-switch" data-tip="Mute (M)" data-tip-pos="up"><input type="checkbox" role="switch" id="kx-sound" checked><span></span></span>
-                </div>
-                <div class="kx-toggle">
-                  <label for="kx-music"><i class="fa-solid fa-music" aria-hidden="true"></i>Music</label>
-                  <span class="jb-switch" data-tip="Music (B)" data-tip-pos="up"><input type="checkbox" role="switch" id="kx-music" checked><span></span></span>
-                </div>
-              </div>
-              <div class="kx-row">
-                <label for="kx-track"><i class="fa-solid fa-compact-disc" aria-hidden="true"></i>Theme</label>
-                <select class="jb-select" id="kx-track"></select>
-              </div>
-              <div class="kx-row">
-                <label for="kx-tempo"><i class="fa-solid fa-gauge-high" aria-hidden="true"></i>Tempo</label>
-                <input type="range" class="jb-range" id="kx-tempo" min="0.5" max="2" step="0.1" value="1">
-                <output id="kx-tempo-val" for="kx-tempo">1.0×</output>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section class="jb-panel" aria-labelledby="kx-tele-h">
-          <div class="jb-panel-head" id="kx-tele-h"><i class="fa-solid fa-microchip" aria-hidden="true"></i>Telemetry</div>
-          <ul class="kx-tele jb-panel-body" role="list">
-            <li><i class="kx-dot" data-state="online" aria-hidden="true"></i>Core engine<b>Active</b></li>
-            <li><i class="kx-dot" id="kx-audio-dot" data-state="waiting" aria-hidden="true"></i>Audio sync<b id="kx-audio">Waiting</b></li>
-            <li><i class="kx-dot" data-state="online" aria-hidden="true"></i>Spring physics<b id="kx-hz">120 Hz</b></li>
-            <li><i class="kx-dot" data-state="online" aria-hidden="true"></i>Render loop<b id="kx-fps">60 fps</b></li>
-            <li class="meter"><span>Grid energy</span><div class="jb-meter"><i id="kx-energy"></i></div></li>
-          </ul>
-        </section>
-      </aside>
-    </div>
-  </main>
-
-  <script src="../../assets/dist/playgrounds.js"></script>
-  <script src="../shared/dist/jb.js"></script>
-  <script src="dist/app.js"></script>
+<body data-playground="kinetic-xox"> <div id="jb-chrome"></div>
+<main class="jb-app fill kx" id="main">
+<section class="jb-pg-head"> <div class="title"> <span class="jb-pg-icon" aria-hidden="true"><i class="fa-solid fa-xmarks-lines"></i></span> <div> <h1>Kinetic XOX Arena</h1> <p>Tic-tac-toe as an interaction study: a spring grid that warps under your cursor, hand-drawn vector marks and a live Web Audio synth.</p> </div> </div> <div class="actions"> <div class="jb-seg" id="kx-mode" role="group" aria-label="Game mode"> <button type="button" data-value="pvp" aria-pressed="true" data-tip="Pass and play on one device (G)"><i class="fa-solid fa-user-group" aria-hidden="true"></i>2 players</button> <button type="button" data-value="ai" aria-pressed="false" data-tip="Play X against a minimax AI (G)"><i class="fa-solid fa-robot" aria-hidden="true"></i>vs AI</button> </div> <div class="jb-seg" id="kx-level" role="group" aria-label="AI level" hidden> <button type="button" data-value="casual" aria-pressed="false" data-tip="Blunders half the time (L)">Casual</button> <button type="button" data-value="sharp" aria-pressed="false" data-tip="Occasionally slips (L)">Sharp</button> <button type="button" data-value="unbeatable" aria-pressed="true" data-tip="Perfect minimax play (L)">Unbeatable</button> </div> <button type="button" class="jb-btn sm" id="kx-undo" data-tip="Undo (U)" disabled><i class="fa-solid fa-rotate-left" aria-hidden="true"></i>Undo</button> <button type="button" class="jb-btn sm primary" id="kx-new" data-tip="New round (N)"><i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i>New round</button> </div> </section> <div class="jb-workspace kx-ws">
+<section class="jb-stage grid-bg kx-stage" id="kx-stage" aria-label="Arena"> <canvas id="kx-board" tabindex="0" role="application" aria-roledescription="game board" aria-label="Tic-tac-toe board. Arrow keys move the focus cell, Enter places a mark, or press 1 to 9." aria-describedby="kx-status"></canvas> <div class="kx-status" id="kx-status" data-state="turn"> <span class="kx-glyph" data-mark="X" aria-hidden="true"></span> <span data-text>Player X to move</span> <button type="button" class="jb-btn sm primary kx-again" id="kx-again" hidden><i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i>Next round</button> </div> <div class="kx-hint" aria-hidden="true"> <span class="pointer-hint"><i class="fa-solid fa-hand-pointer"></i>Click a cell</span> <span class="kbd-hint"><kbd class="jb-kbd">1</kbd>–<kbd class="jb-kbd">9</kbd> or <kbd class="jb-kbd">←</kbd><kbd class="jb-kbd">→</kbd> + <kbd class="jb-kbd">↵</kbd></span> <span class="kbd-hint"><kbd class="jb-kbd">N</kbd> new round</span> </div> <div class="kx-scanline" aria-hidden="true"></div> <div class="kx-gate" id="kx-gate"> <div class="kx-gate-card"> <span class="jb-eyebrow"><i class="fa-solid fa-wave-square" aria-hidden="true"></i>Interaction study</span> <h2 class="kx-gate-title">Kinetic Arena</h2> <p class="kx-gate-sub">Engage neural interface · click to start</p> <button type="button" class="jb-btn primary lg" id="kx-enter">Enter the arena <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button> <p class="kx-gate-note">Sound starts when you enter · <kbd class="jb-kbd">M</kbd> mutes</p> </div> </div> <div class="jb-sr" id="kx-live" aria-live="polite"></div> </section>
+<aside class="kx-side jb-scroll" aria-label="Arena controls and readouts">
+<section class="jb-panel" aria-labelledby="kx-score-h"> <div class="jb-panel-head" id="kx-score-h"><i class="fa-solid fa-trophy" aria-hidden="true"></i>Scoreboard <span class="end"><button type="button" class="jb-btn ghost sm" id="kx-reset-scores" data-tip="Reset scores for this mode"><i class="fa-solid fa-eraser" aria-hidden="true"></i>Reset</button></span> </div> <div class="jb-panel-body"> <div class="kx-score" aria-live="polite"> <div data-side="X" class="active"><span class="kx-glyph" data-mark="X" aria-hidden="true"></span><b data-score="X">0</b><span data-label="X">Player X</span></div> <div data-side="draw"><span class="kx-glyph" data-mark="draw" aria-hidden="true"></span><b data-score="draw">0</b><span>Draws</span></div> <div data-side="O"><span class="kx-glyph" data-mark="O" aria-hidden="true"></span><b data-score="O">0</b><span data-label="O">Player O</span></div> </div> <p class="kx-round">Round <b id="kx-round">1</b> · <span id="kx-moves">0</span> moves</p> </div> </section>
+<section class="jb-panel" id="kx-synth" aria-labelledby="kx-synth-h"> <div class="jb-panel-head" id="kx-synth-h"><i class="fa-solid fa-wave-square" aria-hidden="true"></i>Arena synth <span class="end"><span class="jb-badge accent" data-fx data-mode="idle">Idle</span></span> </div> <div class="jb-panel-body"> <div class="kx-scope" aria-hidden="true"> <canvas></canvas> <div class="kx-swaras" data-swaras></div> </div> <div class="kx-rows"> <div class="kx-row pair"> <div class="kx-toggle"> <label for="kx-sound"><i class="fa-solid fa-volume-high" aria-hidden="true"></i>Sound</label> <span class="jb-switch" data-tip="Mute (M)" data-tip-pos="up"><input type="checkbox" role="switch" id="kx-sound" checked><span></span></span> </div> <div class="kx-toggle"> <label for="kx-music"><i class="fa-solid fa-music" aria-hidden="true"></i>Music</label> <span class="jb-switch" data-tip="Music (B)" data-tip-pos="up"><input type="checkbox" role="switch" id="kx-music" checked><span></span></span> </div> </div> <div class="kx-row"> <label for="kx-track"><i class="fa-solid fa-compact-disc" aria-hidden="true"></i>Theme</label> <select class="jb-select" id="kx-track"></select> </div> <div class="kx-row"> <label for="kx-tempo"><i class="fa-solid fa-gauge-high" aria-hidden="true"></i>Tempo</label> <input type="range" class="jb-range" id="kx-tempo" min="0.5" max="2" step="0.1" value="1"> <output id="kx-tempo-val" for="kx-tempo">1.0×</output> </div> </div> </div> </section>
+<section class="jb-panel" aria-labelledby="kx-tele-h"> <div class="jb-panel-head" id="kx-tele-h"><i class="fa-solid fa-microchip" aria-hidden="true"></i>Telemetry</div> <ul class="kx-tele jb-panel-body" role="list">
+<li><i class="kx-dot" data-state="online" aria-hidden="true"></i>Core engine<b>Active</b></li>
+<li><i class="kx-dot" id="kx-audio-dot" data-state="waiting" aria-hidden="true"></i>Audio sync<b id="kx-audio">Waiting</b></li>
+<li><i class="kx-dot" data-state="online" aria-hidden="true"></i>Spring physics<b id="kx-hz">120 Hz</b></li>
+<li><i class="kx-dot" data-state="online" aria-hidden="true"></i>Render loop<b id="kx-fps">60 fps</b></li>
+<li class="meter"><span>Grid energy</span><div class="jb-meter"><i id="kx-energy"></i></div></li> </ul> </section> </aside> </div>
+</main>
+<script src="../../assets/dist/playgrounds.js"></script>
+<script src="../shared/dist/jb.js"></script>
+<script src="dist/app.js"></script>
 </body>
 </html>

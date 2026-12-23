@@ -46,6 +46,14 @@ test('inject() replaces only the marked region and fails on a missing marker', a
   assert.throws(() => inject(html, 'y', ''), /missing/);
 });
 
+test('squeeze() drops notes and spacing, and leaves scripts, <pre> and one space between words alone', async () => {
+  const { squeeze } = await import(path.join(EXP, '..', 'tools', 'lib', 'page.mjs'));
+  const page = '<body>\n  <!-- note -->\n  <p>one\n     <b>two</b>\u00a0 <i>three</i></p>\n\n  <pre>a\n   b</pre>\n  <!-- gen:x --><!-- /gen:x -->\n  <script>\n  // keep\n  </script>\n</body>\n';
+  const out = squeeze(page);
+  assert.equal(out, '<body> <p>one <b>two</b>\u00a0 <i>three</i></p> <pre>a\n   b</pre>\n<!-- gen:x -->\n<!-- /gen:x -->\n<script>\n  // keep\n  </script>\n</body>\n');
+  assert.equal(squeeze(out), out);
+});
+
 test('index.html JSON-LD lists exactly the live playgrounds', () => {
   const html = fs.readFileSync(path.join(EXP, 'index.html'), 'utf8');
   const ld = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);

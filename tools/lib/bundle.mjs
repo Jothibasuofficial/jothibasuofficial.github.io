@@ -2,10 +2,11 @@
  * Bundler shared by the whole site. It only joins files, so it needs no packages.
  *
  * A folder with parts has a bundle.json: { "output": ["part", "part", …], … }, paths relative to that folder.
- *   .js and .css outputs get a banner and the name of each part; .html parts are joined exactly as they are.
+ *   .js and .css outputs get a banner and the name of each part; .html parts are joined and squeezed, see page.mjs.
  */
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
+import { squeeze } from './page.mjs';
 
 const NOTE = 'Built from the parts listed in bundle.json. Edit those, then run "npm run build".';
 const read = (dir, part) => readFileSync(join(dir, part), 'utf8');
@@ -15,7 +16,7 @@ function joinCode(dir, parts, css) {
   const strict = !css && texts.some((t) => t.includes('JB.module(')) ? "'use strict';\n" : '';
   return `/*! ${NOTE} */\n${strict}` + parts.map((p, i) => `\n/* ---- ${p.replace(/^(\.\.\/)+/, '')} ---- */\n${texts[i]}\n`).join('');
 }
-const joinPage = (dir, parts) => parts.map((p) => read(dir, p)).join('').replace(/^(<!DOCTYPE html>\n)/i, `$1<!-- ${NOTE} -->\n`);
+const joinPage = (dir, parts) => squeeze(parts.map((p) => read(dir, p)).join('')).replace(/^(<!DOCTYPE html>\n)/i, `$1<!-- ${NOTE} -->\n`);
 
 /** Outputs of one folder: Map of absolute path to content. */
 export function outputsOf(dir) {

@@ -28,25 +28,17 @@
   <title>Jothibasu | Co-Founder & CTSO</title>
 
   <script>
-    // Classic <-> macOS view preference (shared with experiments/os-portfolio)
-    (function () {
-      try {
-        var q = new URLSearchParams(location.search).get('view');
-        if (q === 'classic' || q === 'os') localStorage.setItem('jb-view', q);
-        if (localStorage.getItem('jb-view') === 'os') location.replace('experiments/os-portfolio/index.html');
-      } catch (e) {}
-    })();
+    // before the first paint: the macOS view if that was the last choice (shared with experiments/os-portfolio), and the theme
+    try {
+      const view = new URLSearchParams(location.search).get('view');
+      if (view === 'classic' || view === 'os') localStorage.setItem('jb-view', view);
+      if (localStorage.getItem('jb-view') === 'os') location.replace('experiments/os-portfolio/index.html');
+      document.documentElement.classList.toggle('dark', localStorage.getItem('jb-portfolio-theme') === 'dark');
+    } catch (e) {}
   </script>
 
-  <script>
-    // Immediate Theme Application to prevent FOUC
-    (function() {
-      const theme = localStorage.getItem('jb-portfolio-theme') || 'light';
-      document.documentElement.classList.toggle('dark', theme === 'dark');
-    })();
-  </script>
-
-  <!-- Fonts, icons and Tailwind CSS, made by tools/build.mjs. After adding a Tailwind class or an icon: cd tools && npm run build -->
-  <!-- build:head (generated, do not edit) --><!-- /build:head -->
-
-  <style>
+  <link rel="preload" href="assets/fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/icons-solid.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- fonts, icons and Tailwind classes, made by tools/build.mjs; then our own styles from src/home/css -->
+  <link rel="stylesheet" href="assets/css/home-base.css">
+  <link rel="stylesheet" href="assets/dist/home.css">

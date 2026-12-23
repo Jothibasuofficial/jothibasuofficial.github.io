@@ -2,150 +2,33 @@
 <!-- Built from the parts listed in bundle.json. Edit those, then run "npm run build". -->
 <html lang="en" class="no-js">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Stack vs Heap Arena | Interactive Playground | Jothibasu</title>
-  <meta name="description" content="Step through JavaScript and watch primitives sit in stack slots while objects live on the heap behind references: call frames, pointer arrows, mutation, and garbage collection, visualized in your browser.">
-  <meta name="theme-color" content="#ffffff">
-  <link rel="canonical" href="https://jothibasuofficial.github.io/experiments/stack-vs-heap/">
-  <link rel="icon" href="../../assets/images/favicon.png" type="image/png">
-  <script>/* JB_THEME_BOOT */(function(){var t='light';try{t=localStorage.getItem('jb-portfolio-theme')||'light'}catch(e){}document.documentElement.classList.add(t==='dark'?'dark':'light')})();</script>
-  <link rel="preload" href="../../assets/fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../assets/css/fonts-icons.css">
-  <link rel="stylesheet" href="../shared/dist/jb.css">
-  <link rel="stylesheet" href="dist/app.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stack vs Heap Arena | Interactive Playground | Jothibasu</title>
+<meta name="description" content="Step through JavaScript and watch primitives sit in stack slots while objects live on the heap behind references: call frames, pointer arrows, mutation, and garbage collection, visualized in your browser.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://jothibasuofficial.github.io/experiments/stack-vs-heap/">
+<link rel="icon" href="../../assets/images/favicon.png" type="image/png">
+<script>/* JB_THEME_BOOT */(function(){var t='light';try{t=localStorage.getItem('jb-portfolio-theme')||'light'}catch(e){}document.documentElement.classList.add(t==='dark'?'dark':'light')})();</script>
+<link rel="preload" href="../../assets/fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/fonts-icons.css">
+<link rel="stylesheet" href="../shared/dist/jb.css">
+<link rel="stylesheet" href="dist/app.css">
 </head>
-<body data-playground="stack-vs-heap">
-  <div id="jb-chrome"></div>
-
-  <main class="jb-app fill svh" id="main">
-    <section class="jb-pg-head svh-head">
-      <div class="title">
-        <span class="jb-pg-icon" aria-hidden="true"><i class="fa-solid fa-cubes"></i></span>
-        <div>
-          <h1>Stack vs Heap Arena</h1>
-          <p>Step through JavaScript and watch primitives sit in stack slots while objects live on the heap behind references.</p>
-        </div>
-      </div>
-      <div class="actions">
-        <div class="svh-preset-wrap">
-          <label class="jb-sr" for="svh-preset">Example program</label>
-          <i class="fa-solid fa-book-open" aria-hidden="true"></i>
-          <select id="svh-preset" class="jb-select svh-preset"></select>
-        </div>
-        <button type="button" class="jb-btn primary" id="svh-run" data-tip="Visualize (Ctrl / ⌘ + Enter)"><i class="fa-solid fa-microchip" aria-hidden="true"></i> Visualize memory</button>
-      </div>
-    </section>
-
-    <div class="jb-workspace svh-ws">
-      <!-- Source -->
-      <section class="jb-panel svh-source" aria-label="Source code">
-        <div class="jb-panel-head">
-          <i class="fa-solid fa-code" aria-hidden="true"></i> Source sandbox
-          <span class="end svh-source-meta">
-            <span class="jb-badge new" id="svh-dirty" hidden>Edited</span>
-            <button type="button" class="jb-icon-btn sm" id="svh-reset" aria-label="Restore the example's original code" data-tip="Restore example (R)" hidden><i class="fa-solid fa-rotate-left" aria-hidden="true"></i></button>
-            <span class="jb-mono svh-step" id="svh-step" aria-live="polite">Step 0 / 0</span>
-          </span>
-        </div>
-        <div class="svh-editor" id="svh-editor"></div>
-        <div class="svh-transport" id="svh-transport">
-          <div class="svh-tbtns">
-            <button type="button" class="jb-icon-btn sm" id="svh-first" aria-label="First step" data-tip="First (Home)"><i class="fa-solid fa-backward-step" aria-hidden="true"></i></button>
-            <button type="button" class="jb-btn sm svh-prev" id="svh-prev" data-tip="Previous (←)"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i> Prev</button>
-            <button type="button" class="jb-icon-btn svh-play" id="svh-play" aria-label="Autoplay steps" aria-pressed="false" data-tip="Autoplay (Space)"><i class="fa-solid fa-play" aria-hidden="true"></i></button>
-            <button type="button" class="jb-btn sm svh-next" id="svh-next" data-tip="Next (→)">Next <i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
-            <button type="button" class="jb-icon-btn sm" id="svh-last" aria-label="Last step" data-tip="Last (End)"><i class="fa-solid fa-forward-step" aria-hidden="true"></i></button>
-          </div>
-          <input type="range" class="jb-range svh-scrub" id="svh-scrub" min="0" max="0" value="0" step="1" aria-label="Timeline step">
-          <div class="svh-speed">
-            <label for="svh-speed"><i class="fa-solid fa-gauge-high" aria-hidden="true"></i> Speed</label>
-            <input type="range" class="jb-range" id="svh-speed" min="0.5" max="4" step="0.5" value="1.5">
-            <output id="svh-speed-out" for="svh-speed" class="jb-mono">1.5×</output>
-          </div>
-        </div>
-      </section>
-
-      <!-- Memory arena -->
-      <section class="jb-stage grid-bg svh-arena" aria-label="Memory arena">
-        <div class="svh-arena-head">
-          <span class="jb-eyebrow"><i class="fa-solid fa-memory" aria-hidden="true"></i> 64-bit memory model</span>
-          <span class="jb-badge live" id="svh-gc" aria-live="polite"><i></i>GC: stable</span>
-          <span class="spacer"></span>
-          <label class="svh-switch" data-tip="Collect unreachable blocks on the next step (A)">
-            <span class="jb-switch"><input type="checkbox" id="svh-autogc" checked><span></span></span>
-            Auto GC
-          </label>
-          <button type="button" class="jb-btn sm" id="svh-gc-run" data-tip="Mark and sweep now (G)"><i class="fa-solid fa-recycle" aria-hidden="true"></i> Run GC</button>
-          <button type="button" class="jb-icon-btn sm" id="svh-tidy" aria-label="Tidy heap layout" data-tip="Tidy layout (L)"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i></button>
-        </div>
-        <div class="svh-arena-scroll jb-scroll" id="svh-scroll">
-          <div class="svh-content" id="svh-content">
-            <svg class="svh-arrows" id="svh-arrows" aria-hidden="true"></svg>
-            <div class="svh-col svh-stack-col">
-              <div class="svh-seg"><span class="svh-seg-dot stack" aria-hidden="true"></span> Stack <span class="jb-mono">0x7FFF…</span><span class="svh-seg-hint">newest frame on top</span></div>
-              <div class="svh-stack" id="svh-stack" aria-label="Call stack"></div>
-            </div>
-            <div class="svh-col svh-heap-col">
-              <div class="svh-seg"><span class="svh-seg-dot heap" aria-hidden="true"></span> Heap <span class="jb-mono">0x6000…</span><span class="svh-seg-hint">drag blocks to rearrange</span></div>
-              <div class="svh-heap" id="svh-heap" aria-label="Heap"></div>
-            </div>
-          </div>
-        </div>
-        <div class="svh-legend" id="svh-legend" aria-label="Legend"></div>
-      </section>
-
-      <!-- Analysis -->
-      <aside class="svh-side jb-scroll" id="svh-side" aria-label="Memory analysis">
-        <section class="jb-panel svh-analysis">
-          <div class="jb-panel-head"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i> Memory analysis <span class="end jb-badge accent" id="svh-kind">ready</span></div>
-          <div class="jb-panel-body" aria-live="polite">
-            <p class="svh-headline" id="svh-headline">Welcome to the Stack vs Heap Arena.</p>
-            <ul class="svh-events" id="svh-events" role="list"></ul>
-          </div>
-        </section>
-
-        <section class="jb-panel">
-          <div class="jb-panel-head"><i class="fa-solid fa-gauge" aria-hidden="true"></i> Memory usage</div>
-          <div class="jb-panel-body">
-            <div class="svh-stats">
-              <div class="svh-stat stack" data-tip="Frames: 16 B header + 8 B per slot"><span>Stack</span><b class="jb-mono" id="svh-stat-stack">0 B</b><small id="svh-stat-frames">0 frames · 0 slots</small></div>
-              <div class="svh-stat heap" data-tip="Live heap blocks (rough 64-bit model)"><span>Heap</span><b class="jb-mono" id="svh-stat-heap">0 B</b><small id="svh-stat-objects">0 objects</small></div>
-              <div class="svh-stat garbage" data-tip="Unreachable, not yet collected"><span>Garbage</span><b class="jb-mono" id="svh-stat-garbage">0 B</b><small id="svh-stat-gcount">0 blocks pending</small></div>
-            </div>
-            <div class="jb-meter svh-meter" id="svh-meter" role="meter" aria-label="Heap usage relative to the peak of this run" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
-            <small class="svh-meter-label" id="svh-meter-label">0% of peak heap</small>
-          </div>
-        </section>
-
-        <section class="jb-panel svh-object-panel" id="svh-object-panel" hidden>
-          <div class="jb-panel-head"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Selected object
-            <button type="button" class="end jb-icon-btn sm" id="svh-object-close" aria-label="Clear selection" data-tip="Clear (Esc)"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
-          </div>
-          <div class="jb-panel-body svh-object" id="svh-object"></div>
-        </section>
-
-        <section class="jb-panel">
-          <div class="jb-panel-head"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Concept</div>
-          <div class="jb-panel-body svh-lesson">
-            <h2 id="svh-lesson-title">Primitive copying</h2>
-            <p id="svh-lesson"></p>
-            <p class="svh-note" id="svh-note"></p>
-          </div>
-        </section>
-
-        <section class="jb-panel">
-          <div class="jb-panel-head"><i class="fa-solid fa-terminal" aria-hidden="true"></i> Console <span class="end jb-mono" id="svh-console-count"></span></div>
-          <div class="jb-panel-body"><div class="jb-log svh-console" id="svh-console"></div></div>
-        </section>
-      </aside>
-    </div>
-  </main>
-
-  <div class="svh-pop" id="svh-pop" role="tooltip" hidden></div>
-
-  <script src="../../assets/dist/playgrounds.js"></script>
-  <script src="../shared/dist/jb.js"></script>
-  <script src="dist/app.js"></script>
+<body data-playground="stack-vs-heap"> <div id="jb-chrome"></div>
+<main class="jb-app fill svh" id="main">
+<section class="jb-pg-head svh-head"> <div class="title"> <span class="jb-pg-icon" aria-hidden="true"><i class="fa-solid fa-cubes"></i></span> <div> <h1>Stack vs Heap Arena</h1> <p>Step through JavaScript and watch primitives sit in stack slots while objects live on the heap behind references.</p> </div> </div> <div class="actions"> <div class="svh-preset-wrap"> <label class="jb-sr" for="svh-preset">Example program</label> <i class="fa-solid fa-book-open" aria-hidden="true"></i> <select id="svh-preset" class="jb-select svh-preset"></select> </div> <button type="button" class="jb-btn primary" id="svh-run" data-tip="Visualize (Ctrl / ⌘ + Enter)"><i class="fa-solid fa-microchip" aria-hidden="true"></i> Visualize memory</button> </div> </section> <div class="jb-workspace svh-ws">
+<section class="jb-panel svh-source" aria-label="Source code"> <div class="jb-panel-head"> <i class="fa-solid fa-code" aria-hidden="true"></i> Source sandbox <span class="end svh-source-meta"> <span class="jb-badge new" id="svh-dirty" hidden>Edited</span> <button type="button" class="jb-icon-btn sm" id="svh-reset" aria-label="Restore the example's original code" data-tip="Restore example (R)" hidden><i class="fa-solid fa-rotate-left" aria-hidden="true"></i></button> <span class="jb-mono svh-step" id="svh-step" aria-live="polite">Step 0 / 0</span> </span> </div> <div class="svh-editor" id="svh-editor"></div> <div class="svh-transport" id="svh-transport"> <div class="svh-tbtns"> <button type="button" class="jb-icon-btn sm" id="svh-first" aria-label="First step" data-tip="First (Home)"><i class="fa-solid fa-backward-step" aria-hidden="true"></i></button> <button type="button" class="jb-btn sm svh-prev" id="svh-prev" data-tip="Previous (←)"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i> Prev</button> <button type="button" class="jb-icon-btn svh-play" id="svh-play" aria-label="Autoplay steps" aria-pressed="false" data-tip="Autoplay (Space)"><i class="fa-solid fa-play" aria-hidden="true"></i></button> <button type="button" class="jb-btn sm svh-next" id="svh-next" data-tip="Next (→)">Next <i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button> <button type="button" class="jb-icon-btn sm" id="svh-last" aria-label="Last step" data-tip="Last (End)"><i class="fa-solid fa-forward-step" aria-hidden="true"></i></button> </div> <input type="range" class="jb-range svh-scrub" id="svh-scrub" min="0" max="0" value="0" step="1" aria-label="Timeline step"> <div class="svh-speed"> <label for="svh-speed"><i class="fa-solid fa-gauge-high" aria-hidden="true"></i> Speed</label> <input type="range" class="jb-range" id="svh-speed" min="0.5" max="4" step="0.5" value="1.5"> <output id="svh-speed-out" for="svh-speed" class="jb-mono">1.5×</output> </div> </div> </section>
+<section class="jb-stage grid-bg svh-arena" aria-label="Memory arena"> <div class="svh-arena-head"> <span class="jb-eyebrow"><i class="fa-solid fa-memory" aria-hidden="true"></i> 64-bit memory model</span> <span class="jb-badge live" id="svh-gc" aria-live="polite"><i></i>GC: stable</span> <span class="spacer"></span> <label class="svh-switch" data-tip="Collect unreachable blocks on the next step (A)"> <span class="jb-switch"><input type="checkbox" id="svh-autogc" checked><span></span></span> Auto GC </label> <button type="button" class="jb-btn sm" id="svh-gc-run" data-tip="Mark and sweep now (G)"><i class="fa-solid fa-recycle" aria-hidden="true"></i> Run GC</button> <button type="button" class="jb-icon-btn sm" id="svh-tidy" aria-label="Tidy heap layout" data-tip="Tidy layout (L)"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i></button> </div> <div class="svh-arena-scroll jb-scroll" id="svh-scroll"> <div class="svh-content" id="svh-content"> <svg class="svh-arrows" id="svh-arrows" aria-hidden="true"></svg> <div class="svh-col svh-stack-col"> <div class="svh-seg"><span class="svh-seg-dot stack" aria-hidden="true"></span> Stack <span class="jb-mono">0x7FFF…</span><span class="svh-seg-hint">newest frame on top</span></div> <div class="svh-stack" id="svh-stack" aria-label="Call stack"></div> </div> <div class="svh-col svh-heap-col"> <div class="svh-seg"><span class="svh-seg-dot heap" aria-hidden="true"></span> Heap <span class="jb-mono">0x6000…</span><span class="svh-seg-hint">drag blocks to rearrange</span></div> <div class="svh-heap" id="svh-heap" aria-label="Heap"></div> </div> </div> </div> <div class="svh-legend" id="svh-legend" aria-label="Legend"></div> </section>
+<aside class="svh-side jb-scroll" id="svh-side" aria-label="Memory analysis">
+<section class="jb-panel svh-analysis"> <div class="jb-panel-head"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i> Memory analysis <span class="end jb-badge accent" id="svh-kind">ready</span></div> <div class="jb-panel-body" aria-live="polite"> <p class="svh-headline" id="svh-headline">Welcome to the Stack vs Heap Arena.</p> <ul class="svh-events" id="svh-events" role="list"></ul> </div> </section>
+<section class="jb-panel"> <div class="jb-panel-head"><i class="fa-solid fa-gauge" aria-hidden="true"></i> Memory usage</div> <div class="jb-panel-body"> <div class="svh-stats"> <div class="svh-stat stack" data-tip="Frames: 16 B header + 8 B per slot"><span>Stack</span><b class="jb-mono" id="svh-stat-stack">0 B</b><small id="svh-stat-frames">0 frames · 0 slots</small></div> <div class="svh-stat heap" data-tip="Live heap blocks (rough 64-bit model)"><span>Heap</span><b class="jb-mono" id="svh-stat-heap">0 B</b><small id="svh-stat-objects">0 objects</small></div> <div class="svh-stat garbage" data-tip="Unreachable, not yet collected"><span>Garbage</span><b class="jb-mono" id="svh-stat-garbage">0 B</b><small id="svh-stat-gcount">0 blocks pending</small></div> </div> <div class="jb-meter svh-meter" id="svh-meter" role="meter" aria-label="Heap usage relative to the peak of this run" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div> <small class="svh-meter-label" id="svh-meter-label">0% of peak heap</small> </div> </section>
+<section class="jb-panel svh-object-panel" id="svh-object-panel" hidden> <div class="jb-panel-head"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Selected object <button type="button" class="end jb-icon-btn sm" id="svh-object-close" aria-label="Clear selection" data-tip="Clear (Esc)"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button> </div> <div class="jb-panel-body svh-object" id="svh-object"></div> </section>
+<section class="jb-panel"> <div class="jb-panel-head"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Concept</div> <div class="jb-panel-body svh-lesson"> <h2 id="svh-lesson-title">Primitive copying</h2> <p id="svh-lesson"></p> <p class="svh-note" id="svh-note"></p> </div> </section>
+<section class="jb-panel"> <div class="jb-panel-head"><i class="fa-solid fa-terminal" aria-hidden="true"></i> Console <span class="end jb-mono" id="svh-console-count"></span></div> <div class="jb-panel-body"><div class="jb-log svh-console" id="svh-console"></div></div> </section> </aside> </div>
+</main> <div class="svh-pop" id="svh-pop" role="tooltip" hidden></div>
+<script src="../../assets/dist/playgrounds.js"></script>
+<script src="../shared/dist/jb.js"></script>
+<script src="dist/app.js"></script>
 </body>
 </html>
