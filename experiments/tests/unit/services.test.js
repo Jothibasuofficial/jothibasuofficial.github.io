@@ -70,6 +70,23 @@ test('visits: record, recent ordering and clear', () => {
   assert.deepEqual(v.all(), {});
 });
 
+test('share: link keeps query and hash, drops index.html, and falls back to canonical on file://', () => {
+  const { pageUrl } = JB.share;
+  const at = (href) => new URL(href);
+  assert.equal(pageUrl(at('https://x.dev/experiments/index.html?topic=AI')), 'https://x.dev/experiments/?topic=AI');
+  assert.equal(pageUrl(at('https://x.dev/experiments/caching/#hit/2')), 'https://x.dev/experiments/caching/#hit/2');
+  assert.equal(pageUrl(at('https://x.dev/experiments/#main')), 'https://x.dev/experiments/');
+  assert.equal(pageUrl(at('file:///Users/me/experiments/index.html'), 'https://x.dev/experiments/'), 'https://x.dev/experiments/');
+});
+
+test('share: targets encode the link and title', () => {
+  const by = Object.fromEntries(JB.share.targets('https://x.dev/?a=1&b=2', 'Q & A').map((t) => [t.id, new URL(t.href)]));
+  assert.equal(by.linkedin.searchParams.get('url'), 'https://x.dev/?a=1&b=2');
+  assert.equal(by.x.searchParams.get('text'), 'Q & A');
+  assert.equal(by.whatsapp.searchParams.get('text'), 'Q & A https://x.dev/?a=1&b=2');
+  assert.equal(by.email.searchParams.get('body'), 'https://x.dev/?a=1&b=2');
+});
+
 test('motion: pure helpers', () => {
   assert.equal(JB.motion.CountUp.valueAt(100, 0), 0);
   assert.equal(JB.motion.CountUp.valueAt(100, 1), 100);

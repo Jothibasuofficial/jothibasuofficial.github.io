@@ -31,6 +31,7 @@
             (nav.total ? '<span class="jb-mono jb-muted hide-sm" style="font-size:.72rem;font-weight:700" aria-label="Playground ' + (nav.index + 1) + ' of ' + nav.total + '">' + String(nav.index + 1).padStart(2, '0') + '/' + String(nav.total).padStart(2, '0') + '</span>' : '') +
             link(nav.next, 'next') +
             '<button type="button" class="jb-icon-btn hide-sm" data-shortcuts aria-label="Keyboard shortcuts" data-tip="Shortcuts (?)"><i class="fa-regular fa-keyboard" aria-hidden="true"></i></button>' +
+            '<button type="button" class="jb-icon-btn" data-share aria-label="Share this page" data-tip="Share"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i></button>' +
             '<button type="button" class="jb-icon-btn" data-theme-toggle data-magnetic="0.2"></button>' +
           '</div>' +
         '</div>';
@@ -71,6 +72,7 @@
         sc.register({ key: 'shift+d', label: 'Toggle dark mode', group: 'General', run: () => JB.require('theme').toggle() });
 
         JB.require('visits').record(entry.id);
+        doc.body.append(h('script', { src: '../'.repeat(o.depth + 1) + 'assets/js/visitors.js' })); // site-wide visitor count
         chrome.entry = entry;
         return header;
       },

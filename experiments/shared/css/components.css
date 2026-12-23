@@ -30,12 +30,25 @@
 .jb-nav a:hover::after, .jb-nav a[aria-current='page']::after { transform: scaleX(1); }
 .jb-nav a[aria-current='page'] { color: var(--jb-accent); }
 .jb-nav a i { margin-right: 6px; font-size: 0.9em; opacity: 0.75; }
-.jb-top-actions { margin-left: auto; display: flex; align-items: center; gap: var(--jb-s2); }
+.jb-top-actions { position: relative; margin-left: auto; display: flex; align-items: center; gap: var(--jb-s2); }
 .jb-top-progress { position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%; background: var(--jb-grad); transform: scaleX(0); transform-origin: left; pointer-events: none; }
 @media (max-width: 720px) {
   .jb-top-in { padding-inline: var(--jb-s4); gap: var(--jb-s2); }
   .jb-crumbs .hide-sm, .jb-nav .hide-sm, .jb-top-actions .hide-sm { display: none; }
 }
+
+/* Share menu (JB.share), opened by a [data-share] button */
+.jb-share-menu {
+  position: absolute; top: calc(100% + 10px); right: 0; z-index: 61; display: grid; gap: 2px; min-width: 188px; padding: 6px;
+  border-radius: var(--jb-r-lg); background: var(--jb-elevated); border: 1px solid var(--jb-line); box-shadow: var(--jb-shadow-3);
+  animation: jb-share-in 0.22s var(--jb-ease-out);
+}
+.jb-share-menu > * { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 12px; border-radius: var(--jb-r-sm); font-size: var(--jb-fs-sm); font-weight: 700; text-align: left; color: var(--jb-text); transition: background var(--jb-t-fast), color var(--jb-t-fast); }
+.jb-share-menu > :hover { background: var(--jb-accent-soft); color: var(--jb-accent); }
+.jb-share-menu i { width: 18px; text-align: center; color: var(--jb-muted); }
+.jb-share-menu > :hover i { color: inherit; }
+[data-share][aria-expanded='true']::after { display: none; }
+@keyframes jb-share-in { from { opacity: 0; transform: translateY(-6px); } }
 
 /* ---------- Buttons ---------- */
 .jb-btn {

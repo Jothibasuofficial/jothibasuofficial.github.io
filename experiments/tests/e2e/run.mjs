@@ -107,6 +107,13 @@ async function smoke(browser, base, entry, spec) {
           await shot(after ? 'dark' : 'light');
           await page.click('[data-theme-toggle]');
         });
+        await step('share button opens its menu and Esc closes it', async () => {
+          await page.click('[data-share]');
+          await page.waitFor(`document.querySelectorAll('.jb-share-menu [data-share-to]').length === 5`, 3000);
+          await shot('share');
+          await page.press('Escape');
+          await page.waitFor(`!document.querySelector('.jb-share-menu')`, 3000);
+        });
         await step('"?" opens the shortcuts sheet and Esc closes it', async () => {
           await page.eval('document.activeElement && document.activeElement.blur && document.activeElement.blur()');
           await page.eval(`document.body.focus()`);

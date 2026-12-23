@@ -114,6 +114,7 @@ Page skeleton (script order matters; everything is `defer`-free and at the end o
 | Persistence | `new JB.core.Store('jb.<id>')` → `get/set/update` |
 | Feedback | `JB.toast(msg, { type: 'success' | 'error' | 'info' })` |
 | Shortcuts | `JB.shortcuts.register({ key: 'space', label: 'Play / pause', run })` (reserved: `?`, `[`, `]`, `shift+d`) |
+| Share | a `<button data-share>` anywhere (the shared header has one); logic in `shared/js/services/share.js` |
 | Theme | `JB.theme.get()/toggle()/onChange(fn)` (canvas renderers should re-read colours on change) |
 | Declarative motion | `data-reveal`, `data-stagger`, `data-magnetic`, `data-spotlight`, `data-tilt`, `data-count-up`, `data-letters`, `data-ripple`; call `JB.motion.refresh(el)` after injecting markup |
 | Tokens in canvas/SVG | `getComputedStyle(document.documentElement).getPropertyValue('--jb-accent')` |

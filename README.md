@@ -14,3 +14,7 @@ From then on, just commit. When a commit touches the home page, its scripts, Lab
     npm run build    # build by hand, for example to preview a new Tailwind class before committing
     npm run check    # tells you if something is out of date
     git commit --no-verify    # skip the hook
+
+## Visitor count
+
+`assets/js/visitors.js` counts visits with [GoatCounter](https://www.goatcounter.com) (free, no cookies) and shows the number in the footer of the home page and Labs. The account code and the one setting it needs are at the top of that file. Local previews are not counted, and the number stays hidden until GoatCounter returns one.

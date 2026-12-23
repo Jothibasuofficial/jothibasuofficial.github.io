@@ -23,7 +23,7 @@ export const CSS_ORDER = ['tokens', 'base', 'components', 'motion', 'playground'
 export const JS_ORDER = [
   'core/namespace', 'core/emitter', 'core/dom', 'core/store', 'core/math', 'core/ticker', 'core/component',
   'data/catalog',
-  'services/theme', 'services/toast', 'services/shortcuts', 'services/visits',
+  'services/theme', 'services/toast', 'services/shortcuts', 'services/visits', 'services/share',
   'motion/behavior', 'motion/magnetic', 'motion/reveal', 'motion/spotlight', 'motion/tilt', 'motion/count-up',
   'motion/ripple', 'motion/letters', 'motion/ambient', 'motion/scroll-progress',
   'layout/chrome', 'boot',

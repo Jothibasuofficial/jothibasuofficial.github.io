@@ -765,6 +765,90 @@
   JB.export(typeof module !== 'undefined' ? module : null, api);
 })(globalThis.JB);
 
+/* ---- shared/js/services/share.js ---- */
+/**
+ * Share: a [data-share] button that shares the current page.
+ * Phones and tablets get the system share sheet; everything else gets a small
+ * menu (copy link, LinkedIn, WhatsApp, X, email). Boot wires every [data-share].
+ * The link keeps ?query and #hash, so a filter or a course lesson can be shared too.
+ */
+(function (JB) {
+  'use strict';
+  var api = JB.module('share', function (JB) {
+    const { h, qs, canHover } = JB.require('dom');
+
+    /** Public link of a page. From file:// the canonical link is the only one that works for others. */
+    function pageUrl(loc, canonical) {
+      if (loc.protocol === 'file:' && canonical) return canonical;
+      const hash = loc.hash === '#main' ? '' : loc.hash; // left behind by the skip link
+      return loc.origin + loc.pathname.replace(/index\.html$/, '') + loc.search + hash;
+    }
+
+    function targets(url, title) {
+      const u = encodeURIComponent(url), t = encodeURIComponent(title);
+      return [
+        { id: 'linkedin', label: 'LinkedIn', icon: 'fa-brands fa-linkedin', href: 'https://www.linkedin.com/sharing/share-offsite/?url=' + u },
+        { id: 'whatsapp', label: 'WhatsApp', icon: 'fa-brands fa-whatsapp', href: 'https://wa.me/?text=' + encodeURIComponent(title + ' ' + url) },
+        { id: 'x', label: 'X (Twitter)', icon: 'fa-brands fa-twitter', href: 'https://twitter.com/intent/tweet?url=' + u + '&text=' + t },
+        { id: 'email', label: 'Email', icon: 'fa-solid fa-envelope', href: 'mailto:?subject=' + t + '&body=' + u },
+      ];
+    }
+
+    function current() {
+      const canonical = qs('link[rel="canonical"]');
+      return { title: document.title, url: pageUrl(location, canonical && canonical.href) };
+    }
+
+    async function copy(url) {
+      try { await navigator.clipboard.writeText(url); JB.toast('Link copied', { type: 'success' }); }
+      catch (e) { JB.toast('Could not copy. Copy the link from the address bar.', { type: 'error', duration: 3500 }); }
+    }
+
+    function bind(btn) {
+      let menu = null;
+      btn.setAttribute('aria-expanded', 'false');
+
+      const onOutside = (e) => { if (!menu.contains(e.target) && !btn.contains(e.target)) close(); };
+      const onEsc = (e) => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); btn.focus(); } };
+
+      function close() {
+        if (!menu) return;
+        document.removeEventListener('pointerdown', onOutside, true);
+        document.removeEventListener('keydown', onEsc, true);
+        menu.remove();
+        menu = null;
+        btn.setAttribute('aria-expanded', 'false');
+      }
+
+      function open() {
+        const { url, title } = current();
+        const icon = (cls) => h('i', { class: cls, 'aria-hidden': 'true' });
+        menu = h('div', { class: 'jb-share-menu', role: 'group', 'aria-label': 'Share this page' },
+          h('button', { type: 'button', 'data-share-to': 'copy', onclick: () => { close(); btn.focus(); copy(url); } }, icon('fa-solid fa-link'), 'Copy link'),
+          targets(url, title).map((t) => h('a', { href: t.href, 'data-share-to': t.id, target: t.id === 'email' ? null : '_blank', rel: 'noopener', onclick: () => close() }, icon(t.icon), t.label)));
+        // keys pressed in the menu belong to the menu, not to the playground's shortcuts
+        menu.addEventListener('keydown', (e) => e.stopPropagation());
+        menu.addEventListener('focusout', (e) => { if (e.relatedTarget && menu && !menu.contains(e.relatedTarget) && e.relatedTarget !== btn) close(); });
+        btn.after(menu);
+        btn.setAttribute('aria-expanded', 'true');
+        document.addEventListener('pointerdown', onOutside, true);
+        document.addEventListener('keydown', onEsc, true);
+        menu.firstChild.focus({ preventScroll: true });
+      }
+
+      btn.addEventListener('click', () => {
+        if (menu) { close(); return; }
+        if (navigator.share && !canHover()) {
+          navigator.share(current()).catch((e) => { if (e.name !== 'AbortError') open(); }); // AbortError: the visitor closed the sheet
+        } else open();
+      });
+    }
+
+    return { bind, pageUrl, targets };
+  });
+  JB.export(typeof module !== 'undefined' ? module : null, api);
+})(globalThis.JB);
+
 /* ---- shared/js/motion/behavior.js ---- */
 /**
  * Behavior: a Component that attaches itself declaratively from a data attribute.
@@ -1219,6 +1303,7 @@
             (nav.total ? '<span class="jb-mono jb-muted hide-sm" style="font-size:.72rem;font-weight:700" aria-label="Playground ' + (nav.index + 1) + ' of ' + nav.total + '">' + String(nav.index + 1).padStart(2, '0') + '/' + String(nav.total).padStart(2, '0') + '</span>' : '') +
             link(nav.next, 'next') +
             '<button type="button" class="jb-icon-btn hide-sm" data-shortcuts aria-label="Keyboard shortcuts" data-tip="Shortcuts (?)"><i class="fa-regular fa-keyboard" aria-hidden="true"></i></button>' +
+            '<button type="button" class="jb-icon-btn" data-share aria-label="Share this page" data-tip="Share"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i></button>' +
             '<button type="button" class="jb-icon-btn" data-theme-toggle data-magnetic="0.2"></button>' +
           '</div>' +
         '</div>';
@@ -1259,6 +1344,7 @@
         sc.register({ key: 'shift+d', label: 'Toggle dark mode', group: 'General', run: () => JB.require('theme').toggle() });
 
         JB.require('visits').record(entry.id);
+        doc.body.append(h('script', { src: '../'.repeat(o.depth + 1) + 'assets/js/visitors.js' })); // site-wide visitor count
         chrome.entry = entry;
         return header;
       },
@@ -1274,7 +1360,7 @@
 /**
  * Boot: the composition root for shared behaviour. Runs once per page:
  *   1. theme      apply saved mode, wire every [data-theme-toggle]
- *   2. chrome     mount the playground header when <body data-playground="id">
+ *   2. chrome     mount the playground header when <body data-playground="id">, wire every [data-share]
  *   3. motion     attach every declarative behaviour ([data-reveal], [data-magnetic] …)
  * Projects then start their own app from js/main.js, after this file.
  * Call JB.motion.refresh(container) after rendering new markup that uses data-* behaviours.
@@ -1296,6 +1382,7 @@
       const pg = document.body.dataset.playground;
       if (pg) JB.chrome.mount({ id: pg, depth: parseInt(document.body.dataset.depth || '1', 10) });
       document.querySelectorAll('[data-theme-toggle]').forEach((b) => { if (!b.__jbTheme) { b.__jbTheme = true; JB.theme.bind(b); } });
+      document.querySelectorAll('[data-share]').forEach((b) => JB.share.bind(b));
       JB.motion.refresh(document);
       api.booted = true;
       document.dispatchEvent(new CustomEvent('jb:ready'));
