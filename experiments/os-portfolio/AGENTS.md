@@ -10,17 +10,17 @@
 
 ```
 experiments/os-portfolio/
-├── index.html                  # DOM skeleton: menubar, dock, widgets, overlays, login, script order
+├── index.html                  # Joined from html/: menubar, dock, widgets, overlays, login
+├── bundle.json                 # Which parts make index.html, dist/app.js and dist/app.css, in order
 ├── css/
-│   ├── styles.css              # Imports all modular CSS
-│   ├── base.css                # Tokens, light/dark themes, shared controls (.btn .pill .seg .switch .slider)
+│   ├── base/                   # Tokens, light/dark themes, shared controls (.btn .pill .seg .switch .slider)
 │   ├── liquid-glass.css        # .glass material
-│   ├── desktop.css            # Boot, wallpapers, widgets, icons, context menu, lock, power, overlays
-│   ├── menubar.css             # Menu bar, dropdowns, Control Center, notifications, Spotlight
-│   ├── dock.css, windows.css, finder.css
-│   ├── apps.css                # Notes, Messages, Safari, Books, Mail, Terminal, Settings
+│   ├── desktop/                # Wallpapers, widgets, lock and login
+│   ├── menubar/                # Menu bar, Control Center, Spotlight
+│   ├── dock.css, windows.css, finder/
+│   ├── apps/                   # Notes, Messages, Safari, Books, Mail, Settings
 │   └── responsive.css          # <=1180 hide widgets, <=768 full-screen windows, <=520 compact
-└── js/
+└── js/                         # A large file keeps its entry point (finder.js) and its parts in a folder of the same name (finder/)
     ├── app.js                  # Boot, deep links (?app ?theme ?wp ?skip), init order
     ├── data/portfolio-data.js  # PERSON, PROJECTS, LABS, ARTICLES, ARCHIVE, TESTIMONIALS, EXPERIENCE, EDUCATION, SKILLS, SITES
     ├── components/
@@ -37,7 +37,7 @@ experiments/os-portfolio/
 ---
 
 ## 2. Content Rule
-Playgrounds (LABS) live in ONE place: `../../assets/js/playgrounds.js` (`PLAYGROUND_CATALOG`, shared with `../index.html`); `portfolio-data.js` maps live entries with an `os` block into `LABS`. Projects live in ONE place: `../../assets/js/projects.js` (`PROJECT_CATALOG`, based on `2019/projects/*.html`). The classic site renders its grid and case-study modal from it, and `portfolio-data.js` maps it into `PROJECTS` for Finder, Quick Look, Spotlight and Terminal. Edit the catalogue, not copies.
+Playgrounds (LABS) live in ONE place: `../../assets/js/playgrounds/` (`PLAYGROUND_CATALOG`, shared with `../index.html`); `portfolio-data.js` maps live entries with an `os` block into `LABS`. Projects live in ONE place: `../../assets/js/projects/` (`PROJECT_CATALOG`, based on `2019/projects/*.html`). The classic site renders its grid and case-study modal from it, and `portfolio-data.js` maps it into `PROJECTS` for Finder, Quick Look, Spotlight and Terminal. Edit the catalogue, not copies.
 
 Use only real content from the main portfolio (`../../index.html`, `../../2019/`). Never invent metrics, clients or testimonials. Edit `portfolio-data.js`; Finder, Spotlight, Terminal, Messages and Notes all read from it.
 
@@ -47,28 +47,10 @@ Use only real content from the main portfolio (`../../index.html`, `../../2019/`
    - Do **NOT** introduce npm packages, bundlers (Webpack, Vite), or remote CDN dependencies that can fail offline.
    - All code must run natively via browser loading both on GitHub Pages and double-clicking `index.html` via `file:///`.
 
-2. **Script Loading Order in `index.html`**:
-   Ensure scripts in `index.html` maintain their dependency hierarchy:
-   ```html
-   <script src="js/data/portfolio-data.js"></script>
-   <script src="js/components/prefs.js"></script>
-   <script src="js/components/ui.js"></script>
-   <script src="js/components/control-center.js"></script>
-   <script src="js/components/menubar.js"></script>
-   <script src="js/components/dock.js"></script>
-   <script src="js/components/spotlight.js"></script>
-   <script src="js/apps/finder.js"></script>
-   <script src="js/apps/notes.js"></script>
-   <script src="js/apps/messages.js"></script>
-   <script src="js/apps/safari.js"></script>
-   <script src="js/apps/books.js"></script>
-   <script src="js/apps/mail.js"></script>
-   <script src="js/apps/terminal.js"></script>
-   <script src="js/apps/settings.js"></script>
-   <script src="js/components/window-manager.js"></script>
-   <script src="js/components/desktop.js"></script>
-   <script src="js/app.js"></script>
-   ```
+2. **Parts and Load Order**:
+   - The page loads one script and one stylesheet, `dist/app.js` and `dist/app.css`. They are joined from the files listed in `bundle.json`, in that order. `index.html` is joined from `html/` the same way.
+   - Edit the parts, never the joined files. Then run `npm run build` in `experiments/` (no packages needed). Keep each part under 100 lines.
+   - Data comes first, then components and apps, then `window-manager.js` (it names every app), `desktop.js` and `app.js`.
 
 3. **Global Function Availability**:
    - Because templates dynamically construct HTML with `onclick="..."` handlers (e.g., traffic lights, project cards, filter chips), all action handler functions must be globally scoped on `window` (use top-level `function name()` declarations).
@@ -88,10 +70,10 @@ Use only real content from the main portfolio (`../../index.html`, `../../2019/`
 ### Adding a New App
 1. Create `js/apps/<name>.js` exposing content/init functions (globals).
 2. Add an entry to the `APPS` registry in `window-manager.js` (`name, icon, w, h, minW, minH, content, init`).
-3. Add a dock item in `index.html`, the script tag (before `window-manager.js`), styles in `css/apps.css`, and an entry in the Spotlight app list.
+3. Add a dock item in `html/`, the script in `bundle.json` (before `window-manager.js`), styles in `css/apps/`, and an entry in the Spotlight app list.
 
 ### Adding a New Project
-- Update the `PROJECTS` array in `js/data/portfolio-data.js`.
+- Add it to `../../assets/js/projects/`; `portfolio-data.js` maps it into `PROJECTS`.
 - The Finder grid and Spotlight index will automatically populate the new entry.
 
 ---
@@ -99,7 +81,7 @@ Use only real content from the main portfolio (`../../index.html`, `../../2019/`
 ## 5. Verification
 
 ```bash
-cd experiments/os-portfolio
-node -e "require('fs').readdirSync('js',{recursive:true}).filter(f=>f.endsWith('.js')).forEach(f=>new Function(require('fs').readFileSync('js/'+f,'utf8')));console.log('ALL JS VALID')"
+cd experiments
+npm run build && node tests/e2e/run.mjs os-portfolio
 ```
 Visual check (headless Chrome, no server needed): open `index.html?skip=1&app=finder&theme=dark` with `--headless=new --use-angle=swiftshader --enable-unsafe-swiftshader --screenshot=...`. Note headless Chrome has a minimum window width of ~500px.

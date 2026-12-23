@@ -51,7 +51,7 @@ Press `?` for the live list. (`?`, `[`, `]`, `Shift+D` belong to the shared shel
 ```
 js-visualize/
 ├── index.html                 markup only (shared header via #jb-chrome)
-├── css/js-visualize.css       playground-only styles, tokens only
+├── css/*.css                  playground-only styles, tokens only
 ├── js/data/presets.js         examples + their expected output
 ├── js/data/i18n.js            UI copy + narration templates (en, ta)
 ├── js/core/lexer.js           tokenizer (strict for parsing, tolerant for highlighting)
@@ -76,6 +76,6 @@ The previous version used Monaco (cdnjs) and Tailwind CDN; both are gone. The ed
 
 ```bash
 cd experiments
-node --test js-visualize/tests/                    # unit: lexer, parser, interpreter semantics, event-loop ordering, narrator, highlighter, session, player
+node tools/test-unit.mjs js-visualize              # unit: lexer, parser, interpreter semantics, event-loop ordering, narrator, highlighter, session, player
 node tests/e2e/run.mjs js-visualize --shots        # smoke + tests/js-visualize.e2e.mjs, screenshots in tests/e2e/artifacts/
 ```

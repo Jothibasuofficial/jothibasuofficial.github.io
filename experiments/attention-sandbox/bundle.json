@@ -1,0 +1,51 @@
+{
+  "dist/app.js": [
+    "js/data/config.js",
+    "js/data/heads.js",
+    "js/data/presets.js",
+    "js/data/lexicon.js",
+    "js/core/tokenizer.js",
+    "js/core/linalg.js",
+    "js/core/patterns.js",
+    "js/core/embeddings.js",
+    "js/core/attention.js",
+    "js/core/model/reports.js",
+    "js/core/model.js",
+    "js/ui/util.js",
+    "js/ui/controls/state.js",
+    "js/ui/controls.js",
+    "js/ui/token-strip.js",
+    "js/ui/embedding-map/draw.js",
+    "js/ui/embedding-map/data.js",
+    "js/ui/embedding-map.js",
+    "js/ui/attention-flow/kit.js",
+    "js/ui/attention-flow/build.js",
+    "js/ui/attention-flow.js",
+    "js/ui/heatmap.js",
+    "js/ui/inspector.js",
+    "js/ui/log-panel.js",
+    "js/ui/pipeline-runner.js",
+    "js/main/render.js",
+    "js/main/actions.js",
+    "js/main/copy.js",
+    "js/main/views.js",
+    "js/main/events.js",
+    "js/main/shortcuts.js",
+    "js/main.js"
+  ],
+  "dist/app.css": [
+    "css/layout.css",
+    "css/heads.css",
+    "css/stages.css",
+    "css/heatmap.css",
+    "css/inspector.css",
+    "css/responsive.css"
+  ],
+  "index.html": [
+    "html/head.html",
+    "html/intro.html",
+    "html/controls.html",
+    "html/visualisations.html",
+    "html/scripts.html"
+  ]
+}

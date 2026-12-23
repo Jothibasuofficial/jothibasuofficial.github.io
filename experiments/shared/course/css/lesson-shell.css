@@ -1,0 +1,48 @@
+/* Course kit: styles shared by every course (course page, lesson steps, the road, the live lesson).
+ * Tokens, buttons and segments come from jb.css. */
+.cx-main { position: relative; z-index: 1; width: 100%; max-width: 1040px; margin: 0 auto; padding: 0 var(--jb-s6); overflow-x: clip; }
+
+/* ---------- Course page ---------- */
+.cx-home { padding-bottom: 80px; }
+.cx-hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; gap: 40px; padding: clamp(32px, 7vh, 72px) 0 clamp(36px, 7vh, 72px); }
+.cx-hero h1 { font-size: clamp(2.1rem, 4.4vw, 3.3rem); }
+.cx-hero p { margin: 18px 0 26px; font-size: 1.06rem; color: var(--jb-muted); max-width: 44ch; }
+.cx-hero .cx-progress { display: flex; align-items: center; gap: 12px; margin: 22px 0 0; font-size: 0.85rem; font-weight: 600; }
+.cx-progress .jb-meter { width: 110px; flex: none; }
+.cx-level { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 24px 40px; padding: 30px 0; border-top: 1px solid var(--jb-line); }
+.cx-level h2 { font-size: 1.3rem; }
+.cx-level header p { margin-top: 6px; font-size: 0.85rem; color: var(--jb-muted); }
+.cx-stops { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); position: relative; }
+.cx-stops li { position: relative; }
+.cx-stops li + li::before { content: ''; position: absolute; top: 12px; right: calc(100% - 4px); width: calc(100% - 32px); height: 3px; border-radius: 3px; background: var(--jb-line); }
+.cx-stops li.done + li::before { background: var(--jb-success); }
+.cx-stops a { display: block; padding-right: 14px; border-radius: var(--jb-r-sm); }
+.cx-stops b { display: block; margin-top: 12px; font-size: 0.92rem; line-height: 1.3; font-weight: 700; transition: color var(--jb-t-fast); }
+.cx-stops .dot { display: grid; place-items: center; width: 27px; height: 27px; border-radius: 50%; border: 3px solid var(--jb-line-strong); background: var(--jb-bg); font-size: 0.7rem; color: transparent; transition: transform 0.3s var(--jb-ease-spring), border-color 0.2s; }
+.cx-stops a:hover .dot { transform: scale(1.18); border-color: var(--jb-accent); }
+.cx-stops a:hover b { color: var(--jb-accent); }
+.cx-stops .done .dot { background: var(--jb-success); border-color: var(--jb-success); color: var(--jb-bg); }
+.cx-stops .next .dot { border-color: var(--jb-accent); box-shadow: inset 0 0 0 4px var(--jb-bg), inset 0 0 0 12px var(--jb-accent); }
+
+/* ---------- Lesson shell ---------- */
+.cx-player { display: flex; flex-direction: column; min-height: calc(100vh - var(--jb-header-h)); min-height: calc(100dvh - var(--jb-header-h)); max-width: 860px; margin: 0 auto; }
+.cx-top { display: grid; grid-template-columns: 1fr minmax(0, 380px) 1fr; align-items: center; gap: 20px; padding: 18px 0 8px; font-size: 0.82rem; font-weight: 600; color: var(--jb-muted); }
+.cx-back { display: inline-flex; align-items: center; gap: 8px; justify-self: start; transition: color var(--jb-t-fast); }
+.cx-back i { transition: transform 0.3s var(--jb-ease); }
+.cx-back:hover { color: var(--jb-text); } .cx-back:hover i { transform: translateX(-3px); }
+.cx-where { justify-self: end; }
+.cx-segs { display: flex; gap: 6px; }
+.cx-segs li { flex: 1; text-align: center; font-size: 0.72rem; color: var(--jb-subtle); }
+.cx-segs li::before { content: ''; display: block; height: 5px; margin-bottom: 6px; border-radius: 5px; background: linear-gradient(var(--jb-accent), var(--jb-accent)) left / 0% 100% no-repeat var(--jb-line); transition: background-size 0.5s var(--jb-ease-out); }
+.cx-segs .past::before, .cx-segs .now::before { background-size: 100% 100%; }
+.cx-segs .now { color: var(--jb-text); }
+.cx-step { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 14px 0; }
+.cx-step h1 { font-size: clamp(1.7rem, 3.6vw, 2.5rem); outline: none; }
+.cx-lead { margin-top: 12px; max-width: 54ch; font-size: 1.05rem; color: var(--jb-muted); }
+.cx-foot { position: sticky; bottom: 0; z-index: 5; display: flex; align-items: center; gap: 12px; padding: 12px 0 18px; background: linear-gradient(transparent, var(--jb-bg) 34%); }
+.cx-foot [data-go='1'] { margin-left: auto; }
+.from-right { animation: cx-right 0.42s var(--jb-ease-out) both; } .from-left { animation: cx-left 0.42s var(--jb-ease-out) both; }
+@keyframes cx-right { from { opacity: 0; transform: translateX(36px); } }
+@keyframes cx-left { from { opacity: 0; transform: translateX(-36px); } }
+.cx-nudge { animation: cx-nudge 0.6s var(--jb-ease-spring); }
+@keyframes cx-nudge { 40% { transform: scale(1.07); } }

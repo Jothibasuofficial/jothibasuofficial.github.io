@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Built from the parts listed in bundle.json. Edit those, then run "npm run build". -->
 <html lang="en" class="no-js">
 <head>
   <meta charset="UTF-8">
@@ -13,7 +14,7 @@
   <link rel="preload" href="../../assets/fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../../assets/css/fonts-icons.css">
   <link rel="stylesheet" href="../shared/dist/jb.css">
-  <link rel="stylesheet" href="css/devops-tycoon.css">
+  <link rel="stylesheet" href="dist/app.css">
 </head>
 <body data-playground="devops-tycoon">
   <div id="jb-chrome"></div>
@@ -186,23 +187,8 @@
     </div>
   </div>
 
-  <script src="../../assets/js/playgrounds.js"></script>
+  <script src="../../assets/dist/playgrounds.js"></script>
   <script src="../shared/dist/jb.js"></script>
-  <script src="js/data/regions.js"></script>
-  <script src="js/data/commands.js"></script>
-  <script src="js/data/scenarios.js"></script>
-  <script src="js/core/format.js"></script>
-  <script src="js/core/simulation.js"></script>
-  <script src="js/core/advisor.js"></script>
-  <script src="js/core/leaderboard.js"></script>
-  <script src="js/ui/hud.js"></script>
-  <script src="js/ui/node-grid.js"></script>
-  <script src="js/ui/traffic-chart.js"></script>
-  <script src="js/ui/command-deck.js"></script>
-  <script src="js/ui/ops-log.js"></script>
-  <script src="js/ui/comms-bar.js"></script>
-  <script src="js/ui/layers.js"></script>
-  <script src="js/ui/leaderboard-dialog.js"></script>
-  <script src="js/main.js"></script>
+  <script src="dist/app.js"></script>
 </body>
 </html>

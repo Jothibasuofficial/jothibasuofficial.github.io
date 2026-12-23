@@ -1,0 +1,44 @@
+/* ---------- motion: runs only under .play and always ends on the resting drawing ---------- */
+.ca .pop, .ca .growx, .ca .growy, .ca .ring, .ca .stamp, .ca .knob, .eg .pop, .eg .growx, .eg .growy, .eg .ring { transform-box: fill-box; transform-origin: center; }
+.ca .growx, .eg .growx { transform-origin: left center; } .ca .growy, .eg .growy { transform-origin: center bottom; }
+.ca .needle { transform-origin: 200px 142px; }
+.ca .scan, .eg .scan, .ca .ring, .eg .ring, .eg .run { opacity: 0; }
+.eg .run { offset-rotate: 0deg; offset-anchor: 0 0; transform-box: view-box; transform-origin: 0 0; }
+.play .up { animation: d-up .55s var(--ease-pro) var(--d) both; }
+.play .drop { animation: d-drop .55s cubic-bezier(.3, 1.3, .5, 1) var(--d) both; }
+.play .left { animation: d-left .5s var(--ease-pro) var(--d) both; }
+.play .right { animation: d-right .5s var(--ease-pro) var(--d) both; }
+.play .fade { animation: d-fade .4s ease var(--d) both; }
+.play .pop { animation: d-pop .5s cubic-bezier(.3, 1.5, .5, 1) var(--d) both; }
+.play .stamp { animation: d-stamp .4s cubic-bezier(.3, 1.3, .5, 1) var(--d) both; }
+.play .draw { animation: d-draw var(--t) cubic-bezier(.45, .1, .25, 1) var(--d) both; }
+.play .dash.draw { animation: d-fade .5s ease var(--d) both; }
+.play .growx { animation: d-growx var(--t, .5s) var(--ease-pro) var(--d) both; }
+.play .growy { animation: d-growy .6s cubic-bezier(.3, 1.25, .5, 1) var(--d) both; }
+.play .move { animation: d-fade .4s ease .15s both, d-move .75s cubic-bezier(.5, .05, .15, 1) var(--d) both; }
+.play .scan { animation: d-scan var(--t, 1.4s) cubic-bezier(.45, .05, .55, .95) var(--d) both; }
+.play .needle { animation: d-needle 1.1s cubic-bezier(.3, 1.4, .4, 1) var(--d) both; }
+.play .knob { animation: d-knob .4s var(--ease-pro) var(--d) both; }
+.play .ring { animation: d-ring .9s ease-out var(--d); }
+.play .live { transform-box: fill-box; transform-origin: center; animation: d-live 1.8s ease-out infinite; }
+.play .shackle { animation: d-shackle .35s cubic-bezier(.5, 0, .3, 1.4) var(--d) both; }
+.play .run { animation: d-run var(--t) cubic-bezier(.45, .1, .4, 1) var(--d) both; }
+@keyframes d-up { from { opacity: 0; transform: translateY(12px); } }
+@keyframes d-drop { from { opacity: 0; transform: translateY(-20px); } }
+@keyframes d-left { from { opacity: 0; transform: translateX(-14px); } }
+@keyframes d-right { from { opacity: 0; transform: translateX(14px); } }
+@keyframes d-fade { from { opacity: 0; } }
+@keyframes d-pop { from { opacity: 0; transform: scale(.55); } }
+@keyframes d-stamp { from { opacity: 0; transform: scale(1.7); } }
+@keyframes d-draw { from { stroke-dasharray: 1 3; stroke-dashoffset: 1.03; } to { stroke-dasharray: 1 3; stroke-dashoffset: 0; } }
+@keyframes d-growx { from { transform: scaleX(0); } }
+@keyframes d-growy { from { transform: scaleY(0); } }
+@keyframes d-move { from { transform: translateX(var(--dx)); } }
+@keyframes d-scan { 0% { opacity: 0; transform: none; } 8%, 90% { opacity: 1; } 100% { opacity: 0; transform: translateY(var(--dy)); } }
+@keyframes d-needle { from { transform: rotate(-52deg); } }
+@keyframes d-knob { from { transform: translateX(var(--dx, -18px)); } }
+@keyframes d-ring { from { opacity: .9; transform: scale(.94); } to { opacity: 0; transform: scale(1.16); } }
+@keyframes d-live { from { opacity: .8; transform: scale(1); } to { opacity: 0; transform: scale(2.6); } }
+@keyframes d-shackle { from { transform: translateY(-7px); } }
+@keyframes d-run { 0% { opacity: 0; offset-distance: 0%; } 12%, 86% { opacity: 1; } 100% { opacity: 0; offset-distance: 100%; } }
+@media (prefers-reduced-motion: reduce) { .cx-ctl { display: none; } .cx-ic, .cx-ind, .ex-i > * { transition: none; } .cx-cap { padding-right: 1.6rem; } }

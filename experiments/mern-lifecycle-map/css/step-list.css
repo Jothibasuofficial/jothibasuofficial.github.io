@@ -1,0 +1,39 @@
+/* ---------- Logs ---------- */
+.mlm-log { flex: 1; min-height: 0; overflow: auto; align-content: start; padding: var(--jb-s2); background: var(--jb-bg); font-size: 0.7rem; }
+.mlm-log > div { color: var(--jb-muted); padding: 3px 8px; }
+.mlm-log > div span { word-break: break-word; }
+.mlm-log > div.still { animation: none; }
+.mlm-log > div.boot { opacity: 0.55; }
+.mlm-log > div.ok span, .mlm-log > div.warn span, .mlm-log > div.err span { font-weight: 700; }
+.mlm-log > div.err { background: color-mix(in srgb, var(--jb-danger) 8%, transparent); }
+
+/* ---------- Payload ---------- */
+.mlm-json { flex: 1; min-height: 0; overflow: auto; margin: 0; padding: var(--jb-s3) var(--jb-s4); font-size: 0.72rem; line-height: 1.6; white-space: pre-wrap; word-break: break-word; background: var(--jb-bg); color: var(--jb-muted); }
+.mlm-json .k { color: var(--jb-accent); }
+.mlm-json .b { color: var(--jb-accent-2); font-weight: 700; }
+.mlm-json .empty { display: flex; gap: 8px; font-family: var(--jb-font); font-size: var(--jb-fs-xs); color: var(--jb-subtle); white-space: normal; }
+.mlm-json.pop { animation: mlm-swap 0.4s var(--jb-ease-out) both; }
+
+/* ---------- Step list ---------- */
+.mlm-steplist { list-style: none; margin: 0; padding: var(--jb-s2); flex: 1; min-height: 0; overflow: auto; display: grid; align-content: start; gap: 2px; }
+.mlm-steplist li { animation: jb-rise 0.4s var(--jb-ease-out) both; animation-delay: var(--d, 0ms); }
+.mlm-steplist button { width: 100%; display: grid; grid-template-columns: 22px 24px minmax(0, 1fr); align-items: center; gap: 8px; padding: 6px 8px; border-radius: var(--jb-r-sm); text-align: left; border: 1px solid transparent; transition: background var(--jb-t-fast), border-color var(--jb-t-fast), transform var(--jb-t) var(--jb-ease); }
+.mlm-steplist button:hover { background: var(--jb-accent-soft); transform: translateX(2px); }
+.mlm-steplist button:active { transform: scale(0.98); }
+.mlm-steplist .num { font: 700 0.66rem var(--jb-mono); color: var(--jb-subtle); text-align: right; }
+.mlm-steplist .ic { width: 24px; height: 24px; display: grid; place-items: center; border-radius: 7px; font-size: 0.7rem; color: var(--tone); background: color-mix(in srgb, var(--tone) 11%, transparent); transition: background var(--jb-t), color var(--jb-t); }
+.mlm-steplist button.request .ic { color: var(--jb-accent-2); background: var(--jb-accent-2-soft); }
+.mlm-steplist button.response .ic { color: var(--jb-success); background: color-mix(in srgb, var(--jb-success) 11%, transparent); }
+.mlm-steplist button.error .ic { color: var(--jb-danger); background: color-mix(in srgb, var(--jb-danger) 11%, transparent); }
+.mlm-steplist .txt { min-width: 0; display: grid; line-height: 1.3; }
+.mlm-steplist b { font-size: 0.78rem; font-weight: 700; color: var(--jb-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mlm-steplist small { font-size: 0.66rem; color: var(--jb-subtle); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mlm-steplist button.done b { color: var(--jb-text); }
+.mlm-steplist button.done .num { color: var(--jb-success); }
+.mlm-steplist button.current { background: var(--jb-bg); border-color: color-mix(in srgb, var(--tone) 45%, var(--jb-line)); box-shadow: var(--jb-shadow-1); }
+.mlm-steplist button.current b { color: var(--jb-text); }
+.mlm-steplist button.current .ic { color: var(--jb-on-accent); background: var(--tone); }
+.mlm-steplist button.current.request .ic { background: var(--jb-accent-2); }
+.mlm-steplist button.current.response .ic { background: var(--jb-success); }
+.mlm-steplist button.current.error .ic { background: var(--jb-danger); }
+body[data-status='running'] .mlm-steplist button.current .ic { animation: jb-flash 1.2s var(--jb-ease-out) infinite; }

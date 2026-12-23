@@ -67,6 +67,6 @@ Local workarounds: the page opts out of the shared ambient background (`data-amb
 
 ```bash
 cd experiments
-node --test mern-lifecycle-map/tests/                     # data + core unit tests
+node tools/test-unit.mjs mern-lifecycle-map               # data + core unit tests
 node tests/e2e/run.mjs mern-lifecycle-map --shots         # smoke + tests/mern-lifecycle-map.e2e.mjs
 ```

@@ -1,0 +1,29 @@
+/* ---------- Responsive ---------- */
+@media (max-width: 1180px) {
+  .as-app.fill { height: auto; overflow: visible; }
+  .as-workspace { --ws-cols-md: 300px minmax(0, 1fr); grid-template-columns: var(--ws-cols-md); grid-template-rows: none; }
+  .as-left { overflow: visible; }
+  .as-center { grid-template-rows: auto 340px 380px; align-self: start; position: sticky; top: calc(var(--jb-header-h) + var(--jb-s4)); }
+  .as-right { grid-column: 1 / -1; overflow: visible; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: start; }
+}
+@media (max-width: 820px) {
+  /* One column: interleave controls and views (sentence, tokens, head, map, flow, matrix…) */
+  .as-workspace { display: flex; flex-direction: column; }
+  .as-col { display: contents; }
+  .as-left > :nth-child(1) { order: 1; } .as-center > :nth-child(1) { order: 2; } .as-left > :nth-child(2) { order: 3; }
+  .as-center > :nth-child(2) { order: 4; height: 300px; } .as-center > :nth-child(3) { order: 5; height: 340px; }
+  .as-right > :nth-child(1) { order: 6; } .as-right > :nth-child(2) { order: 7; } .as-left > :nth-child(3) { order: 8; }
+  .as-left > :nth-child(4) { order: 9; } .as-right > :nth-child(3) { order: 10; }
+  .as-pghead .actions .jb-btn { flex: 1 1 auto; }
+  .as-pghead .actions .as-status { flex-basis: 100%; justify-content: center; }
+  .as-stage-head { flex-wrap: wrap; }
+  .as-stage-head p { display: none; }
+  .as-heat { --lab: 52px; }
+  .as-tokens { max-height: 150px; }
+  /* Hover tooltips cannot be reached on touch and their hidden ::after widens the mobile layout viewport. */
+  [data-tip]::after { content: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .as-progress.is-running > i { animation: none; }
+}

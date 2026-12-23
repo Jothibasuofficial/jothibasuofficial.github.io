@@ -1,0 +1,55 @@
+  </main>
+
+  <!-- Case study modal -->
+  <div id="case-study-modal" role="dialog" aria-modal="true" aria-labelledby="cs-title" aria-hidden="true">
+    <div id="modal-inner">
+      <div class="cs-bar">
+        <div class="cs-progress" id="cs-progress"></div>
+        <div class="cs-bar-in">
+          <div class="cs-crumb"><span>Case study</span><b id="cs-pos"></b></div>
+          <nav class="cs-spy" id="cs-spy" aria-label="Case study sections"></nav>
+          <div class="cs-acts">
+            <button type="button" class="cs-ib" id="cs-prev" aria-label="Previous project" title="Previous (←)"><i class="fa-solid fa-chevron-left"></i></button>
+            <button type="button" class="cs-ib" id="cs-next" aria-label="Next project" title="Next (→)"><i class="fa-solid fa-chevron-right"></i></button>
+            <button type="button" class="cs-ib" id="cs-share" aria-label="Copy link to this case study" title="Copy link"><i class="fa-solid fa-link"></i></button>
+            <button type="button" class="cs-ib cs-close" id="cs-close" aria-label="Close case study" title="Close (Esc)"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+        </div>
+      </div>
+      <div id="modal-content" class="cs-wrap"></div>
+    </div>
+    <div class="cs-toast" id="cs-toast" role="status" aria-live="polite"></div>
+  </div>
+  <div id="cs-lightbox" class="cs-lb" hidden role="dialog" aria-modal="true" aria-label="Screenshot viewer">
+    <button type="button" class="cs-ib lb-x" aria-label="Close viewer"><i class="fa-solid fa-xmark"></i></button>
+    <button type="button" class="cs-ib lb-p" aria-label="Previous screenshot"><i class="fa-solid fa-chevron-left"></i></button>
+    <img alt="" id="lb-img"><button type="button" class="cs-ib lb-n" aria-label="Next screenshot"><i class="fa-solid fa-chevron-right"></i></button>
+    <div class="lb-cap" id="lb-cap"></div>
+  </div>
+
+  <footer class="border-t py-24 px-6 max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-16" style="border-color: var(--border-color);">
+    <div class="flex items-center space-x-10">
+      <a href="https://www.linkedin.com/in/jothibasuofficial/" title="LinkedIn" aria-label="LinkedIn" class="text-2xl opacity-30 hover:opacity-100 hover:text-pink-500 transition-all"><i class="fa-brands fa-linkedin"></i></a>
+      <a href="https://github.com/jothibasuofficial" title="GitHub" class="text-2xl opacity-30 hover:opacity-100 hover:text-pink-500 transition-all"><i class="fa-brands fa-github"></i></a>
+      <a href="https://github.com/jothibasu-smartaudit" title="GitHub · Smart Audit" class="text-2xl opacity-30 hover:opacity-100 hover:text-pink-500 transition-all"><i class="fa-brands fa-github-alt"></i></a>
+      <a href="https://medium.com/@jothibasuofficial" title="Medium" aria-label="Medium" class="text-2xl opacity-30 hover:opacity-100 hover:text-pink-500 transition-all"><i class="fa-brands fa-medium"></i></a>
+      <a href="https://www.facebook.com/Jothibasu.officialpage" title="Facebook" aria-label="Facebook" class="text-2xl opacity-30 hover:opacity-100 hover:text-pink-500 transition-all"><i class="fa-brands fa-facebook"></i></a>
+    </div>
+    
+    <div class="flex flex-wrap justify-center items-center gap-x-12 gap-y-4 text-[10px] font-black uppercase tracking-widest">
+      <a href="experiments/index.html" class="nav-labs text-indigo-600 dark:text-indigo-400"><i class="fa-solid fa-flask nav-i"></i>Labs<span class="labs-dot" aria-hidden="true"></span></a>
+      <a href="2019/index.html" class="opacity-30 hover:opacity-100 transition-all"><i class="fa-solid fa-box-archive nav-i"></i>Archive 2019</a>
+      <a href="2018/index.html" class="opacity-30 hover:opacity-100 transition-all"><i class="fa-solid fa-box-archive nav-i"></i>Archive 2018</a>
+    </div>
+    
+    <div class="text-[10px] font-black uppercase tracking-widest text-center md:text-right leading-[2.5]">
+      <p class="opacity-60" data-visitors hidden><i class="fa-solid fa-users nav-i"></i><span></span></p>
+      <p class="opacity-20">
+        &copy; <span id="year"></span> Jothibasu. All rights reserved.<br>
+        High-Impact Engineering Lifecycle
+      </p>
+    </div>
+  </footer>
+
+  <script src="assets/dist/projects.js"></script>
+  <script>

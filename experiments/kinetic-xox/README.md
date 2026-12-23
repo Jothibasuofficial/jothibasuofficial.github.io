@@ -58,7 +58,7 @@ work when a switch or slider has focus, and stand down in text fields and select
 ```
 kinetic-xox/
 ├── index.html              markup only (<body data-playground="kinetic-xox">, #jb-chrome slot)
-├── css/kinetic-xox.css     stage, status pill, gate, scoreboard, scope, telemetry; tokens only
+├── css/*.css               stage, status pill, gate, scoreboard, scope, telemetry; tokens only
 ├── js/data/config.js       physics, motion, audio and AI constants; modes, levels, all copy
 ├── js/data/tracks.js       note table, the four tracks (phrases + swaras + voice), SFX recipes
 ├── js/core/rules.js        board helpers, the 8 win lines, evaluate(), focus movement
@@ -75,7 +75,7 @@ kinetic-xox/
 ├── js/ui/hud.js            Hud (Component): status pill, gate, scoreboard, telemetry, announcer
 ├── js/main.js              composition root: wiring, persistence, shortcuts
 └── tests/
-    ├── kinetic-xox.test.js   node:test for data/ + core/
+    ├── *.test.js   node:test for data/ + core/
     └── kinetic-xox.e2e.mjs   headless Chrome spec (real canvas clicks)
 ```
 
@@ -88,7 +88,7 @@ live instances for debugging and e2e.
 From `experiments/`:
 
 ```bash
-node --test kinetic-xox/tests/                  # unit: win lines, AI never loses, physics settles, sequencer…
+node tools/test-unit.mjs kinetic-xox            # unit: win lines, AI never loses, physics settles, sequencer…
 node tests/e2e/run.mjs kinetic-xox --shots      # smoke + spec, screenshots in tests/e2e/artifacts/
 ```
 

@@ -12,37 +12,33 @@
  *     delay    ms     start offset (at 1× speed)
  *     duration ms     time to cross the link (at 1× speed)
  */
-(function (JB) {
-  'use strict';
-  var api = JB.module('pg.osiModel.dwdm', function (JB) {
-    const { rng } = JB.require('math');
-    const DEFAULTS = { seed: 1, bursts: 8, channels: 4, minTrain: 6, maxTrain: 10, burstGap: 70, serialization: 22, baseDuration: 380, jitter: 50, jumboRatio: 0.3 };
+JB.module('pg.osiModel.dwdm', (JB) => {
+  const { rng } = JB.require('math');
+  const DEFAULTS = { seed: 1, bursts: 8, channels: 4, minTrain: 6, maxTrain: 10, burstGap: 70, serialization: 22, baseDuration: 380, jitter: 50, jumboRatio: 0.3 };
 
-    function plan(opts) {
-      const o = Object.assign({}, DEFAULTS, opts);
-      const r = rng(o.seed);
-      const out = [];
-      for (let b = 0; b < o.bursts; b++) {
-        const channel = b % o.channels;
-        const lane = ((b * 3.7) % 22) / 22;
-        const train = o.minTrain + Math.floor(r() * (o.maxTrain - o.minTrain + 1));
-        for (let p = 0; p < train; p++) {
-          out.push({
-            channel,
-            lane,
-            delay: Math.round(b * o.burstGap + p * o.serialization),
-            duration: Math.round(o.baseDuration + r() * o.jitter),
-            jumbo: r() < o.jumboRatio,
-          });
-        }
+  function plan(opts) {
+    const o = Object.assign({}, DEFAULTS, opts);
+    const r = rng(o.seed);
+    const out = [];
+    for (let b = 0; b < o.bursts; b++) {
+      const channel = b % o.channels;
+      const lane = ((b * 3.7) % 22) / 22;
+      const train = o.minTrain + Math.floor(r() * (o.maxTrain - o.minTrain + 1));
+      for (let p = 0; p < train; p++) {
+        out.push({
+          channel,
+          lane,
+          delay: Math.round(b * o.burstGap + p * o.serialization),
+          duration: Math.round(o.baseDuration + r() * o.jitter),
+          jumbo: r() < o.jumboRatio,
+        });
       }
-      return out;
     }
+    return out;
+  }
 
-    /** Time (ms at 1×) until the last pulse leaves the link. */
-    const span = (pulses) => pulses.reduce((m, p) => Math.max(m, p.delay + p.duration), 0);
+  /** Time (ms at 1×) until the last pulse leaves the link. */
+  const span = (pulses) => pulses.reduce((m, p) => Math.max(m, p.delay + p.duration), 0);
 
-    return { plan, span, DEFAULTS };
-  });
-  JB.export(typeof module !== 'undefined' ? module : null, api);
-})(globalThis.JB);
+  return { plan, span, DEFAULTS };
+});

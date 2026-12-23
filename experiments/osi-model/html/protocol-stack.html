@@ -1,0 +1,31 @@
+    <div class="jb-workspace osi-ws">
+      <!-- Left: the reference stack (expandable layer cards) -->
+      <aside class="jb-panel osi-side" aria-label="Protocol stack">
+        <div class="jb-panel-head"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Protocol stack <span class="end jb-muted">1–7 to open</span></div>
+        <ol class="osi-stack jb-scroll" id="osi-stack" role="list"></ol>
+        <div class="osi-bits" id="osi-bits" data-tip="Ethernet preamble + SFD, then frame bits" data-tip-pos="up">
+          <span class="jb-label">Bit stream</span>
+          <code id="osi-bits-text">idle</code>
+        </div>
+      </aside>
+
+      <!-- Centre: playback + network stage + encapsulation view -->
+      <section class="osi-center" aria-label="Network simulation">
+        <div class="jb-toolbar osi-toolbar" role="toolbar" aria-label="Playback">
+          <button type="button" class="jb-icon-btn sm" id="osi-prev" aria-label="Step back" data-tip="Step back (←)" data-tip-pos="up"><i class="fa-solid fa-backward-step" aria-hidden="true"></i></button>
+          <button type="button" class="jb-icon-btn sm" id="osi-next" aria-label="Step forward" data-tip="Step forward (→)" data-tip-pos="up"><i class="fa-solid fa-forward-step" aria-hidden="true"></i></button>
+          <button type="button" class="jb-icon-btn sm" id="osi-reset" aria-label="Reset" data-tip="Reset (R)" data-tip-pos="up"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i></button>
+          <label class="osi-scrub">
+            <span class="jb-sr">Timeline position</span>
+            <input type="range" class="jb-range" id="osi-scrub" min="-1" max="20" step="1" value="-1">
+          </label>
+          <span class="osi-step-count jb-mono" id="osi-step-count" aria-hidden="true">00/21</span>
+          <span class="divider" aria-hidden="true"></span>
+          <div class="jb-seg osi-speed" id="osi-speed" role="group" aria-label="Playback speed"></div>
+          <label class="osi-follow" data-tip="Open the active layer's card while playing">
+            <span class="jb-switch"><input type="checkbox" id="osi-follow" checked><span></span></span>
+            <span>Follow</span>
+          </label>
+        </div>
+        <p class="osi-step-label" id="osi-step-label" aria-live="polite">Ready. Press Send request or Space.</p>
+

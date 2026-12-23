@@ -1,0 +1,60 @@
+/* =============================================================================
+ * Catalogue page (experiments/index.html). Only page-specific layout lives here;
+ * buttons, chips, cards, inputs, motion come from shared/dist/jb.css.
+ * ========================================================================== */
+.jb-home { display: flex; flex-direction: column; }
+.jb-home main { flex: 1; overflow-x: clip; } /* parts that slide in from the side must not widen the page */
+
+/* Header command button */
+.home-cmd { display: inline-flex; align-items: center; gap: 10px; height: 40px; padding: 0 8px 0 14px; border-radius: var(--jb-r-md); border: 1px solid var(--jb-line); background: var(--jb-surface); color: var(--jb-muted); font-size: 0.8rem; font-weight: 600; box-shadow: var(--jb-shadow-1); transition: border-color var(--jb-t) var(--jb-ease), color var(--jb-t), transform var(--jb-t) var(--jb-ease); }
+.home-cmd:hover { border-color: var(--jb-accent); color: var(--jb-text); transform: translateY(-1px); }
+.home-cmd span { min-width: 7.5em; text-align: left; }
+
+/* ---------- Hero ---------- */
+/* Full-width band that holds every background animation, so they end with the hero. */
+.home-hero-band { position: relative; overflow: hidden; }
+.home-hero-band::before {
+  content: ''; position: absolute; inset: 0; opacity: 0.35; pointer-events: none;
+  background-image: linear-gradient(var(--jb-line) 1px, transparent 1px), linear-gradient(90deg, var(--jb-line) 1px, transparent 1px);
+  background-size: var(--jb-grid-size) var(--jb-grid-size);
+  -webkit-mask-image: radial-gradient(ellipse 70% 75% at 50% 0%, #000 0%, transparent 85%);
+  mask-image: radial-gradient(ellipse 70% 75% at 50% 0%, #000 0%, transparent 85%);
+}
+.home-lab { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity 0.6s ease; }
+@media (hover: hover) { .home-hero-band:hover .home-lab { opacity: 1; } }
+.home-hero { position: relative; }
+.home-hero { padding-top: clamp(56px, 10vh, 112px); padding-bottom: 32px; text-align: center; display: grid; justify-items: center; }
+.home-hero h1 { font-size: var(--jb-fs-hero); letter-spacing: -0.045em; line-height: 1.02; margin: 26px auto 22px; max-width: 15ch; }
+.home-hl { color: var(--jb-accent); white-space: nowrap; }
+.home-hl .ch { color: var(--jb-accent); }
+.home-lead { max-width: 46rem; font-size: clamp(1rem, 1.6vw, 1.2rem); color: var(--jb-muted); font-weight: 500; }
+.home-ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 36px; }
+.home-stats { width: 100%; max-width: 54rem; margin-top: 56px; --cols: 4; }
+
+/* ---------- Continue strip ---------- */
+.home-continue { margin-top: 8px; }
+.home-continue-in { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding: 10px; border-radius: var(--jb-r-lg); border: 1px dashed var(--jb-line-strong); }
+.home-continue-label { font-size: var(--jb-fs-xs); font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--jb-muted); padding: 0 6px; display: inline-flex; gap: 8px; align-items: center; }
+.home-continue-item { display: inline-flex; align-items: center; gap: 10px; padding: 6px 14px 6px 6px; border-radius: var(--jb-r-md); background: var(--jb-surface); border: 1px solid var(--jb-line); box-shadow: var(--jb-shadow-1); animation: jb-rise 0.5s var(--jb-ease-out) both; animation-delay: var(--d); transition: border-color var(--jb-t), box-shadow var(--jb-t); }
+.home-continue-item:hover { border-color: var(--c); box-shadow: var(--jb-shadow-2); }
+.home-continue-item b { display: block; font-size: 0.82rem; line-height: 1.2; }
+.home-continue-item small { font-size: 0.7rem; color: var(--jb-muted); font-weight: 600; }
+.home-continue-in [data-forget] { margin-left: auto; }
+
+/* ---------- Topic marquee ---------- */
+.home-marquee { position: relative; z-index: 1; margin: 56px 0 8px; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.home-marquee-track { display: flex; gap: 10px; width: max-content; animation: home-marquee 60s linear infinite; padding: 6px 0; }
+.home-marquee:hover .home-marquee-track { animation-play-state: paused; }
+.home-marquee button { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: var(--jb-r-pill); border: 1px solid var(--jb-line); background: var(--jb-surface); color: var(--jb-muted); font-size: 0.8rem; font-weight: 700; white-space: nowrap; transition: color var(--jb-t), border-color var(--jb-t), transform var(--jb-t) var(--jb-ease-spring); }
+.home-marquee button i { color: var(--jb-pink); font-size: 0.7em; }
+.home-marquee button:hover { color: var(--jb-text); border-color: var(--jb-pink); transform: translateY(-2px) scale(1.04); }
+@keyframes home-marquee { to { transform: translateX(-50%); } }
+
+/* ---------- Sections ---------- */
+.home-section { padding-top: 72px; }
+.home-section h2 { font-size: clamp(1.9rem, 4vw, 3rem); margin-top: 10px; }
+.home-section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; margin-bottom: 22px; }
+.home-search { width: min(100%, 380px); }
+.home-tools { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }
+.home-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 16px; margin-bottom: 18px; }
+.home-count { font-size: 0.8rem; color: var(--jb-muted); font-weight: 600; min-height: 1.4em; }

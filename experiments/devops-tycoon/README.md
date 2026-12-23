@@ -58,7 +58,7 @@ Scale, cache, shed and reroute load before cluster health runs out.
 ```
 devops-tycoon/
 ├── index.html                 markup only (header comes from the shared chrome)
-├── css/devops-tycoon.css      playground-specific styles, tokens only
+├── css/*.css                  playground-specific styles, tokens only
 ├── js/data/                   regions.js · commands.js · scenarios.js (+ simulation rules)
 ├── js/core/                   pure, DOM-free, deterministic
 │   ├── simulation.js          Simulation extends JB.core.Emitter; fixed-step tick(dt) / advance(s); seeded by JB.math.rng
@@ -75,7 +75,7 @@ devops-tycoon/
 │   ├── layers.js              briefing + result overlays (workspace only, header stays usable)
 │   └── leaderboard-dialog.js  archive dialog
 ├── js/main.js                 composition root: ticker loop, persistence, shortcuts
-└── tests/                     devops-tycoon.test.js (node:test) · devops-tycoon.e2e.mjs
+└── tests/                     *.test.js (node:test) · devops-tycoon.e2e.mjs
 ```
 
 The engine emits `reset, phase, tick, sample, second, log, hint, target, command, denied, effect, incident, spike, end`, and views subscribe to those events. It runs fixed 50 ms steps, so results are the same at any frame rate. The same seed always produces the same run. `JB.pg.devopsTycoon.app` exposes the wired instances for debugging and e2e.
@@ -85,6 +85,6 @@ The engine emits `reset, phase, tick, sample, second, log, hint, target, command
 From `experiments/`:
 
 ```bash
-node --test devops-tycoon/tests/                     # data + engine + advisor + leaderboard
+node tools/test-unit.mjs devops-tycoon               # data + engine + advisor + leaderboard
 node tests/e2e/run.mjs devops-tycoon --shots         # smoke + this playground's e2e spec
 ```

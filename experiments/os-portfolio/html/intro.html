@@ -1,0 +1,85 @@
+<body>
+<noscript><p style="padding:24px;font:16px -apple-system,sans-serif">This interactive desktop needs JavaScript. The classic portfolio is at <a href="../../index.html">jothibasuofficial.github.io</a>.</p></noscript>
+
+<!-- BOOT SCREEN -->
+<div id="boot" aria-hidden="true">
+  <img id="boot-logo" src="assets/images/macOS/apple-white.svg" alt="" width="64" height="64">
+  <div id="boot-bar-wrap"><div id="boot-bar"></div></div>
+</div>
+
+<!-- DESKTOP -->
+<div id="desktop">
+  <div id="wallpaper" class="wp-art" data-wp="portrait"><i class="wp-blob b1"></i><i class="wp-blob b2"></i><i class="wp-blob b3"></i></div>
+  <div id="desktop-layer"></div>
+</div>
+
+<!-- MENU BAR -->
+<div id="menubar" role="menubar" aria-label="Menu Bar">
+  <div class="mb-left">
+    <div class="mb-item mb-apple" data-menu="apple" title="Apple" role="menuitem" aria-haspopup="true">
+      <img id="mb-apple-icon" src="assets/images/macOS/apple.svg" alt="Apple" width="14" height="16">
+      <div class="dropdown" id="menu-apple">
+        <div class="dd-item" data-action="about-mac">About This Mac</div>
+        <div class="dd-sep"></div>
+        <div class="dd-item" data-action="sys-settings">System Settings… <span class="dd-shortcut">⌘,</span></div>
+        <div class="dd-item" data-action="toggle-theme">Appearance <span class="dd-shortcut" id="theme-label">Light</span></div>
+        <div class="dd-sep"></div>
+        <div class="dd-item" data-action="sleep">Sleep</div>
+        <div class="dd-item" data-action="restart">Restart…</div>
+        <div class="dd-item" data-action="shutdown">Shut Down…</div>
+        <div class="dd-sep"></div>
+        <div class="dd-item" data-action="lock">Lock Screen <span class="dd-shortcut">⌃⌘Q</span></div>
+        <div class="dd-sep"></div>
+        <div class="dd-item" data-action="main-portfolio">Switch to Classic View</div>
+      </div>
+    </div>
+    <div class="mb-item mb-appname" id="mb-appname" data-menu="app" role="menuitem" aria-haspopup="true">Finder<div class="dropdown" id="menu-app"></div></div>
+    <div class="mb-item" data-menu="file" role="menuitem" aria-haspopup="true">File
+      <div class="dropdown" id="menu-file">
+        <div class="dd-item" data-action="new-finder">New Finder Window <span class="dd-shortcut">⌘N</span></div>
+        <div class="dd-item" data-action="new-tab">New Safari Tab <span class="dd-shortcut">⌘T</span></div>
+        <div class="dd-sep"></div>
+        <div class="dd-item" data-action="close-win">Close Window <span class="dd-shortcut">⌘W</span></div>
+        <div class="dd-item" data-action="close-all">Close All Windows</div>
+      </div>
+    </div>
+    <div class="mb-item" data-menu="edit" role="menuitem" aria-haspopup="true">Edit
+      <div class="dropdown" id="menu-edit">
+        <div class="dd-item" data-action="edit:undo">Undo <span class="dd-shortcut">⌘Z</span></div>
+        <div class="dd-sep"></div>
+        <div class="dd-item" data-action="edit:cut">Cut <span class="dd-shortcut">⌘X</span></div>
+        <div class="dd-item" data-action="edit:copy">Copy <span class="dd-shortcut">⌘C</span></div>
+        <div class="dd-item" data-action="edit:paste">Paste <span class="dd-shortcut">⌘V</span></div>
+        <div class="dd-item" data-action="edit:selectAll">Select All <span class="dd-shortcut">⌘A</span></div>
+      </div>
+    </div>
+    <div class="mb-item" data-menu="view" role="menuitem" aria-haspopup="true">View
+      <div class="dropdown" id="menu-view">
+        <div class="dd-item" data-action="view-icons">as Icons</div>
+        <div class="dd-item" data-action="view-list">as List</div>
+        <div class="dd-item" data-action="view-gallery">as Gallery</div>
+        <div class="dd-sep"></div>
+        <div class="dd-item" data-action="show-sidebar">Show / Hide Sidebar</div>
+        <div class="dd-sep"></div>
+        <div class="dd-item" data-action="fullscreen">Enter Full Screen</div>
+      </div>
+    </div>
+    <div class="mb-item" data-menu="window" role="menuitem" aria-haspopup="true">Window
+      <div class="dropdown" id="menu-window">
+        <div class="dd-item" data-action="minimize-win">Minimize <span class="dd-shortcut">⌘M</span></div>
+        <div class="dd-item" data-action="zoom-win">Zoom</div>
+        <div class="dd-item" data-action="tile-win">Tile All Windows</div>
+        <div class="dd-sep"></div>
+        <div class="dd-item" data-action="bring-front">Bring All to Front</div>
+        <div id="menu-window-list"></div>
+      </div>
+    </div>
+    <div class="mb-item" data-menu="help" role="menuitem" aria-haspopup="true">Help
+      <div class="dropdown" id="menu-help">
+        <div class="dd-item" data-action="macos-help">Terminal Commands</div>
+        <div class="dd-item" data-action="shortcuts">Keyboard Shortcuts</div>
+        <div class="dd-sep"></div>
+        <div class="dd-item" data-action="about-jb">About Jothibasu</div>
+      </div>
+    </div>
+  </div>

@@ -5,16 +5,26 @@ const fs = require('node:fs');
 const path = require('node:path');
 const EXP = path.join(__dirname, '..', '..');
 
-const load = () => import(path.join(EXP, 'tools', 'build.mjs'));
+const load = () => import(path.join(EXP, 'tools', 'lib', 'markup.mjs'));
 
-test('bundle manifest lists every shared source file exactly once', async () => {
-  const { JS_ORDER, CSS_ORDER } = await load();
-  const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((f) => (f.isDirectory() ? walk(path.join(d, f.name)) : [path.join(d, f.name)]));
-  const rel = (p) => path.relative(EXP, p).split(path.sep).join('/');
-  assert.deepEqual([...JS_ORDER].sort(), walk(path.join(EXP, 'shared/js')).map(rel).sort());
-  assert.deepEqual([...CSS_ORDER].sort(), walk(path.join(EXP, 'shared/css')).map(rel).sort());
-  assert.equal(JS_ORDER[0], 'shared/js/core/namespace.js');
-  assert.equal(JS_ORDER[JS_ORDER.length - 1], 'shared/js/boot.js');
+const slash = (p) => p.split(path.sep).join('/');
+const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((f) => (f.isDirectory() ? walk(path.join(d, f.name)) : [path.join(d, f.name)]));
+const partsOf = (dir) => Object.values(JSON.parse(fs.readFileSync(path.join(dir, 'bundle.json'), 'utf8'))).flat();
+
+test('every bundle.json lists each script, stylesheet and page part of its folder exactly once', () => {
+  const folders = fs.readdirSync(EXP).map((d) => path.join(EXP, d)).filter((d) => fs.existsSync(path.join(d, 'bundle.json')));
+  assert.ok(folders.length > 10);
+  for (const dir of folders) {
+    const listed = partsOf(dir).filter((p) => !p.startsWith('..')).sort();
+    const found = ['js', 'css', 'html'].map((d) => path.join(dir, d)).filter(fs.existsSync).flatMap(walk).map((p) => slash(path.relative(dir, p)));
+    assert.deepEqual(listed, found.sort(), path.basename(dir));
+  }
+});
+
+test('the shared runtime starts with the namespace and ends with boot', () => {
+  const js = JSON.parse(fs.readFileSync(path.join(EXP, 'shared', 'bundle.json'), 'utf8'))['dist/jb.js'];
+  assert.equal(js[0], 'js/core/namespace.js');
+  assert.equal(js[js.length - 1], 'js/boot.js');
 });
 
 test('cardHTML escapes content and renders live vs lab cards differently', async () => {
@@ -39,6 +49,6 @@ test('inject() replaces only the marked region and fails on a missing marker', a
 test('index.html JSON-LD lists exactly the live playgrounds', () => {
   const html = fs.readFileSync(path.join(EXP, 'index.html'), 'utf8');
   const ld = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
-  const live = globalThis.PLAYGROUND_CATALOG || require(path.join(EXP, '..', 'assets', 'js', 'playgrounds.js'));
+  const live = require('../helpers/jb') && globalThis.PLAYGROUND_CATALOG;
   assert.equal(ld.mainEntity.numberOfItems, live.filter((e) => e.status === 'live').length);
 });

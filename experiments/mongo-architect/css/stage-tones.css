@@ -1,0 +1,47 @@
+/* =============================================================================
+ * MongoQuery Architect: only what is unique to this playground. Buttons, chips,
+ * panels, switches, badges, meters, logs, toasts and the header come from
+ * shared/dist/jb.css. Every colour is a token or derived from one.
+ * ========================================================================== */
+
+/* ---------- Stage tones (explain() stage -> colour), derived from tokens ---------- */
+.ma-app {
+  --ma-collscan: var(--jb-danger);
+  --ma-ixscan: var(--jb-success);
+  --ma-fetch: var(--jb-accent);
+  --ma-sort: var(--jb-warning);
+  --ma-projection: color-mix(in srgb, var(--jb-blue) 50%, var(--jb-pink));
+  --ma-limit: var(--jb-info);
+  --ma-skip: color-mix(in srgb, var(--jb-info) 55%, var(--jb-blue));
+  --ma-lookup: var(--jb-pink);
+  --ma-group: color-mix(in srgb, var(--jb-blue) 55%, var(--jb-text));
+  --ma-match: var(--jb-muted);
+  --ma-other: var(--jb-subtle);
+  --ma-bar-scan: var(--jb-pink);
+  --ma-editor-h: 212px;
+}
+.dark .ma-app { --ma-bar-scan: color-mix(in srgb, var(--jb-pink) 80%, var(--jb-surface)); }
+.ma-app [data-tone='collscan'] { --c: var(--ma-collscan); }
+.ma-app [data-tone='ixscan'] { --c: var(--ma-ixscan); }
+.ma-app [data-tone='fetch'] { --c: var(--ma-fetch); }
+.ma-app [data-tone='sort'] { --c: var(--ma-sort); }
+.ma-app [data-tone='projection'] { --c: var(--ma-projection); }
+.ma-app [data-tone='limit'] { --c: var(--ma-limit); }
+.ma-app [data-tone='skip'] { --c: var(--ma-skip); }
+.ma-app [data-tone='lookup'] { --c: var(--ma-lookup); }
+.ma-app [data-tone='group'] { --c: var(--ma-group); }
+.ma-app [data-tone='match'] { --c: var(--ma-match); }
+.ma-app [data-tone='other'] { --c: var(--ma-other); }
+
+@keyframes ma-pop { 0% { transform: none; } 40% { transform: scale(1.12); color: var(--jb-accent); } 100% { transform: none; } }
+.ma-pop { animation: ma-pop 0.45s var(--jb-ease-spring); }
+
+/* ---------- Head + example chips ---------- */
+.ma-head { padding-bottom: var(--jb-s3); }
+.ma-presets { display: flex; align-items: center; gap: var(--jb-s3); padding: 0 var(--jb-s6) var(--jb-s4); min-width: 0; }
+.ma-presets .jb-chips { min-width: 0; }
+.ma-preset { padding: 0.42rem 0.85rem; font-size: 0.76rem; }
+.ma-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 18%, transparent); transition: box-shadow var(--jb-t) var(--jb-ease); }
+.ma-preset:hover .ma-dot { box-shadow: 0 0 0 5px color-mix(in srgb, var(--c) 22%, transparent); }
+.ma-preset.active .ma-dot { background: var(--jb-on-accent); box-shadow: none; }
+.ma-custom { align-self: center; }

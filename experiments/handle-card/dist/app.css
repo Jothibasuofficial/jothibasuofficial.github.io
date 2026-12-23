@@ -1,0 +1,113 @@
+/*! Built from the parts listed in bundle.json. Edit those, then run "npm run build". */
+
+/* ---- css/stage.css ---- */
+/* Handle Card: only what is unique to this playground. The finishes live in js/data/options.js. */
+.hc-ws { --ws-cols: minmax(0, 1fr) 308px; --ws-cols-md: minmax(0, 1fr) 280px; }
+
+/* ---------- Make yours ---------- */
+.hc .jb-pg-head { position: relative; z-index: 2; }
+.hc-form { position: relative; z-index: 2; margin-left: auto; display: flex; align-items: center; gap: var(--jb-s3); }
+.hc-form label { font-size: var(--jb-fs-sm); font-weight: 700; white-space: nowrap; }
+.hc-field { display: flex; align-items: center; width: min(430px, 100%); height: 48px; padding: 0 4px 0 14px; border-radius: var(--jb-r-md); background: var(--jb-elevated); border: 1px solid var(--jb-line-strong); transition: border-color var(--jb-t-fast), box-shadow var(--jb-t-fast); }
+.hc-field:hover { border-color: var(--jb-subtle); }
+.hc-field:focus-within { border-color: var(--jb-accent); box-shadow: var(--jb-ring); }
+.hc-field:has([aria-invalid]) { border-color: var(--jb-danger); }
+.hc-field > span { color: var(--jb-muted); font-size: 0.92rem; font-weight: 500; }
+.hc-field input { flex: 1; min-width: 0; height: 100%; padding: 0 8px 0 1px; border: 0; background: none; outline: none; font-size: 0.92rem; font-weight: 700; }
+.hc-field .jb-btn { min-height: 38px; border-radius: var(--jb-r-sm); }
+.jb-pg-head .hc-error { position: absolute; right: 0; top: calc(100% + 6px); z-index: 5; padding: 8px 12px; border-radius: var(--jb-r-sm); background: var(--jb-elevated); border: 1px solid color-mix(in srgb, var(--jb-danger) 45%, var(--jb-line)); box-shadow: var(--jb-shadow-2); color: var(--jb-danger); font-weight: 600; }
+
+/* ---------- Stage ---------- */
+/* The card lights the room: --light, --light2 and --foil come from the finish */
+.hc-stage { display: flex; flex-direction: column; box-shadow: none; isolation: isolate; background: var(--jb-surface); }
+.hc-stage::before { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(55% 60% at 72% 28%, color-mix(in srgb, var(--light, transparent) 34%, transparent), transparent), radial-gradient(55% 60% at 22% 70%, color-mix(in srgb, var(--light2, transparent) 26%, transparent), transparent); }
+.hc-view { flex: 1; min-height: 0; margin: var(--jb-s8); display: grid; place-items: center; container-type: size; }
+.hc-plate { position: relative; width: min(100cqw, 100cqh * var(--ratio, 1.905), 1080px); aspect-ratio: var(--ratio, 1.905); border-radius: 18px; box-shadow: 0 1px 1px rgba(8, 9, 20, 0.2), 0 12px 24px -10px rgba(8, 9, 20, 0.35), 0 44px 70px -30px color-mix(in srgb, var(--light, #000) 55%, rgba(8, 9, 20, 0.7)); }
+.hc-card { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; }
+.hc-card svg { width: 100%; height: 100%; font-family: 'Plus Jakarta Sans', 'Jakarta Fallback', system-ui, sans-serif; letter-spacing: 0; }
+/* Polished edge: bright where the light falls, dark underneath */
+.hc-card::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38), inset 0 0 0 1px rgba(255, 255, 255, 0.12), inset 0 -1px 0 rgba(0, 0, 0, 0.28); }
+/* Foil: colour appears around the pointer and shifts as the card turns (JB.motion.Tilt sets --gx and --gy) */
+.hc-foil { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 0.5s ease; mix-blend-mode: color-dodge; background: linear-gradient(115deg, var(--foil, transparent, transparent), var(--foil, transparent, transparent)) var(--gx, 50%) var(--gy, 50%) / 260% 260%; -webkit-mask-image: radial-gradient(38% 60% at var(--gx, 50%) var(--gy, 50%), #000, transparent); mask-image: radial-gradient(38% 60% at var(--gx, 50%) var(--gy, 50%), #000, transparent); }
+.tilting .hc-foil { opacity: 0.22; }
+.hc-stage[data-grain='brushed'] .hc-foil { mix-blend-mode: overlay; }
+
+.hc-card.loading svg { animation: hc-wait 1.3s ease-in-out infinite alternate; }
+@keyframes hc-wait { from { opacity: 1; } to { opacity: 0.72; } }
+/* When a profile arrives its seal is engraved line by line, then the bezel appears */
+.hc-card .arrive .hc-weave { stroke-dasharray: 1; animation: hc-engrave 1.5s cubic-bezier(0.6, 0, 0.2, 1) backwards; }
+.hc-card .arrive .hc-weave:nth-of-type(3n) { animation-delay: 0.12s; }
+.hc-card .arrive .hc-weave:nth-of-type(3n + 1) { animation-delay: 0.24s; }
+.hc-card .arrive .hc-bezel { animation: hc-show 0.7s ease 0.9s backwards; }
+@keyframes hc-engrave { from { stroke-dashoffset: 1; } }
+@keyframes hc-show { from { opacity: 0; } }
+
+.hc-notice { max-width: 440px; display: grid; justify-items: center; gap: var(--jb-s3); text-align: center; }
+.hc-notice > i { font-size: 1.7rem; color: var(--jb-muted); }
+.hc-notice h2 { font-size: 1.35rem; overflow-wrap: anywhere; }
+.hc-notice p { color: var(--jb-muted); font-size: var(--jb-fs-md); }
+.hc-notice-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--jb-s2); margin-top: var(--jb-s2); }
+
+/* ---------- Result bar ---------- */
+.hc-result { display: grid; gap: var(--jb-s3); padding: var(--jb-s4) var(--jb-s5) var(--jb-s5); border-top: 1px solid var(--jb-line); background: color-mix(in srgb, var(--jb-elevated) 88%, transparent); }
+.hc-status { font-size: var(--jb-fs-sm); font-weight: 500; color: var(--jb-muted); min-height: 1.6em; }
+.hc-status :is(a, button) { margin-left: 6px; font-weight: 700; color: var(--jb-text); text-decoration: underline; text-decoration-color: var(--jb-line-strong); text-underline-offset: 3px; transition: color var(--jb-t-fast), text-decoration-color var(--jb-t-fast); }
+.hc-status :is(a, button):hover { color: var(--jb-accent); text-decoration-color: currentColor; }
+.hc-status .warn { color: var(--jb-warning); font-weight: 600; }
+.hc-status .note { display: block; }
+.hc-actions { display: flex; flex-wrap: wrap; gap: var(--jb-s2); }
+.hc-actions .jb-btn { min-height: 44px; min-width: 9.6rem; }
+.hc-linkbar { flex: 1 1 360px; min-width: 0; display: flex; border-radius: var(--jb-r-md); }
+.hc-linkbar input { flex: 1; min-width: 0; padding: 0 14px; border: 1px solid var(--jb-line); border-right: 0; border-radius: var(--jb-r-md) 0 0 var(--jb-r-md); background: var(--jb-surface); font-size: 0.78rem; font-weight: 500; color: var(--jb-muted); outline: none; }
+.hc-linkbar input:focus { border-color: var(--jb-accent); color: var(--jb-text); }
+.hc-linkbar .jb-btn { border-radius: 0 var(--jb-r-md) var(--jb-r-md) 0; box-shadow: none; }
+.hc-linkbar .jb-btn:hover { transform: none; }
+
+/* ---- css/options.css ---- */
+/* ---------- Options ---------- */
+.hc-options { padding: var(--jb-s5); display: grid; align-content: start; gap: var(--jb-s6); box-shadow: none; }
+.hc-options fieldset { min-width: 0; padding: 0; border: 0; }
+.hc-options legend { padding: 0; margin-bottom: var(--jb-s3); font-size: var(--jb-fs-md); font-weight: 800; letter-spacing: -0.01em; }
+.hc-themes, .hc-shapes { display: grid; gap: var(--jb-s3) var(--jb-s2); }
+.hc-themes, .hc-shapes { grid-template-columns: repeat(4, 1fr); }
+.hc-theme, .hc-shape { position: relative; display: grid; gap: 6px; justify-items: center; cursor: pointer; font-size: var(--jb-fs-xs); font-weight: 600; color: var(--jb-muted); white-space: nowrap; }
+.hc-theme:hover, .hc-shape:hover, .hc-theme:has(:checked), .hc-shape:has(:checked) { color: var(--jb-text); }
+
+.hc-swatch, .hc-frame { width: 100%; height: 50px; border-radius: var(--jb-r-sm); box-shadow: 0 0 0 1px var(--jb-line-strong); transition: box-shadow var(--jb-t-fast); }
+.hc-theme:hover .hc-swatch, .hc-shape:hover .hc-frame { box-shadow: 0 0 0 1px var(--jb-subtle); }
+:is(.hc-theme, .hc-shape) :checked + span { box-shadow: 0 0 0 2px var(--jb-elevated), 0 0 0 4px var(--jb-accent); }
+:is(.hc-theme, .hc-shape) :focus-visible + span { outline: 2px solid var(--jb-text); outline-offset: 5px; }
+/* a tiny card in the same light, with its seal */
+.hc-swatch { position: relative; overflow: hidden; background: radial-gradient(circle at 78% 40%, color-mix(in srgb, var(--light) 62%, transparent), transparent 62%), radial-gradient(circle at 10% 110%, color-mix(in srgb, var(--light2) 60%, transparent), transparent 60%), linear-gradient(115deg, var(--base)); }
+.hc-swatch::before { content: ''; position: absolute; left: 7px; top: 50%; width: 26%; height: 5px; margin-top: -2.5px; border-radius: 3px; background: var(--ink); }
+.hc-swatch i { position: absolute; right: 5px; top: 50%; width: 26px; height: 26px; margin-top: -13px; border-radius: 50%; background: linear-gradient(135deg, var(--foil)); -webkit-mask-image: repeating-radial-gradient(circle, transparent 0 5.5px, #000 6px 7px, transparent 7.5px 8.5px); mask-image: repeating-radial-gradient(circle, transparent 0 5.5px, #000 6px 7px, transparent 7.5px 8.5px); }
+
+.hc-frame { display: grid; place-items: center; background: var(--jb-elevated); }
+.hc-frame::before { content: ''; border: 2px solid currentColor; border-radius: 3px; width: 34px; height: 19px; }
+.hc-frame.portrait::before { width: 22px; height: 28px; }
+.hc-frame.strip::before { width: 38px; height: 10px; }
+.hc-frame.auto::before { width: 30px; height: 24px; border-style: dashed; }
+
+.hc-toggle { display: flex; align-items: center; justify-content: space-between; gap: var(--jb-s3); padding: 9px 0; font-size: var(--jb-fs-sm); font-weight: 600; cursor: pointer; }
+.hc-toggle + .hc-toggle { border-top: 1px solid var(--jb-line); }
+.hc-toggle:hover .jb-switch input:not(:checked) + span { background: var(--jb-subtle); }
+.hc-toggle.off { color: var(--jb-subtle); cursor: default; }
+.hc-toggle.off .jb-switch { opacity: 0.4; }
+.hc-fit { margin-top: var(--jb-s2); font-size: var(--jb-fs-xs); color: var(--jb-muted); }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 1000px) { .hc-form { width: 100%; margin-left: 0; } .hc-field { flex: 1; width: auto; } .jb-pg-head .hc-error { right: auto; left: 0; } }
+@media (max-width: 820px) {
+  .hc .jb-pg-head { padding-bottom: var(--jb-s6); }
+  .hc-view { container-type: inline-size; margin: var(--jb-s4); min-height: 220px; }
+  .hc-plate { width: min(100cqw, 560px * var(--ratio, 1)); border-radius: 14px; }
+  .hc-notice { padding: var(--jb-s8) var(--jb-s2); }
+  .hc-options { overflow: visible; }
+}
+@media (max-width: 520px) {
+  .hc-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--jb-s2); }
+  .hc-result { padding: var(--jb-s4); }
+  .hc-actions .jb-btn { flex: 1; min-width: 0; padding-inline: 0.7rem; }
+  .hc-linkbar { flex-basis: 100%; }
+  .hc-linkbar .jb-btn { flex: none; min-width: 8rem; }
+}

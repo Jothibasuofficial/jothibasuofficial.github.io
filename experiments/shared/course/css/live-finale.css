@@ -1,0 +1,35 @@
+/* ---------- Live finale ---------- */
+.cx-liveview { width: 100%; }
+.cx-live3d { position: relative; height: clamp(190px, 33vh, 330px); margin-top: 12px; border-radius: var(--jb-r-xl); overflow: hidden; background: #080b14; }
+.cx-canvas, .cx-canvas canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cx-live3d p { display: none; } .cx-live3d[data-webgl='off'] p { display: grid; place-items: center; height: 100%; padding: 20px; color: #c3cdea; }
+.cx-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 16px; text-align: left; }
+.cx-tiles dt { font-size: 0.8rem; font-weight: 600; color: var(--jb-muted); } .cx-tiles dd { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.cx-tiles canvas { display: block; width: 100%; height: 30px; }
+.cx-load { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 10px; font-size: 0.88rem; font-weight: 600; } .cx-load .jb-range { width: 200px; } .cx-load output { min-width: 3ch; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 820px) {
+  .cx-main { padding: 0 var(--jb-s4); }
+  .cx-hero { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 28px 0; }
+  .cx-level { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .cx-stops { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .cx-stops li + li::before { top: -13px; left: 12px; right: auto; width: 3px; height: 21px; }
+  .cx-stops a { display: flex; align-items: center; gap: 14px; padding: 5px 0; } .cx-stops b { margin: 0; font-size: 1rem; }
+}
+@media (max-width: 600px) {
+  .cx-tag.think { max-width: 158px; font-size: 0.74rem; padding: 5px 10px; }
+  .cx-road + .cx-node .think { left: 6px; translate: 0 0; } .cx-road + .cx-node .think::after { left: 40px; }
+  .cx-node:last-child .think { left: auto; right: 6px; translate: 0 0; } .cx-node:last-child .think::after { left: auto; right: 34px; }
+  .cx-top { grid-template-columns: 1fr auto; gap: 10px; padding-top: 12px; } .cx-segs { grid-column: 1 / -1; order: 1; } .cx-step { padding: 6px 0; } .cx-step h1 { font-size: 1.5rem; } .is-recap h1, .is-check h1 { font-size: 1.7rem; }
+  .cx-goal { margin: 8px 0 10px; font-size: 0.88rem; } .cx-actions { margin-top: 8px; gap: 8px; } .cx-foot { padding: 8px 0 12px; }
+  .cx-scene { --art: 62px; --road: 100px; height: calc(var(--road) + 106px); } .cx-scene.talks { --road: 126px; height: calc(var(--road) + 92px); } .cx-scene.bare { height: calc(var(--road) + 46px); }
+  .cx-node:last-child .cx-tag:not(.think) { left: auto; right: 0; translate: 0 0; } .cx-node { width: 92px; margin-left: -46px; }
+  .cx-scene[style*='--n: 5'], .cx-scene[style*='--n:5'] { --art: 48px; } .cx-scene[style*='--n: 5'] .cx-node, .cx-scene[style*='--n:5'] .cx-node { width: 70px; margin-left: -35px; }
+  .cx-node > b { font-size: 0.74rem; margin-top: 9px; }
+  .cx-shelf { margin-inline: -24px; } .cx-shelf li { width: 38px; } .cx-shelf li.marked { width: 50px; } .roomy .cx-shelf { margin-inline: -30px; gap: 2px; } .cx-node:last-child .cx-shelf { gap: 3px; } :is(.roomy .cx-shelf, .cx-node:last-child .cx-shelf) li { width: 34px; } :is(.roomy .cx-shelf, .cx-node:last-child .cx-shelf) :is(.ring, .space) { width: 32px; height: 32px; margin: 0 auto; } .cx-shelf small { margin-inline: 0; } .cx-shelf .ring:has(em) i { display: none; } .cx-shelf em { font-size: 0.74rem; } .cx-shelf .ring, .cx-shelf .space { width: 34px; height: 34px; }
+  .cx-shelf.small { max-width: 88px; margin-inline: auto; } .cx-shelf.small li, .cx-shelf.small .ring { width: 25px; height: 24px; }
+  .cx-token { width: 32px; height: 32px; font-size: 0.8rem; } .cx-token.many { width: 22px; height: 22px; font-size: 0.55rem; }
+  .cx-meter { font-size: 0.85rem; } .cx-lead { margin-top: 8px; font-size: 0.94rem; line-height: 1.45; } .cx-caption { font-size: 0.98rem; line-height: 1.35; min-height: 2.7em; } .cx-tag { top: -28px; font-size: 0.72rem; } .cx-trips { gap: 12px; margin-top: 2px; } .cx-trips .slow i { width: 34px; }
+  .cx-actions .jb-btn { padding-inline: 0.9rem; } .cx-tiles { gap: 12px; } .cx-tiles dt { font-size: 0.72rem; min-height: 2.6em; } .cx-tiles dd { font-size: 1rem; }
+  .cx-load .jb-range { width: 110px; } .cx-live3d { height: 172px; } .cx-tiles { margin-top: 10px; } .cx-tiles canvas { height: 22px; } .is-try .cx-modes button { padding-inline: 0.6rem; } .cx-foot .jb-btn.lg { padding-inline: 1.1rem; font-size: 0.9rem; }
+}

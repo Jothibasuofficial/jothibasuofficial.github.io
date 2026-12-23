@@ -1,10 +1,7 @@
 /** Unit tests: catalogue page pure logic (view state, URL sync, fuzzy search). */
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const JB = require('../helpers/jb');
-require('../../home/js/core/catalog-view.js');
-require('../../home/js/core/fuzzy.js');
-require('../../home/js/core/course-progress.js');
+const JB = require('../helpers/jb').load('home');
 const { CatalogView, fuzzy, courseProgress } = JB.home;
 const list = globalThis.PLAYGROUND_CATALOG;
 

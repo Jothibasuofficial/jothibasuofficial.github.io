@@ -1,0 +1,31 @@
+/* ---------- Steps ---------- */
+.cx-again { margin-top: 6px; }
+.cx-goal { display: inline-flex; align-items: center; gap: 9px; margin: 12px 0 14px; font-size: 0.95rem; text-align: left; }
+.cx-goal i { font-size: 1.1rem; color: var(--jb-subtle); }
+.cx-goal.met { color: var(--jb-success); } .cx-goal.met i { color: inherit; animation: jb-pop 0.5s var(--jb-ease-spring); }
+.cx-modes { flex-wrap: wrap; justify-content: center; }
+.cx-modes button { transition: color 0.2s, background 0.2s; } .cx-modes button[aria-pressed='true'] { background: var(--jb-accent); color: var(--jb-on-accent); }
+.cx-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 14px; }
+.is-check h1 { max-width: 20ch; }
+.cx-options { display: grid; gap: 12px; width: min(100%, 520px); margin-top: 34px; }
+.cx-options button { display: flex; align-items: center; gap: 14px; padding: 17px 18px; border-radius: var(--jb-r-lg); border: 2px solid var(--jb-line); background: var(--jb-bg); font-size: 1rem; font-weight: 600; text-align: left; color: var(--jb-text); transition: border-color 0.2s, transform 0.25s var(--jb-ease-spring), background 0.2s; }
+.cx-options button:not(:disabled):hover { border-color: var(--jb-accent); transform: translateX(4px); } .cx-options button:not(:disabled):active { transform: scale(0.98); }
+.cx-options span { flex: 1; }
+.cx-options .right { border-color: var(--jb-success); background: color-mix(in srgb, var(--jb-success) 9%, var(--jb-bg)); animation: cx-nudge2 0.5s var(--jb-ease-spring); } .cx-options .right i { color: var(--jb-success); animation: jb-pop 0.4s var(--jb-ease-spring); }
+.cx-options .wrong { border-color: var(--jb-danger); color: var(--jb-muted); } .cx-options .wrong i { color: var(--jb-danger); }
+@keyframes cx-nudge2 { 40% { transform: scale(1.03); } }
+.cx-why { min-height: 3.2em; margin-top: 20px; max-width: 48ch; color: var(--jb-muted); } .cx-why.good { color: var(--jb-text); animation: cx-say 0.35s var(--jb-ease-out); }
+.is-recap h1 { max-width: 24ch; }
+.cx-tick { width: 68px; margin-bottom: 24px; fill: none; stroke: var(--jb-success); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+.cx-tick circle { stroke-dasharray: 151; animation: cx-draw 0.6s var(--jb-ease) backwards; } .cx-tick path { stroke-dasharray: 36; animation: cx-draw 0.35s 0.45s var(--jb-ease) backwards; }
+@keyframes cx-draw { from { stroke-dashoffset: 151; } }
+.cx-term { margin: 16px 0 28px; color: var(--jb-muted); } .cx-term b { color: var(--jb-text); }
+.cx-more { width: min(100%, 560px); text-align: left; border-top: 1px solid var(--jb-line); }
+.cx-more details { border-bottom: 1px solid var(--jb-line); }
+.cx-more summary { display: flex; align-items: center; justify-content: space-between; padding: 14px 4px; font-weight: 700; font-size: 0.95rem; cursor: pointer; list-style: none; } .cx-more summary::-webkit-details-marker { display: none; }
+.cx-more summary:hover { color: var(--jb-accent); } .cx-more summary i { font-size: 0.75rem; transition: transform 0.3s var(--jb-ease); } .cx-more [open] summary i { transform: rotate(180deg); }
+.cx-more [open] > :not(summary) { animation: cx-say 0.3s var(--jb-ease-out); }
+.cx-more p { padding: 0 4px 16px; color: var(--jb-muted); }
+.cx-more pre { margin: 0 0 16px; padding: 16px; overflow-x: auto; border-radius: var(--jb-r-md); background: var(--jb-surface-2); font: 500 0.8rem/1.65 var(--jb-mono); }
+.cx-won { margin-top: 24px; font-weight: 700; color: var(--jb-success); }
+.cx-confetti { position: fixed; inset: 0; z-index: 90; pointer-events: none; overflow: hidden; } .cx-confetti i { position: absolute; width: 9px; height: 14px; border-radius: 2px; }

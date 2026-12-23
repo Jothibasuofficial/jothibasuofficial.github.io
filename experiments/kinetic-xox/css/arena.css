@@ -1,0 +1,70 @@
+/* =============================================================================
+ * Kinetic XOX Arena: only what is unique to this playground.
+ * Everything else (buttons, segs, panels, switches, badges, stage, workspace)
+ * comes from shared/dist/jb.css. Colours are tokens only.
+ * ========================================================================== */
+.kx { --kx-x: var(--jb-pink); --kx-o: var(--jb-blue); --kx-draw: var(--jb-muted); }
+
+/* ---------- workspace ---------- */
+/* Shared .jb-app { flex: 1 } (0% basis) resolves to content size inside a min-height-only body,
+   so a tall sidebar pushed .jb-app.fill past the viewport. Use the declared height as the basis instead. */
+.kx.jb-app.fill { flex: 0 0 auto; }
+.kx-ws { --ws-cols: minmax(0, 1fr) 340px; --ws-cols-md: minmax(0, 1fr) 300px; grid-template-rows: minmax(0, 1fr); }
+.kx .jb-pg-head .actions { align-items: center; }
+.kx .jb-seg { max-width: 100%; }
+
+/* ---------- stage + canvas ---------- */
+.kx-stage { min-height: 0; isolation: isolate; transition: border-color var(--jb-t) var(--jb-ease), box-shadow var(--jb-t) var(--jb-ease); }
+.kx-stage:has(#kx-board:focus-visible) { border-color: var(--jb-accent); box-shadow: var(--jb-ring); }
+#kx-board { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; touch-action: pan-y; outline: none; border-radius: inherit; -webkit-tap-highlight-color: transparent; }
+
+/* ---------- status pill (turn / thinking / result) ---------- */
+.kx-status {
+  position: absolute; z-index: 2; top: var(--jb-s4); left: 50%; translate: -50% 0;
+  display: inline-flex; align-items: center; gap: var(--jb-s2); max-width: calc(100% - 2 * var(--jb-s4));
+  min-height: 40px; padding: 4px 16px 4px 12px; border-radius: var(--jb-r-pill);
+  font-size: var(--jb-fs-sm); font-weight: 800; letter-spacing: -0.01em; white-space: nowrap;
+  background: color-mix(in srgb, var(--jb-elevated) 86%, transparent); border: 1px solid var(--jb-line);
+  box-shadow: var(--jb-shadow-2); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  transition: border-color var(--jb-t) var(--jb-ease), background-color var(--jb-t) var(--jb-ease), padding var(--jb-t) var(--jb-ease);
+}
+.kx-status [data-text] { overflow: hidden; text-overflow: ellipsis; }
+.kx-status:has(.kx-again:not([hidden])) { padding-right: 4px; }
+.kx-status[data-state='thinking'] .kx-glyph { animation: kx-think 0.9s var(--jb-ease) infinite; }
+.kx-status[data-state='thinking']::before { content: ''; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--jb-line-strong); border-top-color: var(--kx-o); animation: jb-spin 0.7s linear infinite; }
+.kx-status[data-state='win'] { border-color: color-mix(in srgb, var(--jb-success) 45%, var(--jb-line)); }
+.kx-status[data-state='win'] [data-text] { color: var(--jb-success); }
+.kx-status[data-state='draw'] [data-text] { color: var(--jb-muted); }
+.kx-again { min-height: 32px; }
+@keyframes kx-think { 50% { opacity: 0.35; transform: scale(0.85); } }
+
+/* ---------- X / O glyphs (CSS-drawn so they match the canvas marks) ---------- */
+.kx-glyph { position: relative; display: inline-block; flex: none; width: 16px; height: 16px; }
+.kx-glyph[data-mark='X']::before, .kx-glyph[data-mark='X']::after { content: ''; position: absolute; left: 50%; top: -1px; width: 3.5px; height: calc(100% + 2px); margin-left: -1.75px; border-radius: 3px; background: var(--kx-x); transform: rotate(45deg); }
+.kx-glyph[data-mark='X']::after { transform: rotate(-45deg); }
+.kx-glyph[data-mark='O']::before { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 3.5px solid var(--kx-o); }
+.kx-glyph[data-mark='draw']::before, .kx-glyph[data-mark='draw']::after { content: ''; position: absolute; left: 1px; right: 1px; height: 3.5px; border-radius: 3px; background: var(--kx-draw); top: 4px; }
+.kx-glyph[data-mark='draw']::after { top: 9px; }
+
+/* ---------- hint row ---------- */
+.kx-hint { position: absolute; z-index: 2; bottom: var(--jb-s4); left: 50%; translate: -50% 0; display: flex; align-items: center; gap: var(--jb-s4); font-size: var(--jb-fs-xs); font-weight: 600; color: var(--jb-muted); white-space: nowrap; pointer-events: none; }
+.kx-hint > span { display: inline-flex; align-items: center; gap: 4px; }
+.kx-hint i { color: var(--pg-color, var(--jb-accent)); margin-right: 2px; }
+@media (hover: none), (max-width: 640px) { .kx-hint .kbd-hint { display: none; } .kx-hint .pointer-hint::after { content: ' to play'; } }
+
+/* ---------- scanline (kept from the original, now token-tinted) ---------- */
+.kx-scanline { position: absolute; z-index: 1; left: 0; right: 0; top: 0; height: 2px; pointer-events: none; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--jb-pink) 18%, transparent), transparent); animation: kx-scan 6s linear infinite; }
+@keyframes kx-scan { from { top: 0%; } to { top: 100%; } }
+
+/* ---------- interaction gate ---------- */
+.kx-gate {
+  position: absolute; z-index: 5; inset: 0; display: grid; place-items: center; padding: var(--jb-s6); cursor: pointer; text-align: center;
+  background: color-mix(in srgb, var(--jb-surface) 70%, transparent); backdrop-filter: blur(7px) saturate(1.2); -webkit-backdrop-filter: blur(7px) saturate(1.2);
+  transition: opacity 0.8s var(--jb-ease-out), visibility 0.8s, backdrop-filter 0.8s var(--jb-ease-out);
+}
+.kx-gate.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+.kx-gate-card { display: grid; justify-items: center; gap: var(--jb-s3); max-width: 440px; animation: jb-rise 0.7s var(--jb-ease-out) both; }
+.kx-gate.is-hidden .kx-gate-card { transform: scale(0.96); transition: transform 0.6s var(--jb-ease-out); }
+.kx-gate-title { font: 800 clamp(2.1rem, 5vw, 3.4rem)/1 var(--jb-mono); letter-spacing: -0.05em; text-transform: uppercase; background: var(--jb-grad); -webkit-background-clip: text; background-clip: text; color: transparent; padding-block: 0.08em; }
+.kx-gate-sub { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.4em; text-transform: uppercase; color: var(--jb-muted); margin-bottom: var(--jb-s3); }
+.kx-gate-note { font-size: var(--jb-fs-xs); color: var(--jb-subtle); font-weight: 600; }

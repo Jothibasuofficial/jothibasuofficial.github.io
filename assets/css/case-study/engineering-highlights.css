@@ -1,0 +1,40 @@
+/* ---------- Engineering highlights: one sheet, a drawing per decision ---------- */
+.ex { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; padding: 1px; border-radius: 22px; overflow: hidden; box-shadow: var(--shadow-1); background-color: var(--border-color); background-image: radial-gradient(260px circle at var(--mx, -300px) var(--my, -300px), var(--accent-blue), transparent 72%); }
+.ex-i { position: relative; display: flex; flex-direction: column; gap: 1.1rem; padding: 1.5rem 1.6rem 1.5rem; background: var(--bg-card); overflow: hidden; }
+.ex-i[hidden] { display: none; }
+.ex { position: relative; } .ex::after { content: ''; position: absolute; inset: 0; border: 1px solid var(--border-color); border-radius: inherit; pointer-events: none; }
+.ex-i > * { transition: opacity .35s, transform .6s var(--ease-pro); }
+.ex-i:not(.in) > * { opacity: 0; transform: translateY(14px); }
+.ex-i .t { font-size: .97rem; font-weight: 600; line-height: 1.55; color: var(--text-main); text-wrap: pretty; margin: 0; }
+.ex-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+.eg { width: 132px; height: 84px; flex: none; overflow: visible; }
+.ex-t { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .35rem; }
+.ex-t button { width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; border: 1px solid var(--border-color); background: var(--bg-main); cursor: pointer; transition: transform .4s var(--ease-pro), border-color .25s; }
+.ex-t img { width: 17px; height: 17px; object-fit: contain; } .ex-t .ti { font-size: .85rem; color: var(--accent-blue); } .ex-t .mono { font-size: .72rem; font-weight: 800; color: var(--accent-blue); }
+.ex-t button:hover { border-color: var(--accent-blue); transform: translateY(-2px); }
+.ex-t button:active { transform: scale(.92); }
+.ex-i.wide { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 1.8rem; }
+.ex-i.wide .ex-top { display: contents; } .ex-i.wide .t { flex: 1; font-size: 1.08rem; order: 1; } .ex-i.wide .ex-t { order: 2; }
+@media (hover: hover) { .ex:hover .ex-i:not(:hover) .t { opacity: .62; } }
+@media (max-width: 700px) {
+  .ex { grid-template-columns: 1fr; border-radius: 18px; }
+  .ex-i, .ex-i.wide { flex-direction: column; align-items: stretch; gap: .9rem; padding: 1.25rem 1.2rem; }
+  .ex-i.wide .ex-top { display: flex; } .ex-i.wide .t { font-size: .97rem; flex: none; }
+  .eg { width: 116px; height: 74px; }
+  .ex-t button { width: 38px; height: 38px; }
+}
+
+/* ---------- drawing styles ---------- */
+.ca text { font-family: 'Plus Jakarta Sans', sans-serif; }
+.ca .sh { filter: drop-shadow(0 5px 9px rgba(17,17,28,.07)); } .dark .ca .sh { filter: none; }
+.eg path, .eg circle, .eg rect { vector-effect: non-scaling-stroke; }
+.eg .l, .eg .k { fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.eg .l { stroke: color-mix(in srgb, var(--text-muted) 62%, var(--bg-card)); }
+.eg .k { stroke: var(--accent-blue); stroke-width: 2.1; }
+.eg .f { fill: color-mix(in srgb, var(--accent-blue) 20%, var(--bg-card)); }
+.eg .q { fill: color-mix(in srgb, var(--text-muted) 45%, var(--bg-card)); }
+.eg .b { fill: var(--accent-blue); }
+.eg .n { fill: var(--bg-card); stroke: color-mix(in srgb, var(--text-muted) 62%, var(--bg-card)); stroke-width: 1.7; }
+.eg .n.k { stroke: var(--accent-blue); }
+.eg .solid { fill: var(--bg-card); }
+.eg .dash { stroke-dasharray: .028 .034; }

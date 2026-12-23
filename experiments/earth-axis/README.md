@@ -46,7 +46,7 @@ The arrow keys, `Home`/`End` and `Space` stay native while a slider or switch ha
 ```
 earth-axis/
 ├── index.html            markup only (header comes from the shared chrome)
-├── css/earth-axis.css    playground-only styles on var(--jb-*) tokens; the stage uses the `.dark` token scope
+├── css/*.css             playground-only styles on var(--jb-*) tokens; the stage uses the `.dark` token scope
 ├── js/data/              poles.js (NOAA yearly dip-pole series 1590–2025), places.js, config.js (pinned CDN URLs, constants), copy.js
 ├── js/core/              pure, DOM-free, unit tested
 │   ├── geo.js            great circles, bearings, slerp, declination, polar projection, centroids
@@ -61,7 +61,7 @@ earth-axis/
 │   ├── polar-map.js      SVG renderer with the same render(snapshot) contract
 │   ├── tilt-diagram.js, timeline-bar.js, territory-search.js, panels.js, controls.js (Seg, Readouts tween/pop, Sparkline)
 ├── js/main.js            composition root: wiring, shortcuts, persistence (Store 'jb.earth-axis'), boot/fallback
-└── tests/                earth-axis.test.js (node:test) · earth-axis.e2e.mjs
+└── tests/                *.test.js (node:test) · earth-axis.e2e.mjs
 ```
 
 The globe library and textures load **after** the window `load` event. Each asset has a jsDelivr mirror and an unpkg mirror, and every mirror has its own timeout. If WebGL is missing or every mirror fails, the stage switches to the polar map with a notice, and all panels keep working. Add `?globe=off` to the URL to force the fallback.
@@ -77,6 +77,6 @@ The globe library and textures load **after** the window `load` event. Each asse
 
 ```bash
 cd experiments
-node --test earth-axis/tests/
+node tools/test-unit.mjs earth-axis
 node tests/e2e/run.mjs earth-axis --shots
 ```

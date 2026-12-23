@@ -33,7 +33,7 @@ var PERSON = {
   }
 };
 
-// Projects come from the shared catalogue (../../assets/js/projects.js, based on 2019/projects/*.html).
+// Projects come from the shared catalogue (../../assets/js/projects/, based on 2019/projects/*.html).
 function _flat(stack) { var out = []; Object.keys(stack).forEach(function (k) { stack[k].forEach(function (t) { if (out.indexOf(t) < 0) out.push(t); }); }); return out; }
 var PROJECTS = PROJECT_CATALOG.map(function (c) {
   var pre = function (x) { return ROOT + x; };
@@ -46,7 +46,7 @@ var PROJECTS = PROJECT_CATALOG.map(function (c) {
   };
 });
 
-// Playgrounds (each opens inside the OS Safari) come from the site-wide catalogue (../../assets/js/playgrounds.js), the single
+// Playgrounds (each opens inside the OS Safari) come from the site-wide catalogue (../../assets/js/playgrounds/), the single
 // source of truth shared with experiments/index.html. Only live entries with macOS folder art appear here.
 var LABS = (typeof PLAYGROUND_CATALOG !== 'undefined' ? PLAYGROUND_CATALOG : [])
   .filter(function (p) { return p.status === 'live' && p.os; })
@@ -74,51 +74,6 @@ var ARCHIVE = [
   { title: 'Where Do Deleted Files Go?', url: 'https://learnfromzero.blogspot.com/2017/02/where-do-deleted-files-go.html', cover: ROOT + '2019/img/blog/files.jpeg' },
   { title: 'Cloud Playlist', url: 'https://www.youtube.com/playlist?list=PLYc3s0QbCO6-oqLP_lB9sKAlDxz3e2Muo', cover: '' }
 ];
-
-var TESTIMONIALS = [
-  { name: 'Stalin Subramani', role: 'Founder & CEO', org: 'Strakin', logo: ROOT + '2019/img/testimonials/strakin.png', text: 'One of the most interesting personality to work with, His energy and dedication is very high. He never hesitate to take any challenging work, and completes with high quality. He is the go to person if you want to get something done very quickly with high quality. He is a good team player, He make sure his team learns along with him. His dedication and composed attitude will take him to new heights.' },
-  { name: 'Neeraj Yadav', role: 'Founder & Director', org: '121Event', logo: ROOT + '2019/img/testimonials/121Event.jpg', text: 'I have worked with Jothi for quite few months now, he has been excellent with his design inputs for the project. Jothi is excellent with his technical skills on React native, thorough professional and a great human being. I loved working with you Jothi on 121Event app and would love to work with you in future.' },
-  { name: 'Manikandaprabhu', role: 'Co-founder', org: 'Search Anything', logo: ROOT + '2019/img/testimonials/search_anything.png', text: 'Jothibasu is one of the best among all people I have ever met and is a loyal student, understands complex matters. As I remember, Jothibasu was a very productive person and is a multi-skilled person with vast knowledge. He is careful, proactive, self motivated and intelligent team player. Both smart and professional. Highly recommended.' },
-  { name: 'Sarada P. Satapathy', role: 'Senior Manager', org: 'Pegasystems', logo: ROOT + '2019/img/testimonials/pega.png', text: 'Jothi Basu was a vivid learner that I came across during the Tech Course I we deliver at his college under University Academic program. All the best to you in your upcoming career.' },
-  { name: 'Arun N', role: 'Sys Admin', org: 'Acceletrade', logo: ROOT + '2019/img/testimonials/acceletrade.png', text: 'Jothi Basu is talented and hard working professional, He has strong technical skills and he is also a continuous learner. He can be trusted with any project and he will figure out the way to complete the project.' },
-  { name: 'Annamalai Arunagiri', role: 'System Architect', org: 'HCL', logo: ROOT + '2019/img/testimonials/hcl.png', text: 'Jothibasu is such a technically skilled person and continuous learner, self disciplined and self learner, well planned person to do the task. Sometime, I surprised his dedication to his work.' },
-  { name: 'Raghuvaran Modupalli', role: 'Data Scientist', org: 'Accenture AI', logo: ROOT + '2019/img/testimonials/accenture.png', text: "He's such a nice guy with lots of skills. Great skills in coding and such a humble, kind-earthed person." },
-  { name: 'Sathiyaseelan Ravi', role: 'Software Engineer', org: 'Mphasis', logo: ROOT + '2019/img/testimonials/mphasis.png', text: 'He is Brilliant, Intelligence, smart and hardworking IT professional. A man with a B-Quadrant mindset. He is my mentor and advisor. He is well matured in every aspect of his life. He maintains a good network. He takes 100% responsibility for his work. He always has a different perspective in all matters.' }
-];
-
-var EXPERIENCE = [
-  { role: 'Chief Technology & Security Officer', company: 'Smart Audit', period: 'Jun 2025 – Present', logo: ROOT + '2019/img/experience/smart-audit-new.png',
-    points: ['Drive the combined product engineering vision and information security architecture to scale the Smart Audit platform safely.', 'Formally responsible for the strategic design, implementation and maintenance of compliance frameworks.', 'Oversee multi-tenant data isolation architecture, end-to-end data encryption strategies and system resilience protocols.', 'Embed DevSecOps practices and secure-by-design principles into the software development and deployment pipeline.', 'Act as the technical and security liaison for enterprise accounting and auditing clients during procurement and security reviews.'] },
-  { role: 'Chief Technology Officer', company: 'Smart Audit', period: 'Jul 2020 – Jun 2025', logo: ROOT + '2019/img/experience/smart-audit-new.png',
-    points: ['Set the vision for how technology is used in the company and ensured technological resources met short and long-term needs.', 'Outlined goals for research and development, and timelines for development and deployment of all technological services.', 'Made executive decisions on the company’s technological requirements and mentored team members.', 'Stayed on top of technology trends and ensured all technology practices adhered to regulatory standards.'] },
-  { role: 'Full Stack Engineer', company: 'Smart Audit', period: 'Sep 2019 – Jul 2020', logo: ROOT + '2019/img/experience/smart-audit.png',
-    points: ['Executed the full software development life cycle (SDLC) and wrote well-designed, testable code.', 'Produced specifications, determined operational feasibility and integrated software components into a fully functional system.', 'Troubleshot, debugged and upgraded existing systems; deployed programs and evaluated user feedback.'] },
-  { role: 'Founding Engineer', company: 'Strakin Technologies Pvt Ltd', period: 'Jun 2018 – Aug 2019', logo: ROOT + '2019/img/experience/strakin.png',
-    points: ['Engaged in all phases of the SDLC: gathering and analysing business requirements, responding to outages and creating application system models.', 'Coordinated with the Technical Director and collaborated on design and implementation of features.', 'Produced well-organized, optimized and documented source code; contributed to technical design documentation.'] },
-  { role: 'Full Stack Engineer', company: 'Strakin Technologies Pvt Ltd', period: 'Oct 2017 – Feb 2018', logo: ROOT + '2019/img/experience/strakin.png',
-    points: ['Worked with the core team to gain real-world software engineering experience in the development of software projects.', 'Solved problems as a team, explored new technologies and reported progress regularly.'] },
-  { role: 'Founder & CEO', company: 'Search Anything', period: 'Jan 2016 – Apr 2022', logo: ROOT + '2019/img/experience/search_anything.png',
-    points: ['Key to the inception and execution of Search Anything’s business model, including design and development of core operations.', 'Ran daily facets of the company, set the strategic vision and aligned initiatives with core values and culture.', 'Led development and implementation of products and services for clients across domestic and international markets.'] }
-];
-
-var EDUCATION = [
-  { degree: 'Bachelor of Engineering — Computer Science Engineering', school: 'Chennai Institute of Technology', period: '2014 – 2018', note: 'Secured 8/10 CGPA' },
-  { degree: 'Higher Secondary Course Certificate', school: 'Annai MHSS Nambipatty · State Board, Tamilnadu', period: '2012 – 2014', note: 'Secured 85.33%' },
-  { degree: 'Secondary School Leaving Certificate', school: 'Annai MHSS Nambipatty · State Board, Tamilnadu', period: '2010 – 2012', note: 'Secured 88.8%' }
-];
-
-var SKILLS = {
-  development: [
-    ['React Native', 'react-native'], ['Angular', 'angular'], ['Node.js', 'nodejs'], ['JavaScript', 'javascript'], ['Java', 'java'],
-    ['HTML5', 'html'], ['CSS3', 'css'], ['Bootstrap', 'bootstrap'], ['jQuery', 'jquery'],
-    ['MongoDB', 'mongodb'], ['MySQL', 'mysql'], ['Redis', 'redis'], ['Kafka', 'kafka'], ['WebRTC', 'webrtc'],
-    ['Docker', 'docker'], ['Kubernetes', 'kubernets'], ['AWS', 'aws'], ['Google Cloud', 'google-cloud'], ['DigitalOcean', 'digitalocean']
-  ],
-  design: [
-    ['Sketch', 'sketch'], ['Adobe XD', 'xd'], ['Illustrator', 'illustrator'], ['Photoshop', 'photoshop'], ['Premiere Pro', 'premiere'], ['After Effects', 'after-effects']
-  ]
-};
-function skillIcon(slug) { return ROOT + '2019/img/brands/' + slug + '.svg'; }
 
 // Sites the in-OS Safari knows about (display URL → metadata). 'src' means it can be embedded.
 function projectDesc(id) { return PROJECTS.filter(function (p) { return p.id === id; })[0].desc; }

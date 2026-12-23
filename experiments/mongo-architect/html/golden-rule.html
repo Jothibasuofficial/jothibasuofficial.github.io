@@ -1,0 +1,54 @@
+      <!-- 2. Golden rule check -->
+      <aside class="jb-panel ma-metrics" aria-labelledby="ma-m-h">
+        <div class="jb-panel-head">
+          <i class="fa-solid fa-gauge-high" aria-hidden="true"></i><span id="ma-m-h">2. The golden rule check</span>
+        </div>
+        <div class="jb-panel-body jb-scroll ma-m-body">
+          <div class="ma-grade-row">
+            <b class="ma-grade" data-m="grade" aria-label="Plan grade">–</b>
+            <div>
+              <div class="ma-speed" data-m="speed">–</div>
+              <div class="ma-time jb-mono" data-m="time" aria-live="polite">–</div>
+            </div>
+            <span class="ma-sim" data-tip="Deterministic cost model, not a live server" data-tip-pos="up"><i class="fa-solid fa-flask" aria-hidden="true"></i> simulated</span>
+          </div>
+
+          <div class="jb-stats ma-stats" style="--cols:3">
+            <div><b data-m="stages">–</b><span>Total steps</span></div>
+            <div><b class="ma-scan" data-m="scan">–</b><span>Speed rating</span></div>
+            <div><b class="ma-ixname jb-mono" data-m="index">–</b><span>Index used?</span></div>
+          </div>
+
+          <div class="ma-counters" aria-live="polite">
+            <div><span>Returned</span><b data-m="returned">–</b><em data-m="returned-delta" hidden></em></div>
+            <div title="Index entries read (totalKeysExamined)"><span>Keys examined</span><b data-m="keys">–</b><em data-m="keys-delta" hidden></em></div>
+            <div title="Documents read (totalDocsExamined)"><span>Docs examined</span><b data-m="docs">–</b><em data-m="docs-delta" hidden></em></div>
+          </div>
+
+          <div class="ma-charts">
+            <figure>
+              <div class="ma-donut-wrap" data-m="donut"><b class="ma-donut-pct jb-mono">–</b></div>
+              <figcaption>Search efficiency ratio</figcaption>
+            </figure>
+            <figure>
+              <div class="ma-bars-wrap" data-m="bars"></div>
+              <figcaption>Examined vs returned <span>(log)</span></figcaption>
+            </figure>
+          </div>
+          <p class="ma-golden"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i><span><b data-m="ratio-note"></b>. Golden rule: nReturned should be close to keys and docs examined; everything read but not returned is wasted work.</span></p>
+
+          <div class="ma-sortmem" data-m="sort" hidden>
+            <div class="ma-sortmem-head"><span><i class="fa-solid fa-memory" aria-hidden="true"></i> In-memory sort</span><b class="jb-mono" data-m="sort-text"></b></div>
+            <div class="jb-meter" role="meter" aria-label="Sort memory of the 100 MB limit" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+          </div>
+
+          <h3 class="jb-label ma-sub"><i class="fa-solid fa-user-tie" aria-hidden="true"></i> Senior dev review</h3>
+          <ul class="ma-review jb-list" data-m="review" aria-live="polite"></ul>
+
+          <h3 class="jb-label ma-sub"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i> Run history</h3>
+          <div class="jb-log ma-log" data-m="log"></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+

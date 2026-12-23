@@ -1,0 +1,19 @@
+<body data-playground="osi-model">
+  <div id="jb-chrome"></div>
+
+  <main class="jb-app fill osi" id="main">
+    <section class="jb-pg-head osi-head">
+      <div class="title">
+        <span class="jb-pg-icon" aria-hidden="true"><i class="fa-solid fa-layer-group"></i></span>
+        <div>
+          <h1>OSI Model Explorer</h1>
+          <p>Send a real request through all seven layers. Watch each header wrap the payload, cross the wire, and unwrap on the other side.</p>
+        </div>
+      </div>
+      <div class="actions">
+        <span class="jb-badge live osi-status" id="osi-status" data-state="idle"><i aria-hidden="true"></i><span>Nominal</span></span>
+        <div class="jb-seg" id="osi-scenario" role="group" aria-label="Scenario"></div>
+        <button type="button" class="jb-btn primary" id="osi-play" data-tip="Play / pause (Space)"><i class="fa-solid fa-play" aria-hidden="true"></i><span>Send request</span></button>
+      </div>
+    </section>
+

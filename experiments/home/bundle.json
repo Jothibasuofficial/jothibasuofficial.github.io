@@ -1,0 +1,33 @@
+{
+  "dist/app.js": [
+    "js/core/catalog-view.js",
+    "js/core/fuzzy.js",
+    "js/core/course-progress.js",
+    "js/ui/card-grid.js",
+    "js/ui/course-cards.js",
+    "js/ui/command-palette/list.js",
+    "js/ui/command-palette.js",
+    "js/ui/continue-strip.js",
+    "js/ui/lab-bench/diagrams.js",
+    "js/ui/lab-bench.js",
+    "js/main/render.js",
+    "js/main/surprise.js",
+    "js/main/commands.js",
+    "js/main/state.js",
+    "js/main/events.js",
+    "js/main/extras.js",
+    "js/main.js"
+  ],
+  "dist/app.css": [
+    "css/hero.css",
+    "css/cards.css",
+    "css/command-palette.css"
+  ],
+  "../index.html": [
+    "html/head.html",
+    "html/intro.html",
+    "html/main.html",
+    "html/footer.html",
+    "html/scripts.html"
+  ]
+}

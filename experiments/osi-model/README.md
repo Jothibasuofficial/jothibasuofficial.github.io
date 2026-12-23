@@ -64,7 +64,7 @@ Shared keys from the header: `?` shortcuts sheet, `[` / `]` previous / next play
 ```
 osi-model/
 ├── index.html            markup only (header comes from the shared chrome)
-├── css/osi-model.css     layer palette (token-derived via color-mix) + playground-only layout
+├── css/*.css             layer palette (token-derived via color-mix) + playground-only layout
 ├── js/data/
 │   ├── layers.js         7 layers: names, labels, descriptions, examples, PDU, addressing, devices, console copy
 │   ├── scenarios.js      HTTPS + DNS: payloads, per-layer header definitions with real sizes and fields
@@ -76,15 +76,12 @@ osi-model/
 │   ├── transmission.js   Transmission extends JB.core.Emitter: idle / playing / stepping / paused / done
 │   └── dwdm.js           seeded light-pulse burst planner
 ├── js/ui/                JB.core.Component subclasses
-│   ├── seg-control.js    .jb-seg with sliding thumb
 │   ├── layer-stack.js    accordion layer cards, active ring, direction arrows
-│   ├── topology.js       hosts, ladders, packet token (rendered as a pure function of step + t)
-│   ├── fiber-link.js     SVG link, token colours repainted on JB.theme.onChange, WAAPI pulses
-│   ├── pdu-view.js       nested-box encapsulation view with wrap / unwrap transitions
-│   └── inspector.js      console, header fields, wire stats, event log
+│   ├── topology.js       hosts, ladders, packet token (a pure function of step + t) · fiber-link.js: the light pulses
+│   └── pdu-view.js       nested-box encapsulation view · inspector.js: console, header fields, wire stats, log
 ├── js/main.js            composition root: wires core ↔ views, shortcuts, persistence, toasts
 └── tests/
-    ├── osi-model.test.js node:test for data + core
+    ├── *.test.js node:test for data + core
     └── osi-model.e2e.mjs drives every feature above
 ```
 
@@ -98,6 +95,6 @@ Reduced motion: the packet jumps between layers instead of gliding, there are no
 
 ```bash
 cd experiments
-node --test osi-model/tests/                  # unit: data + core
+node tools/test-unit.mjs osi-model            # unit: data + core
 node tests/e2e/run.mjs osi-model --shots      # smoke + this spec, screenshots in tests/e2e/artifacts/
 ```

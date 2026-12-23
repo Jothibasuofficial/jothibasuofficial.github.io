@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Built from the parts listed in bundle.json. Edit those, then run "npm run build". -->
 <html lang="en" class="light">
 
 <head>
@@ -706,7 +707,7 @@
         <div><b>10+</b><span>Years building</span></div>
         <div><b>2x</b><span>Founder</span></div>
         <div><b>8</b><span>Production ecosystems</span></div>
-        <div><b>12</b><span>Live playgrounds</span></div>
+        <div><b>13</b><span>Live playgrounds</span></div>
       </div>
     </section>
 
@@ -1070,7 +1071,7 @@
     </div>
   </footer>
 
-  <script src="assets/js/projects.js"></script>
+  <script src="assets/dist/projects.js"></script>
   <script>
     function switchView(v) {
       try { localStorage.setItem('jb-view', v); } catch (e) {}
@@ -1082,7 +1083,7 @@
     const yearSpan = document.getElementById('year');
     yearSpan.textContent = new Date().getFullYear();
 
-    // ===== PROJECTS + CASE STUDY (data: assets/js/projects.js) =====
+    // ===== PROJECTS + CASE STUDY (data: assets/js/projects/) =====
     const P = PROJECT_CATALOG;
     const byId = id => P.find(p => p.id === id);
     const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -1231,7 +1232,7 @@
     let caseFiles = null;
     function loadCase() {
       const add = (tag, attrs) => new Promise((ok, no) => { const el = Object.assign(document.createElement(tag), attrs); el.onload = ok; el.onerror = () => { el.remove(); no(new Error('Could not load ' + (attrs.src || attrs.href))); }; document.head.appendChild(el); });
-      return caseFiles || (caseFiles = Promise.all([add('link', { rel: 'stylesheet', href: 'assets/css/case-study.css' }), ...['story-art', 'case-art', 'case-sections'].map(f => add('script', { src: `assets/js/${f}.js` }))]).then(() => { caseFiles.ready = true; }, e => { caseFiles = null; throw e; }));
+      return caseFiles || (caseFiles = Promise.all([add('link', { rel: 'stylesheet', href: 'assets/dist/case-study.css' }), ...['story-art', 'case-study'].map(f => add('script', { src: `assets/dist/${f}.js` }))]).then(() => { caseFiles.ready = true; }, e => { caseFiles = null; throw e; }));
     }
     const warmCase = () => loadCase().catch(() => {});
     (function () {
@@ -1460,3 +1461,4 @@
   <script type="speculationrules">{ "prefetch": [{ "where": { "href_matches": "/experiments/*" }, "eagerness": "moderate" }] }</script>
 </body>
 </html>
+

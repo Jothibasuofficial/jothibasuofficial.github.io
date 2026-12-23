@@ -1,0 +1,41 @@
+{
+  "dist/jb.css": [
+    "css/tokens/light.css",
+    "css/tokens/dark.css",
+    "css/base.css",
+    "css/components/header.css",
+    "css/components/buttons.css",
+    "css/components/cards-and-panels.css",
+    "css/components/form-controls.css",
+    "css/motion.css",
+    "css/playground.css"
+  ],
+  "dist/jb.js": [
+    "js/core/namespace.js",
+    "js/core/emitter.js",
+    "js/core/dom.js",
+    "js/core/store.js",
+    "js/core/math.js",
+    "js/core/ticker.js",
+    "js/core/component.js",
+    "js/data/catalog.js",
+    "js/services/theme.js",
+    "js/services/toast.js",
+    "js/services/shortcuts/sheet.js",
+    "js/services/shortcuts.js",
+    "js/services/visits.js",
+    "js/services/share.js",
+    "js/motion/behavior.js",
+    "js/motion/magnetic.js",
+    "js/motion/reveal.js",
+    "js/motion/spotlight.js",
+    "js/motion/tilt.js",
+    "js/motion/count-up.js",
+    "js/motion/ripple.js",
+    "js/motion/letters.js",
+    "js/motion/ambient.js",
+    "js/motion/scroll-progress.js",
+    "js/layout/chrome.js",
+    "js/boot.js"
+  ]
+}

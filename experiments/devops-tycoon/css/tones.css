@@ -1,0 +1,30 @@
+/* =============================================================================
+ * DevOps Load Simulator: only what is unique to this playground.
+ * Buttons, panels, badges, meters, logs, dialogs and the shell come from
+ * shared/dist/jb.css. Every colour is a --jb-* token (or a color-mix of one).
+ * ========================================================================== */
+
+.dt-app {
+  --ws-cols: 300px minmax(0, 1fr) 340px;
+  --ws-cols-md: 280px minmax(0, 1fr);
+  --dt-ok: var(--jb-success);
+  --dt-warm: var(--jb-warning);
+  --dt-hot: var(--jb-danger);
+}
+.dt-c-accent { color: var(--jb-accent); }
+.dt-c-danger { color: var(--jb-danger); }
+.dt-c-warning { color: var(--jb-warning); }
+
+/* Workaround: shared `.jb-app { flex: 1 }` (basis 0%) wins over `.jb-app.fill`'s fixed height
+   inside the column-flex body, so tall content would grow the page. Pin the height instead. */
+.dt-app.jb-app.fill { flex: none; }
+
+/* ---------- Head ---------- */
+.dt-head .jb-btn b.dt-best { font-size: 0.78rem; color: var(--jb-warning); }
+.dt-kbd-inv { background: color-mix(in srgb, var(--jb-on-accent) 18%, transparent); border-color: color-mix(in srgb, var(--jb-on-accent) 35%, transparent); color: var(--jb-on-accent); }
+
+/* ---------- Workspace ---------- */
+.dt-ws { position: relative; grid-template-rows: minmax(0, 1fr); }
+.dt-col { display: flex; flex-direction: column; min-height: 0; }
+.dt-center { display: flex; flex-direction: column; gap: var(--jb-s3); min-height: 0; }
+.dt-ops { gap: var(--jb-s3); }

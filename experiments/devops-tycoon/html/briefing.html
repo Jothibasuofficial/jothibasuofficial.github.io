@@ -1,0 +1,64 @@
+      <!-- Briefing (non-modal: the header stays usable) -->
+      <div class="dt-layer" id="briefing">
+        <div class="dt-layer-card" role="region" aria-labelledby="briefing-title">
+          <div class="dt-layer-top">
+            <span class="jb-pg-icon" aria-hidden="true"><i class="fa-solid fa-satellite-dish"></i></span>
+            <div>
+              <h2 id="briefing-title">SRE Command Briefing</h2>
+              <p class="jb-label">Incident Response Protocol</p>
+            </div>
+          </div>
+          <p class="dt-lead">Welcome, Lead Architect. You are assuming control of our global infrastructure matrix. Our systems are facing unprecedented sine-wave traffic surges.</p>
+          <div class="dt-brief-grid">
+            <div class="dt-brief-box goal">
+              <b>The goal</b>
+              <p id="brief-goal">Survive 120 seconds of peak traffic to achieve "System Stability".</p>
+            </div>
+            <div class="dt-brief-box revenue">
+              <b>Revenue</b>
+              <p>Select nodes to process batch jobs for credits. Use them wisely.</p>
+            </div>
+          </div>
+          <p class="dt-hint">Hint: Watch the HQ comms above the chart. Following HQ's tactical prompts is the only guaranteed path to stability.</p>
+          <div class="dt-scenarios">
+            <span class="jb-label" id="scenario-label">Scenario</span>
+            <div class="jb-seg" id="scenario-seg" role="group" aria-labelledby="scenario-label"></div>
+            <p class="dt-scenario-blurb" id="scenario-blurb"></p>
+          </div>
+          <button type="button" class="jb-btn primary lg block" id="btn-start">Initialize command center <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+        </div>
+      </div>
+
+      <!-- Result -->
+      <div class="dt-layer" id="result" hidden>
+        <div class="dt-layer-card dt-result" role="region" aria-labelledby="status-title" aria-live="assertive">
+          <span class="dt-result-icon" id="status-icon" aria-hidden="true"><i class="fa-solid fa-circle-check"></i></span>
+          <h2 id="status-title">SYSTEM STABLE</h2>
+          <p id="status-body" class="dt-lead">Stability achieved.</p>
+          <dl class="dt-result-stats" id="status-stats"></dl>
+          <p class="dt-rank" id="status-rank" hidden></p>
+          <div class="dt-result-actions">
+            <button type="button" class="jb-btn primary lg" id="btn-reboot"><i class="fa-solid fa-power-off" aria-hidden="true"></i> Reboot matrix</button>
+            <button type="button" class="jb-btn lg" id="btn-scenarios"><i class="fa-solid fa-list" aria-hidden="true"></i> Change scenario</button>
+            <button type="button" class="jb-btn lg ghost" id="btn-result-board"><i class="fa-solid fa-trophy" aria-hidden="true"></i> Leaderboard</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Leaderboard dialog -->
+  <div class="jb-dialog dt-board" id="leaderboard-modal" role="dialog" aria-modal="true" aria-labelledby="board-title" hidden>
+    <div class="jb-dialog-box">
+      <div class="jb-dialog-head">
+        <i class="fa-solid fa-trophy dt-c-warning" aria-hidden="true"></i><span id="board-title">SRE Leaderboard</span>
+        <button type="button" class="jb-icon-btn sm" data-close aria-label="Close archives"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+      </div>
+      <ol class="dt-board-list" id="leaderboard-list" role="list"></ol>
+      <div class="dt-board-foot">
+        <span class="jb-muted">Top 5 runs, stored only in this browser.</span>
+        <button type="button" class="jb-btn sm" data-close>Close archives</button>
+      </div>
+    </div>
+  </div>
+

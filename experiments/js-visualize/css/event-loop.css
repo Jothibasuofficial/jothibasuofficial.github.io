@@ -1,0 +1,68 @@
+/* ---------- Event loop ---------- */
+.jsv-loop-stats { display: inline-flex; gap: 12px; font: 700 0.72rem var(--jb-mono); color: var(--jb-muted); }
+.jsv-loop-stats i { font-size: 0.66rem; }
+.jsv-loop-stats span:first-child i { color: var(--jsv-micro); }
+.jsv-loop-stats span:last-child i { color: var(--jsv-macro); }
+.jsv-loop-body { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.2fr); gap: 14px; align-items: start; padding: 14px; }
+.jsv-lanes { display: grid; gap: 12px; }
+.jsv-lane { --c: var(--jsv-webapi); padding: 10px; border-radius: var(--jb-r-md); border: 1px solid var(--jb-line); background: var(--jb-bg); transition: border-color var(--jb-t), box-shadow var(--jb-t) var(--jb-ease); }
+.jsv-lane[data-lane='micro'] { --c: var(--jsv-micro); }
+.jsv-lane[data-lane='macro'] { --c: var(--jsv-macro); }
+.jsv-lane.is-active { border-color: color-mix(in srgb, var(--c) 60%, var(--jb-line)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 12%, transparent); }
+.jsv-lane-head { display: flex; align-items: center; gap: 8px; font-size: 0.7rem; }
+.jsv-lane-head i { color: var(--c); font-size: 0.72rem; }
+.jsv-lane-head b { font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--jb-text); }
+.jsv-count { margin-left: auto; min-width: 22px; padding: 1px 7px; text-align: center; border-radius: var(--jb-r-pill); font: 800 0.66rem var(--jb-mono); color: var(--c); background: color-mix(in srgb, var(--c) 12%, transparent); }
+.jsv-lane-sub { margin: 2px 0 8px; font-size: 0.66rem; color: var(--jb-subtle); font-weight: 600; }
+.jsv-queue { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; min-height: 32px; }
+.jsv-q-empty { display: grid; place-items: center; height: 32px; border-radius: var(--jb-r-sm); border: 1px dashed var(--jb-line-strong); font-size: 0.68rem; font-weight: 700; color: var(--jb-subtle); }
+.jsv-task { display: flex; align-items: center; gap: 8px; padding: 7px 9px; border-radius: var(--jb-r-sm); border: 1px solid color-mix(in srgb, var(--c) 35%, var(--jb-line)); background: color-mix(in srgb, var(--c) 7%, var(--jb-surface)); font: 700 0.74rem var(--jb-mono); }
+.jsv-task-idx { flex: none; width: 18px; height: 18px; display: grid; place-items: center; border-radius: 50%; font-size: 0.6rem; color: var(--jb-on-accent); background: var(--c); }
+.jsv-task-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--jb-text); }
+.jsv-task.is-next { box-shadow: inset 3px 0 0 var(--c); }
+.jsv-timer { padding: 8px 9px; border-radius: var(--jb-r-sm); border: 1px solid color-mix(in srgb, var(--c) 35%, var(--jb-line)); background: color-mix(in srgb, var(--c) 6%, var(--jb-surface)); display: grid; gap: 6px; }
+.jsv-timer-row { display: flex; align-items: center; gap: 8px; font: 700 0.74rem var(--jb-mono); }
+.jsv-timer-row > i { color: var(--c); font-size: 0.7rem; }
+.jsv-timer-meter { height: 5px; --meter: var(--c); }
+.jsv-timer-due { font: 600 0.64rem var(--jb-mono); color: var(--jb-subtle); }
+
+.jsv-hub { display: grid; justify-items: center; gap: 8px; padding-top: 4px; }
+.jsv-wheel { width: 140px; height: 140px; overflow: visible; }
+.jsv-wheel-ring { fill: none; stroke: var(--jb-line); stroke-width: 1.5; }
+.jsv-wheel-track { fill: none; stroke: color-mix(in srgb, var(--jb-pink) 55%, transparent); stroke-width: 2.5; stroke-dasharray: 3 9; stroke-linecap: round; opacity: 0.35; transition: opacity var(--jb-t); }
+.jsv-wheel-spin { transform-box: view-box; transform-origin: 70px 70px; }
+.jsv-wheel.is-spinning .jsv-wheel-spin { animation: jb-spin 2.2s linear infinite; }
+.jsv-wheel.is-spinning .jsv-wheel-track { opacity: 1; }
+.jsv-wheel-node circle { fill: var(--jb-surface); stroke: var(--jb-line-strong); stroke-width: 1.5; transition: fill var(--jb-t), stroke var(--jb-t), r var(--jb-t) var(--jb-ease-spring); }
+.jsv-wheel-node text { font: 800 6.5px var(--jb-font); letter-spacing: 0.06em; text-transform: uppercase; fill: var(--jb-subtle); text-anchor: middle; transition: fill var(--jb-t); }
+.jsv-wheel-node[data-node='stack'] { --c: var(--jsv-stack); }
+.jsv-wheel-node[data-node='micro'] { --c: var(--jsv-micro); }
+.jsv-wheel-node[data-node='macro'] { --c: var(--jsv-macro); }
+.jsv-wheel-node[data-node='timer'] { --c: var(--jsv-webapi); }
+.jsv-wheel-node.is-on circle { fill: var(--c); stroke: var(--c); r: 7.5; }
+.jsv-wheel-node.is-on text { fill: var(--c); }
+.jsv-wheel-node.is-pinged circle { animation: jsv-node 0.7s var(--jb-ease-out); }
+@keyframes jsv-node { 0% { stroke-width: 10; stroke-opacity: 0.35; } 100% { stroke-width: 1.5; stroke-opacity: 1; } }
+.jsv-wheel-needle { transform-box: view-box; transform-origin: 70px 70px; transition: transform 0.7s var(--jb-ease-spring); }
+.jsv-wheel-needle line { stroke: var(--jb-text); stroke-width: 2.5; stroke-linecap: round; }
+.jsv-wheel-needle circle { fill: var(--jb-text); }
+.jsv-wheel-core { fill: var(--jb-bg); stroke: var(--jb-pink); stroke-width: 2; }
+.jsv-wheel-core-t { font: 800 8.5px var(--jb-mono); fill: var(--jb-pink); text-anchor: middle; }
+.jsv-clock { display: grid; justify-items: center; gap: 1px; padding: 6px 12px; border-radius: var(--jb-r-md); background: var(--jb-bg); border: 1px solid var(--jb-line); }
+.jsv-clock > span { font-size: 0.58rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--jb-subtle); }
+.jsv-clock b { font: 700 0.82rem var(--jb-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* ---------- Mode dialog ---------- */
+.jsv-mode-box { width: min(460px, 100%); }
+.jsv-mode-body { display: grid; gap: 10px; padding: 16px 18px 18px; }
+.jsv-mode-desc { font-size: var(--jb-fs-sm); color: var(--jb-muted); margin-bottom: 4px; }
+.jsv-mode { display: flex; align-items: center; gap: 14px; width: 100%; padding: 14px; text-align: left; border-radius: var(--jb-r-md); border: 1px solid var(--jb-line); background: var(--jb-surface); transition: border-color var(--jb-t), transform var(--jb-t) var(--jb-ease), box-shadow var(--jb-t); }
+.jsv-mode:hover, .jsv-mode:focus-visible { border-color: var(--jb-accent); transform: translateY(-2px); box-shadow: var(--jb-shadow-2); }
+.jsv-mode:active { transform: scale(0.98); }
+.jsv-mode.is-primary { border-color: color-mix(in srgb, var(--jb-accent) 45%, var(--jb-line)); background: color-mix(in srgb, var(--jb-accent) 6%, var(--jb-surface)); }
+.jsv-mode-ic { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border-radius: var(--jb-r-md); color: var(--jb-accent); background: var(--jb-accent-soft); }
+.jsv-mode.is-primary .jsv-mode-ic { color: var(--jb-on-accent); background: var(--jb-grad-diag); }
+.jsv-mode-text { flex: 1; display: grid; gap: 2px; }
+.jsv-mode-text b { font-size: 0.92rem; }
+.jsv-mode-text small { font-size: 0.76rem; color: var(--jb-muted); font-weight: 500; }
+.jsv-mode-cancel { justify-self: center; }

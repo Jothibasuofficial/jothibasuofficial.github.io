@@ -1,0 +1,27 @@
+<body data-playground="kinetic-xox">
+  <div id="jb-chrome"></div>
+
+  <main class="jb-app fill kx" id="main">
+    <section class="jb-pg-head">
+      <div class="title">
+        <span class="jb-pg-icon" aria-hidden="true"><i class="fa-solid fa-xmarks-lines"></i></span>
+        <div>
+          <h1>Kinetic XOX Arena</h1>
+          <p>Tic-tac-toe as an interaction study: a spring grid that warps under your cursor, hand-drawn vector marks and a live Web Audio synth.</p>
+        </div>
+      </div>
+      <div class="actions">
+        <div class="jb-seg" id="kx-mode" role="group" aria-label="Game mode">
+          <button type="button" data-value="pvp" aria-pressed="true" data-tip="Pass and play on one device (G)"><i class="fa-solid fa-user-group" aria-hidden="true"></i>2 players</button>
+          <button type="button" data-value="ai" aria-pressed="false" data-tip="Play X against a minimax AI (G)"><i class="fa-solid fa-robot" aria-hidden="true"></i>vs AI</button>
+        </div>
+        <div class="jb-seg" id="kx-level" role="group" aria-label="AI level" hidden>
+          <button type="button" data-value="casual" aria-pressed="false" data-tip="Blunders half the time (L)">Casual</button>
+          <button type="button" data-value="sharp" aria-pressed="false" data-tip="Occasionally slips (L)">Sharp</button>
+          <button type="button" data-value="unbeatable" aria-pressed="true" data-tip="Perfect minimax play (L)">Unbeatable</button>
+        </div>
+        <button type="button" class="jb-btn sm" id="kx-undo" data-tip="Undo (U)" disabled><i class="fa-solid fa-rotate-left" aria-hidden="true"></i>Undo</button>
+        <button type="button" class="jb-btn sm primary" id="kx-new" data-tip="New round (N)"><i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i>New round</button>
+      </div>
+    </section>
+

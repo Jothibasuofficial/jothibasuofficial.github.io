@@ -1,11 +1,20 @@
 #!/bin/sh
-# Keeps the generated files (CSS, fonts, icons, WebP images) in step with what you commit.
+# Keeps the generated files (joined pages and scripts, CSS, fonts, icons, WebP images) in step with what you commit.
 # Switched on by `npm install` in tools/. Skip it once with: git commit --no-verify
 
 cd "$(git rev-parse --show-toplevel)" || exit 0
+staged=$(git diff --cached --name-only)
+has() { echo "$staged" | grep -qE "$1"; }
 
 # Only commits that can change the generated files need a build
-git diff --cached --name-only | grep -qE '^(index\.html$|assets/(js|css|fonts|images)/|2019/img/|experiments/.*\.(html|js|css)$|tools/)' || exit 0
+has '^(index\.html$|bundle\.json$|src/|assets/(js|css|dist|fonts|images)/|2019/img/|experiments/.*\.(html|js|css|json)$|(experiments/)?tools/)' || exit 0
+
+# index.html is made from src/home: a build would undo an edit made only there
+if has '^index\.html$' && ! has '^(bundle\.json$|src/home/|assets/|tools/)'; then
+  echo "index.html is generated, so this edit would be lost at the next build."
+  echo "Make it in src/home instead (bundle.json lists the parts), then commit again."
+  exit 1
+fi
 
 # Git apps (VS Code, GitHub Desktop) may not know where Node is
 if ! command -v node >/dev/null 2>&1; then
@@ -18,11 +27,14 @@ if ! command -v node >/dev/null 2>&1 || [ ! -d tools/node_modules ]; then
   exit 0
 fi
 
-OUT="index.html assets/css/fonts-icons.css assets/fonts assets/images/web assets/images/favicon.png tools/images.json"
-
-# Edits to index.html left out of this commit on purpose must stay out of it
-git diff --quiet -- index.html; held=$?
-before=$(git hash-object index.html)
+# The build reads the files as they are now, so edits left out of this commit would slip into it
+held=$( (git diff --name-only; git ls-files --others --exclude-standard) | grep -E '^(bundle\.json$|src/|assets/(js|css/case-study)/|experiments/.*\.(html|js|css|json)$)' | grep -vE '/dist/|^experiments/([^/]*/)?index\.html$|/tests/')
+if [ -n "$held" ]; then
+  echo "These files are not staged, but the build would include them:"
+  echo "$held" | head -5 | sed 's/^/  /'
+  echo "Stage them (git add) or set them aside (git stash -k -u), then commit again."
+  exit 1
+fi
 
 log=$(node tools/build.mjs 2>&1) || {
   echo "Site build failed, so nothing was committed:"
@@ -31,15 +43,7 @@ log=$(node tools/build.mjs 2>&1) || {
   exit 1
 }
 
-if [ "$held" -ne 0 ]; then
-  if [ "$before" != "$(git hash-object index.html)" ]; then
-    echo "The build refreshed index.html, but it also has edits you have not staged."
-    echo "Stage index.html (git add index.html) and commit again."
-    exit 1
-  fi
-  OUT=${OUT#index.html }
-fi
-
-git add -- $OUT
+git add -- index.html assets/dist assets/css/fonts-icons.css assets/fonts assets/images/web assets/images/favicon.png tools/images.json \
+  experiments/index.html experiments/*/index.html experiments/*/dist
 case "$log" in *Wrote*) echo "Site build: refreshed files added to this commit." ;; esac
 exit 0

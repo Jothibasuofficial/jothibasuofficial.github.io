@@ -1,0 +1,49 @@
+    <div class="jb-workspace ea-workspace">
+      <!-- ============ Left: diagnostics, places, territory ============ -->
+      <aside class="ea-col ea-left jb-scroll" aria-label="Planetary diagnostics">
+        <section class="jb-panel">
+          <h2 class="jb-panel-head"><i class="fa-solid fa-gauge-high" aria-hidden="true"></i> Planetary Diagnostics</h2>
+          <div class="jb-panel-body">
+            <div class="ea-coord" data-tip="Centre of the current view (latitude, longitude, camera altitude in globe radii)"><i class="fa-solid fa-crosshairs" aria-hidden="true"></i><span id="ea-coord">LAT: -- LNG: -- ALT: --</span></div>
+            <div class="ea-stats" id="ea-metrics" aria-live="polite">
+              <div class="ea-stat" data-tip="Great-circle distance from the view centre to the geographic North Pole"><span><i class="fa-solid fa-location-arrow" aria-hidden="true"></i> Dist. to North</span><b data-out="distN" id="metric-dist-n">-- km</b></div>
+              <div class="ea-stat" data-tip="How fast rotation carries the ground here: 1,670 km/h × cos(latitude)"><span><i class="fa-solid fa-wind" aria-hidden="true"></i> Surface Speed</span><b data-out="speed" id="metric-speed">-- km/h</b></div>
+              <div class="ea-stat" data-tip="Distance from the view centre to the North magnetic pole in the selected year"><span><i class="fa-solid fa-magnet" aria-hidden="true"></i> To magnetic N</span><b data-out="distMag">-- km</b></div>
+              <div class="ea-stat" data-tip="Bearing to the magnetic dip pole vs true north. A teaching approximation: local anomalies shift real compasses"><span><i class="fa-regular fa-compass" aria-hidden="true"></i> Declination ≈</span><b data-out="decl">--</b></div>
+              <div class="ea-stat" data-tip="Hours of daylight on the selected date at this latitude"><span><i class="fa-solid fa-sun" aria-hidden="true"></i> Daylight</span><b data-out="daylight">--</b></div>
+              <div class="ea-stat" data-tip="Height of the Sun above the horizon at local noon on the selected date"><span><i class="fa-solid fa-mountain-sun" aria-hidden="true"></i> Noon sun</span><b data-out="noon">--</b></div>
+            </div>
+            <div class="ea-phenom" id="ea-phenom" aria-live="polite"><span class="jb-badge" data-phenom-badge><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i> <span>Day and night</span></span><p data-phenom-text></p></div>
+          </div>
+        </section>
+
+        <section class="jb-panel">
+          <h2 class="jb-panel-head"><i class="fa-solid fa-map-pin" aria-hidden="true"></i> Poles &amp; places <span class="end jb-muted">Press <kbd class="jb-kbd">1</kbd>–<kbd class="jb-kbd">5</kbd></span></h2>
+          <div class="jb-panel-body">
+            <ul class="ea-places" id="ea-places" role="list"></ul>
+            <div class="ea-sec-title"><i aria-hidden="true"></i> Geographic Extremes</div>
+            <div class="ea-info" id="ea-info" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <section class="jb-panel">
+          <h2 class="jb-panel-head"><i class="fa-solid fa-earth-asia" aria-hidden="true"></i> Territory <span class="end jb-mono jb-muted" data-status></span></h2>
+          <div class="jb-panel-body">
+            <div class="ea-search" id="ea-search">
+              <label class="jb-sr" for="country-search">Search territory</label>
+              <div class="jb-search">
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                <input class="jb-input" id="country-search" type="search" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="search-results" placeholder="Search Territory...">
+                <kbd class="jb-kbd" aria-hidden="true">/</kbd>
+              </div>
+              <ul class="ea-results" id="search-results" role="listbox" aria-label="Matching territories" hidden></ul>
+              <span class="jb-sr" data-status></span>
+            </div>
+            <div class="ea-country" id="country-intel" hidden>
+              <div class="ea-sec-title is-accent"><i aria-hidden="true"></i> Territory Insight</div>
+              <div id="country-data" data-country></div>
+            </div>
+          </div>
+        </section>
+      </aside>
+

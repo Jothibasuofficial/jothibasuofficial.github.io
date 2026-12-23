@@ -1,0 +1,51 @@
+        <section class="jb-panel jsv-loop" id="event-loop" aria-labelledby="loop-h">
+          <div class="jb-panel-head">
+            <i class="fa-solid fa-arrows-spin" aria-hidden="true"></i><span id="loop-h" data-i18n="loopHead">Event loop</span>
+            <span class="end jsv-loop-stats">
+              <span data-tip="Microtasks run so far"><i class="fa-solid fa-bolt" aria-hidden="true"></i> <b data-micro-run>0</b></span>
+              <span data-tip="Macrotasks run so far"><i class="fa-solid fa-clock" aria-hidden="true"></i> <b data-macro-run>0</b></span>
+            </span>
+          </div>
+          <div class="jsv-loop-body">
+            <div class="jsv-lane" data-lane="webapi" id="webapi-lane">
+              <div class="jsv-lane-head"><i class="fa-solid fa-globe" aria-hidden="true"></i><b data-i18n="webapis">Web APIs</b><span class="jsv-count" data-count>0</span></div>
+              <p class="jsv-lane-sub" data-i18n="webapisSub">timers run here, off the stack</p>
+              <ul class="jsv-queue" data-list id="webapi-queue" role="list"></ul>
+            </div>
+
+            <div class="jsv-hub">
+              <svg class="jsv-wheel" data-wheel viewBox="0 0 140 140" role="img" aria-label="Event loop wheel">
+                <g class="jsv-wheel-spin"><circle class="jsv-wheel-track" cx="70" cy="70" r="52"></circle></g>
+                <circle class="jsv-wheel-ring" cx="70" cy="70" r="52"></circle>
+                <g class="jsv-wheel-node" data-node="stack"><circle cx="70" cy="18" r="6"></circle><text x="70" y="35" data-node-label="stack">Stack</text></g>
+                <g class="jsv-wheel-node" data-node="micro"><circle cx="122" cy="70" r="6"></circle><text x="99" y="73" data-node-label="micro">Micro</text></g>
+                <g class="jsv-wheel-node" data-node="macro"><circle cx="70" cy="122" r="6"></circle><text x="70" y="111" data-node-label="macro">Macro</text></g>
+                <g class="jsv-wheel-node" data-node="timer"><circle cx="18" cy="70" r="6"></circle><text x="41" y="73" data-node-label="timer">Timers</text></g>
+                <g class="jsv-wheel-needle" data-needle><line x1="70" y1="70" x2="70" y2="53"></line><circle cx="70" cy="53" r="2.6"></circle></g>
+                <circle class="jsv-wheel-core" cx="70" cy="70" r="12"></circle>
+                <text class="jsv-wheel-core-t" x="70" y="73.5">EV</text>
+              </svg>
+              <div class="jsv-clock" data-tip="Virtual time: timers fire when the clock reaches their delay">
+                <span data-i18n="clock">Virtual clock</span>
+                <b>t = <span data-clock>0</span> ms</b>
+              </div>
+            </div>
+
+            <div class="jsv-lanes">
+              <div class="jsv-lane" data-lane="micro" id="micro-lane">
+                <div class="jsv-lane-head"><i class="fa-solid fa-bolt" aria-hidden="true"></i><b data-i18n="micro">Microtask queue</b><span class="jsv-count" data-count>0</span></div>
+                <p class="jsv-lane-sub" data-i18n="microSub">promises, await, queueMicrotask</p>
+                <ol class="jsv-queue" data-list id="microtask-queue" role="list"></ol>
+              </div>
+              <div class="jsv-lane" data-lane="macro" id="macro-lane">
+                <div class="jsv-lane-head"><i class="fa-solid fa-clock" aria-hidden="true"></i><b data-i18n="macro">Macrotask queue</b><span class="jsv-count" data-count>0</span></div>
+                <p class="jsv-lane-sub" data-i18n="macroSub">setTimeout / setInterval callbacks</p>
+                <ol class="jsv-queue" data-list id="macrotask-queue" role="list"></ol>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+    </div>
+  </main>
+

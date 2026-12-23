@@ -1,0 +1,39 @@
+/* =============================================================================
+ * JS-Visualizer Pro: only what is unique to this playground.
+ * Buttons, panels, badges, ranges, segmented controls, dialogs, toasts and the
+ * app shell come from shared/dist/jb.css. Every colour here is a --jb-* token
+ * (or a color-mix of tokens), so light and dark themes come for free.
+ * ========================================================================== */
+.jsv {
+  --jsv-stack: var(--jb-accent);
+  --jsv-micro: var(--jb-pink);
+  --jsv-macro: var(--jb-warning);
+  --jsv-webapi: var(--jb-info);
+  --jsv-heap: color-mix(in srgb, var(--jb-pink) 70%, var(--jb-accent));
+  --jsv-mono-fs: 0.78rem;
+}
+
+/* ---------- Head ---------- */
+.jsv-head { padding-bottom: var(--jb-s3); }
+.jsv-head p { max-width: 70ch; }
+.jsv-head .actions { align-items: center; }
+.jsv-preset { position: relative; display: inline-flex; align-items: center; }
+.jsv-preset > i { position: absolute; left: 13px; font-size: 0.78rem; color: var(--jb-muted); pointer-events: none; }
+.jsv-preset .jb-select { width: auto; max-width: min(320px, 100%); padding-left: 36px; padding-right: 32px; font-weight: 700; font-size: var(--jb-fs-sm); cursor: pointer; appearance: none; -webkit-appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--jb-muted) 50%), linear-gradient(135deg, var(--jb-muted) 50%, transparent 50%);
+  background-position: calc(100% - 17px) 50%, calc(100% - 12px) 50%; background-size: 5px 5px; background-repeat: no-repeat; }
+.jsv-preset .jb-select:hover { border-color: var(--jb-line-strong); }
+.jsv-lang button[lang='ta'] { font-size: 0.8rem; }
+
+/* ---------- Workspace ---------- */
+.jsv-ws { --ws-cols: minmax(0, 5fr) minmax(0, 7fr); --ws-cols-md: minmax(0, 1fr) minmax(0, 1.25fr); }
+.jsv-col { display: flex; flex-direction: column; gap: var(--jb-s3); min-height: 0; }
+.jsv-right { overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; padding: 2px 6px 2px 2px; margin: -2px -6px -2px -2px; scrollbar-gutter: stable; }
+.jsv .jb-panel { display: flex; flex-direction: column; min-height: 0; }
+.jsv .jb-panel-head { padding: 10px var(--jb-s4); gap: 10px; }
+.jsv-head-end { display: inline-flex; align-items: center; gap: 8px; }
+.jsv-line b { font-family: var(--jb-mono); min-width: 1.6em; text-align: right; }
+
+/* Tooltips on right-edge badges open leftwards so they never widen the scroll area */
+.jsv .end [data-tip]::after { left: auto; right: 0; transform: translateY(-4px); }
+.jsv .end [data-tip]:hover::after, .jsv .end [data-tip]:focus-visible::after { transform: none; }

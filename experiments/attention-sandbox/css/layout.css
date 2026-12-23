@@ -1,0 +1,38 @@
+/* =============================================================================
+ * Transformer Attention Map: only what is unique to this playground.
+ * Everything else (buttons, panels, chips, seg, inputs, ranges, switches,
+ * badges, meters, logs, layout shell) comes from shared/dist/jb.css.
+ * ========================================================================== */
+
+/* Registered so heatmap cells and token tints can ease between weights. */
+@property --w { syntax: '<number>'; inherits: false; initial-value: 0; }
+
+/* ---------- Layout ---------- */
+/* Workaround: shared `.jb-app { flex: 1 }` (basis 0) beats `.jb-app.fill`'s height in the flex-column body. */
+.as-app.fill { flex: none; }
+.as-workspace { --ws-cols: 310px minmax(0, 1fr) 340px; grid-template-rows: minmax(0, 1fr); }
+.as-col { min-height: 0; display: flex; flex-direction: column; gap: var(--jb-s4); }
+.as-left, .as-right { overflow-y: auto; overscroll-behavior: contain; padding: 2px; margin: -2px; scrollbar-gutter: stable; }
+.as-center { display: grid; grid-template-rows: auto minmax(0, 1fr) minmax(0, 1.15fr); gap: var(--jb-s4); }
+.as-col > .jb-panel, .as-center > * { flex: none; }
+.as-stack { display: grid; gap: var(--jb-s4); }
+.as-pghead .actions { align-items: center; }
+h2.jb-panel-head { line-height: 1.4; }
+
+/* Pipeline reveal: views stay faded until their stage has run */
+.as-tokens-panel, .as-stage, .as-heat-panel { transition: opacity var(--jb-t) var(--jb-ease), filter var(--jb-t) var(--jb-ease); }
+.is-pending { opacity: 0.35; filter: saturate(0.4); }
+
+/* ---------- 1 · Sentence ---------- */
+.as-prompt { display: flex; gap: var(--jb-s2); }
+.as-prompt .jb-input { font-family: var(--jb-mono); font-size: 0.82rem; }
+.as-run { flex: none; width: 42px; padding: 0; }
+.as-meta { display: flex; justify-content: space-between; margin-top: calc(-1 * var(--jb-s2)); font-size: var(--jb-fs-xs); font-weight: 700; color: var(--jb-muted); }
+.as-meta .is-warn { color: var(--jb-warning); }
+.as-presets { gap: 6px; }
+.as-presets .jb-chip { padding: 0.36rem 0.7rem; font-size: 0.72rem; }
+.as-seg { display: flex; }
+.as-seg button { flex: 1; justify-content: center; }
+.as-hint { font-size: var(--jb-fs-xs); color: var(--jb-muted); line-height: 1.5; }
+.as-hint .jb-kbd { font-size: 0.62rem; }
+.jb-label .jb-kbd { margin-left: 4px; font-size: 0.6rem; letter-spacing: 0; }

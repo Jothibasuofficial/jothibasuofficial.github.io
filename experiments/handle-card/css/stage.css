@@ -1,0 +1,61 @@
+/* Handle Card: only what is unique to this playground. The finishes live in js/data/options.js. */
+.hc-ws { --ws-cols: minmax(0, 1fr) 308px; --ws-cols-md: minmax(0, 1fr) 280px; }
+
+/* ---------- Make yours ---------- */
+.hc .jb-pg-head { position: relative; z-index: 2; }
+.hc-form { position: relative; z-index: 2; margin-left: auto; display: flex; align-items: center; gap: var(--jb-s3); }
+.hc-form label { font-size: var(--jb-fs-sm); font-weight: 700; white-space: nowrap; }
+.hc-field { display: flex; align-items: center; width: min(430px, 100%); height: 48px; padding: 0 4px 0 14px; border-radius: var(--jb-r-md); background: var(--jb-elevated); border: 1px solid var(--jb-line-strong); transition: border-color var(--jb-t-fast), box-shadow var(--jb-t-fast); }
+.hc-field:hover { border-color: var(--jb-subtle); }
+.hc-field:focus-within { border-color: var(--jb-accent); box-shadow: var(--jb-ring); }
+.hc-field:has([aria-invalid]) { border-color: var(--jb-danger); }
+.hc-field > span { color: var(--jb-muted); font-size: 0.92rem; font-weight: 500; }
+.hc-field input { flex: 1; min-width: 0; height: 100%; padding: 0 8px 0 1px; border: 0; background: none; outline: none; font-size: 0.92rem; font-weight: 700; }
+.hc-field .jb-btn { min-height: 38px; border-radius: var(--jb-r-sm); }
+.jb-pg-head .hc-error { position: absolute; right: 0; top: calc(100% + 6px); z-index: 5; padding: 8px 12px; border-radius: var(--jb-r-sm); background: var(--jb-elevated); border: 1px solid color-mix(in srgb, var(--jb-danger) 45%, var(--jb-line)); box-shadow: var(--jb-shadow-2); color: var(--jb-danger); font-weight: 600; }
+
+/* ---------- Stage ---------- */
+/* The card lights the room: --light, --light2 and --foil come from the finish */
+.hc-stage { display: flex; flex-direction: column; box-shadow: none; isolation: isolate; background: var(--jb-surface); }
+.hc-stage::before { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(55% 60% at 72% 28%, color-mix(in srgb, var(--light, transparent) 34%, transparent), transparent), radial-gradient(55% 60% at 22% 70%, color-mix(in srgb, var(--light2, transparent) 26%, transparent), transparent); }
+.hc-view { flex: 1; min-height: 0; margin: var(--jb-s8); display: grid; place-items: center; container-type: size; }
+.hc-plate { position: relative; width: min(100cqw, 100cqh * var(--ratio, 1.905), 1080px); aspect-ratio: var(--ratio, 1.905); border-radius: 18px; box-shadow: 0 1px 1px rgba(8, 9, 20, 0.2), 0 12px 24px -10px rgba(8, 9, 20, 0.35), 0 44px 70px -30px color-mix(in srgb, var(--light, #000) 55%, rgba(8, 9, 20, 0.7)); }
+.hc-card { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; }
+.hc-card svg { width: 100%; height: 100%; font-family: 'Plus Jakarta Sans', 'Jakarta Fallback', system-ui, sans-serif; letter-spacing: 0; }
+/* Polished edge: bright where the light falls, dark underneath */
+.hc-card::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38), inset 0 0 0 1px rgba(255, 255, 255, 0.12), inset 0 -1px 0 rgba(0, 0, 0, 0.28); }
+/* Foil: colour appears around the pointer and shifts as the card turns (JB.motion.Tilt sets --gx and --gy) */
+.hc-foil { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 0.5s ease; mix-blend-mode: color-dodge; background: linear-gradient(115deg, var(--foil, transparent, transparent), var(--foil, transparent, transparent)) var(--gx, 50%) var(--gy, 50%) / 260% 260%; -webkit-mask-image: radial-gradient(38% 60% at var(--gx, 50%) var(--gy, 50%), #000, transparent); mask-image: radial-gradient(38% 60% at var(--gx, 50%) var(--gy, 50%), #000, transparent); }
+.tilting .hc-foil { opacity: 0.22; }
+.hc-stage[data-grain='brushed'] .hc-foil { mix-blend-mode: overlay; }
+
+.hc-card.loading svg { animation: hc-wait 1.3s ease-in-out infinite alternate; }
+@keyframes hc-wait { from { opacity: 1; } to { opacity: 0.72; } }
+/* When a profile arrives its seal is engraved line by line, then the bezel appears */
+.hc-card .arrive .hc-weave { stroke-dasharray: 1; animation: hc-engrave 1.5s cubic-bezier(0.6, 0, 0.2, 1) backwards; }
+.hc-card .arrive .hc-weave:nth-of-type(3n) { animation-delay: 0.12s; }
+.hc-card .arrive .hc-weave:nth-of-type(3n + 1) { animation-delay: 0.24s; }
+.hc-card .arrive .hc-bezel { animation: hc-show 0.7s ease 0.9s backwards; }
+@keyframes hc-engrave { from { stroke-dashoffset: 1; } }
+@keyframes hc-show { from { opacity: 0; } }
+
+.hc-notice { max-width: 440px; display: grid; justify-items: center; gap: var(--jb-s3); text-align: center; }
+.hc-notice > i { font-size: 1.7rem; color: var(--jb-muted); }
+.hc-notice h2 { font-size: 1.35rem; overflow-wrap: anywhere; }
+.hc-notice p { color: var(--jb-muted); font-size: var(--jb-fs-md); }
+.hc-notice-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--jb-s2); margin-top: var(--jb-s2); }
+
+/* ---------- Result bar ---------- */
+.hc-result { display: grid; gap: var(--jb-s3); padding: var(--jb-s4) var(--jb-s5) var(--jb-s5); border-top: 1px solid var(--jb-line); background: color-mix(in srgb, var(--jb-elevated) 88%, transparent); }
+.hc-status { font-size: var(--jb-fs-sm); font-weight: 500; color: var(--jb-muted); min-height: 1.6em; }
+.hc-status :is(a, button) { margin-left: 6px; font-weight: 700; color: var(--jb-text); text-decoration: underline; text-decoration-color: var(--jb-line-strong); text-underline-offset: 3px; transition: color var(--jb-t-fast), text-decoration-color var(--jb-t-fast); }
+.hc-status :is(a, button):hover { color: var(--jb-accent); text-decoration-color: currentColor; }
+.hc-status .warn { color: var(--jb-warning); font-weight: 600; }
+.hc-status .note { display: block; }
+.hc-actions { display: flex; flex-wrap: wrap; gap: var(--jb-s2); }
+.hc-actions .jb-btn { min-height: 44px; min-width: 9.6rem; }
+.hc-linkbar { flex: 1 1 360px; min-width: 0; display: flex; border-radius: var(--jb-r-md); }
+.hc-linkbar input { flex: 1; min-width: 0; padding: 0 14px; border: 1px solid var(--jb-line); border-right: 0; border-radius: var(--jb-r-md) 0 0 var(--jb-r-md); background: var(--jb-surface); font-size: 0.78rem; font-weight: 500; color: var(--jb-muted); outline: none; }
+.hc-linkbar input:focus { border-color: var(--jb-accent); color: var(--jb-text); }
+.hc-linkbar .jb-btn { border-radius: 0 var(--jb-r-md) var(--jb-r-md) 0; box-shadow: none; }
+.hc-linkbar .jb-btn:hover { transform: none; }

@@ -1,0 +1,44 @@
+      <!-- Right: inspector -->
+      <aside class="osi-insp jb-scroll" aria-label="Inspector">
+        <section class="jb-panel osi-console">
+          <div class="jb-panel-head"><i class="fa-solid fa-terminal" aria-hidden="true"></i> Operations console</div>
+          <div class="jb-panel-body">
+            <div class="osi-status-row"><span class="osi-dot" id="osi-dot" data-tone="idle"></span><b class="jb-mono" id="osi-status-text">ARCHITECTURE_STABLE</b></div>
+            <div class="osi-pdu-id jb-mono" id="osi-pdu-id">SYSTEM_STATE_AWAITING_INITIALIZATION</div>
+            <p class="osi-detail" id="osi-detail" aria-live="polite"></p>
+          </div>
+        </section>
+
+        <section class="jb-panel osi-hdr">
+          <div class="jb-panel-head"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Header inspector <span class="end" id="osi-hdr-badge"></span></div>
+          <div class="jb-panel-body">
+            <div class="osi-hdr-title" id="osi-hdr-title"></div>
+            <dl class="osi-fields" id="osi-fields"></dl>
+            <p class="osi-note" id="osi-note"></p>
+          </div>
+        </section>
+
+        <section class="jb-panel osi-wirep">
+          <div class="jb-panel-head"><i class="fa-solid fa-ruler-horizontal" aria-hidden="true"></i> On the wire</div>
+          <div class="jb-panel-body">
+            <div class="osi-kpis">
+              <div data-tip="Bytes on the medium incl. preamble"><b id="osi-k-bytes">0</b><span>bytes</span></div>
+              <div data-tip="Header + trailer + padding"><b id="osi-k-over">0</b><span>overhead</span></div>
+              <div data-tip="Application bytes / bytes on the wire"><b id="osi-k-eff">–</b><span>efficiency</span></div>
+            </div>
+            <div class="osi-mtu">
+              <div class="osi-mtu-row"><span>IP packet vs MTU</span><span class="jb-mono" id="osi-mtu-text">0 / 1,500 B</span></div>
+              <div class="jb-meter" id="osi-mtu-meter"><i></i></div>
+              <div class="osi-mtu-row jb-muted"><span id="osi-seg-text">No transport header yet</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="jb-panel osi-logp">
+          <div class="jb-panel-head"><i class="fa-solid fa-list-ul" aria-hidden="true"></i> Event log <button type="button" class="jb-btn ghost sm end" id="osi-log-clear">Clear</button></div>
+          <div class="jb-log osi-log jb-scroll" id="osi-log" role="log" aria-label="Event log"></div>
+        </section>
+      </aside>
+    </div>
+  </main>
+

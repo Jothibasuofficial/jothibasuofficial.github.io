@@ -52,7 +52,7 @@ Press `?` for the sheet. Reserved shared keys (`?`, `[`, `]`, `Shift+D`) are not
 ```
 mongo-architect/
 ├── index.html               markup only (shared header via #jb-chrome)
-├── css/mongo-architect.css  stage tones + layout unique to this page (tokens only)
+├── css/*.css                stage tones + layout unique to this page (tokens only)
 ├── js/data/                 stages.js (tones, icons, review copy) · presets.js (sample collections, examples) · copy.js
 ├── js/core/                 pure, DOM-free, deterministic
 │   ├── literal.js           tokenizer + mongo-shell literal parser (also drives highlighting)
@@ -63,7 +63,7 @@ mongo-architect/
 │   └── architect.js         engine (extends JB.core.Emitter): presets, text, indexes; emits preset/result/error/indexes
 ├── js/ui/                   Component subclasses: PresetBar, QueryEditor, PlanTree, StageDetail, IndexPanel, MetricsPanel, charts, tween
 ├── js/main.js               composition root: wiring, toasts, clipboard, shortcuts, persistence
-└── tests/                   mongo-architect.test.js (node:test) · mongo-architect.e2e.mjs
+└── tests/                   *.test.js (node:test) · mongo-architect.e2e.mjs
 ```
 
 Third-party: D3 7.8.5 (cdnjs, pinned with SRI). Chart.js was replaced by two small D3/SVG charts.
@@ -79,6 +79,6 @@ Third-party: D3 7.8.5 (cdnjs, pinned with SRI). Chart.js was replaced by two sma
 
 ```bash
 cd experiments
-node --test mongo-architect/tests/                    # unit: parser, planner, advisor, engine, cost
+node tools/test-unit.mjs mongo-architect              # unit: parser, planner, advisor, engine, cost
 node tests/e2e/run.mjs mongo-architect --shots        # smoke + this playground's e2e spec, screenshots in tests/e2e/artifacts/
 ```

@@ -1,0 +1,38 @@
+/* ---------- 2 · Heads ---------- */
+.as-heads { display: grid; gap: 6px; }
+.as-head {
+  display: flex; align-items: center; gap: var(--jb-s3); width: 100%; padding: 8px 10px; text-align: left;
+  border-radius: var(--jb-r-md); border: 1px solid var(--jb-line); background: var(--jb-bg);
+  transition: border-color var(--jb-t-fast) ease, background-color var(--jb-t-fast) ease, transform var(--jb-t) var(--jb-ease), box-shadow var(--jb-t) var(--jb-ease);
+}
+.as-head > i { width: 30px; height: 30px; flex: none; display: grid; place-items: center; border-radius: var(--jb-r-sm); font-size: 0.8rem; color: var(--jb-accent); background: var(--jb-accent-soft); transition: color var(--jb-t-fast), background-color var(--jb-t-fast); }
+.as-head > span { display: grid; flex: 1; min-width: 0; line-height: 1.25; }
+.as-head b { font-size: 0.82rem; }
+.as-head small { font-size: 0.7rem; color: var(--jb-muted); font-weight: 600; }
+.as-head .jb-kbd { opacity: 0.7; }
+.as-head:hover { border-color: var(--jb-accent); transform: translateX(2px); }
+.as-head:active { transform: scale(0.98); }
+.as-head[aria-checked='true'] { border-color: var(--jb-accent); background: var(--jb-accent-soft); box-shadow: inset 3px 0 0 var(--jb-accent); }
+.as-head[aria-checked='true'] > i { color: var(--jb-on-accent); background: var(--jb-accent); }
+.as-range-label { display: flex; align-items: center; justify-content: space-between; }
+.as-range-label output { font-size: 0.78rem; font-weight: 700; color: var(--jb-accent); display: inline-block; }
+.as-toggle { display: flex; align-items: center; justify-content: space-between; gap: var(--jb-s3); cursor: pointer; }
+.as-toggle > span:first-child { display: grid; line-height: 1.3; }
+.as-toggle b { font-size: 0.82rem; }
+.as-toggle small { font-size: 0.7rem; color: var(--jb-muted); font-weight: 600; }
+.as-toggle .jb-kbd { font-size: 0.6rem; }
+
+/* ---------- Analogy & maths ---------- */
+.as-intro { font-size: var(--jb-fs-sm); color: var(--jb-muted); padding-bottom: var(--jb-s3); margin-bottom: var(--jb-s3); border-bottom: 1px dashed var(--jb-line); }
+.as-analogy-body h3 { display: flex; align-items: center; gap: var(--jb-s2); font-size: 0.9rem; letter-spacing: -0.01em; margin-bottom: 6px; }
+.as-analogy-body h3 i { color: var(--jb-accent-2); }
+.as-analogy-body p { font-size: var(--jb-fs-sm); }
+.as-analogy em, .as-maths em { font-style: normal; font-weight: 700; color: var(--jb-accent); }
+.as-how { margin-top: var(--jb-s3); padding: var(--jb-s3); border-radius: var(--jb-r-md); background: var(--jb-bg); border: 1px solid var(--jb-line); font: 500 0.72rem/1.55 var(--jb-mono); color: var(--jb-muted); }
+.as-how b { display: block; font-family: var(--jb-font); font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--jb-text); margin-bottom: 2px; }
+.as-eq { padding: var(--jb-s3); border-radius: var(--jb-r-md); background: var(--jb-bg); border: 1px solid var(--jb-line); font: 700 0.76rem/1.5 var(--jb-mono); text-align: center; color: var(--jb-text); }
+.as-steps { display: grid; gap: 6px; margin: var(--jb-s3) 0; padding-left: 1.2rem; font-size: 0.8rem; color: var(--jb-muted); }
+.as-steps b { color: var(--jb-text); }
+.as-steps i { font-family: var(--jb-mono); font-style: normal; font-size: 0.74rem; color: var(--jb-text); }
+.as-note { display: flex; gap: var(--jb-s2); font-size: 0.74rem; color: var(--jb-muted); line-height: 1.5; }
+.as-note i { color: var(--jb-info); margin-top: 3px; }

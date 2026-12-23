@@ -1,0 +1,45 @@
+/* =====================================================================
+   BOOKS
+   ===================================================================== */
+.bk-side { width: 212px; padding: 0 10px 12px; }
+.bk-side-top { height: 52px; flex-shrink: 0; }
+.bk-group { font-size: 11px; font-weight: 600; color: var(--text-tertiary); padding: 16px 10px 4px; }
+.bk-row { display: flex; align-items: center; gap: 10px; width: 100%; height: 30px; padding: 0 10px; border-radius: 8px; font-size: 13px; }
+.bk-row .sym { color: #FF9500; }
+.bk-row:hover { background: var(--fill); } .bk-row.selected { background: var(--fill-2); font-weight: 500; }
+.bk-row em { margin-left: auto; font-style: normal; font-size: 11px; color: var(--text-tertiary); }
+.bk-main { flex: 1; min-width: 0; display: flex; flex-direction: column; background: var(--pane-bg); }
+.bk-bar { height: 52px; padding: 0 14px; gap: 6px; }
+.bk-bar-title { flex: 1; font-size: 15px; font-weight: 700; letter-spacing: -.01em; }
+.bk-bar-sp { width: 8px; }
+.bk-page { flex: 1; overflow-y: auto; padding: 8px 28px 36px; }
+.kicker { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: #FF9500; }
+.bk-hero { display: flex; gap: 28px; align-items: center; padding: 22px 26px; border-radius: 24px; background: radial-gradient(90% 120% at 0% 0%, color-mix(in srgb, var(--t) 24%, transparent), transparent 70%), var(--fill); box-shadow: 0 0 0 .5px var(--border); }
+.bk-hero-cover { cursor: default; flex-shrink: 0; transition: transform .35s var(--spring); } .bk-hero-cover:hover { transform: translateY(-4px) rotate(-1deg); }
+.bk-hero-txt h2 { font-size: 26px; font-weight: 800; letter-spacing: -.025em; line-height: 1.12; margin: 4px 0 8px; }
+.bk-hero-txt p { font-size: 14px; line-height: 1.5; color: var(--text-secondary); margin-bottom: 16px; max-width: 420px; }
+.bk-h { font-size: 18px; font-weight: 800; letter-spacing: -.02em; margin: 28px 0 14px; }
+.bk-shelf { display: flex; gap: 22px; overflow-x: auto; padding: 4px 4px 14px; }
+.bk-shelf.grid { flex-wrap: wrap; overflow: visible; padding-top: 14px; gap: 28px 24px; }
+.bk-book { display: flex; flex-direction: column; gap: 3px; width: 142px; flex-shrink: 0; text-align: left; }
+.bk-book b { font-size: 12.5px; font-weight: 600; line-height: 1.3; margin-top: 10px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.bk-book i { font-style: normal; font-size: 11.5px; color: var(--text-tertiary); }
+.book { position: relative; width: 142px; height: 196px; border-radius: 4px 9px 9px 4px; overflow: hidden; box-shadow: 0 0 0 .5px rgba(0, 0, 0, .25), 0 12px 26px rgba(10, 14, 40, .3), 0 3px 6px rgba(10, 14, 40, .2); background: var(--t); transition: transform .35s var(--spring), box-shadow .35s; transform-origin: left center; }
+.bk-book:hover .book { transform: perspective(700px) rotateY(-10deg) translateY(-4px); box-shadow: 0 0 0 .5px rgba(0, 0, 0, .25), 16px 18px 30px rgba(10, 14, 40, .35); }
+.book-art { position: absolute; inset: 0; background: linear-gradient(160deg, var(--t), color-mix(in srgb, var(--t) 55%, #000)); }
+.book-art img { width: 100%; height: 100%; object-fit: cover; opacity: .95; }
+.book-spine { position: absolute; left: 0; top: 0; bottom: 0; width: 9px; background: linear-gradient(90deg, rgba(0, 0, 0, .35), rgba(255, 255, 255, .14) 55%, rgba(0, 0, 0, .12)); }
+.book-shade { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(255, 255, 255, .3) 0%, transparent 38%, rgba(0, 0, 0, .18) 100%); }
+.book-label { position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 12px 10px 16px; background: linear-gradient(180deg, transparent, rgba(0, 0, 0, .72)); }
+.book-label span { font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #fff; }
+.bk-archive { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 8px; }
+.bk-arow { display: flex; align-items: center; gap: 12px; padding: 8px 12px 8px 8px; border-radius: 14px; background: var(--fill); transition: background-color .15s, transform .2s var(--macos-spring); }
+.bk-arow:hover { background: var(--fill-2); transform: translateY(-1px); }
+.bk-arow b { flex: 1; min-width: 0; font-size: 13px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bk-arow .sym { color: var(--text-tertiary); }
+.bk-athumb { width: 44px; height: 44px; border-radius: 9px; overflow: hidden; background: var(--fill-2); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--text-tertiary); }
+.bk-athumb img { width: 100%; height: 100%; object-fit: cover; }
+.bk-detail { display: flex; gap: 36px; align-items: center; padding: 28px 12px; max-width: 760px; margin: 0 auto; }
+.bk-detail-cover .book { width: 200px; height: 276px; }
+.bk-detail-txt h2 { font-size: 30px; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; margin: 6px 0 12px; }
+.bk-detail-txt p { font-size: 15px; line-height: 1.55; color: var(--text-secondary); margin-bottom: 20px; }

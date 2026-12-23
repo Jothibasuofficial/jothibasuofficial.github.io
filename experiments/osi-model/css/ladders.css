@@ -1,0 +1,47 @@
+/* Ladders: the protocol stack of each host */
+.osi-ladder { list-style: none; padding: 0; display: grid; gap: 4px; }
+.osi-rung {
+  width: 100%; height: var(--osi-rung); display: flex; align-items: center; gap: 8px; padding: 0 8px 0 5px; border-radius: var(--jb-r-sm);
+  background: var(--jb-bg); border: 1px solid var(--jb-line); color: var(--jb-muted); text-align: left;
+  transition: transform var(--jb-t) var(--jb-ease), border-color var(--jb-t), background-color var(--jb-t), color var(--jb-t), box-shadow var(--jb-t), opacity var(--jb-t);
+}
+.osi-rung:hover { border-color: var(--lc); color: var(--jb-text); transform: translateX(2px); }
+.osi-ladder[data-col='server'] .osi-rung:hover { transform: translateX(-2px); }
+.osi-rung:active { transform: scale(0.97); }
+.osi-rung-num { flex: none; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 6px; font: 800 0.6rem var(--jb-mono); color: var(--lc); background: color-mix(in srgb, var(--lc) 14%, transparent); transition: background-color var(--jb-t), color var(--jb-t); }
+.osi-rung-name { font-size: 0.74rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.osi-rung.is-done { color: var(--jb-text); }
+.osi-rung.is-done .osi-rung-num { background: color-mix(in srgb, var(--lc) 28%, transparent); }
+.osi-rung.is-active { color: var(--jb-text); border-color: var(--lc); background: color-mix(in srgb, var(--lc) 12%, var(--jb-bg)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--lc) 18%, transparent), 0 8px 18px -10px var(--lc); }
+.osi-rung.is-active .osi-rung-num { background: var(--lc); color: var(--jb-bg); }
+.osi-ladder[data-mode='decap'] .osi-rung.is-active { box-shadow: 0 0 0 3px color-mix(in srgb, var(--jb-success) 30%, transparent), 0 8px 18px -10px var(--jb-success); }
+.osi-stage.is-running .osi-rung:not(.is-active):not(.is-done) { opacity: 0.55; }
+
+/* Middle column: in-flight readout and the fiber link */
+.osi-wire-card { grid-row: 1 / 4; align-self: center; justify-self: center; display: grid; justify-items: center; gap: 2px; padding: 8px; text-align: center; min-width: 0; }
+.osi-flight-name { font-size: 1rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
+.osi-flight-bytes { font-size: 0.72rem; font-weight: 700; color: var(--jb-muted); }
+.osi-lambdas { list-style: none; padding: 0; margin-top: 8px; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 8px; font: 600 0.58rem var(--jb-mono); color: var(--jb-subtle); }
+.osi-lambdas li { display: inline-flex; align-items: center; gap: 4px; }
+.osi-lambdas i { width: 6px; height: 6px; border-radius: 50%; background: var(--c); box-shadow: 0 0 6px var(--c); }
+.osi-link { grid-row: 4; align-self: end; height: 22px; margin-bottom: calc((var(--osi-rung) - 22px) / 2); margin-inline: -1px; }
+.osi-fiber { display: block; overflow: hidden; border-radius: var(--jb-r-pill); }
+.osi-fiber-pipe { stroke-width: 1; transition: filter 0.4s; }
+.osi-fiber-core { stroke-width: 1; stroke-dasharray: 2 4; opacity: 0.25; transition: opacity 0.3s; }
+.osi-fiber-chev { stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; opacity: 0; stroke-dasharray: 8 10; transition: opacity 0.3s; }
+.osi-fiber.is-on .osi-fiber-core { opacity: 0.9; }
+.osi-fiber.is-on .osi-fiber-chev { opacity: 0.55; }
+.osi-fiber.is-fwd .osi-fiber-chev { animation: osi-dash 0.6s linear infinite; }
+.osi-fiber.is-back .osi-fiber-chev { animation: osi-dash 0.6s linear infinite reverse; transform: scaleX(-1); transform-box: fill-box; transform-origin: center; }
+.osi-fiber.is-on .osi-fiber-pipe { filter: drop-shadow(0 0 6px color-mix(in srgb, var(--jb-accent) 45%, transparent)); }
+
+/* The travelling PDU */
+.osi-packet { position: absolute; left: 0; top: 0; z-index: 5; display: flex; flex-direction: column; align-items: center; pointer-events: none; opacity: 0; transition: opacity 0.25s ease; will-change: transform; transform-origin: 50% 24px; }
+.osi-packet.is-visible { opacity: 1; }
+.osi-token { width: var(--osi-token); height: var(--osi-token); margin: 13px; display: grid; place-items: center; border-radius: 7px; background: var(--osi-l7); color: var(--jb-bg); font-size: 0.6rem; transition: box-shadow 0.35s var(--jb-ease-out), background-color 0.3s; }
+.osi-token i { opacity: 0; transform: scale(0.4); transition: opacity 0.25s, transform 0.35s var(--jb-ease-spring); }
+.osi-packet.is-locked .osi-token i { opacity: 1; transform: none; }
+.osi-packet.is-response .osi-token { background: var(--jb-success); }
+.osi-packet.is-bits .osi-token { background: repeating-linear-gradient(90deg, var(--osi-l1) 0 3px, color-mix(in srgb, var(--osi-l1) 35%, var(--jb-bg)) 3px 5px); background-size: 10px 100%; animation: osi-bits 0.4s linear infinite; }
+.osi-token.osi-shake { animation: jb-shake 0.45s var(--jb-ease) both; }
+.osi-tag { margin-top: -4px; padding: 2px 8px; border-radius: var(--jb-r-pill); background: var(--jb-text); color: var(--jb-bg); font: 700 0.6rem var(--jb-mono); white-space: nowrap; box-shadow: var(--jb-shadow-2); }

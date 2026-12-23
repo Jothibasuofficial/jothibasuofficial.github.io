@@ -1,0 +1,23 @@
+<body data-playground="mongo-architect">
+  <div id="jb-chrome"></div>
+
+  <main class="jb-app fill ma-app" id="main">
+    <div class="jb-pg-head ma-head">
+      <div class="title">
+        <span class="jb-pg-icon" aria-hidden="true"><i class="fa-solid fa-leaf"></i></span>
+        <div>
+          <h1>MongoQuery Architect</h1>
+          <p>Read a MongoDB explain plan like a senior engineer: spot collection scans, in-memory sorts and missing indexes, then create the index and watch the plan change.</p>
+        </div>
+      </div>
+      <div class="actions">
+        <button type="button" class="jb-btn" id="ma-copy" data-tip="Copy simulated explain() JSON (C)"><i class="fa-regular fa-copy" aria-hidden="true"></i> Explain JSON</button>
+        <button type="button" class="jb-btn primary" id="ma-run" data-tip="Re-run the planner (R)"><i class="fa-solid fa-play" aria-hidden="true"></i> Analyze flow</button>
+      </div>
+    </div>
+
+    <nav class="ma-presets" aria-label="Example queries">
+      <span class="jb-label">Examples</span>
+      <div class="jb-chips" id="ma-presets" role="group" aria-label="Load an example query"></div>
+    </nav>
+

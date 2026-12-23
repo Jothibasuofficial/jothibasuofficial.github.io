@@ -1,0 +1,69 @@
+/* ---------- Plan stage ---------- */
+.ma-stage { flex: 1; min-height: 300px; display: flex; flex-direction: column; }
+.ma-stage-bar { position: relative; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 10px 12px; border-bottom: 1px solid var(--jb-line); background: color-mix(in srgb, var(--jb-surface) 88%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.ma-stage-title { display: grid; gap: 2px; }
+.ma-stage-title .jb-label i { color: var(--jb-accent); }
+.ma-flow-note { font-size: 0.66rem; font-weight: 600; color: var(--jb-muted); justify-self: start; }
+.ma-flow-note i { color: var(--jb-pink); font-size: 0.6rem; }
+.ma-legend { order: 3; flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: 4px; min-width: 0; margin: 0 -4px -2px; }
+.ma-legend-item { display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: var(--jb-r-pill); font: 700 0.62rem var(--jb-mono); color: var(--jb-muted); border: 1px solid transparent; transition: color var(--jb-t-fast), border-color var(--jb-t-fast), background-color var(--jb-t-fast), transform var(--jb-t) var(--jb-ease); }
+.ma-legend-item:hover, .ma-legend-item.is-on { color: var(--jb-text); border-color: color-mix(in srgb, var(--c) 50%, transparent); background: color-mix(in srgb, var(--c) 9%, transparent); transform: translateY(-1px); }
+.ma-legend-item[aria-pressed='true'] { border-color: var(--c); }
+.ma-swatch { width: 8px; height: 8px; border-radius: 3px; background: var(--c); }
+.ma-zoom { display: flex; align-items: center; gap: 4px; margin-left: auto; }
+.ma-canvas { position: relative; flex: 1; min-height: 0; contain: layout paint; transition: opacity var(--jb-t), filter var(--jb-t); }
+.ma-stage.is-stale .ma-canvas { opacity: 0.45; filter: grayscale(0.7); }
+.ma-canvas svg { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; cursor: grab; touch-action: pan-y; will-change: transform; /* own layer: particle frames repaint only the SVG */ }
+.ma-canvas svg:active { cursor: grabbing; }
+
+/* nodes */
+.ma-node { cursor: pointer; outline: none; transition: opacity var(--jb-t) var(--jb-ease); }
+.ma-node-in { transform-box: fill-box; transform-origin: center; transition: transform var(--jb-t) var(--jb-ease); }
+.ma-node:hover .ma-node-in, .ma-node:focus-visible .ma-node-in { transform: translateY(-3px); }
+.ma-node:active .ma-node-in { transform: scale(0.97); transition-duration: 0.1s; }
+.ma-node.is-entering .ma-node-in { animation: ma-grow 0.6s var(--jb-ease-spring) both; animation-delay: var(--d, 0ms); }
+.ma-node.is-leaving { pointer-events: none; }
+@keyframes ma-grow { from { opacity: 0; transform: translateY(16px) scale(0.6); } to { opacity: 1; transform: none; } }
+.ma-node-card { fill: var(--jb-elevated); stroke: color-mix(in srgb, var(--c) 65%, transparent); stroke-width: 1.5; transition: stroke var(--jb-t-fast), stroke-width var(--jb-t-fast); }
+/* cheap offset shadow instead of an SVG drop-shadow filter (filters made every particle frame repaint expensive) */
+.ma-node-shadow { fill: color-mix(in srgb, var(--jb-text) 6%, transparent); transition: transform var(--jb-t) var(--jb-ease); }
+.dark .ma-node-shadow { fill: rgba(0, 0, 0, 0.45); }
+.ma-node:hover .ma-node-shadow { transform: translateY(2px); }
+.ma-node.is-inner .ma-node-shadow { display: none; }
+.ma-node:hover .ma-node-card, .ma-node.is-selected .ma-node-card, .ma-node.is-hl .ma-node-card { stroke: var(--c); stroke-width: 2.25; }
+.ma-node-ring { fill: none; stroke: var(--c); stroke-width: 2; opacity: 0; transition: opacity var(--jb-t-fast); }
+.ma-node:focus-visible .ma-node-ring { opacity: 0.45; }
+.ma-node.is-selected .ma-node-ring { opacity: 0.9; }
+.ma-node-tile { fill: color-mix(in srgb, var(--c) 14%, transparent); }
+.ma-node-glyph { font-family: 'Font Awesome 6 Free'; font-weight: 900; font-size: 16px; fill: var(--c); }
+.ma-node-title { font: 800 12px var(--jb-mono); letter-spacing: 0.02em; fill: var(--c); }
+.ma-node-sub { font: 700 10.5px var(--jb-font); fill: var(--jb-text); }
+.ma-node-meta { font: 500 9.5px var(--jb-mono); fill: var(--jb-muted); }
+.ma-node-alert, .ma-node-alert-ring { display: none; }
+.ma-node[data-risk='danger'] .ma-node-alert, .ma-node[data-risk='warning'] .ma-node-alert { display: block; fill: var(--jb-warning); }
+.ma-node[data-risk='danger'] .ma-node-alert { fill: var(--jb-danger); }
+.ma-node[data-risk='danger'] .ma-node-alert-ring { display: block; fill: none; stroke: var(--jb-danger); stroke-width: 1.5; transform-box: fill-box; transform-origin: center; animation: ma-ping 1.8s var(--jb-ease-out) infinite; }
+@keyframes ma-ping { 0% { transform: scale(1); opacity: 0.9; } 80%, 100% { transform: scale(2.8); opacity: 0; } }
+.ma-node.is-inner .ma-node-card { fill: var(--jb-surface); stroke-dasharray: 5 4; }
+svg.ma-dim .ma-node:not(.is-hl) { opacity: 0.22; }
+svg.ma-dim .ma-link, svg.ma-dim .ma-flow-label, svg.ma-dim .ma-dot-flow { opacity: 0.25; }
+
+/* links, flow labels, particles */
+.ma-link { fill: none; stroke: color-mix(in srgb, var(--c, var(--jb-line-strong)) 30%, var(--jb-line-strong)); stroke-linecap: round; transition: stroke var(--jb-t-fast), opacity var(--jb-t); }
+.ma-link.is-inner { stroke-dasharray: 6 6; }
+.ma-link.is-active { stroke: color-mix(in srgb, var(--c) 75%, transparent); }
+.ma-flow-label text { font: 700 9.5px var(--jb-mono); fill: var(--jb-muted); paint-order: stroke; stroke: var(--jb-surface); stroke-width: 4px; stroke-linejoin: round; }
+.ma-dot-flow { fill: var(--c, var(--jb-accent)); pointer-events: none; }
+
+/* tooltip */
+.ma-tip { position: absolute; left: 0; top: 0; z-index: 5; width: max-content; min-width: 190px; max-width: 260px; padding: 10px 12px; border-radius: var(--jb-r-md); background: var(--jb-elevated); border: 1px solid var(--jb-line); box-shadow: var(--jb-shadow-3); font-size: 0.72rem; pointer-events: none; opacity: 0; translate: 0 6px; transition: opacity 0.18s ease, translate 0.25s var(--jb-ease); }
+.ma-tip.below { translate: 0 -6px; }
+.ma-tip.show { opacity: 1; translate: 0 0; }
+.ma-tip-head { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; color: var(--c); }
+.ma-tip-head b { font: 800 0.78rem var(--jb-mono); }
+.ma-tip-head .jb-badge { margin-left: auto; font-size: 0.55rem; }
+.ma-tip dl { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; }
+.ma-tip dt { color: var(--jb-muted); font-weight: 600; }
+.ma-tip dd { margin: 0; font: 700 0.72rem var(--jb-mono); text-align: right; font-variant-numeric: tabular-nums; }
+.ma-tip-ix { margin-top: 6px; display: flex; gap: 6px; align-items: center; font: 600 0.68rem var(--jb-mono); color: var(--jb-success); }
+.ma-tip-hint { margin-top: 6px; font-size: 0.64rem; color: var(--jb-subtle); font-weight: 600; }

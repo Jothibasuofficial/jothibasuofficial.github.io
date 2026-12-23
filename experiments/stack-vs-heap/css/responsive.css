@@ -1,0 +1,31 @@
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+  .jb-app.fill.svh { height: auto; overflow: visible; }
+  .svh-ws { --ws-cols-md: minmax(280px, 320px) minmax(0, 1fr); grid-template-rows: 620px auto; }
+  .svh-side { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; overflow: visible; }
+}
+@media (max-width: 820px) {
+  .svh-ws { grid-template-rows: none; }
+  .svh-source { height: auto; }
+  .svh-editor { flex: none; height: 260px; }
+  .svh-arena { min-height: 440px; }
+  .svh-arena-scroll { flex: none; max-height: 70vh; }
+  .svh-content { grid-template-columns: minmax(0, 1fr); padding: 12px; }
+  .svh-stack-col { padding: 0 0 18px; border-right: 0; border-bottom: 1.5px dashed var(--jb-line-strong); margin-bottom: 16px; }
+  .svh-heap-col { padding-left: 0; }
+  .svh-side { grid-template-columns: minmax(0, 1fr); }
+  .svh-head .actions { width: 100%; }
+  .svh-preset-wrap { flex: 1; }
+  .svh-preset { width: 100%; min-width: 0; }
+  .svh-arena-head .jb-eyebrow { width: 100%; }
+  .svh-arena-head .spacer { display: none; }
+}
+@media (max-width: 480px) {
+  .svh-head .actions .jb-btn { flex: 1; }
+  .svh-head .actions { flex-direction: column; align-items: stretch; }
+  .svh-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .svh-stat { padding: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .svh-ptr.is-hl .svh-ptr-line { animation: none; stroke-dasharray: none; }
+}

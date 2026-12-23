@@ -8,8 +8,7 @@
  *   JB.module('motion.Reveal', function (JB) { ...; return Reveal; });
  *   JB.require('motion.Reveal')     // -> Reveal (throws if not loaded)
  *
- * Every module file ends with `JB.export(module, api)` so Node tests can
- * `require()` the very same file (see tests/unit).
+ * Unit tests run the very same files in Node (see tools/lib/load.cjs).
  */
 (function (root) {
   'use strict';
@@ -38,15 +37,7 @@
   JB.require = function (name) {
     var at = walk(name, false);
     var v = at.parent ? at.parent[at.key] : undefined;
-    if (v === undefined) throw new Error('[JB] Missing module "' + name + '". Check the <script> order.');
+    if (v === undefined) throw new Error('[JB] Missing module "' + name + '". Check the order in bundle.json.');
     return v;
   };
-
-  /** CommonJS bridge so Node's test runner can import browser files unchanged. */
-  JB.export = function (mod, api) {
-    if (mod && typeof mod === 'object' && mod.exports) mod.exports = api;
-    return api;
-  };
-
-  JB.export(typeof module !== 'undefined' ? module : null, JB);
 })(typeof globalThis !== 'undefined' ? globalThis : this);

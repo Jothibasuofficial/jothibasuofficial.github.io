@@ -1,0 +1,61 @@
+/* ===== QUICK LOOK ===== */
+#quicklook { position: fixed; inset: 0; z-index: 9750; display: none; align-items: center; justify-content: center; padding: 24px; }
+#quicklook.open { display: flex; }
+.ql-backdrop { position: absolute; inset: 0; background: rgba(8, 10, 24, .38); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); animation: lockIn .25s; }
+.ql-panel {
+  position: relative; width: min(920px, 100%); max-height: min(86vh, 780px); display: flex; flex-direction: column; border-radius: 22px; overflow: hidden;
+  background: var(--win-bg); backdrop-filter: blur(60px) saturate(190%); -webkit-backdrop-filter: blur(60px) saturate(190%);
+  box-shadow: var(--shadow-win), inset 0 0 0 .5px var(--specular-side); animation: qlIn .45s var(--spring);
+}
+@keyframes qlIn { from { opacity: 0; transform: scale(.9) translateY(24px); } to { opacity: 1; transform: none; } }
+.ql-bar { position: relative; height: 44px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+.ql-bar .tl-group { top: 16px; }
+.ql-title { font-size: 13px; font-weight: 600; }
+.ql-scroll { flex: 1; overflow-y: auto; }
+.ql-hero { position: relative; height: 400px; background: radial-gradient(70% 90% at 50% 0%, color-mix(in srgb, var(--c) 40%, transparent), transparent 75%), var(--fill); overflow: hidden; }
+.ql-track { display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.ql-track::-webkit-scrollbar { display: none; }
+.ql-slide { min-width: 100%; height: 100%; scroll-snap-align: center; display: flex; align-items: center; justify-content: center; padding: 22px 64px 38px; }
+.ql-slide img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 10px; box-shadow: 0 0 0 .5px rgba(0, 0, 0, .2), 0 20px 50px rgba(10, 14, 40, .35); }
+.ql-slide.story { flex-direction: column; padding: 16px 60px 36px; --sa-text: var(--text-primary); --sa-muted: var(--text-secondary); --sa-card: var(--pane-bg); --sa-line: var(--border-strong); }
+.ql-slide.story .sa { width: 100%; height: 100%; max-height: 100%; }
+.ql-slide.story .sa-steps { width: 100%; padding: .6rem 0 0; }
+.is-mobile .ql-slide { min-width: 100%; }
+.is-mobile .ql-slide img { border-radius: 18px; }
+.ql-nav { position: absolute; top: 50%; transform: translateY(-50%); z-index: 3; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--bg-glass); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: 0 2px 10px rgba(0, 0, 0, .2), 0 0 0 .5px var(--border-strong); transition: transform .2s var(--macos-spring); }
+.ql-nav:hover { transform: translateY(-50%) scale(1.08); }
+.ql-nav.prev { left: 16px; } .ql-nav.next { right: 16px; }
+.ql-dots { position: absolute; bottom: 14px; left: 0; right: 0; display: flex; justify-content: center; gap: 7px; }
+.ql-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--fill-3); transition: background-color .2s, transform .2s; cursor: default; }
+.ql-dots i.on { background: var(--accent); transform: scale(1.25); }
+.ql-body { display: grid; grid-template-columns: 1fr 250px; gap: 28px; padding: 24px 28px 30px; }
+.ql-kicker { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); }
+.ql-main h2 { font-size: 30px; font-weight: 800; letter-spacing: -.025em; margin: 2px 0 8px; line-height: 1.1; }
+.ql-desc { font-size: 14.5px; line-height: 1.55; color: var(--text-secondary); margin-bottom: 18px; user-select: text; -webkit-user-select: text; }
+.ql-main h4 { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--text-tertiary); margin: 18px 0 8px; }
+.ql-feat { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; }
+.ql-feat li { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; line-height: 1.35; }
+.ql-feat .sym { color: #30B94D; margin-top: 2px; flex-shrink: 0; }
+.ql-feat b { display: block; font-weight: 600; } .ql-feat em { display: block; font-style: normal; font-size: 12px; color: var(--text-secondary); margin-top: 1px; }
+.ql-actions .btn { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; justify-content: center; }
+.ql-actions { min-width: 0; }
+.ql-info dd { overflow-wrap: anywhere; }
+.ql-info dt { display: flex; align-items: center; gap: 5px; }
+.ql-main h4 { display: flex; align-items: center; gap: 6px; }
+.ql-kw .chip { cursor: pointer; } .ql-kw .chip:hover { background: var(--fill-2); }
+.ql-tag { font-size: 15px; font-weight: 600; margin: -6px 0 14px; }
+.ql-own { display: grid; gap: 6px; list-style: none; } .ql-own li { position: relative; padding-left: 14px; font-size: 13px; line-height: 1.45; color: var(--text-secondary); }
+.ql-own li::before { content: ''; position: absolute; left: 0; top: .5em; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+.ql-eng li { color: var(--text); }
+.ql-layer { display: block; margin-bottom: 10px; } .ql-layer > i { display: block; font-style: normal; font-size: 10.5px; font-weight: 600; color: var(--text-tertiary); text-transform: uppercase; letter-spacing: .07em; margin-bottom: 4px; }
+.ql-info { align-self: start; position: sticky; top: 8px; padding: 16px; border-radius: 16px; background: var(--fill); box-shadow: 0 0 0 .5px var(--border); }
+.ql-info dl { display: grid; gap: 2px; }
+.ql-info dt { font-size: 11px; color: var(--text-tertiary); margin-top: 8px; }
+.ql-info dt:first-child { margin-top: 0; }
+.ql-info dd { font-size: 13px; font-weight: 500; }
+.ql-info .dots { display: flex; gap: 4px; padding-top: 3px; }
+.ql-info .dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--fill-3); }
+.ql-info .dots i.on { background: var(--accent); }
+.ql-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
+.ql-actions .btn { width: 100%; height: 34px; }
+@media (max-width: 760px) { .ql-body { grid-template-columns: 1fr; } .ql-feat { grid-template-columns: 1fr; } .ql-hero { height: 300px; } .ql-slide { padding: 18px 20px 34px; } .ql-slide.story { padding: 12px 14px 30px; } .ql-slide.story .sa { height: auto; } .ql-nav { display: none; } }

@@ -1,11 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const JB = require('../../tests/helpers/jb');
-require('../../shared/course/sim.js');
-require('../js/data/lessons.js');
-require('../js/core/cache.js');
-require('../js/core/lab.js');
-require('../js/core/traffic.js');
+const JB = require('../../tests/helpers/jb').load('caching');
 const { lessons, Cache, Sim } = JB.pg.caching;
 const lab = lessons.list.filter((l) => !l.live);
 

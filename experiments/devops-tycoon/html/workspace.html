@@ -1,0 +1,88 @@
+    <div class="jb-workspace dt-ws" id="workspace">
+      <!-- Regional nodes -->
+      <aside class="jb-panel dt-col dt-nodes-panel" aria-labelledby="nodes-title">
+        <div class="jb-panel-head">
+          <i class="fa-solid fa-network-wired" aria-hidden="true"></i><span id="nodes-title">Regional nodes</span>
+          <span class="end"><span class="jb-badge" id="target-label" aria-live="polite">Global mode</span></span>
+        </div>
+        <div class="dt-nodes jb-scroll" id="nodes" role="group" aria-label="Regional nodes: select one as the command target"></div>
+        <p class="dt-foot"><i class="fa-solid fa-crosshairs" aria-hidden="true"></i> Click a node or press <kbd class="jb-kbd">1</kbd>–<kbd class="jb-kbd">4</kbd> to target it, <kbd class="jb-kbd">0</kbd> for global mode.</p>
+      </aside>
+
+      <!-- Analytics -->
+      <section class="dt-center" aria-label="Traffic analytics">
+        <div class="dt-hud" id="hud">
+          <div class="dt-tile" data-tip="Seconds the system has stayed up this run">
+            <span class="dt-tile-label"><i class="fa-regular fa-clock" aria-hidden="true"></i> System uptime</span>
+            <b class="dt-tile-value jb-mono" id="uptime-display">00:00:00</b>
+            <span class="jb-meter dt-goal" aria-hidden="true"><i id="goal-bar"></i></span>
+            <small class="dt-tile-sub" id="goal-label">Goal 2:00</small>
+          </div>
+          <div class="dt-tile" id="credits-tile" data-tip="Passive income: $20 per second">
+            <span class="dt-tile-label"><i class="fa-solid fa-coins" aria-hidden="true"></i> Cloud credits</span>
+            <b class="dt-tile-value jb-mono dt-credits" id="budget-display">$1,000</b>
+            <small class="dt-tile-sub">+$20/s while online</small>
+          </div>
+          <div class="dt-tile" id="health-tile" data-tip="Burns while drops exceed 500 req/s">
+            <span class="dt-tile-label"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i> Cluster health</span>
+            <b class="dt-tile-value jb-mono" id="health-percent">100%</b>
+            <span class="jb-meter dt-health" role="meter" aria-label="Cluster health" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" id="health-meter"><i id="health-bar"></i></span>
+          </div>
+        </div>
+
+        <div class="dt-comms" id="comms" role="status" aria-live="polite">
+          <span class="dt-comms-icon" aria-hidden="true"><i class="fa-solid fa-satellite-dish"></i></span>
+          <div class="dt-comms-text">
+            <span class="dt-comms-label" data-comms-label>SRE advisor</span>
+            <p data-comms-text>Standing by. Start the simulation to receive guidance.</p>
+          </div>
+          <button type="button" class="jb-btn sm dt-ack" data-ack hidden>Acknowledge Command <kbd class="jb-kbd">K</kbd></button>
+        </div>
+
+        <div class="jb-stage dt-chart" id="chart-stage">
+          <div class="dt-chart-head">
+            <span class="dt-chart-title"><i class="fa-solid fa-chart-line" aria-hidden="true"></i> Inbound traffic analytics</span>
+            <span class="dt-legend">
+              <span class="dt-key traffic" data-tip="Requests per second from users worldwide">Inbound</span>
+              <span class="dt-key dropped" data-tip="Requests no node could serve or queue">Dropped</span>
+              <span class="dt-key capacity" data-tip="Combined capacity of the edge regions">Capacity</span>
+            </span>
+          </div>
+          <div class="dt-canvas"><canvas id="traffic-chart" role="img" aria-label="Line chart of inbound, dropped and capacity requests per second over the last 30 seconds"></canvas></div>
+          <span class="jb-badge dt-chart-state" id="chart-state" hidden><i class="fa-solid fa-pause" aria-hidden="true"></i> Paused</span>
+        </div>
+
+        <div class="dt-metrics">
+          <div class="dt-tile sm" data-tip="RTT + queue wait (Little's law)" data-tip-pos="up">
+            <span class="dt-tile-label">Avg latency</span><b class="dt-tile-value jb-mono" id="avg-latency">24ms</b>
+          </div>
+          <div class="dt-tile sm" data-tip="Global inbound requests per second" data-tip-pos="up">
+            <span class="dt-tile-label">Req / sec</span><b class="dt-tile-value jb-mono dt-c-accent" id="req-per-sec">0</b>
+          </div>
+          <div class="dt-tile sm" data-tip="Dropped as a share of demand" data-tip-pos="up">
+            <span class="dt-tile-label">Packet loss</span><b class="dt-tile-value jb-mono dt-c-danger" id="packet-loss">0.0%</b>
+          </div>
+          <div class="dt-tile sm" data-tip="Edge demand / edge capacity" data-tip-pos="up">
+            <span class="dt-tile-label">Global load</span><b class="dt-tile-value jb-mono dt-c-warning" id="global-load">0%</b>
+          </div>
+        </div>
+      </section>
+
+      <!-- Operations -->
+      <aside class="dt-col dt-ops" aria-label="Operations">
+        <section class="jb-panel dt-cmds-panel" aria-labelledby="cmds-title">
+          <div class="jb-panel-head">
+            <i class="fa-solid fa-terminal" aria-hidden="true"></i><span id="cmds-title">Commands</span>
+            <span class="end jb-mono dt-mode-hint" id="command-mode-hint">Target a node</span>
+          </div>
+          <div class="dt-cmds jb-scroll" id="commands"></div>
+        </section>
+        <section class="jb-panel dt-log-panel" aria-labelledby="log-title">
+          <div class="jb-panel-head">
+            <i class="fa-solid fa-list-ul" aria-hidden="true"></i><span id="log-title">Operations system log</span>
+            <button type="button" class="end jb-btn ghost sm dt-clear" id="log-clear" aria-label="Clear the log" data-tip="Clear log" data-tip-pos="up"><i class="fa-solid fa-eraser" aria-hidden="true"></i></button>
+          </div>
+          <div class="jb-log jb-scroll dt-log" id="console-output" role="log" aria-label="Operations system log"></div>
+        </section>
+      </aside>
+

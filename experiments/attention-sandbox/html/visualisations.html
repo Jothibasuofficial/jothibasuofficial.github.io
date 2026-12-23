@@ -1,0 +1,58 @@
+      <!-- Visualisations -->
+      <section class="as-col as-center" aria-label="Visualisations">
+        <section class="jb-panel as-tokens-panel is-pending" id="as-tokens-panel">
+          <h2 class="jb-panel-head"><i class="fa-solid fa-puzzle-piece" aria-hidden="true"></i> L1 · Tokens <span class="end">hover or tap to trace · <kbd class="jb-kbd">←</kbd><kbd class="jb-kbd">→</kbd></span></h2>
+          <div class="as-tokens" id="as-tokens" aria-label="Tokens"></div>
+          <div class="jb-meter as-progress" id="as-progress" role="progressbar" aria-label="Pipeline progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+        </section>
+
+        <section class="jb-stage grid-bg as-stage is-pending" id="as-map-stage">
+          <header class="as-stage-head">
+            <div>
+              <h2><i class="fa-solid fa-circle-nodes" aria-hidden="true"></i> L2 · Conceptual neighbourhood map</h2>
+              <p>The mapping layer: words with similar ideas cluster together like close neighbours.</p>
+            </div>
+            <span class="jb-badge" data-tip="Principal component analysis of the toy embeddings">2-D PCA of 16-D</span>
+          </header>
+          <div class="as-canvas" id="as-map"><canvas role="img" aria-label="Embedding map: each token plotted by the two main directions of its vector; lines join similar meanings"></canvas></div>
+        </section>
+
+        <section class="jb-stage as-stage is-pending" id="as-flow-stage">
+          <header class="as-stage-head">
+            <div>
+              <h2><i class="fa-solid fa-eye" aria-hidden="true"></i> L3 · Contextual eye-contact flow</h2>
+              <p>Hover over nodes to see which words exchange meaning. Top: queries (who looks). Bottom: keys (who is looked at).</p>
+            </div>
+            <span class="as-legend" aria-hidden="true"><span><i class="out"></i>looks at</span><span><i class="in"></i>looked at by</span></span>
+          </header>
+          <div class="as-flow" id="as-flow"></div>
+        </section>
+      </section>
+
+      <!-- Inspector -->
+      <aside class="as-col as-right" aria-label="Matrix and inspector">
+        <section class="jb-panel as-heat-panel is-pending" id="as-heat-panel">
+          <h2 class="jb-panel-head"><i class="fa-solid fa-table-cells" aria-hidden="true"></i> L3 · Attention matrix <span class="end" id="as-heat-head"></span></h2>
+          <div class="jb-panel-body">
+            <div class="as-heat" id="as-heat" aria-label="Attention weight matrix"></div>
+            <div class="as-heat-foot">
+              <span class="as-scale" aria-hidden="true"><span>0</span><i></i><span>1</span></span>
+              <output class="as-heat-readout" aria-live="polite">Rows are queries, columns are keys; every row sums to 1.</output>
+            </div>
+          </div>
+        </section>
+
+        <section class="jb-panel">
+          <h2 class="jb-panel-head"><i class="fa-solid fa-magnifying-glass-chart" aria-hidden="true"></i> Focus inspector</h2>
+          <div class="jb-panel-body as-inspector" id="as-inspector" aria-live="polite"></div>
+        </section>
+
+        <section class="jb-panel as-log-panel">
+          <h2 class="jb-panel-head"><i class="fa-solid fa-terminal" aria-hidden="true"></i> Inference log <span class="end">engine simulation</span>
+            <button type="button" class="jb-icon-btn sm" id="as-log-clear" aria-label="Clear log"><i class="fa-solid fa-broom" aria-hidden="true"></i></button></h2>
+          <div class="as-log-scroll jb-scroll"><div class="jb-log as-log" id="as-log" role="log" aria-live="polite"></div></div>
+        </section>
+      </aside>
+    </div>
+  </main>
+

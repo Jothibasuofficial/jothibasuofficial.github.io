@@ -1,0 +1,22 @@
+/* ---------- Stage explanation ---------- */
+.ma-detail { flex: none; max-height: 42%; display: flex; flex-direction: column; transition: border-color var(--jb-t); }
+.ma-detail.has-stage { border-color: color-mix(in srgb, var(--c) 40%, var(--jb-line)); }
+.ma-detail .jb-panel-head i { color: var(--c, var(--jb-accent)); }
+.ma-detail [data-detail-body] { min-height: 0; }
+.ma-detail-empty { display: flex; gap: 10px; align-items: center; font-size: var(--jb-fs-sm); font-style: italic; color: var(--jb-muted); }
+.ma-detail-empty i { font-style: normal; color: var(--jb-pink); }
+.ma-detail-grid { display: grid; grid-template-columns: minmax(200px, 250px) minmax(0, 1fr); gap: var(--jb-s5); }
+.ma-detail-facts { padding-right: var(--jb-s5); border-right: 1px solid var(--jb-line); }
+.ma-detail-facts h3 { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 0.92rem; color: var(--c); letter-spacing: -0.01em; }
+.ma-detail-icon { width: 28px; height: 28px; flex: none; display: grid; place-items: center; border-radius: var(--jb-r-sm); font-size: 0.72rem; background: color-mix(in srgb, var(--c) 14%, transparent); }
+.ma-detail-facts dl { display: grid; gap: 3px; }
+.ma-detail-facts dl div { display: flex; justify-content: space-between; gap: 10px; font-size: 0.72rem; }
+.ma-detail-facts dt { color: var(--jb-muted); font-weight: 600; white-space: nowrap; }
+.ma-detail-facts dd { margin: 0; font: 700 0.7rem var(--jb-mono); text-align: right; overflow-wrap: anywhere; }
+.ma-detail-facts dd.accent { color: var(--jb-accent); } .ma-detail-facts dd.warn { color: var(--jb-warning); }
+.ma-detail-facts dd.ok { color: var(--jb-success); } .ma-detail-facts dd.bad { color: var(--jb-danger); }
+.ma-detail-copy { display: grid; gap: 10px; align-content: start; }
+.ma-detail-copy b { display: block; margin-bottom: 2px; font-size: 0.62rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--jb-muted); }
+.ma-detail-copy p { font-size: 0.8rem; line-height: 1.55; }
+.ma-detail-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding-top: 10px; border-top: 1px solid var(--jb-line); }
+.ma-detail-action { color: var(--jb-accent); font-weight: 600; }

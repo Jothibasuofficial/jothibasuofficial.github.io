@@ -1,0 +1,49 @@
+      <!-- Analysis -->
+      <aside class="svh-side jb-scroll" id="svh-side" aria-label="Memory analysis">
+        <section class="jb-panel svh-analysis">
+          <div class="jb-panel-head"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i> Memory analysis <span class="end jb-badge accent" id="svh-kind">ready</span></div>
+          <div class="jb-panel-body" aria-live="polite">
+            <p class="svh-headline" id="svh-headline">Welcome to the Stack vs Heap Arena.</p>
+            <ul class="svh-events" id="svh-events" role="list"></ul>
+          </div>
+        </section>
+
+        <section class="jb-panel">
+          <div class="jb-panel-head"><i class="fa-solid fa-gauge" aria-hidden="true"></i> Memory usage</div>
+          <div class="jb-panel-body">
+            <div class="svh-stats">
+              <div class="svh-stat stack" data-tip="Frames: 16 B header + 8 B per slot"><span>Stack</span><b class="jb-mono" id="svh-stat-stack">0 B</b><small id="svh-stat-frames">0 frames · 0 slots</small></div>
+              <div class="svh-stat heap" data-tip="Live heap blocks (rough 64-bit model)"><span>Heap</span><b class="jb-mono" id="svh-stat-heap">0 B</b><small id="svh-stat-objects">0 objects</small></div>
+              <div class="svh-stat garbage" data-tip="Unreachable, not yet collected"><span>Garbage</span><b class="jb-mono" id="svh-stat-garbage">0 B</b><small id="svh-stat-gcount">0 blocks pending</small></div>
+            </div>
+            <div class="jb-meter svh-meter" id="svh-meter" role="meter" aria-label="Heap usage relative to the peak of this run" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+            <small class="svh-meter-label" id="svh-meter-label">0% of peak heap</small>
+          </div>
+        </section>
+
+        <section class="jb-panel svh-object-panel" id="svh-object-panel" hidden>
+          <div class="jb-panel-head"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Selected object
+            <button type="button" class="end jb-icon-btn sm" id="svh-object-close" aria-label="Clear selection" data-tip="Clear (Esc)"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+          </div>
+          <div class="jb-panel-body svh-object" id="svh-object"></div>
+        </section>
+
+        <section class="jb-panel">
+          <div class="jb-panel-head"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Concept</div>
+          <div class="jb-panel-body svh-lesson">
+            <h2 id="svh-lesson-title">Primitive copying</h2>
+            <p id="svh-lesson"></p>
+            <p class="svh-note" id="svh-note"></p>
+          </div>
+        </section>
+
+        <section class="jb-panel">
+          <div class="jb-panel-head"><i class="fa-solid fa-terminal" aria-hidden="true"></i> Console <span class="end jb-mono" id="svh-console-count"></span></div>
+          <div class="jb-panel-body"><div class="jb-log svh-console" id="svh-console"></div></div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <div class="svh-pop" id="svh-pop" role="tooltip" hidden></div>
+

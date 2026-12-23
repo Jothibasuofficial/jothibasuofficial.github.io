@@ -1,0 +1,60 @@
+        <div class="jb-stage grid-bg osi-stage" id="osi-stage">
+          <div class="osi-net" id="osi-net">
+            <!-- Host A: client -->
+            <div class="osi-device osi-browser" id="osi-browser" data-state="standby" data-col="client">
+              <div class="osi-browser-bar">
+                <span class="osi-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+                <div class="osi-url"><i class="fa-solid fa-lock" aria-hidden="true"></i><span id="osi-url"></span><span class="osi-caret" aria-hidden="true"></span></div>
+              </div>
+              <div class="osi-browser-view">
+                <div class="osi-view osi-view-standby"><i class="fa-solid fa-earth-americas" aria-hidden="true"></i><span id="osi-standby-text"></span></div>
+                <div class="osi-view osi-view-loading"><span class="osi-spinner" aria-hidden="true"></span><span id="osi-loading-text"></span></div>
+                <div class="osi-view osi-view-page" id="osi-page"></div>
+              </div>
+            </div>
+            <div class="osi-meta" data-col="client">
+              <span class="osi-meta-line"><i class="fa-solid fa-laptop" aria-hidden="true"></i> <span id="osi-client-label">Client</span></span>
+              <span class="osi-meta-line"><b class="jb-mono" id="osi-client-ip">192.0.2.10</b>
+                <button type="button" class="osi-ip-btn" id="osi-ip" aria-label="Look up my public IP address" data-tip="Look up my public IP (ipify.org)"><i class="fa-solid fa-location-crosshairs" aria-hidden="true"></i></button></span>
+            </div>
+            <div class="osi-zone" data-col="client"><i class="fa-solid fa-arrow-down" aria-hidden="true"></i> <span id="osi-zone-client"></span></div>
+            <ol class="osi-ladder" id="osi-ladder-client" data-col="client" role="list" aria-label="Client protocol stack"></ol>
+
+            <!-- Middle: link -->
+            <div class="osi-wire-card" data-col="mid">
+              <span class="jb-label">In flight</span>
+              <b class="osi-flight-name" id="osi-flight-name">Nothing yet</b>
+              <span class="osi-flight-bytes jb-mono" id="osi-flight-bytes">0 B</span>
+              <ul class="osi-lambdas" id="osi-lambdas" role="list" aria-label="DWDM wavelengths"></ul>
+            </div>
+            <div class="osi-link" id="osi-link" data-col="mid"></div>
+
+            <!-- Host B: server -->
+            <div class="osi-device osi-rack" id="osi-rack" data-state="idle" data-col="server">
+              <div class="osi-blade"><span class="osi-leds" aria-hidden="true"><i></i><i></i></span><span class="jb-mono">NODE_01</span><span class="osi-blade-lines" aria-hidden="true"><i></i><i></i><i></i></span></div>
+              <div class="osi-blade"><span class="osi-leds" aria-hidden="true"><i></i><i></i></span><span class="jb-mono">NODE_02</span><span class="osi-blade-lines" aria-hidden="true"><i></i><i></i><i></i></span></div>
+            </div>
+            <div class="osi-meta" data-col="server">
+              <span class="osi-meta-line"><i class="fa-solid fa-server" aria-hidden="true"></i> <span id="osi-server-label">Server</span></span>
+              <span class="osi-meta-line"><b class="jb-mono" id="osi-server-ip">0.0.0.0</b></span>
+            </div>
+            <div class="osi-zone" data-col="server"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i> <span id="osi-zone-server"></span></div>
+            <ol class="osi-ladder" id="osi-ladder-server" data-col="server" role="list" aria-label="Server protocol stack"></ol>
+
+            <!-- The PDU travelling between the stacks -->
+            <div class="osi-packet" id="osi-packet" aria-hidden="true">
+              <span class="osi-token"><i class="fa-solid fa-lock"></i></span>
+              <span class="osi-tag" id="osi-tag">Data</span>
+            </div>
+          </div>
+
+          <div class="osi-pdu">
+            <div class="osi-pdu-head">
+              <span class="jb-label">Encapsulation view</span>
+              <span class="osi-pdu-meta jb-mono" id="osi-pdu-meta">empty</span>
+            </div>
+            <div class="osi-nest" id="osi-nest"></div>
+          </div>
+        </div>
+      </section>
+

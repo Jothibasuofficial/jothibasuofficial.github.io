@@ -1,0 +1,40 @@
+  </style>
+</head>
+
+<body class="min-h-screen w-screen relative overflow-x-hidden selection:bg-pink-500/20">
+
+  <!-- Header -->
+  <header class="fixed top-0 w-full h-20 z-50 backdrop-blur-xl border-b" style="background-color: var(--header-bg); border-color: var(--border-color);">
+    <div class="max-w-7xl mx-auto h-full px-6 flex items-center justify-between">
+      <div class="flex items-center cursor-pointer magnetic-wrap" onclick="window.scrollTo(0,0)">
+        <img src="assets/images/web/logo-96.webp" alt="Jothibasu Logo" decoding="async" class="nav-logo" id="nav-logo">
+      </div>
+
+      <nav class="hidden lg:flex items-center space-x-10 text-[10px] font-black uppercase tracking-[0.25em] text-slate-400">
+        <a href="#projects" class="hover:text-pink-500 transition-colors"><i class="fa-solid fa-layer-group nav-i"></i>Projects</a>
+        <a href="#focus" class="hover:text-pink-500 transition-colors"><i class="fa-solid fa-bullseye nav-i"></i>Focus</a>
+        <a href="#blog" class="hover:text-pink-500 transition-colors"><i class="fa-solid fa-pen-nib nav-i"></i>Writing</a>
+        <a href="#about" class="hover:text-pink-500 transition-colors"><i class="fa-solid fa-fingerprint nav-i"></i>Identity</a>
+        <a href="experiments/index.html" class="nav-labs text-indigo-600 dark:text-indigo-400"><i class="fa-solid fa-flask nav-i"></i>Labs<span class="labs-dot" aria-hidden="true"></span></a>
+      </nav>
+
+      <div class="flex items-center space-x-3">
+        <div class="view-switch" role="group" aria-label="Portfolio view">
+          <button type="button" class="active" aria-pressed="true" title="Classic view"><i class="fa-solid fa-table-columns"></i><span>Classic</span></button>
+          <button type="button" aria-pressed="false" title="Switch to the macOS desktop view" onclick="switchView('os')"><i class="fa-brands fa-apple"></i><span>macOS</span></button>
+        </div>
+        <button id="theme-toggle-btn" class="h-10 w-10 rounded-2xl flex items-center justify-center border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm hover:border-pink-500 transition-all magnetic-wrap">
+          <i id="theme-icon" class="fa-solid fa-sun text-amber-500"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav id="mnav" aria-label="Sections">
+    <a href="#projects"><i class="fa-solid fa-layer-group"></i>Projects</a>
+    <a href="#focus"><i class="fa-solid fa-bullseye"></i>Focus</a>
+    <a href="#blog"><i class="fa-solid fa-pen-nib"></i>Writing</a>
+    <a href="#about"><i class="fa-solid fa-fingerprint"></i>Identity</a>
+    <a href="experiments/index.html" class="nav-labs"><i class="fa-solid fa-flask"></i>Labs<span class="labs-dot" aria-hidden="true"></span></a>
+  </nav>
+

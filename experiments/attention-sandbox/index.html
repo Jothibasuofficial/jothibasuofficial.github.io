@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Built from the parts listed in bundle.json. Edit those, then run "npm run build". -->
 <html lang="en" class="no-js">
 <head>
   <meta charset="UTF-8">
@@ -12,7 +13,7 @@
   <link rel="preload" href="../../assets/fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../../assets/css/fonts-icons.css">
   <link rel="stylesheet" href="../shared/dist/jb.css">
-  <link rel="stylesheet" href="css/attention-sandbox.css">
+  <link rel="stylesheet" href="dist/app.css">
 </head>
 <body data-playground="attention-sandbox">
   <div id="jb-chrome"></div>
@@ -164,27 +165,8 @@
     </div>
   </main>
 
-  <script src="../../assets/js/playgrounds.js"></script>
+  <script src="../../assets/dist/playgrounds.js"></script>
   <script src="../shared/dist/jb.js"></script>
-  <script src="js/data/config.js"></script>
-  <script src="js/data/heads.js"></script>
-  <script src="js/data/presets.js"></script>
-  <script src="js/data/lexicon.js"></script>
-  <script src="js/core/tokenizer.js"></script>
-  <script src="js/core/linalg.js"></script>
-  <script src="js/core/patterns.js"></script>
-  <script src="js/core/embeddings.js"></script>
-  <script src="js/core/attention.js"></script>
-  <script src="js/core/model.js"></script>
-  <script src="js/ui/util.js"></script>
-  <script src="js/ui/controls.js"></script>
-  <script src="js/ui/token-strip.js"></script>
-  <script src="js/ui/embedding-map.js"></script>
-  <script src="js/ui/attention-flow.js"></script>
-  <script src="js/ui/heatmap.js"></script>
-  <script src="js/ui/inspector.js"></script>
-  <script src="js/ui/log-panel.js"></script>
-  <script src="js/ui/pipeline-runner.js"></script>
-  <script src="js/main.js"></script>
+  <script src="dist/app.js"></script>
 </body>
 </html>

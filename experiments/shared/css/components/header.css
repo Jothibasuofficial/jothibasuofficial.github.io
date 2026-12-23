@@ -1,0 +1,51 @@
+/* =============================================================================
+ * JB Components: the reusable UI vocabulary. Every playground composes these
+ * instead of re-styling its own buttons, panels or chips.
+ * Naming: .jb-<block>, modifiers as additional classes (.jb-btn.primary).
+ * Depends on tokens.css.
+ * ========================================================================== */
+
+/* ---------- Header (rendered by JB.chrome) ---------- */
+.jb-top {
+  position: sticky; top: 0; z-index: var(--jb-z-header); height: var(--jb-header-h);
+  background: var(--jb-header); border-bottom: 1px solid var(--jb-line);
+  backdrop-filter: blur(18px) saturate(1.6); -webkit-backdrop-filter: blur(18px) saturate(1.6);
+}
+.jb-top-in { height: 100%; display: flex; align-items: center; gap: var(--jb-s4); padding-inline: var(--jb-s6); max-width: none; }
+.jb-top.contained .jb-top-in { max-width: var(--jb-maxw); margin-inline: auto; }
+.jb-logo { display: inline-flex; align-items: center; flex: none; }
+.jb-logo img { height: 30px; width: auto; transition: transform var(--jb-t) var(--jb-ease); }
+.jb-logo:hover img { transform: scale(1.04); }
+.dark .jb-logo img { filter: invert(1) brightness(100); }
+.jb-crumbs { display: flex; align-items: center; gap: var(--jb-s2); min-width: 0; font-size: var(--jb-fs-sm); font-weight: 700; color: var(--jb-muted); }
+.jb-crumbs a { padding: 6px 10px; border-radius: var(--jb-r-sm); transition: color var(--jb-t-fast), background var(--jb-t-fast); white-space: nowrap; }
+.jb-crumbs a:hover { color: var(--jb-text); background: var(--jb-accent-soft); }
+.jb-crumbs .sep { opacity: 0.4; font-size: 0.7em; }
+.jb-crumbs .here { display: inline-flex; align-items: center; gap: var(--jb-s2); color: var(--jb-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.jb-crumbs .here i { color: var(--pg-color, var(--jb-accent)); }
+.jb-nav { display: flex; gap: 4px; }
+.jb-nav a { position: relative; padding: 8px 14px; border-radius: var(--jb-r-sm); font-size: var(--jb-fs-sm); font-weight: 700; color: var(--jb-muted); transition: color var(--jb-t-fast), background var(--jb-t-fast); }
+.jb-nav a::after { content: ''; position: absolute; left: 14px; right: 14px; bottom: 4px; height: 2px; border-radius: 2px; background: var(--jb-grad); transform: scaleX(0); transform-origin: left; transition: transform var(--jb-t) var(--jb-ease-out); }
+.jb-nav a:hover { color: var(--jb-text); }
+.jb-nav a:hover::after, .jb-nav a[aria-current='page']::after { transform: scaleX(1); }
+.jb-nav a[aria-current='page'] { color: var(--jb-accent); }
+.jb-nav a i { margin-right: 6px; font-size: 0.9em; opacity: 0.75; }
+.jb-top-actions { position: relative; margin-left: auto; display: flex; align-items: center; gap: var(--jb-s2); }
+.jb-top-progress { position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%; background: var(--jb-grad); transform: scaleX(0); transform-origin: left; pointer-events: none; }
+@media (max-width: 720px) {
+  .jb-top-in { padding-inline: var(--jb-s4); gap: var(--jb-s2); }
+  .jb-crumbs .hide-sm, .jb-nav .hide-sm, .jb-top-actions .hide-sm { display: none; }
+}
+
+/* Share menu (JB.share), opened by a [data-share] button */
+.jb-share-menu {
+  position: absolute; top: calc(100% + 10px); right: 0; z-index: 61; display: grid; gap: 2px; min-width: 188px; padding: 6px;
+  border-radius: var(--jb-r-lg); background: var(--jb-elevated); border: 1px solid var(--jb-line); box-shadow: var(--jb-shadow-3);
+  animation: jb-share-in 0.22s var(--jb-ease-out);
+}
+.jb-share-menu > * { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 12px; border-radius: var(--jb-r-sm); font-size: var(--jb-fs-sm); font-weight: 700; text-align: left; color: var(--jb-text); transition: background var(--jb-t-fast), color var(--jb-t-fast); }
+.jb-share-menu > :hover { background: var(--jb-accent-soft); color: var(--jb-accent); }
+.jb-share-menu i { width: 18px; text-align: center; color: var(--jb-muted); }
+.jb-share-menu > :hover i { color: inherit; }
+[data-share][aria-expanded='true']::after { display: none; }
+@keyframes jb-share-in { from { opacity: 0; transform: translateY(-6px); } }

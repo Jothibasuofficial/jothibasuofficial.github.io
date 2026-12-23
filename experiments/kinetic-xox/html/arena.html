@@ -1,0 +1,31 @@
+    <div class="jb-workspace kx-ws">
+      <section class="jb-stage grid-bg kx-stage" id="kx-stage" aria-label="Arena">
+        <canvas id="kx-board" tabindex="0" role="application" aria-roledescription="game board" aria-label="Tic-tac-toe board. Arrow keys move the focus cell, Enter places a mark, or press 1 to 9." aria-describedby="kx-status"></canvas>
+
+        <div class="kx-status" id="kx-status" data-state="turn">
+          <span class="kx-glyph" data-mark="X" aria-hidden="true"></span>
+          <span data-text>Player X to move</span>
+          <button type="button" class="jb-btn sm primary kx-again" id="kx-again" hidden><i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i>Next round</button>
+        </div>
+
+        <div class="kx-hint" aria-hidden="true">
+          <span class="pointer-hint"><i class="fa-solid fa-hand-pointer"></i>Click a cell</span>
+          <span class="kbd-hint"><kbd class="jb-kbd">1</kbd>–<kbd class="jb-kbd">9</kbd> or <kbd class="jb-kbd">←</kbd><kbd class="jb-kbd">→</kbd> + <kbd class="jb-kbd">↵</kbd></span>
+          <span class="kbd-hint"><kbd class="jb-kbd">N</kbd> new round</span>
+        </div>
+
+        <div class="kx-scanline" aria-hidden="true"></div>
+
+        <div class="kx-gate" id="kx-gate">
+          <div class="kx-gate-card">
+            <span class="jb-eyebrow"><i class="fa-solid fa-wave-square" aria-hidden="true"></i>Interaction study</span>
+            <h2 class="kx-gate-title">Kinetic Arena</h2>
+            <p class="kx-gate-sub">Engage neural interface · click to start</p>
+            <button type="button" class="jb-btn primary lg" id="kx-enter">Enter the arena <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+            <p class="kx-gate-note">Sound starts when you enter · <kbd class="jb-kbd">M</kbd> mutes</p>
+          </div>
+        </div>
+
+        <div class="jb-sr" id="kx-live" aria-live="polite"></div>
+      </section>
+

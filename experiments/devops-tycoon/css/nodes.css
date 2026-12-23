@@ -1,0 +1,59 @@
+/* ---------- Nodes ---------- */
+.dt-nodes-panel { overflow: hidden; }
+.dt-nodes-panel.dt-need { animation: dt-need 0.9s var(--jb-ease-out); }
+@keyframes dt-need { 0%, 60% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--jb-accent) 45%, transparent); border-color: var(--jb-accent); } 100% { box-shadow: var(--jb-shadow-1); } }
+.dt-nodes { flex: 1; display: grid; grid-auto-rows: max-content; align-content: start; gap: var(--jb-s3); padding: var(--jb-s3); }
+.dt-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: var(--jb-s2) var(--jb-s4) var(--jb-s3); border-top: 1px solid var(--jb-line); font-size: 0.7rem; font-weight: 600; color: var(--jb-muted); }
+.dt-foot > i { color: var(--jb-accent); margin-right: 2px; }
+
+.dt-node {
+  --st: var(--dt-ok);
+  position: relative; display: grid; gap: 8px; width: 100%; padding: 12px 14px; text-align: left; overflow: hidden;
+  border-radius: var(--jb-r-md); background: var(--jb-elevated); border: 1px solid var(--jb-line); box-shadow: var(--jb-shadow-1);
+  transition: transform 0.35s var(--jb-ease), border-color 0.25s ease, box-shadow 0.35s var(--jb-ease), background-color 0.3s ease;
+  animation: jb-rise 0.5s var(--jb-ease-out) both; animation-delay: var(--d, 0ms);
+}
+.dt-node[data-state='idle'] { --st: var(--jb-subtle); }
+.dt-node[data-state='warm'] { --st: var(--dt-warm); }
+.dt-node[data-state='hot'], .dt-node[data-state='down'] { --st: var(--dt-hot); }
+.dt-node::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--st); opacity: 0.85; transition: background-color 0.3s; }
+.dt-node:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--jb-accent) 45%, var(--jb-line)); box-shadow: var(--jb-shadow-2); }
+.dt-node:active { transform: scale(0.985); transition-duration: 0.12s; }
+.dt-node[data-state='down'] { border-color: color-mix(in srgb, var(--jb-danger) 50%, var(--jb-line)); background: color-mix(in srgb, var(--jb-danger) 5%, var(--jb-elevated)); }
+.dt-node[aria-pressed='true'] { border-color: var(--jb-accent); background: color-mix(in srgb, var(--jb-accent) 6%, var(--jb-elevated)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--jb-accent) 16%, transparent), var(--jb-shadow-2); }
+.dt-node[aria-pressed='true']::after { content: ''; position: absolute; inset: 0; border-radius: inherit; border: 2px solid var(--jb-accent); pointer-events: none; animation: dt-target 2s var(--jb-ease-out) infinite; }
+@keyframes dt-target { 0% { opacity: 0.7; } 70%, 100% { opacity: 0; } }
+.dt-node-flag { position: absolute; top: 0; right: 0; padding: 2px 9px; border-bottom-left-radius: var(--jb-r-xs); background: var(--jb-accent); color: var(--jb-on-accent); font-size: 0.56rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; transform: translateX(105%); transition: transform 0.35s var(--jb-ease-spring); }
+.dt-node[aria-pressed='true'] .dt-node-flag { transform: none; }
+.dt-node-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.dt-node-name { display: grid; min-width: 0; }
+.dt-node-name b { font-size: 0.86rem; font-weight: 800; letter-spacing: -0.01em; transition: color 0.2s; }
+.dt-node:hover .dt-node-name b { color: var(--jb-accent); }
+.dt-node-name small { font: 600 0.62rem var(--jb-mono); color: var(--jb-muted); text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dt-dot { position: relative; flex: none; width: 10px; height: 10px; margin-top: 4px; border-radius: 50%; background: var(--st); transition: background-color 0.3s; }
+.dt-dot::before { content: ''; position: absolute; inset: 0; border-radius: 50%; background: var(--st); opacity: 0; }
+.dt-app[data-phase='running'] .dt-node:not([data-state='idle']) .dt-dot::before { animation: dt-ring var(--pulse, 2s) cubic-bezier(0.215, 0.61, 0.355, 1) infinite; }
+@keyframes dt-ring { 0% { transform: scale(0.6); opacity: 0.9; } 80%, 100% { transform: scale(2.6); opacity: 0; } }
+.dt-node-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.dt-node-tags .jb-kbd { min-width: 1.4em; font-size: 0.62rem; }
+.dt-node-tags .jb-tag { font-size: 0.6rem; padding: 0.12rem 0.45rem; }
+.dt-b { padding: 3px 7px; font-size: 0.56rem; animation: jb-pop 0.4s var(--jb-ease-spring) both; }
+.dt-b-vault { background: var(--jb-accent-2-soft); color: var(--jb-accent-2); }
+.dt-node-load { display: flex; justify-content: space-between; align-items: baseline; font: 700 0.62rem var(--jb-mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--jb-muted); }
+.dt-node-load b { font-size: 0.8rem; color: var(--jb-text); font-variant-numeric: tabular-nums; }
+.dt-node .jb-meter { height: 6px; --meter: var(--st); }
+.dt-node .jb-meter > i { transition: width 0.12s linear, background-color 0.3s; }
+.dt-spark { width: 100%; height: 26px; color: var(--st); overflow: visible; }
+.dt-spark .line { fill: none; stroke: currentColor; stroke-width: 1.5; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.dt-spark .area { fill: currentColor; opacity: 0.1; }
+.dt-spark .limit { stroke: var(--jb-line-strong); stroke-width: 1; stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; }
+.dt-tel { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; max-height: 0; opacity: 0; overflow: hidden; margin-top: -8px; font: 600 0.62rem var(--jb-mono); text-transform: uppercase; color: var(--jb-muted); transition: max-height 0.35s var(--jb-ease), opacity 0.25s ease, margin 0.35s var(--jb-ease), padding 0.35s var(--jb-ease); }
+.dt-tel > span { display: flex; justify-content: space-between; gap: 6px; }
+.dt-tel b { font-variant-numeric: tabular-nums; }
+.dt-node:hover .dt-tel, .dt-node:focus-visible .dt-tel, .dt-node[aria-pressed='true'] .dt-tel { max-height: 60px; opacity: 1; margin-top: 0; padding-top: 8px; border-top: 1px dashed var(--jb-line); }
+@media (hover: none) { .dt-tel { max-height: 60px; opacity: 1; margin-top: 0; padding-top: 8px; border-top: 1px dashed var(--jb-line); } }
+/* incident + command feedback */
+.dt-node.dt-shake { animation: jb-shake 0.5s var(--jb-ease) both, dt-alarm 1s var(--jb-ease-out); }
+@keyframes dt-alarm { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--jb-danger) 55%, transparent); } 100% { box-shadow: 0 0 0 16px transparent; } }
+.dt-node.dt-flash { animation: dt-confirm 0.7s var(--jb-ease-out); }
+@keyframes dt-confirm { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--jb-success) 50%, transparent); } 100% { box-shadow: 0 0 0 14px transparent; } }

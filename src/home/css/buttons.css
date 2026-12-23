@@ -1,0 +1,89 @@
+
+    .btn-main {
+      background: linear-gradient(135deg, #4f46e5, #ec4899);
+      color: white;
+      padding: 1rem 2rem;
+      border-radius: 16px;
+      font-weight: 800;
+      box-shadow: 0 10px 20px -5px rgba(79, 70, 229, 0.3);
+      transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-main::after {
+      content: '';
+      position: absolute;
+      top: -50%; left: -50%; width: 200%; height: 200%;
+      background: linear-gradient(45deg, transparent, rgba(255,255,255,0.2), transparent);
+      transform: rotate(45deg);
+      transition: 0.6s;
+      left: -150%;
+    }
+    .btn-main:hover::after {
+      left: 150%;
+    }
+    .btn-main:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 15px 30px -5px rgba(236, 72, 153, 0.5);
+    }
+
+    .btn-cv {
+      border: 2px solid var(--border-color);
+      padding: 0.9rem 1.8rem;
+      border-radius: 16px;
+      font-weight: 800;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .btn-cv:hover {
+      border-color: var(--accent-blue);
+      background-color: var(--accent-blue);
+      color: white;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px -5px rgba(79, 70, 229, 0.3);
+    }
+
+    .nav-logo {
+      height: 2rem;
+      transition: transform 0.3s ease, filter 0.3s ease;
+    }
+
+    .dark .nav-logo {
+      filter: invert(1) brightness(100);
+    }
+
+    .testimonial-card {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .testimonial-card.reveal {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .testimonial-card::after {
+      content: '"';
+      position: absolute;
+      top: -10px;
+      right: 20px;
+      font-size: 80px;
+      background: linear-gradient(to bottom, var(--accent-blue), var(--accent-pink));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      opacity: 0.1;
+      font-family: serif;
+    }
+
+    .reveal-content {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }

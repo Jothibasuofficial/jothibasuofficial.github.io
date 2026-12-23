@@ -1,0 +1,73 @@
+{
+  "assets/dist/projects.js": [
+    "assets/js/projects/smart-audit.js",
+    "assets/js/projects/compliance.js",
+    "assets/js/projects/health.js",
+    "assets/js/projects/platforms.js",
+    "assets/js/projects/websites.js",
+    "assets/js/projects/lookup.js"
+  ],
+  "assets/dist/playgrounds.js": [
+    "assets/js/playgrounds/learning.js",
+    "assets/js/playgrounds/systems.js",
+    "assets/js/playgrounds/interface.js"
+  ],
+  "assets/dist/story-art.js": [
+    "experiments/shared/js/core/namespace.js",
+    "assets/js/story-art/pen.js",
+    "assets/js/story-art/motion.js",
+    "assets/js/story-art/scenes-products.js",
+    "assets/js/story-art/scenes-health.js",
+    "assets/js/story-art/scenes-platforms.js",
+    "assets/js/story-art.js"
+  ],
+  "assets/dist/case-study.js": [
+    "experiments/shared/js/core/namespace.js",
+    "assets/js/case-art/pen.js",
+    "assets/js/case-art/scenes-work.js",
+    "assets/js/case-art/scenes-checks.js",
+    "assets/js/case-art/scenes-people.js",
+    "assets/js/case-art/scenes-numbers.js",
+    "assets/js/case-art.js",
+    "assets/js/eng-art.js",
+    "assets/js/case-sections/kit.js",
+    "assets/js/case-sections/markup.js",
+    "assets/js/case-sections/find.js",
+    "assets/js/case-sections/capabilities.js",
+    "assets/js/case-sections/highlights.js",
+    "assets/js/case-sections.js"
+  ],
+  "assets/dist/case-study.css": [
+    "assets/css/case-study/capabilities.css",
+    "assets/css/case-study/engineering-highlights.css",
+    "assets/css/case-study/motion.css"
+  ],
+  "index.html": [
+    "src/home/html/head.html",
+    "src/home/css/tokens.css",
+    "src/home/css/buttons.css",
+    "src/home/css/reveal.css",
+    "src/home/css/projects-grid.css",
+    "src/home/css/small-screens.css",
+    "src/home/css/case-study-modal.css",
+    "src/home/css/enterprise-design-layer.css",
+    "src/home/css/refined-button-motion.css",
+    "src/home/html/header.html",
+    "src/home/html/hero.html",
+    "src/home/html/projects.html",
+    "src/home/html/writing.html",
+    "src/home/html/writing-more.html",
+    "src/home/html/about.html",
+    "src/home/html/testimonials.html",
+    "src/home/html/footer.html",
+    "src/home/js/page.js",
+    "src/home/js/projects.js",
+    "src/home/js/project-filters.js",
+    "src/home/js/case-study-markup.js",
+    "src/home/js/case-study.js",
+    "src/home/js/case-study-events.js",
+    "src/home/js/hero.js",
+    "src/home/js/theme.js",
+    "src/home/html/end.html"
+  ]
+}

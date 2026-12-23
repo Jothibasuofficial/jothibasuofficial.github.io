@@ -1,0 +1,24 @@
+    <div class="jb-workspace jsv-ws">
+      <!-- Left: editor + console -->
+      <section class="jsv-col jsv-left" aria-label="Code and console">
+        <div class="jb-panel jsv-editor-panel">
+          <div class="jb-panel-head">
+            <i class="fa-solid fa-code" aria-hidden="true"></i><span data-i18n="editorHead">Source code</span>
+            <span class="end jsv-head-end">
+              <span class="jb-badge new" id="stale" hidden><i class="fa-solid fa-pen" aria-hidden="true"></i> <span data-i18n="edited">Edited</span></span>
+              <span class="jb-badge accent jsv-line" id="line-indicator" aria-live="polite"><span data-i18n="line">Line</span> <b id="line-no">--</b></span>
+              <button type="button" class="jb-icon-btn sm" id="reset-code" data-i18n-tip="resetCode" data-i18n-label="resetCode" data-tip="Restore the example code"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i></button>
+            </span>
+          </div>
+          <div id="editor" class="jsv-editor"></div>
+        </div>
+
+        <div class="jb-panel jsv-console-panel">
+          <div class="jb-panel-head">
+            <i class="fa-solid fa-terminal" aria-hidden="true"></i><span data-i18n="consoleHead">Console</span>
+            <span class="end"><span class="jb-badge" id="log-count" data-tip="Lines printed">0</span></span>
+          </div>
+          <div class="jsv-console jb-scroll" id="console" role="log" aria-live="polite" tabindex="0"></div>
+        </div>
+      </section>
+

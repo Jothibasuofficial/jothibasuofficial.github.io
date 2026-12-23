@@ -1,0 +1,46 @@
+/* ---------------------------------------------------------------- inspector */
+.osi-status-row { display: flex; align-items: center; gap: 10px; }
+.osi-dot { --tone: var(--jb-subtle); flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--tone); box-shadow: 0 0 0 4px color-mix(in srgb, var(--tone) 18%, transparent); transition: background-color var(--jb-t), box-shadow var(--jb-t); }
+.osi-dot[data-tone='accent'] { --tone: var(--jb-accent); }
+.osi-dot[data-tone='warning'] { --tone: var(--jb-warning); }
+.osi-dot[data-tone='success'] { --tone: var(--jb-success); }
+.osi-running .osi-dot { animation: osi-ping 1.4s ease-out infinite; }
+#osi-status-text { font-size: 0.76rem; letter-spacing: 0.04em; overflow-wrap: anywhere; }
+.osi-pdu-id { margin-top: 6px; font-size: 0.68rem; font-weight: 700; color: var(--jb-muted); overflow-wrap: anywhere; }
+.osi-detail { margin-top: 8px; font-size: 0.8rem; font-style: italic; color: var(--jb-muted); line-height: 1.55; }
+.osi-hdr-title { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.osi-hdr-title b { display: block; font-size: 0.92rem; }
+.osi-hdr-title small { display: block; font-size: 0.7rem; color: var(--jb-muted); font-weight: 600; }
+.osi-fields { display: grid; margin: 0; }
+.osi-fields div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 5px 2px; border-bottom: 1px dashed var(--jb-line); }
+.osi-fields dt { font-size: 0.72rem; font-weight: 600; color: var(--jb-muted); flex: none; }
+.osi-fields dd { margin: 0; font-size: 0.7rem; font-weight: 700; text-align: right; overflow-wrap: anywhere; }
+.osi-fields .osi-changed dd { animation: osi-hl 1.2s var(--jb-ease-out); }
+.osi-note { margin-top: 10px; font-size: 0.76rem; color: var(--jb-muted); line-height: 1.55; }
+.osi-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 12px; }
+.osi-kpis > div { padding: 8px 4px; border-radius: var(--jb-r-sm); background: var(--jb-bg); border: 1px solid var(--jb-line); text-align: center; }
+.osi-kpis b { display: block; font-size: 1.05rem; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.osi-kpis span { font-size: 0.6rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--jb-muted); }
+.osi-mtu { display: grid; gap: 6px; }
+.osi-mtu-row { display: flex; justify-content: space-between; gap: 8px; font-size: 0.72rem; font-weight: 600; }
+.osi-log { max-height: 240px; overflow: auto; padding: 8px; }
+.osi-log > div { font-size: 0.68rem; }
+.osi-log > div span { color: var(--jb-text); }
+.osi-log > div.info { color: inherit; } .osi-log > div.info time { color: var(--jb-accent); }
+.osi-log > div.warn time { color: var(--jb-warning); } .osi-log > div.ok time { color: var(--jb-success); }
+.osi-log:empty::before { content: 'Steps appear here as the trace runs.'; display: block; padding: 6px 8px; color: var(--jb-subtle); font: 500 0.72rem var(--jb-font); }
+
+/* ---------------------------------------------------------------- micro-interaction keyframes */
+.osi-bump { animation: osi-bump 0.45s var(--jb-ease-spring); }
+.osi-fade { animation: jb-fade 0.4s ease; }
+.osi-flash { animation: jb-flash 0.8s var(--jb-ease-out); }
+@keyframes osi-bump { 40% { transform: scale(1.12); } }
+@keyframes osi-caret { 50% { opacity: 1; } }
+@keyframes osi-sent { 30% { background: color-mix(in srgb, var(--jb-success) 18%, var(--jb-bg)); border-color: var(--jb-success); } }
+@keyframes osi-blink { from { opacity: 0.3; } to { opacity: 1; } }
+@keyframes osi-dash { to { stroke-dashoffset: -18; } }
+@keyframes osi-bits { to { background-position: 10px 0; } }
+@keyframes osi-flip { from { transform: rotateX(90deg); opacity: 0.2; } }
+@keyframes osi-hl { 0% { background: color-mix(in srgb, var(--jb-pink) 22%, transparent); } 100% { background: transparent; } }
+@keyframes osi-ping { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--tone) 45%, transparent); } 100% { box-shadow: 0 0 0 9px transparent; } }
+@keyframes osi-ticker { from { text-indent: 0; } to { text-indent: -24ch; } }

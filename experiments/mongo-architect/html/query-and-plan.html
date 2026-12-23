@@ -1,0 +1,62 @@
+    <div class="jb-workspace ma-ws">
+      <!-- 1. Query -->
+      <section class="jb-panel ma-query" aria-labelledby="ma-q-h">
+        <div class="jb-panel-head">
+          <i class="fa-solid fa-code" aria-hidden="true"></i><span id="ma-q-h">1. Your query</span>
+          <span class="end ma-edit">
+            <span class="jb-badge" id="ma-mode">Read-only</span>
+            <label class="jb-switch" data-tip="Edit the query (E)"><input type="checkbox" id="ma-edit" aria-label="Edit mode"><span></span></label>
+          </span>
+        </div>
+        <div class="ma-editor" id="ma-editor" data-tip="Read-only example. Switch on Edit (E) to change it." data-tip-pos="up">
+          <div class="ma-gutter" aria-hidden="true"></div>
+          <div class="ma-code">
+            <pre class="ma-hl" aria-hidden="true"><code></code></pre>
+            <textarea id="ma-text" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" readonly aria-label="MongoDB query" aria-describedby="ma-status"></textarea>
+          </div>
+        </div>
+        <div class="ma-status" id="ma-status" role="status" aria-live="polite"></div>
+      </section>
+
+      <!-- Indexes + advice -->
+      <section class="jb-panel ma-indexes" aria-labelledby="ma-ix-h">
+        <div class="jb-panel-head">
+          <i class="fa-solid fa-key" aria-hidden="true"></i><span id="ma-ix-h">Indexes &amp; advice</span>
+          <span class="end"><button type="button" class="jb-btn ghost sm" id="ma-reset-ix" data-tip="Restore the example's indexes (X)"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Reset</button></span>
+        </div>
+        <div class="jb-panel-body jb-scroll ma-ix-body">
+          <div data-ix-list></div>
+          <div data-ix-advice aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- 3 + 4. Plan map and explanation -->
+      <section class="ma-plan" aria-labelledby="ma-map-h">
+        <div class="jb-stage grid-bg ma-stage" id="ma-stage">
+          <div class="ma-stage-bar">
+            <div class="ma-stage-title">
+              <span class="jb-label" id="ma-map-h"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i> 3. Execution flow map</span>
+              <span class="ma-flow-note" data-tip="Leaves read from storage; each parent pulls documents from its child" data-tip-pos="up"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i> Data flows from bottom up</span>
+            </div>
+            <div class="ma-legend" id="ma-legend" role="list" aria-label="Step types"></div>
+            <div class="ma-zoom" role="group" aria-label="Zoom">
+              <button type="button" class="jb-icon-btn sm" id="ma-zoom-in" aria-label="Zoom in" data-tip="Zoom in (+)"><i class="fa-solid fa-plus" aria-hidden="true"></i></button>
+              <button type="button" class="jb-icon-btn sm" id="ma-zoom-out" aria-label="Zoom out" data-tip="Zoom out (-)"><i class="fa-solid fa-minus" aria-hidden="true"></i></button>
+              <button type="button" class="jb-btn sm" id="ma-zoom-reset" data-tip="Fit to view (0)"><i class="fa-solid fa-arrows-to-dot" aria-hidden="true"></i> Reset</button>
+            </div>
+          </div>
+          <div class="ma-canvas">
+            <svg id="ma-svg" role="group" aria-label="Execution plan tree. Tab to a stage, arrow keys to move, Enter for details."></svg>
+          </div>
+          <div class="ma-tip" id="ma-tip" role="tooltip" hidden></div>
+        </div>
+
+        <section class="jb-panel ma-detail" id="ma-detail" aria-live="polite" aria-labelledby="ma-d-h">
+          <div class="jb-panel-head">
+            <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><span id="ma-d-h">4. Friendly code review explanation</span>
+            <span class="end"><button type="button" class="jb-icon-btn sm" data-detail-close aria-label="Close explanation (Esc)" data-tip="Close (Esc)" hidden><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></span>
+          </div>
+          <div class="jb-panel-body jb-scroll" data-detail-body></div>
+        </section>
+      </section>
+

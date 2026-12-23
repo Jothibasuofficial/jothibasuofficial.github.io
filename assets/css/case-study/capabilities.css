@@ -1,0 +1,74 @@
+/* Case study: Capabilities explorer and Engineering highlights.
+   Drawings come from assets/js/case-art/, behaviour from assets/js/case-sections/.
+   Loaded after the page styles, so it only needs its own class names. */
+
+/* ---------- find box ---------- */
+.cs-find .cs-cnt { position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); font-size: .76rem; font-weight: 700; color: var(--text-muted); pointer-events: none; }
+.cs-find input { padding-right: 9.5rem; transition: border-color .25s, box-shadow .25s; }
+.cs-find input::-webkit-search-cancel-button { display: none; }
+.cs-find kbd { font: 700 .68rem 'JetBrains Mono', monospace; padding: .12rem .42rem; border-radius: 6px; border: 1px solid var(--border-color); background: var(--bg-main); }
+@media (hover: none) { .cs-find kbd { display: none; } .cs-find input { padding-right: 1rem; } .cs-find input:not(:placeholder-shown) { padding-right: 6.6rem; } }
+.cs-find:focus-within > i { color: var(--accent-blue); }
+.cs-sec mark { background: color-mix(in srgb, var(--accent-blue) 24%, transparent); color: inherit; border-radius: 4px; padding: 0 2px; }
+
+/* ---------- Capabilities: list on the left, live drawing on the right ---------- */
+.cx { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); border: 1px solid var(--border-color); border-radius: 22px; background: var(--bg-card); overflow: hidden; box-shadow: var(--shadow-1); overflow-anchor: none; }
+.cx[hidden] { display: none; }
+.cx-nav { position: relative; padding: .6rem; border-right: 1px solid var(--border-color); display: flex; }
+.cx-list { position: relative; z-index: 1; display: flex; flex-direction: column; width: 100%; }
+.cs-cap { flex: 1 0 auto; display: flex; flex-direction: column; }
+.cs-cap[hidden] { display: none; }
+.cx-row { flex: 1; display: flex; align-items: center; gap: .8rem; width: 100%; min-height: 46px; padding: .6rem .8rem; text-align: left; border-radius: 13px; cursor: pointer; color: var(--text-main); }
+.cx-ic { flex: none; width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; font-size: .8rem; color: var(--text-muted); transition: color .3s, background .3s, transform .45s var(--ease-pro); }
+.cx-tx { min-width: 0; }
+.cx-row .t { display: block; font-size: .9rem; font-weight: 700; line-height: 1.35; transition: transform .45s var(--ease-pro); }
+.cx-row .d { display: block; font-size: .82rem; font-weight: 500; line-height: 1.55; color: var(--text-muted); margin-top: .2rem; }
+.cx.few .cx-row { align-items: flex-start; padding: .95rem .85rem; }
+.cx.few .cx-list { justify-content: center; } .cx.few .cs-cap { flex: 0 0 auto; }
+.cx.many .cs-cap { max-height: 60px; }
+.cx.many .cx-row .d { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.cx-row:active .cx-ic { transform: scale(.88); }
+@media (hover: hover) { .cx-row:hover .cx-ic { color: var(--accent-blue); transform: translateY(-1px); } .cx-row[aria-expanded="false"]:hover .t { transform: translateX(3px); } }
+.cx-row[aria-expanded="true"] .cx-ic { color: var(--pk); background: var(--pc); }
+
+/* the highlight that glides from row to row, with the time left drawn down its edge */
+.cx-ind { position: absolute; z-index: 0; left: .6rem; right: .6rem; top: 0; height: 46px; border-radius: 13px; background: var(--bg-main); box-shadow: 0 0 0 1px var(--border-color), 0 8px 20px -12px rgba(17,17,28,.35); transition: transform .55s cubic-bezier(.3, 1.25, .4, 1), height .4s var(--ease-pro); overflow: hidden; }
+.cx-ind.still { transition: none; }
+.cx-ind b { position: absolute; left: 0; bottom: 0; height: 2.5px; width: 100%; background: var(--pc); transform: scaleX(0); transform-origin: left; }
+.cx.auto .cx-ind b.run { animation: cx-time 6.5s linear forwards; }
+.cx.auto:not(.live) .cx-ind b, .cx.auto.hold .cx-ind b { animation-play-state: paused; }
+@keyframes cx-time { to { transform: scaleX(1); } }
+
+.cx-stage { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 340px; background: radial-gradient(90% 70% at 50% 0%, color-mix(in srgb, var(--pc) 15%, transparent), transparent 75%); overflow: hidden; }
+.cx-stage::before { content: ''; position: absolute; inset: 0; background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 40%), color-mix(in srgb, var(--pc) 15%, transparent), transparent 70%); opacity: 0; transition: opacity .4s; pointer-events: none; }
+@media (hover: hover) { .cx-stage:hover::before { opacity: 1; } }
+.cx-art { position: relative; flex: 1; display: grid; place-items: center; padding: 1.3rem 1.2rem .4rem; }
+.cx.few .cx-art { padding-bottom: 2.6rem; }
+.cx-art > svg { grid-area: 1 / 1; width: 100%; max-width: 470px; height: auto; }
+.cx-art > svg.out { animation: cx-out .22s ease-in forwards; }
+@keyframes cx-out { to { opacity: 0; transform: scale(.975); } }
+.cx-cap { position: relative; margin: 0; padding: .4rem 6.6rem 1.35rem 1.6rem; min-height: 6.1rem; font-size: .95rem; font-weight: 600; line-height: 1.6; color: var(--text-main); text-wrap: pretty; }
+.cx.few .cx-cap { display: none; }
+.cx-cap.in { animation: cx-cap .5s var(--ease-pro) both; }
+@keyframes cx-cap { from { opacity: 0; transform: translateY(8px); } }
+.cx-ctl { position: absolute; right: .9rem; bottom: .9rem; display: flex; gap: .35rem; }
+.cx-ctl button { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-size: .74rem; color: var(--text-muted); background: color-mix(in srgb, var(--bg-main) 80%, transparent); border: 1px solid var(--border-color); cursor: pointer; transition: color .25s, border-color .25s, transform .3s var(--ease-pro); }
+.cx-ctl button:hover { color: var(--accent-blue); border-color: var(--accent-blue); }
+.cx-ctl button:active { transform: scale(.92); }
+.cx-ctl .rp i { transition: transform .6s var(--ease-pro); } .cx-ctl .rp:hover i { transform: rotate(-180deg); }
+
+/* phones: the drawing opens inside the row you tap */
+@media (max-width: 700px) {
+  .cx { grid-template-columns: 1fr; border-radius: 18px; }
+  .cx-nav { border-right: 0; padding: .4rem; }
+  .cx-ind { left: .4rem; right: .4rem; }
+  .cx-row, .cx.few .cx-row { flex: none; align-items: center; min-height: 54px; padding: .6rem .7rem; }
+  .cx.many .cs-cap, .cx.few .cs-cap { flex: none; max-height: none; }
+  .cx-row::after { content: ''; flex: none; margin-left: auto; width: 8px; height: 8px; border: solid var(--text-muted); border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); transition: transform .4s var(--ease-pro); }
+  .cx-row[aria-expanded="true"]::after { transform: translateY(2px) rotate(-135deg); }
+  .cx .cx-row .d { display: none; }
+  .cx-stage { min-height: 0; margin: 0 .3rem .4rem; border-radius: 14px; }
+  .cx-art, .cx.few .cx-art { padding: .3rem .3rem 0; }
+  .cx .cx-cap, .cx.few .cx-cap { display: block; min-height: 0; padding: .3rem 3.4rem 1.1rem .7rem; font-size: .92rem; font-weight: 500; color: var(--text-muted); }
+  .cx-ctl { right: .5rem; bottom: .7rem; } .cx-ctl .pp { display: none; } .cx-ctl button { width: 40px; height: 40px; }
+}

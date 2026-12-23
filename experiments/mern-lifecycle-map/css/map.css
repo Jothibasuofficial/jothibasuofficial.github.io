@@ -1,0 +1,78 @@
+/* ---------- SVG: shared ---------- */
+.mlm-map text { font-family: var(--jb-font); }
+.mlm-map .pat { fill: var(--jb-line-strong); }
+.mlm-node { cursor: pointer; outline: none; transition: filter var(--jb-t) var(--jb-ease); }
+.mlm-node .inner { transform-box: fill-box; transform-origin: center; }
+.mlm-node .frame { fill: var(--jb-elevated); stroke: var(--jb-line-strong); stroke-width: 1.5; transition: stroke var(--jb-t); }
+.mlm-node .ring { fill: none; stroke: var(--tone); stroke-width: 2; opacity: 0; transition: opacity var(--jb-t) var(--jb-ease); }
+.mlm-node:hover .ring { opacity: 0.35; }
+.mlm-node:focus-visible .ring { opacity: 1; stroke-dasharray: 5 4; }
+.mlm-node.is-visited:not(.is-active) .frame { stroke: color-mix(in srgb, var(--tone) 50%, var(--jb-line-strong)); }
+.mlm-node.is-active { filter: drop-shadow(0 6px 18px color-mix(in srgb, var(--tone) 38%, transparent)); }
+.mlm-node.is-active .frame { stroke: var(--tone); stroke-width: 2; }
+.mlm-node.is-active .ring { opacity: 0.6; }
+body[data-status='running'] .mlm-node.is-active .ring { animation: mlm-ring 1.6s var(--jb-ease) infinite; }
+.mlm-node.is-sending .frame { stroke: color-mix(in srgb, var(--tone) 70%, var(--jb-line-strong)); }
+.mlm-node .nlabel { font-size: 12.5px; font-weight: 800; fill: var(--jb-text); letter-spacing: -0.01em; }
+.mlm-node .nsub { font-family: var(--jb-mono); font-size: 9.5px; font-weight: 500; fill: var(--jb-muted); }
+.mlm-node.is-active .nlabel { fill: var(--tone); }
+@keyframes mlm-ring { 0%, 100% { opacity: 0.25; } 50% { opacity: 0.8; } }
+.mlm-bump { animation: mlm-bump 0.5s var(--jb-ease-spring); }
+.mlm-pulse { animation: mlm-pulse 0.7s var(--jb-ease-spring); }
+.mlm-shake { animation: jb-shake 0.5s var(--jb-ease); }
+@keyframes mlm-bump { 40% { transform: scale(1.035); } }
+@keyframes mlm-pulse { 30% { transform: scale(1.08); } 60% { transform: scale(0.98); } }
+
+/* ---------- SVG: React client ---------- */
+.mlm-map .bar { fill: var(--jb-surface-2); }
+.mlm-map .dot.r { fill: var(--jb-danger); } .mlm-map .dot.y { fill: var(--jb-warning); } .mlm-map .dot.g { fill: var(--jb-success); }
+.mlm-map .url { fill: var(--jb-bg); stroke: var(--jb-line); }
+.mlm-map .url-t { font-family: var(--jb-mono); font-size: 7.5px; fill: var(--jb-muted); }
+.mlm-map .screen .h { font-size: 10px; font-weight: 800; fill: var(--jb-text); }
+.mlm-map .flabel { font-size: 7px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; fill: var(--jb-subtle); }
+.mlm-map .input { fill: var(--jb-bg); stroke: var(--jb-line-strong); transition: stroke var(--jb-t-fast); }
+.mlm-map .input.focus { stroke: var(--jb-accent); stroke-width: 1.5; }
+.mlm-map .input.bad { stroke: var(--jb-danger); stroke-width: 1.5; }
+.mlm-map .val { font-family: var(--jb-mono); font-size: 8.5px; fill: var(--jb-text); }
+.mlm-map .caret { fill: var(--jb-accent); opacity: 0; }
+.mlm-map .caret.on { opacity: 1; }
+body[data-status='running'] .mlm-map .caret.on { animation: mlm-blink 0.9s steps(2, start) infinite; }
+.mlm-map .btn-bg { fill: var(--jb-accent); transform-box: fill-box; transform-origin: center; transition: transform 0.18s var(--jb-ease-spring), fill var(--jb-t); }
+.mlm-map .btn.pressed .btn-bg { transform: scale(0.92); fill: color-mix(in srgb, var(--jb-accent) 80%, var(--jb-text)); }
+.mlm-map .btn.busy .btn-bg { fill: color-mix(in srgb, var(--jb-accent) 70%, var(--jb-surface)); }
+.mlm-map .btn-t { font-size: 9px; font-weight: 800; fill: var(--jb-on-accent); }
+.mlm-map .spin { opacity: 0; fill: var(--jb-on-accent); }
+.mlm-map .btn.busy .spin { opacity: 1; }
+.mlm-map .btn.busy .spin circle { animation: mlm-dot 0.9s ease-in-out infinite; }
+.mlm-map .spin circle:nth-child(2) { animation-delay: 0.15s; } .mlm-map .spin circle:nth-child(3) { animation-delay: 0.3s; }
+.mlm-map .err-t { font-size: 8.5px; font-weight: 800; fill: var(--jb-danger); }
+.mlm-map .ok { opacity: 0; pointer-events: none; transition: opacity 0.35s var(--jb-ease); }
+.mlm-map .ok.on { opacity: 1; }
+.mlm-map .ok-bg { fill: var(--jb-elevated); }
+.mlm-map .ok-ring { fill: color-mix(in srgb, var(--jb-success) 14%, transparent); stroke: var(--jb-success); stroke-width: 1.5; }
+.mlm-map .ok-tick { fill: none; stroke: var(--jb-success); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 26; stroke-dashoffset: 26; transition: stroke-dashoffset 0.5s 0.15s var(--jb-ease-out); }
+.mlm-map .ok.on .ok-tick { stroke-dashoffset: 0; }
+.mlm-map .ok-t { font-size: 12px; font-weight: 800; fill: var(--jb-success); }
+.mlm-map .ok-d { font-family: var(--jb-mono); font-size: 8px; fill: var(--jb-muted); }
+.mlm-map .avatar { fill: var(--jb-surface-2); stroke: var(--jb-line-strong); transition: fill var(--jb-t); }
+.mlm-map .card.loaded .avatar { fill: var(--jb-accent); stroke: none; }
+.mlm-map .avatar-t { font-size: 10px; font-weight: 800; fill: var(--jb-on-accent); }
+.mlm-map .skel { fill: var(--jb-line); opacity: 0; }
+.mlm-map .card.loading .skel { opacity: 1; animation: mlm-skel 1s ease-in-out infinite alternate; }
+.mlm-map .name { font-size: 10.5px; font-weight: 800; fill: var(--jb-text); }
+.mlm-map .mail { font-family: var(--jb-mono); font-size: 7.5px; fill: var(--jb-muted); }
+.mlm-map .card.loaded .name, .mlm-map .card.loaded .mail { animation: jb-fade 0.4s var(--jb-ease) both; }
+.mlm-map .hint { font-size: 8px; font-weight: 600; font-style: italic; fill: var(--jb-subtle); }
+@keyframes mlm-blink { 50% { opacity: 0.2; } }
+@keyframes mlm-dot { 50% { opacity: 0.3; } }
+@keyframes mlm-skel { from { opacity: 0.45; } to { opacity: 1; } }
+
+/* ---------- SVG: network ---------- */
+.mlm-map .pipe { fill: color-mix(in srgb, var(--tone) 6%, var(--jb-elevated)); stroke: var(--tone); stroke-width: 1.5; stroke-dasharray: 7 5; }
+.mlm-node.is-active .pipe { stroke-width: 2; }
+body[data-status='running'] .mlm-node.is-active .pipe { animation: mlm-march 0.8s linear infinite; }
+.mlm-map .lock { fill: var(--tone); }
+.mlm-map .shackle { fill: none; stroke: var(--tone); stroke-width: 2.2; }
+.mlm-map .n-t { font-size: 11px; font-weight: 800; fill: var(--jb-text); letter-spacing: 0.06em; }
+.mlm-map .n-s { font-family: var(--jb-mono); font-size: 8px; fill: var(--jb-muted); }
+@keyframes mlm-march { to { stroke-dashoffset: -24; } }

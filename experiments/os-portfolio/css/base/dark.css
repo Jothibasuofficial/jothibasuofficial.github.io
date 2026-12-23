@@ -1,0 +1,43 @@
+/* ===== DARK ===== */
+[data-theme="dark"] {
+  --text-primary: #f5f5f7;
+  --text-secondary: rgba(235, 235, 245, 0.62);
+  --text-tertiary: rgba(235, 235, 245, 0.36);
+  --win-bg: rgba(40, 40, 46, 0.78);
+  --side-bg: rgba(28, 28, 34, 0.55);
+  --pane-bg: rgba(30, 30, 35, 0.88);
+  --pane-alt: rgba(44, 44, 51, 0.92);
+  --bg-glass: rgba(38, 38, 44, 0.76);
+  --bg-card: rgba(58, 58, 66, 0.55);
+  --menubar-bg: rgba(18, 18, 24, 0.45);
+  --dock-bg: rgba(40, 40, 50, 0.42);
+  --sep: rgba(255, 255, 255, 0.1);
+  --border: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.2);
+  --fill: rgba(255, 255, 255, 0.06);
+  --fill-2: rgba(255, 255, 255, 0.1);
+  --fill-3: rgba(255, 255, 255, 0.16);
+  --hover-bg: rgba(255, 255, 255, 0.09);
+  --specular-top: rgba(255, 255, 255, 0.16);
+  --specular-side: rgba(255, 255, 255, 0.08);
+  --glass-rim: rgba(255, 255, 255, 0.26);
+  --shadow-win: 0 0 0 0.5px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.07), 0 30px 90px rgba(0, 0, 0, 0.6), 0 10px 30px rgba(0, 0, 0, 0.35);
+  --shadow-win-off: 0 0 0 0.5px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.05), 0 14px 40px rgba(0, 0, 0, 0.45);
+  --shadow-pop: 0 0 0 0.5px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.08), 0 20px 56px rgba(0, 0, 0, 0.6);
+  --tl-off: #56565c;
+  --bubble-in: rgba(255, 255, 255, 0.14);
+  --term-bg: rgba(22, 22, 27, 0.86); --term-fg: #e8e8ea; --term-dim: rgba(232, 232, 234, 0.5);
+  --term-green: #4ade80; --term-blue: #6cb4ff; --term-yellow: #f5c542; --term-red: #ff6b6b; --term-magenta: #e08bff; --term-cyan: #5ce1e6;
+}
+
+/* ===== KEYBOARD FOCUS ===== */
+:focus { outline: none; }
+:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 55%, transparent); outline-offset: 1px; border-radius: 8px; }
+::selection { background: color-mix(in srgb, var(--accent) 38%, transparent); }
+
+/* ===== OVERLAY SCROLLBARS ===== */
+::-webkit-scrollbar { width: 12px; height: 12px; background: transparent; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(128, 128, 134, 0.4); border: 3px solid transparent; background-clip: padding-box; border-radius: 8px; min-height: 36px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(128, 128, 134, 0.65); background-clip: padding-box; }
+::-webkit-scrollbar-corner { background: transparent; }

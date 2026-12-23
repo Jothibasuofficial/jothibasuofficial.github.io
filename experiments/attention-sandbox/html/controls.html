@@ -1,0 +1,72 @@
+    <div class="jb-workspace as-workspace">
+      <!-- Controls -->
+      <aside class="as-col as-left" id="as-controls" aria-label="Controls">
+        <section class="jb-panel">
+          <h2 class="jb-panel-head"><i class="fa-solid fa-keyboard" aria-hidden="true"></i> 1 · Your sentence</h2>
+          <div class="jb-panel-body as-stack">
+            <form class="as-prompt" id="as-form" autocomplete="off">
+              <label class="jb-sr" for="as-input">Sentence to analyse</label>
+              <input class="jb-input" id="as-input" type="text" spellcheck="false" placeholder="Type any sentence…">
+              <button class="jb-btn primary as-run" id="as-run" type="submit" aria-label="Run the attention pipeline" data-tip="Run (Enter)"><i class="fa-solid fa-bolt" aria-hidden="true"></i></button>
+            </form>
+            <div class="as-meta"><span id="as-count" aria-live="polite">0 tokens</span><span id="as-chars" class="jb-mono">0/160</span></div>
+            <div class="jb-field">
+              <span class="jb-label">Presets</span>
+              <div class="jb-chips as-presets" id="as-presets"></div>
+            </div>
+            <div class="jb-field">
+              <span class="jb-label">Tokenizer <kbd class="jb-kbd">T</kbd></span>
+              <div class="jb-seg as-seg" id="as-tokenizer" role="group" aria-label="Tokenizer"></div>
+              <p class="as-hint" id="as-tokenizer-hint"></p>
+            </div>
+          </div>
+        </section>
+
+        <section class="jb-panel">
+          <h2 class="jb-panel-head"><i class="fa-solid fa-eye" aria-hidden="true"></i> 2 · Attention head <span class="end">lens behaviour</span></h2>
+          <div class="jb-panel-body as-stack">
+            <div class="as-heads" id="as-heads" role="radiogroup" aria-label="Attention head"></div>
+            <div class="jb-field">
+              <label class="as-range-label" for="as-temp"><span class="jb-label">Softmax temperature</span><output id="as-temp-out" class="jb-mono" for="as-temp">1.00</output></label>
+              <input class="jb-range" id="as-temp" type="range" value="1" aria-describedby="as-temp-hint">
+              <p class="as-hint" id="as-temp-hint">Low T sharpens focus, high T spreads it out. <kbd class="jb-kbd">-</kbd> <kbd class="jb-kbd">=</kbd></p>
+            </div>
+            <label class="as-toggle">
+              <span><b>Causal mask</b><small>Decoder-style: no peeking at later words <kbd class="jb-kbd">M</kbd></small></span>
+              <span class="jb-switch"><input type="checkbox" id="as-causal"><span></span></span>
+            </label>
+            <div class="jb-field">
+              <label class="as-range-label" for="as-speed"><span class="jb-label">Pipeline speed</span><output id="as-speed-out" class="jb-mono" for="as-speed">1.0×</output></label>
+              <input class="jb-range" id="as-speed" type="range" value="1">
+            </div>
+          </div>
+        </section>
+
+        <section class="jb-panel as-analogy">
+          <h2 class="jb-panel-head"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Plain-English analogy</h2>
+          <div class="jb-panel-body">
+            <p class="as-intro" id="as-intro">Think of this like a <em>lively cocktail party</em>. Words are guests. When someone speaks, notice who they make eye contact with to understand the full conversation context.</p>
+            <div class="as-analogy-body" id="as-analogy-body" aria-live="polite">
+              <h3 id="as-analogy-title"></h3>
+              <p id="as-analogy-text"></p>
+            </div>
+            <p class="as-how"><b>How this head scores</b> <span id="as-how"></span></p>
+          </div>
+        </section>
+
+        <section class="jb-panel as-maths">
+          <h2 class="jb-panel-head"><i class="fa-solid fa-square-root-variable" aria-hidden="true"></i> The maths</h2>
+          <div class="jb-panel-body">
+            <p class="as-eq">Attention(Q, K, V) = softmax(Q·Kᵀ / √d<sub>k</sub>) · V</p>
+            <ol class="as-steps">
+              <li><b>Tokenize</b> the text and look up a vector for each token, plus a sinusoidal <em>position</em> signal.</li>
+              <li><b>Project</b> every vector into a query <i>q = xW<sub>Q</sub></i>, key <i>k = xW<sub>K</sub></i> and value <i>v = xW<sub>V</sub></i>.</li>
+              <li><b>Score</b> each pair: <i>q·k / √d<sub>k</sub></i> says how relevant key <i>j</i> is to query <i>i</i>.</li>
+              <li><b>Softmax</b> each row (after dividing by temperature T) so the weights are positive and sum to 1.</li>
+              <li><b>Mix</b> the values: the token's new context vector is <i>z = Σ a·v</i>.</li>
+            </ol>
+            <p class="as-note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Toy model: 16-dimensional embeddings built from a seeded hash and a small hand-written lexicon, not a trained network. Three heads use hand-written rules that imitate patterns found in trained models; the chaotic head is a genuine Q·Kᵀ with random, untrained weights.</p>
+          </div>
+        </section>
+      </aside>
+

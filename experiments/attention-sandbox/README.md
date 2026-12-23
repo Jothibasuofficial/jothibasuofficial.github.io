@@ -67,7 +67,7 @@ The shared header also provides `[` / `]` (previous / next playground), `Shift+D
 ```
 attention-sandbox/
 ├── index.html                markup only; header comes from the shared chrome (#jb-chrome)
-├── css/attention-sandbox.css playground-only styles on var(--jb-*) tokens
+├── css/*.css                 playground-only styles on var(--jb-*) tokens
 ├── js/
 │   ├── data/                 config.js (sizes, ranges, pipeline timing) · heads.js (heads + copy) · presets.js · lexicon.js
 │   ├── core/                 pure, deterministic, DOM-free
@@ -78,18 +78,11 @@ attention-sandbox/
 │   │   ├── attention.js      scaled scores, softmax with temperature + causal mask, entropy, mean, top-k
 │   │   └── model.js          AttentionModel extends JB.core.Emitter: state → result, emits 'change'
 │   ├── ui/                   JB.core.Component subclasses
-│   │   ├── util.js           token palette for canvas, *emphasis* renderer, formatters
-│   │   ├── controls.js       sidebar: presets, tokenizer seg, heads radio group, ranges, switch
-│   │   ├── token-strip.js    L1 chips (diffed, pop-in, attention tint)
-│   │   ├── embedding-map.js  L2 canvas (eased PCA positions, similarity edges, label collision avoidance)
-│   │   ├── attention-flow.js L3 SVG arcs (CSS-eased width/opacity)
-│   │   ├── heatmap.js        L3 matrix grid
-│   │   ├── inspector.js      KPIs + focused-token detail
-│   │   ├── log-panel.js      inference log
-│   │   └── pipeline-runner.js staged Run animation
+│   │                         util · controls · token-strip (L1) · embedding-map (L2 canvas) · attention-flow (L3 arcs)
+│   │                         heatmap (L3 matrix) · inspector · log-panel · pipeline-runner
 │   └── main.js               composition root: model ↔ views, focus state, persistence, shortcuts
 └── tests/
-    ├── attention-sandbox.test.js  node:test unit suite (data + core)
+    ├── *.test.js  node:test unit suite (data + core)
     └── attention-sandbox.e2e.mjs  headless-Chrome spec for every feature above
 ```
 
@@ -100,6 +93,6 @@ Namespace: `JB.pg.attentionSandbox.*`. The running app is exposed as `JB.pg.atte
 From `experiments/`:
 
 ```bash
-node --test attention-sandbox/tests/                    # unit: tokenizer edge cases, row sums, masking, determinism, head rules
+node tools/test-unit.mjs attention-sandbox              # unit: tokenizer edge cases, row sums, masking, determinism, head rules
 node tests/e2e/run.mjs attention-sandbox --shots        # smoke + feature spec; screenshots in tests/e2e/artifacts/
 ```

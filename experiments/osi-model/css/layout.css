@@ -1,0 +1,41 @@
+/* =============================================================================
+ * OSI Model Explorer: only what is unique to this playground.
+ * Buttons, panels, chips, segmented controls, switches, ranges, badges, meters,
+ * logs, tooltips and the page shell come from ../shared/dist/jb.css.
+ * Every colour is a token or derived from one with color-mix(), so light and
+ * dark themes follow the main portfolio automatically.
+ * ========================================================================== */
+
+/* Layer palette: a ramp from brand blue (L7) through pink (L4) to amber (L1). */
+.osi {
+  --osi-l7: var(--jb-blue);
+  --osi-l6: color-mix(in oklab, var(--jb-blue) 68%, var(--jb-pink));
+  --osi-l5: color-mix(in oklab, var(--jb-blue) 34%, var(--jb-pink));
+  --osi-l4: var(--jb-pink);
+  --osi-l3: color-mix(in oklab, var(--jb-pink) 62%, var(--jb-warning));
+  --osi-l2: color-mix(in oklab, var(--jb-pink) 30%, var(--jb-warning));
+  --osi-l1: var(--jb-warning);
+  --osi-rung: 30px;
+  --osi-device-h: 190px;
+  --osi-token: 22px;
+}
+
+/* ---------------------------------------------------------------- shell */
+.osi-head .actions { align-items: center; }
+.osi-status { min-height: 26px; transition: background-color var(--jb-t), color var(--jb-t); }
+.osi-status[data-state='playing'], .osi-status[data-state='stepping'] { background: var(--jb-accent-soft); color: var(--jb-accent); }
+.osi-status[data-state='paused'] { background: color-mix(in srgb, var(--jb-warning) 14%, transparent); color: var(--jb-warning); }
+.osi-status[data-state='playing'] i, .osi-status[data-state='stepping'] i { animation: jb-pulse 1.2s ease-in-out infinite; }
+#osi-play { min-width: 160px; }
+
+.osi-ws { grid-template-columns: 290px minmax(0, 1fr) 320px; grid-template-rows: minmax(0, 1fr); grid-template-areas: 'side center insp'; }
+.osi-side { grid-area: side; display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+.osi-center { grid-area: center; display: flex; flex-direction: column; gap: var(--jb-s2); min-height: 0; }
+.osi-insp { grid-area: insp; display: flex; flex-direction: column; gap: var(--jb-s3); min-height: 0; overflow: auto; padding-bottom: 2px; }
+
+/* ---------------------------------------------------------------- toolbar */
+.osi-toolbar { gap: 6px; }
+.osi-scrub { flex: 1 1 140px; display: flex; align-items: center; min-width: 120px; padding-inline: 6px; }
+.osi-step-count { font-size: 0.72rem; font-weight: 700; color: var(--jb-muted); font-variant-numeric: tabular-nums; }
+.osi-follow { display: inline-flex; align-items: center; gap: 8px; font-size: 0.75rem; font-weight: 700; color: var(--jb-muted); cursor: pointer; padding-inline: 4px; }
+.osi-step-label { font-size: 0.8rem; font-weight: 600; color: var(--jb-muted); padding-inline: 6px; min-height: 1.3em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

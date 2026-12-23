@@ -1,12 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const JB = require('../../tests/helpers/jb');
-require('../../shared/course/sim.js');
-require('../../shared/course/art.js');
-require('../js/data/lessons.js');
-require('../js/core/lab.js');
-require('../js/core/swarm.js');
-require('../js/ui/art.js');
+const JB = require('../../tests/helpers/jb').load('ai-agents', 'js/ui/art');
 const { lessons, Sim, Swarm } = JB.pg.aiAgents;
 const lab = lessons.list.filter((l) => !l.live);
 

@@ -73,6 +73,6 @@ Limits: synchronous code only (timers and promises are not traced). Block-scoped
 
 ```bash
 cd experiments
-node --test stack-vs-heap/tests/                 # unit: data, lexer, instrumenter, tracer, timeline, narrator, layout, routing
+node tools/test-unit.mjs stack-vs-heap           # unit: data, lexer, instrumenter, tracer, timeline, narrator, layout, routing
 node tests/e2e/run.mjs stack-vs-heap --shots     # smoke + tests/stack-vs-heap.e2e.mjs
 ```

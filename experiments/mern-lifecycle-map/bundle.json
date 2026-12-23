@@ -1,0 +1,51 @@
+{
+  "dist/app.js": [
+    "js/data/nodes.js",
+    "js/data/copy.js",
+    "js/data/scenarios/messages.js",
+    "js/data/scenarios/register.js",
+    "js/data/scenarios/profile.js",
+    "js/data/scenarios/duplicate.js",
+    "js/data/scenarios.js",
+    "js/core/timeline.js",
+    "js/core/world/kit.js",
+    "js/core/world/apply.js",
+    "js/core/world.js",
+    "js/core/geometry.js",
+    "js/core/format.js",
+    "js/core/lifecycle/position.js",
+    "js/core/lifecycle.js",
+    "js/ui/map-view/kit.js",
+    "js/ui/map-view/places.js",
+    "js/ui/map-view/browser.js",
+    "js/ui/map-view/build.js",
+    "js/ui/map-view/live.js",
+    "js/ui/map-view/packet.js",
+    "js/ui/map-view.js",
+    "js/ui/panels/code.js",
+    "js/ui/panels/logs.js",
+    "js/ui/panels/hud.js",
+    "js/ui/panels.js",
+    "js/ui/step-list.js",
+    "js/ui/transport.js",
+    "js/main/render.js",
+    "js/main/actions.js",
+    "js/main/views.js",
+    "js/main/events.js",
+    "js/main/shortcuts.js",
+    "js/main.js"
+  ],
+  "dist/app.css": [
+    "css/stage.css",
+    "css/map.css",
+    "css/map-parts.css",
+    "css/step-list.css",
+    "css/responsive.css"
+  ],
+  "index.html": [
+    "html/head.html",
+    "html/intro.html",
+    "html/debugger.html",
+    "html/scripts.html"
+  ]
+}

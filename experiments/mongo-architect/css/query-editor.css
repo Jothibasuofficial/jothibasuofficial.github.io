@@ -1,0 +1,51 @@
+/* ---------- Workspace layout ---------- */
+/* Shared `.jb-app { flex: 1 }` resolves to flex-basis 0%, which lets content size a .fill app in the
+   auto-height body column; pin the basis so the full-height layout holds (proposed as a shared fix). */
+.jb-app.fill.ma-app { flex: 0 0 auto; }
+.ma-ws {
+  grid-template-columns: 340px minmax(0, 1fr) 330px;
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas: 'query plan metrics' 'indexes plan metrics';
+}
+.ma-query { grid-area: query; display: flex; flex-direction: column; overflow: hidden; }
+.ma-indexes { grid-area: indexes; display: flex; flex-direction: column; }
+.ma-ix-body { flex: 1; min-height: 0; padding: var(--jb-s3); }
+.ma-plan { grid-area: plan; display: flex; flex-direction: column; gap: var(--jb-s4); }
+.ma-metrics { grid-area: metrics; display: flex; flex-direction: column; }
+.ma-m-body { flex: 1; min-height: 0; overflow-x: hidden; }
+.ma-edit { display: inline-flex; align-items: center; gap: var(--jb-s2); }
+.ma-edit .jb-badge.accent { color: var(--jb-accent); }
+
+/* ---------- Query editor (textarea over a highlighted <pre>) ---------- */
+.ma-editor { position: relative; display: grid; grid-template-columns: 40px minmax(0, 1fr); height: var(--ma-editor-h); background: var(--jb-bg); border-bottom: 1px solid var(--jb-line); font: 500 0.78rem/1.7 var(--jb-mono); transition: box-shadow var(--jb-t) var(--jb-ease); }
+.ma-editor.is-editing { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--jb-accent) 45%, transparent); }
+.ma-editor::before { content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0; background: linear-gradient(100deg, transparent 30%, color-mix(in srgb, var(--jb-accent) 14%, transparent) 50%, transparent 70%); background-size: 250% 100%; }
+.ma-editor.ma-scan::before { animation: ma-sweep 0.75s var(--jb-ease-out); }
+@keyframes ma-sweep { 0% { opacity: 1; background-position: 120% 0; } 100% { opacity: 0; background-position: -60% 0; } }
+.ma-gutter { overflow: hidden; padding: 12px 8px 12px 0; text-align: right; color: var(--jb-subtle); background: var(--jb-surface-2); border-right: 1px solid var(--jb-line); user-select: none; }
+.ma-gutter span { display: block; }
+.ma-gutter .is-err { color: var(--jb-danger); font-weight: 700; }
+.ma-code { position: relative; min-width: 0; }
+.ma-hl, .ma-code textarea { position: absolute; inset: 0; margin: 0; padding: 12px 14px; border: 0; font: inherit; letter-spacing: 0; word-spacing: 0; white-space: pre; tab-size: 2; overflow: auto; }
+.ma-hl { pointer-events: none; overflow: hidden; color: var(--jb-text); }
+.ma-code textarea { width: 100%; height: 100%; resize: none; outline: none; background: transparent; color: transparent; caret-color: var(--jb-accent); cursor: default; }
+.ma-editor.is-editing textarea { cursor: text; }
+.ma-code textarea::selection { background: color-mix(in srgb, var(--jb-accent) 22%, transparent); }
+.tk-key { color: var(--jb-accent); }
+.tk-str { color: color-mix(in srgb, var(--jb-success) 80%, var(--jb-text)); }
+.tk-num, .tk-re { color: var(--jb-warning); }
+.tk-op { color: var(--jb-pink); font-weight: 700; }
+.tk-fn { color: var(--jb-info); font-weight: 700; }
+.tk-call { color: var(--ma-projection); }
+.tk-kw { color: var(--ma-projection); font-weight: 700; }
+.tk-coll { color: var(--jb-text); font-weight: 700; }
+.tk-pun { color: var(--jb-muted); }
+.tk-cmt { color: var(--jb-subtle); font-style: italic; }
+.tk-bad { color: var(--jb-danger); }
+mark.ma-err { color: inherit; background: color-mix(in srgb, var(--jb-danger) 18%, transparent); border-radius: 3px; text-decoration: wavy underline var(--jb-danger); text-underline-offset: 3px; }
+.ma-status { display: flex; align-items: center; gap: var(--jb-s2); min-height: 38px; padding: 8px 14px; font-size: 0.72rem; font-weight: 600; color: var(--jb-muted); }
+.ma-status i { color: var(--jb-success); flex: none; }
+.ma-status span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ma-status.is-error { color: var(--jb-danger); }
+.ma-status.is-error i { color: var(--jb-danger); }
+.ma-status.is-error span { white-space: normal; }

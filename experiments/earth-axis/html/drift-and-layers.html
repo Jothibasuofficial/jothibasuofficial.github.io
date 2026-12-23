@@ -1,0 +1,65 @@
+      <!-- ============ Right: drift, tilt & seasons, layers ============ -->
+      <aside class="ea-col ea-right jb-scroll" aria-label="Magnetic drift and seasons">
+        <section class="jb-panel">
+          <h2 class="jb-panel-head"><i class="fa-solid fa-magnet" aria-hidden="true"></i> Magnetic drift <span class="end"><span class="jb-badge accent jb-mono" data-out="yearBadge">2025</span></span></h2>
+          <div class="jb-panel-body" id="ea-drift">
+            <div class="ea-poles">
+              <div class="ea-pole" style="--c: var(--jb-pink)">
+                <div class="ea-pole-h"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i> North dip pole</div>
+                <b class="jb-mono" data-out="nPos">--</b>
+                <dl><div data-tip="Great-circle distance between the magnetic and the geographic pole" data-tip-pos="up"><dt>Offset</dt><dd data-out="nOff">--</dd></div><div data-tip="How far the pole moved in one year around the selected date" data-tip-pos="up"><dt>Speed</dt><dd data-out="nSpeed">--</dd></div></dl>
+              </div>
+              <div class="ea-pole" style="--c: var(--jb-pink)">
+                <div class="ea-pole-h"><i class="fa-solid fa-arrow-down" aria-hidden="true"></i> South dip pole</div>
+                <b class="jb-mono" data-out="sPos">--</b>
+                <dl><div><dt>Offset</dt><dd data-out="sOff">--</dd></div><div><dt>Speed</dt><dd data-out="sSpeed">--</dd></div></dl>
+              </div>
+            </div>
+            <figure class="ea-spark" id="ea-spark">
+              <figcaption>North pole drift speed (km/yr), <span data-spark-span>1900 to 2025</span></figcaption>
+            </figure>
+            <div class="ea-card is-accent"><h3>Magnetic Drift Update</h3><p id="ea-drift-text">--</p></div>
+            <div class="ea-card is-pink"><h3>The Geodynamo Effect</h3><p data-copy="geodynamo"></p></div>
+            <div class="ea-card"><h3 data-copy-title="dipole"></h3><p data-copy="dipole"></p></div>
+          </div>
+        </section>
+
+        <section class="jb-panel">
+          <h2 class="jb-panel-head"><i class="fa-solid fa-sun" aria-hidden="true"></i> Axial tilt &amp; seasons <span class="end jb-mono" data-out="dateBadge">Jun 21</span></h2>
+          <div class="jb-panel-body">
+            <div class="ea-mini">
+              <div data-tip="Axial tilt for the selected year (IAU 2006 formula)"><span>Tilt</span><b class="jb-mono" data-out="obliquity">--</b></div>
+              <div data-tip="Latitude where the Sun is overhead at noon"><span>Sun overhead</span><b class="jb-mono" data-out="subsolar">--</b></div>
+              <div data-tip="90° minus the tilt"><span>Polar circle</span><b class="jb-mono" data-out="polar">--</b></div>
+            </div>
+            <div class="jb-seg ea-seasons" id="ea-season" role="group" aria-label="Season"></div>
+            <div class="ea-day">
+              <label class="jb-label" for="ea-day">Day of year <output class="jb-mono" id="ea-day-out" for="ea-day">Jun 21</output></label>
+              <input class="jb-range" id="ea-day" type="range" min="1" max="365" step="1" value="172">
+            </div>
+            <div class="ea-tilt" id="ea-tilt"></div>
+            <ul class="ea-tilt-legend" role="list">
+              <li class="axis">Spin axis</li><li class="mag">Magnetic N</li><li class="tropic">Tropics</li><li class="polar">Polar circles</li><li class="obs">View latitude</li>
+            </ul>
+            <div class="ea-card is-warn"><h3 data-copy-title="tilt"></h3><p data-copy="tilt"></p></div>
+            <div class="ea-card"><h3 data-copy-title="obliquity"></h3><p data-copy="obliquity"></p></div>
+          </div>
+        </section>
+
+        <section class="jb-panel">
+          <h2 class="jb-panel-head"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Layers</h2>
+          <div class="jb-panel-body ea-layers" id="ea-layers">
+            <label><span><i class="fa-solid fa-rotate" aria-hidden="true"></i> Auto-rotate <kbd class="jb-kbd">R</kbd></span><span class="jb-switch"><input type="checkbox" id="rotation-toggle" data-layer="rotate" checked><span></span></span></label>
+            <label><span><i class="fa-solid fa-cloud" aria-hidden="true"></i> Atmosphere <kbd class="jb-kbd">A</kbd></span><span class="jb-switch"><input type="checkbox" id="atmosphere-toggle" data-layer="atmosphere" checked><span></span></span></label>
+            <label><span><i class="fa-solid fa-draw-polygon" aria-hidden="true"></i> Country borders <kbd class="jb-kbd">B</kbd></span><span class="jb-switch"><input type="checkbox" data-layer="borders" checked><span></span></span></label>
+            <label><span><i class="fa-solid fa-route" aria-hidden="true"></i> Drift trails <kbd class="jb-kbd">T</kbd></span><span class="jb-switch"><input type="checkbox" data-layer="trail" checked><span></span></span></label>
+            <label><span><i class="fa-regular fa-circle" aria-hidden="true"></i> Tilt circles &amp; Sun <kbd class="jb-kbd">C</kbd></span><span class="jb-switch"><input type="checkbox" data-layer="circles" checked><span></span></span></label>
+            <label><span><i class="fa-solid fa-tag" aria-hidden="true"></i> Labels <kbd class="jb-kbd">L</kbd></span><span class="jb-switch"><input type="checkbox" data-layer="labels" checked><span></span></span></label>
+            <label><span><i class="fa-solid fa-border-all" aria-hidden="true"></i> Graticule <kbd class="jb-kbd">G</kbd></span><span class="jb-switch"><input type="checkbox" data-layer="graticule"><span></span></span></label>
+          </div>
+        </section>
+        <p class="ea-source">Pole data: NOAA NCEI (gufm1 1590–1899, IGRF 1900–2025). Textures: NASA via three-globe 2.45.7. Borders: Natural Earth.</p>
+      </aside>
+    </div>
+  </main>
+

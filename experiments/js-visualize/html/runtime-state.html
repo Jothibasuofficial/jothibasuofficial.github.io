@@ -1,0 +1,55 @@
+      <!-- Right: transport, narration, runtime state -->
+      <section class="jsv-col jsv-right jb-scroll" aria-label="Runtime state">
+        <div class="jb-toolbar jsv-transport" id="transport">
+          <div class="jsv-tbtns">
+            <button type="button" class="jb-icon-btn sm" data-act="first" data-i18n-tip="first" data-i18n-label="first" data-tip="First step"><i class="fa-solid fa-backward-step" aria-hidden="true"></i></button>
+            <button type="button" class="jb-btn sm" data-act="prev" id="prev-btn"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i><span data-i18n="back">Back</span></button>
+            <button type="button" class="jb-btn sm primary jsv-play" data-act="toggle" id="play-btn" aria-pressed="false"><i class="fa-solid fa-play" aria-hidden="true"></i><span data-label>Play</span></button>
+            <button type="button" class="jb-btn sm" data-act="next" id="next-btn"><span data-i18n="next">Next</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+            <button type="button" class="jb-icon-btn sm" data-act="last" data-i18n-tip="last" data-i18n-label="last" data-tip="Last step"><i class="fa-solid fa-forward-step" aria-hidden="true"></i></button>
+          </div>
+          <div class="jsv-scrub">
+            <span class="jsv-counter" id="step-counter"><span data-i18n="step">Step</span> <b data-step-now>0</b>/<span data-step-total>0</span></span>
+            <input type="range" class="jb-range" data-scrub id="scrub" min="0" max="0" value="0" step="1" data-i18n-label="scrub" aria-label="Timeline">
+          </div>
+          <div class="jb-seg jsv-speed" data-speed role="group" data-i18n-label="speed" aria-label="Speed">
+            <button type="button" data-value="0.5">0.5×</button>
+            <button type="button" data-value="1">1×</button>
+            <button type="button" data-value="2">2×</button>
+            <button type="button" data-value="4">4×</button>
+          </div>
+          <span class="jb-badge live jsv-auto" data-auto id="auto-badge" hidden><i aria-hidden="true"></i><span data-i18n="autoRun">Auto run</span></span>
+        </div>
+
+        <section class="jb-panel jsv-narration" id="narration" aria-live="polite" aria-atomic="true">
+          <span class="jsv-narr-ic" aria-hidden="true"><i data-narr-icon class="fa-solid fa-lightbulb"></i></span>
+          <div class="jsv-narr-body">
+            <div class="jsv-narr-head">
+              <span class="jsv-narr-title" data-i18n="narrationHead">What just happened</span>
+              <span class="jsv-phase" data-phase hidden></span>
+            </div>
+            <p class="jsv-narr-text" data-narr-text id="action-desc"></p>
+          </div>
+        </section>
+
+        <div class="jsv-grid">
+          <section class="jb-panel jsv-stack-panel" aria-labelledby="stack-h">
+            <div class="jb-panel-head">
+              <i class="fa-solid fa-layer-group" aria-hidden="true"></i><span id="stack-h" data-i18n="stackHead">Call stack</span>
+              <span class="end"><span class="jb-badge accent" data-i18n-tip="lifo" data-tip="LIFO: last in, first out">LIFO</span></span>
+            </div>
+            <ol class="jsv-stack" id="call-stack" role="list"></ol>
+          </section>
+
+          <section class="jb-panel jsv-memory-panel" id="memory" aria-labelledby="mem-h">
+            <div class="jb-panel-head">
+              <i class="fa-solid fa-memory" aria-hidden="true"></i><span id="mem-h" data-i18n="memoryHead">Memory</span>
+              <span class="end"><span class="jb-badge" data-tip="Objects in the heap"><span data-i18n="heapHead">Heap</span> <b data-heap-count>0</b></span></span>
+            </div>
+            <div class="jsv-mem jb-scroll">
+              <div class="jsv-scopes" data-scopes id="scopes"></div>
+              <div class="jsv-heap" data-heap id="heap"></div>
+            </div>
+          </section>
+        </div>
+

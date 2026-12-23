@@ -1,0 +1,62 @@
+      <!-- ============ Centre: stage + timeline ============ -->
+      <div class="ea-center">
+        <div class="jb-stage ea-stage" id="ea-stage" data-state="loading" data-view="globe">
+          <div class="ea-space dark" id="ea-space">
+            <div class="ea-globe" id="globe-viz" role="application" aria-label="Interactive 3D globe. Drag to rotate, scroll or pinch to zoom, click a pole or a country for details."></div>
+            <div class="ea-map" id="ea-map" hidden></div>
+
+            <div class="ea-loader" id="ea-loader" role="status">
+              <span class="ea-spinner" aria-hidden="true"></span>
+              <b>Loading the 3D globe</b>
+              <small data-loader-text>Fetching globe.gl 2.46.2 and NASA textures</small>
+            </div>
+
+            <div class="ea-fallback" id="ea-fallback" role="status" hidden>
+              <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+              <div><b data-fb-title></b><p data-fb-text></p></div>
+              <button type="button" class="jb-icon-btn sm" data-fb-close aria-label="Dismiss notice"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+            </div>
+
+            <div class="ea-hud ea-hud-tl" aria-hidden="true">
+              <span class="ea-hud-year"><i class="fa-solid fa-clock-rotate-left"></i> <b data-hud="year">2025</b></span>
+              <span class="ea-hud-pole jb-mono" data-hud="pole">NMP --</span>
+            </div>
+
+            <div class="ea-hud ea-hud-tr">
+              <div class="jb-seg ea-hemi" id="ea-hemi" role="group" aria-label="Map hemisphere">
+                <button type="button" data-value="north" aria-pressed="true">North</button>
+                <button type="button" data-value="south" aria-pressed="false">South</button>
+              </div>
+              <button type="button" class="jb-icon-btn sm" data-zoom="in" aria-label="Zoom in" data-tip="Zoom in (+)"><i class="fa-solid fa-plus" aria-hidden="true"></i></button>
+              <button type="button" class="jb-icon-btn sm" data-zoom="out" aria-label="Zoom out" data-tip="Zoom out (−)"><i class="fa-solid fa-minus" aria-hidden="true"></i></button>
+            </div>
+
+            <ul class="ea-legend" role="list" aria-label="Legend">
+              <li style="--c: var(--jb-blue)"><i></i> Geographic Pole</li>
+              <li style="--c: var(--jb-pink)"><i></i> Magnetic Pole</li>
+              <li style="--c: var(--jb-success)"><i></i> Observation zone</li>
+              <li class="line" style="--c: var(--jb-warning)"><i></i> Tropics · Sun</li>
+              <li class="line" style="--c: var(--jb-info)"><i></i> Polar circles</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="jb-panel ea-timeline" id="ea-timeline">
+          <button type="button" class="ea-play" data-tl="play" aria-pressed="false" aria-keyshortcuts="Space"></button>
+          <div class="ea-tl-year"><small>Magnetic year</small><output class="jb-mono" data-tl="year" for="ea-year" aria-live="off">2025</output></div>
+          <div class="ea-track">
+            <div class="ea-marks" data-tl="marks"></div>
+            <label class="jb-sr" for="ea-year">Year of the magnetic pole positions</label>
+            <input class="jb-range" id="ea-year" data-tl="range" type="range" min="1900" max="2025" step="1" value="2025">
+            <div class="ea-ends jb-mono" data-tl="ends" aria-hidden="true"></div>
+          </div>
+          <div class="ea-tl-opts">
+            <div class="jb-seg" id="ea-speed" role="group" aria-label="Playback speed"></div>
+            <div class="jb-seg" id="ea-span" role="group" aria-label="Timeline span">
+              <button type="button" data-value="modern" aria-pressed="true">1900+</button>
+              <button type="button" data-value="historic" aria-pressed="false">1590+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+

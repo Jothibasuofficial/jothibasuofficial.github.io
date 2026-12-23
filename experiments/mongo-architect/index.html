@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Built from the parts listed in bundle.json. Edit those, then run "npm run build". -->
 <html lang="en" class="no-js">
 <head>
   <meta charset="UTF-8">
@@ -17,7 +18,7 @@
   <link rel="preload" href="../../assets/fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../../assets/css/fonts-icons.css">
   <link rel="stylesheet" href="../shared/dist/jb.css">
-  <link rel="stylesheet" href="css/mongo-architect.css">
+  <link rel="stylesheet" href="dist/app.css">
 </head>
 <body data-playground="mongo-architect">
   <div id="jb-chrome"></div>
@@ -158,26 +159,9 @@
     </div>
   </main>
 
-  <script src="../../assets/js/playgrounds.js"></script>
+  <script src="../../assets/dist/playgrounds.js"></script>
   <script src="../shared/dist/jb.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js" integrity="sha512-M7nHCiNUOwFt6Us3r8alutZLm9qMt4s9951uo8jqO4UwJ1hziseL6O3ndFyigx6+LREfZqnhHxYjKRJ8ZQ69DQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  <script src="js/data/stages.js"></script>
-  <script src="js/data/presets.js"></script>
-  <script src="js/data/copy.js"></script>
-  <script src="js/core/literal.js"></script>
-  <script src="js/core/query-parser.js"></script>
-  <script src="js/core/cost.js"></script>
-  <script src="js/core/planner.js"></script>
-  <script src="js/core/advisor.js"></script>
-  <script src="js/core/architect.js"></script>
-  <script src="js/ui/tween.js"></script>
-  <script src="js/ui/charts.js"></script>
-  <script src="js/ui/preset-bar.js"></script>
-  <script src="js/ui/query-editor.js"></script>
-  <script src="js/ui/plan-tree.js"></script>
-  <script src="js/ui/stage-detail.js"></script>
-  <script src="js/ui/index-panel.js"></script>
-  <script src="js/ui/metrics-panel.js"></script>
-  <script src="js/main.js"></script>
+  <script src="dist/app.js"></script>
 </body>
 </html>

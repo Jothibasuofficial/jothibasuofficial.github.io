@@ -1,0 +1,30 @@
+{
+  "dist/app.js": [
+    "js/data/options.js",
+    "js/core/link.js",
+    "js/core/profile.js",
+    "js/core/github.js",
+    "js/core/seal.js",
+    "js/core/scene/kit.js",
+    "js/core/scene/words.js",
+    "js/core/scene/seal.js",
+    "js/core/scene/facts.js",
+    "js/core/scene/shapes.js",
+    "js/core/scene.js",
+    "js/core/svg.js",
+    "js/ui/painter.js",
+    "js/ui/options-panel.js",
+    "js/main/render.js",
+    "js/main/load.js",
+    "js/main/address.js",
+    "js/main/share.js",
+    "js/main/state.js",
+    "js/main/events.js",
+    "js/main/start.js",
+    "js/main.js"
+  ],
+  "dist/app.css": [
+    "css/stage.css",
+    "css/options.css"
+  ]
+}

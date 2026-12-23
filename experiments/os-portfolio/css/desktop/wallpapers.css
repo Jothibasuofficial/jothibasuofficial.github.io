@@ -1,0 +1,79 @@
+/* ===== BOOT ===== */
+#boot { position: fixed; inset: 0; background: #000; z-index: 100001; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 44px; transition: opacity .6s ease; }
+#boot.fade-out { opacity: 0; pointer-events: none; }
+#boot-logo { width: 72px; height: 72px; opacity: 0; animation: bootLogo .6s ease .15s forwards; }
+#boot-bar-wrap { width: 190px; height: 4px; background: rgba(255, 255, 255, 0.2); border-radius: 2px; overflow: hidden; opacity: 0; animation: bootLogo .3s ease .5s forwards; }
+#boot-bar { height: 100%; width: 0; background: #fff; border-radius: 2px; }
+#boot.run #boot-bar { animation: bootProgress 1.6s cubic-bezier(.4, .1, .3, 1) .7s forwards; }
+#boot:not(.run) #boot-logo, #boot:not(.run) #boot-bar-wrap { animation: none; opacity: 1; }
+@keyframes bootLogo { to { opacity: 1; } }
+@keyframes bootProgress { 0% { width: 0; } 55% { width: 62%; } 100% { width: 100%; } }
+
+/* ===== DESKTOP & WALLPAPERS ===== */
+#desktop { position: fixed; inset: 0; z-index: 1; overflow: hidden; background: #000; }
+#wallpaper { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
+#desktop-layer { position: absolute; inset: 0; z-index: 1; }
+
+.wp-art { background-size: cover; background-position: center; background-repeat: no-repeat; transition: background .6s ease; }
+.wp-blob { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .55; pointer-events: none; mix-blend-mode: soft-light; will-change: transform; }
+.wp-blob.b1 { width: 52vw; height: 52vw; left: -10vw; top: -14vw; background: #fff; animation: drift1 26s ease-in-out infinite alternate; }
+.wp-blob.b2 { width: 44vw; height: 44vw; right: -8vw; top: 6vh; background: #ffd0f0; animation: drift2 32s ease-in-out infinite alternate; }
+.wp-blob.b3 { width: 50vw; height: 40vw; left: 22vw; bottom: -18vw; background: #bfe0ff; animation: drift3 38s ease-in-out infinite alternate; }
+@keyframes drift1 { to { transform: translate3d(12vw, 10vh, 0) scale(1.15); } }
+@keyframes drift2 { to { transform: translate3d(-14vw, 16vh, 0) scale(.9); } }
+@keyframes drift3 { to { transform: translate3d(10vw, -12vh, 0) scale(1.2); } }
+.wp-art:not(#wallpaper) .wp-blob { display: none; }
+#wallpaper[data-wp="portrait"] .wp-blob, #wallpaper[data-wp="graphite"] .wp-blob { display: none; }
+
+/* Aurora */
+.wp-art[data-wp="aurora"] {
+  background-color: #dbe8ff;
+  background-image:
+    radial-gradient(55% 60% at 10% 12%, #79b5ff 0, transparent 70%), radial-gradient(48% 55% at 90% 10%, #ffa4d4 0, transparent 70%),
+    radial-gradient(58% 60% at 82% 96%, #ffd39c 0, transparent 70%), radial-gradient(55% 60% at 6% 92%, #b4a2ff 0, transparent 70%),
+    linear-gradient(135deg, #dbe8ff, #f2e4ff);
+}
+[data-theme="dark"] .wp-art[data-wp="aurora"] {
+  background-color: #0a0a1a;
+  background-image:
+    radial-gradient(55% 60% at 10% 12%, #1c47d6 0, transparent 70%), radial-gradient(48% 55% at 90% 10%, #8a2ee0 0, transparent 70%),
+    radial-gradient(58% 60% at 82% 96%, #0a6fe0 0, transparent 68%), radial-gradient(55% 60% at 6% 92%, #5a1fd0 0, transparent 70%),
+    linear-gradient(135deg, #0a0c22, #14091f);
+}
+[data-theme="dark"] #wallpaper .wp-blob { opacity: .22; }
+
+/* Dune */
+.wp-art[data-wp="dune"] {
+  background-color: #ffc9a3;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 600' preserveAspectRatio='none'%3E%3Cpath d='M0 300C200 220 380 360 640 300S1100 190 1440 290V600H0Z' fill='%23ff8f86' fill-opacity='.5'/%3E%3Cpath d='M0 380C260 310 460 450 760 390S1180 300 1440 380V600H0Z' fill='%23e0568a' fill-opacity='.55'/%3E%3Cpath d='M0 470C300 420 520 540 820 490S1200 430 1440 480V600H0Z' fill='%23a03a8f' fill-opacity='.6'/%3E%3C/svg%3E"),
+    radial-gradient(60% 55% at 70% 28%, #fff1c9 0, rgba(255, 241, 201, 0) 70%),
+    linear-gradient(180deg, #ffd9a8 0%, #ffb7a1 55%, #f08fb0 100%);
+  background-size: 100% 62%, auto, auto; background-position: bottom, center, center;
+}
+[data-theme="dark"] .wp-art[data-wp="dune"] {
+  background-color: #2a1238;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 600' preserveAspectRatio='none'%3E%3Cpath d='M0 300C200 220 380 360 640 300S1100 190 1440 290V600H0Z' fill='%23b8486e' fill-opacity='.55'/%3E%3Cpath d='M0 380C260 310 460 450 760 390S1180 300 1440 380V600H0Z' fill='%236a2a78' fill-opacity='.7'/%3E%3Cpath d='M0 470C300 420 520 540 820 490S1200 430 1440 480V600H0Z' fill='%23341650' fill-opacity='.85'/%3E%3C/svg%3E"),
+    radial-gradient(50% 45% at 70% 30%, rgba(255, 150, 90, .55) 0, transparent 70%),
+    linear-gradient(180deg, #1a0d33 0%, #4a1f56 55%, #b04a62 100%);
+  background-size: 100% 62%, auto, auto; background-position: bottom, center, center;
+}
+
+/* Horizon */
+.wp-art[data-wp="horizon"] {
+  background-color: #9fd6ff;
+  background-image: radial-gradient(70% 45% at 50% 100%, #ffe3b0 0, rgba(255, 227, 176, 0) 70%), radial-gradient(40% 30% at 18% 18%, rgba(255, 255, 255, .7) 0, transparent 70%), linear-gradient(180deg, #7ec3ff 0%, #bfe3ff 48%, #ffeacb 82%, #ffd197 100%);
+}
+[data-theme="dark"] .wp-art[data-wp="horizon"] {
+  background-color: #070a1f;
+  background-image: radial-gradient(75% 48% at 50% 100%, #ff7a3d 0, rgba(255, 122, 61, 0) 68%), radial-gradient(1px 1px at 20% 20%, #fff, transparent), radial-gradient(1px 1px at 70% 12%, #fff, transparent), radial-gradient(1.5px 1.5px at 85% 32%, #fff, transparent), radial-gradient(1px 1px at 40% 36%, #fff, transparent), linear-gradient(180deg, #050816 0%, #12204f 58%, #5a2a5a 88%, #c4573a 100%);
+}
+
+/* Graphite */
+.wp-art[data-wp="graphite"] { background-color: #d8dbe3; background-image: radial-gradient(60% 50% at 25% 20%, rgba(255, 255, 255, .9) 0, transparent 70%), linear-gradient(145deg, #eceef3, #bfc4d0); }
+[data-theme="dark"] .wp-art[data-wp="graphite"] { background-color: #16171c; background-image: radial-gradient(60% 50% at 25% 20%, rgba(120, 124, 140, .35) 0, transparent 70%), linear-gradient(145deg, #25262d, #0e0f13); }
+
+/* Portrait (the photo) */
+.wp-art[data-wp="portrait"] { background-image: url('../../../assets/images/jb.jpg'); background-position: center 30%; }
+[data-theme="dark"] #wallpaper[data-wp="portrait"] { filter: brightness(.7); }

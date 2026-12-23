@@ -1,0 +1,49 @@
+{
+  "dist/app.js": [
+    "js/data/config.js",
+    "js/data/tracks.js",
+    "js/core/rules.js",
+    "js/core/ai.js",
+    "js/core/game.js",
+    "js/core/spring-grid/physics.js",
+    "js/core/spring-grid.js",
+    "js/core/particles.js",
+    "js/core/sequencer.js",
+    "js/ui/palette.js",
+    "js/ui/segmented.js",
+    "js/ui/board-view/space.js",
+    "js/ui/board-view/shapes.js",
+    "js/ui/board-view/marks.js",
+    "js/ui/board-view/draw.js",
+    "js/ui/board-view/pointer.js",
+    "js/ui/board-view/moments.js",
+    "js/ui/board-view.js",
+    "js/ui/synth/voices.js",
+    "js/ui/synth/effects.js",
+    "js/ui/synth/music.js",
+    "js/ui/synth.js",
+    "js/ui/scope-view/draw.js",
+    "js/ui/scope-view.js",
+    "js/ui/hud/readouts.js",
+    "js/ui/hud.js",
+    "js/main/play.js",
+    "js/main/settings.js",
+    "js/main/views.js",
+    "js/main/game-events.js",
+    "js/main/control-events.js",
+    "js/main/shortcuts.js",
+    "js/main/start.js",
+    "js/main.js"
+  ],
+  "dist/app.css": [
+    "css/arena.css",
+    "css/side-column.css"
+  ],
+  "index.html": [
+    "html/head.html",
+    "html/intro.html",
+    "html/arena.html",
+    "html/side-panel.html",
+    "html/scripts.html"
+  ]
+}
