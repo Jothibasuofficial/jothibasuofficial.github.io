@@ -1,42 +1,51 @@
 /** Unit tests: handle-card, link. */
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { O, link, profile, NOW, USER, REPOS, model, ago } = require('./support');
+const { O, link, profile, shape, NOW, USER, REPOS, model } = require('./support');
 
 /* ---------------------------------------------------------------- link */
 test('link: every choice survives a round trip and defaults stay out of the address', () => {
-  const s = { handle: 'mira', theme: 'aurora', layout: 'strip', hide: ['bio', 'repos'] };
-  assert.equal(link.query(s), '?u=mira&theme=aurora&layout=strip&hide=bio,repos');
+  const s = { edit: false, handle: 'mira', site: 'dev', theme: 'aurora', pattern: 'knot', layout: 'strip', hide: ['bio', 'repos'] };
+  assert.equal(link.query(s), '?u=mira&site=dev&theme=aurora&pattern=knot&layout=strip&hide=bio,repos');
   assert.deepEqual(link.parse(link.query(s)), s);
   assert.equal(link.query({ handle: 'mira', ...O.defaults }), '?u=mira');
 });
 
 test('link: an empty or damaged address still gives a card', () => {
-  const plain = { handle: O.sample, theme: 'obsidian', layout: 'auto', hide: [] };
+  const plain = { edit: true, handle: O.sample, site: 'github', theme: 'obsidian', pattern: 'banknote', layout: 'auto', hide: [] };
   assert.deepEqual(link.parse(''), plain);
-  assert.deepEqual(link.parse('?u=%3Cscript%3E&theme=nope&layout=huge&hide=x,,y'), plain);
+  assert.deepEqual(link.parse('?u=%3Cscript%3E&theme=nope&pattern=plaid&layout=huge&hide=x,,y'), plain);
 });
 
 test('link: reads names, @names and pasted profile addresses', () => {
   ['mira', ' @mira ', 'github.com/mira', 'https://github.com/mira/tiny?tab=readme', 'https://www.github.com/mira/'].forEach((v) => assert.equal(link.readHandle(v).handle, 'mira', v));
   assert.match(link.readHandle('  ').error, /Enter/);
-  ['two words', '-dash', 'a'.repeat(40), 'ünal'].forEach((v) => assert.ok(link.readHandle(v).error, v));
+  ['two words', '-dash', 'a'.repeat(40), 'ünal'].forEach((v) => assert.ok(link.readHandle(v, 'github').error, v));
+});
+
+test('link: a shared link is the full view, and only the address of the editor says edit', () => {
+  const s = { handle: 'mira', ...O.defaults, edit: true };
+  assert.equal(link.query(s), '?u=mira');
+  assert.equal(link.address(s), '?u=mira&edit');
+  assert.equal(link.parse(link.query(s)).edit, false);
+  assert.equal(link.parse(link.address(s)).edit, true);
+  assert.equal(link.address({ ...s, edit: false }), link.query(s));
 });
 
 /* ---------------------------------------------------------------- profile */
 test('profile: forks do not count, repositories rank by stars, text is tidied', () => {
   const m = model();
-  assert.equal(m.stars, 1208);
+  assert.deepEqual(m.stats.map((s) => s.n), [24013, 4, 1208]);
   assert.deepEqual(m.top.map((r) => r.name), ['big', 'tiny', 'other']);
-  assert.deepEqual(m.languages.map((l) => l.name), ['Rust', 'Zig']);
+  assert.deepEqual(m.mix.map((l) => l.name), ['Rust', 'Zig']);
   assert.equal(m.bio, 'Compilers. And <b>parsers</b>');
-  assert.equal(m.starsPartial, false);
-  assert.equal(profile.shape({ ...USER, name: null, public_repos: 300 }, REPOS, null, NOW).name, 'Mira');
-  assert.equal(profile.starsText(profile.shape({ ...USER, public_repos: 300 }, REPOS, null, NOW)), '1.2k+');
+  assert.equal(m.stats[2].partial, false);
+  assert.equal(shape({ ...USER, name: null, public_repos: 300 }, REPOS, null, NOW).name, 'Mira');
+  assert.equal(profile.count(shape({ ...USER, public_repos: 300 }, REPOS, null, NOW).stats[2]), '1.2k+');
 });
 
 test('profile: languages keep the top three and add up to one', () => {
-  const l = profile.languages('Rust Rust Rust Zig Zig C Go Java'.split(' ').map((x) => ({ language: x })));
+  const l = profile.tally('Rust Rust Rust Zig Zig C Go Java'.split(' '));
   assert.deepEqual(l.map((x) => x.name), ['Rust', 'Zig', 'C', 'Other']);
   assert.ok(Math.abs(l.reduce((s, x) => s + x.share, 0) - 1) < 1e-9);
 });
@@ -47,9 +56,9 @@ test('profile: activity covers 30 days, or what 100 events span for busy account
   assert.equal(a.steps[29], 2);
   assert.equal(a.steps[0], 1);
   assert.equal(a.total, 4);
-  const busy = profile.activity(Array.from({ length: 100 }, (_, i) => ({ created_at: ago(i * 0.05) })), NOW);
+  const busy = profile.activity(Array.from({ length: 100 }, (_, i) => NOW - i * 0.05 * 864e5), NOW, { unit: 'event', full: true });
   assert.ok(busy.capped && busy.days === 5 && busy.steps.every((n) => n > 0));
   assert.equal(profile.activityText(busy), 'Last 100 public events, over 5 days');
-  assert.equal(profile.activityText(profile.activity([], NOW)), 'No public activity in the last 30 days');
+  assert.equal(profile.activityText(profile.activity([], NOW, { unit: 'event' })), 'No public activity in the last 30 days');
   assert.equal(profile.activityText(null), 'Recent activity is not available');
 });

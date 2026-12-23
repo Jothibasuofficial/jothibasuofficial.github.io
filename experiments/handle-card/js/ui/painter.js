@@ -13,9 +13,7 @@ JB.module('pg.handleCard.painter', () => {
 
   /** As a data address: a canvas with a cross-site picture could not be saved. */
   async function loadAvatar(url) {
-    const u = new URL(url);
-    u.searchParams.set('s', '288');
-    const blob = await (await fetch(u)).blob();
+    const blob = await (await fetch(url)).blob();
     return new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r.readAsDataURL(blob); });
   }
 

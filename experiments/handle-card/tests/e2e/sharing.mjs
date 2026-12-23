@@ -13,7 +13,7 @@ export default async function (t) {
 
   await step('Copy as text, Copy image and Download PNG', async () => {
     await page.click('#hc-text');
-    assert.match(await t.clipboard(), /24k followers, 2 public repositories, 857 stars[^]*Top repositories: tinylex, sable\nhttp/);
+    assert.match(await t.clipboard(), /24k followers, 2 repos, 857 stars[^]*Top repositories: tinylex, sable\nhttp/);
     await page.click('#hc-image');
     await page.waitFor(`window.copiedImage === 'image/pngtrue'`, 5000);
     const size = await page.eval(`new Promise((ok) => {

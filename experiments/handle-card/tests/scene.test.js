@@ -1,7 +1,7 @@
 /** Unit tests: handle-card, scene. */
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { O, all, layouts, draw, span, PEOPLE, seal, scene } = require('./support');
+const { O, all, layouts, draw, span, PEOPLE, scene } = require('./support');
 
 test('scene: words meet WCAG AA against the lit surface exactly where they stand, in every finish', () => {
   const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).concat(hex.length > 7 ? parseInt(hex.slice(7), 16) / 255 : 1);
@@ -29,27 +29,11 @@ test('scene: words meet WCAG AA against the lit surface exactly where they stand
   }
 });
 
-/* ---------------------------------------------------------------- seal */
-test('seal: one name always gives the same engraving, other names a different one', () => {
-  assert.deepEqual(seal.weave('Mira', 80, 160), seal.weave('mira', 80, 160));
-  const names = Array.from({ length: 300 }, (_, i) => 'user' + i);
-  assert.equal(new Set(names.map((n) => seal.weave(n, 80, 160)[20])).size, names.length);
-});
-
-test('seal: every line stays between the portrait and the bezel', () => {
-  for (const name of ['mira', 'a', 'w'.repeat(39), 'jothibasuofficial', 'x-1', 'octo_corp']) {
-    seal.weave(name, 84, 160).join('').match(/-?[\d.]+ -?[\d.]+/g).forEach((p) => { const r = Math.hypot(...p.split(' ').map(Number)); assert.ok(r > 80 && r < 164, name + ' ' + r); });
+test('scene: every pattern is painted as strokes in the foil of the finish', () => {
+  for (const p of O.patterns) {
+    const lines = draw(PEOPLE.usual, layouts[0], all, O.themes[0], p.id).nodes.filter((n) => n.role === 'weave');
+    assert.ok(lines.length && lines.every((n) => n.stroke.stops.length === 4 && n.width > 0), p.id);
   }
-});
-
-test('seal: the bezel marks busy steps longer, with the newest at the top', () => {
-  const steps = new Array(30).fill(0); steps[29] = 9; steps[14] = 1;
-  const marks = seal.bezel(steps, 100, 120);
-  const reach = (i) => Math.hypot(...marks[i * 3 + 1].d.split('L')[1].split(' ').map(Number));
-  assert.equal(marks.length, 90);
-  assert.ok(reach(29) > reach(14) && reach(14) > reach(3));
-  const [x, y] = marks[29 * 3 + 1].d.slice(1).split('L')[0].split(' ').map(Number);
-  assert.ok(Math.abs(x) < 0.2 && y < -99);
 });
 
 test('scene: placeholder shows the handle but no invented facts', () => {

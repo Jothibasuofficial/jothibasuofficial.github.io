@@ -1,12 +1,15 @@
 /** Elements and state. */
 JB.module('pg.handleCard.main.state', (JB) => (app) => {
-  const { qs } = JB.dom;
-  const { link, github } = JB.pg.handleCard;
+  const { qs, h } = JB.dom;
+  const { link, client, siteList } = JB.pg.handleCard;
 
-  app.client = new github.GitHub();
+  app.client = new client.Client();
   app.small = matchMedia('(max-width: 640px)');
+  app.upright = matchMedia('(orientation: portrait)'); // in full view the shape follows the screen
   app.form = qs('#hc-form');
+  qs('#hc-site').append(...siteList.all.map((s) => h('option', { value: s.id }, s.name)));
   app.input = qs('#hc-handle');
+  app.sitePick = qs('#hc-site');
   app.fieldError = qs('#hc-error');
   app.stage = qs('#hc-stage');
   app.plate = qs('#hc-plate');
@@ -15,6 +18,8 @@ JB.module('pg.handleCard.main.state', (JB) => (app) => {
   app.status = qs('#hc-status');
   app.result = qs('#hc-result');
   app.linkBox = qs('#hc-link');
+  app.profileLink = qs('#hc-profile');
+  app.websiteLink = qs('#hc-website');
   const copyBtn = app.copyBtn = qs('#hc-copy');
   const pngBtn = app.pngBtn = qs('#hc-png');
   const imageBtn = app.imageBtn = qs('#hc-image');

@@ -9,23 +9,21 @@ JB.module('pg.handleCard.parts.SceneSeal', (JB) => {
 
     /* ---------- seal ---------- */
     medallion(cx, cy, R) {
-      const metal = this.foil(-R * 0.75, -R * 0.75, R * 0.75, R * 0.75);
-      const line = (d, stroke, width, opacity, role) => this.nodes.push({ type: 'path', role, d, x: cx, y: cy, scale: 1, stroke, width, opacity });
+      const metal = this.foil(-150, -150, 150, 150); // the seal is drawn in its own units, 200 to the rim
+      const line = (d, stroke, width, opacity, role) => this.nodes.push({ type: 'path', role, d, x: cx, y: cy, scale: R / 200, stroke, width, opacity });
       const circle = (r) => 'M' + r.toFixed(1) + ' 0A' + r.toFixed(1) + ' ' + r.toFixed(1) + ' 0 1 1 ' + (-r).toFixed(1) + ' 0A' + r.toFixed(1) + ' ' + r.toFixed(1) + ' 0 1 1 ' + r.toFixed(1) + ' 0Z';
       const active = this.on('activity') && this.m.activity;
-      const edge = active ? 0.82 : 0.97, u = R / 200;
-      const rings = seal.weave(this.m.login, R * 0.43, R * edge);
-      rings.forEach((d, i) => line(d, this.m.pending ? this.t.text : metal, 0.95 * u, (this.m.pending ? 0.16 : 0.42 + 0.5 * Math.abs(Math.sin(i * 0.55))), 'weave'));
+      seal.engrave(this.m.login, this.opts.pattern, 86, active ? 164 : 194).forEach((s) => line(s.d, this.m.pending ? this.t.text : metal, s.w, this.m.pending ? 0.16 : s.o, 'weave'));
       if (active) {
         // two layers so quiet days recede behind busy ones
-        const marks = seal.bezel(this.m.activity.steps, R * 0.875, R);
+        const marks = seal.bezel(this.m.activity.steps, 175, 200);
         [[false, 0.3], [true, 1]].forEach(([is, o]) => {
           const d = marks.filter((x) => x.on === is).map((x) => x.d).join('');
-          if (d) line(d, this.m.pending ? this.t.text : metal, 2.3 * u, this.m.pending ? 0.2 : o, 'bezel');
+          if (d) line(d, this.m.pending ? this.t.text : metal, 2.3, this.m.pending ? 0.2 : o, 'bezel');
         });
       }
       const face = R * 0.365;
-      line(circle(face + 7 * u), this.m.pending ? this.t.text : metal, 1.6 * u, this.m.pending ? 0.2 : 0.95);
+      line(circle(80), this.m.pending ? this.t.text : metal, 1.6, this.m.pending ? 0.2 : 0.95);
       this.nodes.push({ type: 'avatar', x: cx, y: cy, r: face, fill: this.m.pending ? this.quiet : fade(this.t.text, 0.12), letter: this.m.pending ? '' : this.m.login[0].toUpperCase(), ink: this.t.text });
     }
   }

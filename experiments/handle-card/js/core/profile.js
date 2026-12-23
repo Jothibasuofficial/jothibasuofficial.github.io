@@ -1,7 +1,7 @@
-/** Profile: turns GitHub's public API answers into the small model a card needs. Pure. */
+/** Profile: the small, site-independent model behind a card, and the sums and words made from it. Pure. */
 JB.module('pg.handleCard.profile', (JB) => {
   const O = JB.require('pg.handleCard.options');
-  const DAY = 864e5;
+  const DAY = 864e5, MONTH = 30, YEAR = 365;
 
   /** 950 -> "950", 1234 -> "1.2k", 240123 -> "240k" */
   function compact(n) {
@@ -10,73 +10,67 @@ JB.module('pg.handleCard.profile', (JB) => {
     }
     return String(n);
   }
-  const plural = (n, one, many) => compact(n) + ' ' + (n === 1 ? one : many);
 
-  /** Share of repositories by main language: the top three, then the rest together. */
-  function languages(repos) {
-    const count = new Map();
-    repos.forEach((r) => { if (r.language) count.set(r.language, (count.get(r.language) || 0) + 1); });
-    const list = [...count].sort((a, b) => b[1] - a[1]);
-    const total = list.reduce((s, x) => s + x[1], 0);
+  const tidy = (text) => String(text == null ? '' : text).replace(/\s+/g, ' ').trim();
+
+  /** HTML from a site as one tidy line of plain text. */
+  const NAMED = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
+  function plain(text) {
+    return String(text == null ? '' : text).replace(/<\/?(p|a|br|b|i|em|strong|ul|ol|li|code|pre|div|span|h\d|hr|blockquote)\b[^>]*>/gi, ' ')
+      .replace(/&(?:#x([\da-f]+)|#(\d+)|(\w+));/gi, (all, hex, dec, name) => (hex || dec ? String.fromCodePoint(Math.min(parseInt(hex || dec, hex ? 16 : 10), 0x10ffff)) : NAMED[name.toLowerCase()] || all))
+      .replace(/\s+/g, ' ').replace(/ (?=[,.;:!?)])/g, '').trim();
+  }
+
+  const sum = (list, key) => list.reduce((s, x) => s + (Number(x[key]) || 0), 0);
+
+  /** Shares of a whole from [name, amount] pairs: the top three, then the rest together. */
+  function shares(pairs) {
+    const list = pairs.filter(([name, n]) => name && n > 0).sort((a, b) => b[1] - a[1]), total = list.reduce((s, x) => s + x[1], 0);
     const top = list.slice(0, 3).map(([name, n]) => ({ name, share: n / total }));
     const rest = list.slice(3).reduce((s, x) => s + x[1], 0);
-    if (rest) top.push({ name: 'Other', share: rest / total });
-    return top;
+    return rest ? top.concat({ name: 'Other', share: rest / total }) : top;
+  }
+  function tally(names) {
+    const count = new Map();
+    names.forEach((name) => { if (name) count.set(name, (count.get(name) || 0) + 1); });
+    return shares([...count]);
   }
 
   /**
-   * Events counted into equal steps, oldest first. GitHub returns at most 100 per request, so for a very
-   * busy account the bezel covers the time those 100 events span instead of the full 30 days.
+   * Moments (in ms) counted into equal steps, oldest first. `full`: the site returned as many as it does in one
+   * answer, so there may be more; the bezel then covers the time those span instead of all `days`.
    */
-  function activity(events, now) {
-    const times = events.map((e) => Date.parse(e.created_at)).filter((t) => t <= now && t > now - 30 * DAY);
-    const capped = events.length >= 100;
-    const span = capped ? Math.max(now - Math.min(...times, now), 36e5) : 30 * DAY;
+  function activity(times, now, { unit, days = MONTH, full = false }) {
+    const known = times.filter((t) => t <= now && t > now - days * DAY);
+    const span = full && known.length === times.length ? Math.max(now - Math.min(...known, now), 36e5) : days * DAY;
     const steps = new Array(O.columns).fill(0);
-    times.forEach((t) => { steps[Math.max(0, O.columns - 1 - Math.floor((now - t) / span * O.columns))]++; });
-    return { steps, total: times.length, capped, days: Math.max(1, Math.round(span / DAY)) };
+    known.forEach((t) => { steps[Math.max(0, O.columns - 1 - Math.floor((now - t) / span * O.columns))]++; });
+    return { steps, unit, total: known.length, capped: span < days * DAY, days: Math.max(1, Math.round(span / DAY)) };
   }
 
-  function shape(user, repos, events, now) {
-    const own = repos.filter((r) => !r.fork);
-    const ranked = own.slice().sort((a, b) => b.stargazers_count - a.stargazers_count || Date.parse(b.pushed_at) - Date.parse(a.pushed_at));
-    return {
-      login: user.login,
-      name: (user.name || '').trim() || user.login,
-      bio: (user.bio || '').replace(/\s+/g, ' ').trim(),
-      place: (user.location || '').trim(),
-      since: new Date(user.created_at).getUTCFullYear(),
-      avatar: user.avatar_url,
-      followers: user.followers,
-      repos: user.public_repos,
-      stars: own.reduce((s, r) => s + r.stargazers_count, 0),
-      starsPartial: user.public_repos > repos.length, // only the 100 most recently updated are read
-      languages: languages(own),
-      top: ranked.slice(0, 3).map((r) => ({ name: r.name, stars: r.stargazers_count, language: r.language || '' })),
-      activity: events ? activity(events, now) : null,
-    };
-  }
-
-  const starsText = (m) => compact(m.stars) + (m.starsPartial ? '+' : '');
+  const count = (s) => compact(s.n) + (s.partial ? '+' : '');
+  const label = (s) => (s.n === 1 && !s.partial ? s.one : s.many);
+  const units = (a) => a.unit + (a.total === 1 && !a.capped ? '' : 's');
+  const period = (a, short) => (a.days === YEAR ? (short ? '1 year' : '12 months') : a.days === 1 ? '1 day' : a.days + ' days');
 
   function activityText(a) {
     if (!a) return 'Recent activity is not available';
-    if (!a.total) return 'No public activity in the last 30 days';
-    if (a.capped) return 'Last 100 public events, over ' + (a.days === 1 ? '1 day' : a.days + ' days');
-    return plural(a.total, 'public event', 'public events') + ' in the last 30 days';
+    if (!a.total) return 'No public activity in the last ' + period(a);
+    if (a.capped) return 'Last ' + a.total + ' public ' + units(a) + ', over ' + period(a);
+    return compact(a.total) + ' public ' + units(a) + ' in the last ' + period(a);
   }
 
   /** Plain text for chats and posts; also what a screen reader hears for the card. */
-  function summary(m, show) {
+  function summary(m, site, show) {
     const on = (id) => !show || show.includes(id);
-    const lines = [(m.name === m.login ? m.login : m.name + ' (@' + m.login + ')') + ' on GitHub since ' + m.since];
+    const lines = [(m.name === m.login ? m.login : m.name + ' (@' + m.login + ')') + ' on ' + site.name + (m.since ? ' since ' + m.since : '')];
     if (on('bio') && m.bio) lines.push(m.bio);
-    if (on('stats')) lines.push([plural(m.followers, 'follower', 'followers'), plural(m.repos, 'public repository', 'public repositories'), starsText(m) + (m.stars === 1 && !m.starsPartial ? ' star' : ' stars')].join(', '));
-    if (on('languages') && m.languages.length) lines.push('Languages: ' + m.languages.map((l) => l.name + ' ' + Math.round(l.share * 100) + '%').join(', '));
-    if (on('repos') && m.top.length) lines.push('Top repositories: ' + m.top.map((r) => r.name).join(', '));
+    if (on('stats')) lines.push(m.stats.map((s) => count(s) + ' ' + label(s).toLowerCase()).join(', '));
+    if (on('languages') && m.mix.length) lines.push(site.labels.mix + ': ' + m.mix.map((l) => l.name + ' ' + Math.round(l.share * 100) + '%').join(', '));
+    if (on('repos') && m.top.length) lines.push(site.labels.top + ': ' + m.top.map((r) => r.name).join(', '));
     if (on('activity')) lines.push(activityText(m.activity));
     return lines.join('\n');
   }
 
-  return { shape, languages, activity, compact, starsText, activityText, summary };
+  return { compact, tidy, plain, sum, shares, tally, activity, count, label, units, period, activityText, summary, YEAR };
 });

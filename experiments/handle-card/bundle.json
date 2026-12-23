@@ -1,9 +1,28 @@
 {
   "dist/app.js": [
     "js/data/options.js",
-    "js/core/link.js",
     "js/core/profile.js",
-    "js/core/github.js",
+    "js/core/sites/site.js",
+    "js/core/sites/github.js",
+    "js/core/sites/gitlab.js",
+    "js/core/sites/codeberg.js",
+    "js/core/sites/dev.js",
+    "js/core/sites/stack-overflow.js",
+    "js/core/sites/hugging-face.js",
+    "js/core/sites/bluesky.js",
+    "js/core/sites/hacker-news.js",
+    "js/core/sites.js",
+    "js/core/link.js",
+    "js/core/client.js",
+    "js/core/patterns/kit.js",
+    "js/core/patterns/banknote.js",
+    "js/core/patterns/knot.js",
+    "js/core/patterns/strings.js",
+    "js/core/patterns/sunflower.js",
+    "js/core/patterns/contour.js",
+    "js/core/patterns/facet.js",
+    "js/core/patterns/circuit.js",
+    "js/core/patterns/orbit.js",
     "js/core/seal.js",
     "js/core/scene/kit.js",
     "js/core/scene/words.js",
@@ -13,10 +32,12 @@
     "js/core/scene.js",
     "js/core/svg.js",
     "js/ui/painter.js",
+    "js/ui/pattern-picker.js",
     "js/ui/options-panel.js",
     "js/main/render.js",
     "js/main/load.js",
     "js/main/address.js",
+    "js/main/view.js",
     "js/main/share.js",
     "js/main/state.js",
     "js/main/events.js",
@@ -25,6 +46,7 @@
   ],
   "dist/app.css": [
     "css/stage.css",
-    "css/options.css"
+    "css/options.css",
+    "css/full-view.css"
   ]
 }

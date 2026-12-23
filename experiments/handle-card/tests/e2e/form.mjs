@@ -35,4 +35,16 @@ export default async function (t) {
     assert.equal(await page.count('.hc-weave'), 40); // the seal itself always stays
     await shot('options');
   });
+
+  await step('patterns: each is previewed for this username, redraws the seal and goes into the link', async () => {
+    assert.equal(await page.count('.hc-seal svg'), 8);
+    const seal = `[...document.querySelectorAll('.hc-weave')].map((n) => n.getAttribute('d')).join('')`;
+    const seen = new Set([await page.eval(seal)]);
+    for (let i = 2; i <= 8; i++) { await page.click(`#hc-patterns label:nth-child(${i})`); seen.add(await page.eval(seal)); }
+    assert.equal(seen.size, 8);
+    assert.equal(await t.query(), '?u=mira&theme=ember&pattern=orbit&layout=wide&hide=activity');
+    await shot('pattern');
+    await page.press('p'); // the last one leads back to the first, which stays out of the link
+    assert.equal(await t.query(), '?u=mira&theme=ember&layout=wide&hide=activity');
+  });
 }

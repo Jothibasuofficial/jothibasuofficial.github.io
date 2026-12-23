@@ -1,4 +1,4 @@
-/** Handle Card options: themes, shapes, sections and limits. Everything a link can carry is defined here. */
+/** Handle Card options: themes, patterns, shapes, sections and limits. Everything a link can carry is defined here. */
 JB.module('pg.handleCard.options', () => {
   /**
    * Finishes. Each is a lit material, not a flat colour:
@@ -27,9 +27,16 @@ JB.module('pg.handleCard.options', () => {
       foil: ['#7c2741', '#b24a5f', '#8a3b7c', '#c9704a'], ink: ['#38101d', '#74283d'], text: '#38101d', muted: '#672c3b', grain: 'brushed' },
   ];
 
+  /** Engravings of the seal. Each is drawn from the username by the file of the same name in core/patterns/. */
+  const patterns = [
+    { id: 'banknote', name: 'Banknote' }, { id: 'knot', name: 'Knot' }, { id: 'strings', name: 'Strings' }, { id: 'sunflower', name: 'Sunflower' },
+    { id: 'contour', name: 'Contour' }, { id: 'facet', name: 'Facet' }, { id: 'circuit', name: 'Circuit' }, { id: 'orbit', name: 'Orbit' },
+  ];
+
+  /** `languages` and `repos` are named by the site: languages on GitHub, topics and articles on DEV. */
   const sections = [
     { id: 'bio', name: 'Bio and location' },
-    { id: 'stats', name: 'Followers, repos, stars' },
+    { id: 'stats', name: 'Numbers' },
     { id: 'languages', name: 'Languages' },
     { id: 'repos', name: 'Top repositories' },
     { id: 'activity', name: 'Activity bezel' },
@@ -47,10 +54,11 @@ JB.module('pg.handleCard.options', () => {
   const byId = (list, id) => list.find((x) => x.id === id) || null;
 
   return {
-    themes, layouts, sections,
+    themes, patterns, layouts, sections,
     sample: 'jothibasuofficial',
-    defaults: { theme: 'obsidian', layout: 'auto', hide: [] },
+    defaults: { site: 'github', theme: 'obsidian', pattern: 'banknote', layout: 'auto', hide: [] },
     theme: (id) => byId(themes, id) || themes[0],
+    pattern: (id) => byId(patterns, id) || patterns[0],
     layout: (id) => byId(layouts, id) || layouts[0],
     cache: { ttl: 60 * 60e3, partialTtl: 5 * 60e3, keep: 7 * 24 * 60 * 60e3, max: 12 },
     columns: 30, // steps around the bezel

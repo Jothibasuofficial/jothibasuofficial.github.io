@@ -13,7 +13,7 @@ JB.module('pg.handleCard.parts.SceneShapes', (JB) => {
       const bio = this.on('bio') && this.m.bio ? this.wrap(this.m.bio, small, 500, w, 2) : [];
       const rows = [name * 0.74, 20 * f + big * 0.76, big * 0.24 + small * 0.9 + 10 * f + (bio.length ? (bio.length - 1) * lead : 0), bio.length ? lead + 4 * f : 0, this.stats.length ? 38 * f + num * 0.74 + label * 1.6 : 0];
       let y = (floor - rows.reduce((a, b) => a + b, 0)) / 2 + (this.details ? 6 : 0);
-      this.say(this.m.name, P, y += rows[0], name, 600, this.t.text, { max: w });
+      this.say(this.above, P, y += rows[0], name, 600, this.t.text, { max: w });
       this.headline(P, y += rows[1], big);
       y += rows[2];
       bio.forEach((l, i) => this.say(l, P, y - (bio.length - 1 - i) * lead, small, 500, this.t.text));
@@ -36,7 +36,8 @@ JB.module('pg.handleCard.parts.SceneShapes', (JB) => {
       if (this.stats.length) {
         const step = w / this.stats.length;
         const num = Math.min(62, ...this.stats.map(([v]) => 62 * (step - 34) / this.measure(v, 62, 700)));
-        this.stats.forEach(([v, l], i) => { const x = P + step * (i + 0.5); this.say(v, x, floor - 46, num, 700, this.t.text, { anchor: 'middle' }); this.say(l, x, floor, 28, 500, this.t.muted, { anchor: 'middle', max: step - 12 }); });
+        const small = Math.max(21, Math.min(28, ...this.stats.map(([, l]) => 28 * (step - 12) / this.measure(l, 28, 500))));
+        this.stats.forEach(([v, l], i) => { const x = P + step * (i + 0.5); this.say(v, x, floor - 46, num, 700, this.t.text, { anchor: 'middle' }); this.say(l, x, floor, small, 500, this.t.muted, { anchor: 'middle', max: step - 12 }); });
         floor -= 46 + 62 * 0.74 + 40;
       }
       const big = this.headlineSize(w, 124);
@@ -46,7 +47,7 @@ JB.module('pg.handleCard.parts.SceneShapes', (JB) => {
       const top = 58 + (floor - 58 - text - 38 - R * 2) / 2;
       this.medallion(mid, top + R, R);
       let y = top + R * 2 + 38 + 28;
-      this.say(this.m.name, mid, y, 36, 600, this.t.text, { anchor: 'middle', max: w });
+      this.say(this.above, mid, y, 36, 600, this.t.text, { anchor: 'middle', max: w });
       this.headline(mid, y += 24 + big * 0.78, big, 'middle');
       y += big * 0.22 + 30 + 14;
       bio.forEach((l, i) => this.say(l, mid, y + i * 45, 32, 500, this.t.text, { anchor: 'middle' }));
@@ -59,7 +60,7 @@ JB.module('pg.handleCard.parts.SceneShapes', (JB) => {
       const used = this.stats.length ? this.statRow(right, mid + 8, 470, 46, 20, 38, -1) + 48 : 0;
       const w = right - used - x, big = this.headlineSize(w, 92);
       const top = mid - (24 * 0.74 + 16 + big * 0.98) / 2;
-      this.say(this.m.name, x, top + 18, 24, 600, this.t.muted, { max: w });
+      this.say(this.above, x, top + 18, 24, 600, this.t.muted, { max: w });
       this.headline(x, top + 18 + 16 + big * 0.76, big);
     }
   }

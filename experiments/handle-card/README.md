@@ -1,30 +1,44 @@
 # Handle Card
 
-Type a GitHub username, get a card worth showing, and share it with one link. The portrait sits in an engraved seal, in the manner of a banknote.
+Type a username from one of eight sites, get a card worth showing, and share it with one link. The portrait sits in an engraved seal, in the manner of a banknote.
 
-- **The seal is generated from the username.** The same name always gives the same engraving, and different names give different ones.
-- **The bezel is real data:** 30 marks for the last 30 days of public activity, clockwise, with today at twelve o'clock.
+- **The seal is generated from the username**, in one of eight patterns. The same name always gives the same engraving, and different names give different ones.
+- **The bezel is real data:** 30 marks for recent public activity, clockwise, with today at twelve o'clock.
 
 ## Features
 
+- Eight patterns for the seal: Banknote, Knot, Strings, Sunflower, Contour, Facet, Circuit and Orbit. The picker previews all of them with the current username and finish.
 - Eight finishes (Obsidian, Indigo, Aurora, Ember, Gilt, Titanium, Porcelain, Rose), each a lit surface with its own light, foil and grain.
 - Four shapes (Fit screen, Wide 1200 × 630, Portrait 1080 × 1350, Strip 1200 × 300) and five optional sections. The seal grows into the space that hidden sections leave.
 - On the page the card turns towards the pointer and its foil catches the light; the seal is engraved line by line when a profile arrives. Both respect reduced motion.
-- **The link is the state:** `?u=mira&theme=aurora&layout=wide&hide=bio,repos`. Defaults are left out and unknown values fall back to the default. "Fit screen" keeps the shape out of the link, so phones open Portrait and large screens Wide.
+- **The link is the state:** `?u=mira&site=dev&theme=aurora&pattern=knot&layout=wide&hide=bio,repos`. Defaults are left out and unknown values fall back to the default. A shared link opens in **full view**: only the card, as large as the screen allows, with Make yours, Customize this card and Open on GitHub under it. The editor adds `&edit` to its own address, never to the link it copies, so a refresh stays where you are.
+- "Fit screen" keeps the shape out of the link, so phones open Portrait and large screens Wide.
 - Copy link, Copy image, Download PNG (twice the size of the card) and Copy as text.
-- Accepts `name`, `@name` or a pasted profile address.
+- Accepts `name`, `@name` or a pasted profile address. An address also picks its site.
 - Clear loading, empty, unknown account, offline and rate-limit states.
 
 ## Data
 
-Three public GitHub requests per new card, straight from the browser: the user, up to 100 of their repositories, and up to 100 public events. No token, no server.
+Straight from the browser, without a token or a server. Only sites whose public data a page may read qualify; Medium, LeetCode, Reddit, Docker Hub and LinkedIn do not allow it.
 
-- GitHub allows 60 such requests an hour from one network, about 20 new cards.
-- A card is kept in `localStorage` (`jb.handle-card:*`) and reused for one hour. The 12 newest are kept, for up to a week, and an older copy is shown with a note when GitHub cannot answer.
-- After a rate limit nothing more is sent until GitHub's reset time, unless the visitor presses Try again or Refresh.
-- Forks are not counted. With more than 100 repositories, stars come from the 100 most recently updated and are shown with a "+".
-- Languages are the share of repositories by main language, not lines of code.
-- GitHub's activity feed covers 30 days. For a busy account the bezel shows the time its last 100 events span.
+| Site | Numbers | Shares | Best work | Bezel | Requests |
+|---|---|---|---|---|---|
+| GitHub | followers, repos, stars | languages | repositories | 30 days | 3 |
+| GitLab | projects, stars, forks | languages of the 5 most starred | projects | 30 days | up to 8 |
+| Codeberg | followers, repos, stars | languages | repositories | 30 days | 3 |
+| DEV | articles, reactions, comments | topics | articles | 12 months | 2 |
+| Stack Overflow | reputation, answers, gold badges | tags | answers | 12 months | 4 |
+| Hugging Face | followers, repos, likes | models, datasets, spaces | most liked | 12 months | up to 4 |
+| Bluesky | followers, posts, likes | own posts, replies, reposts | posts | 30 days | 3 |
+| Hacker News | karma, stories, points | sites shared | stories | 30 days | 3 |
+
+- A card is kept in `localStorage` (`jb.handle-card:*`) and reused for one hour. The 12 newest are kept, for up to a week, and an older copy is shown with a note when a site cannot answer.
+- GitHub allows 60 requests an hour from one network, Stack Overflow 300 a day. After a limit nothing more is sent to that site until it resets, unless the visitor presses Try again or Refresh. The other sites keep working.
+- A "+" means the number comes from the newest or best 100, not from everything. When a site returns a full page of activity, the bezel shows the time that page spans.
+- GitLab and Codeberg do not let other sites copy their pictures, and Hacker News has none. Those cards show an initial.
+- Stack Overflow names are not unique: a name finds the member with the most reputation, and the link keeps their number.
+- Bluesky accounts that ask not to be shown to signed-out people are respected.
+- Forks are not counted.
 
 A link preview in a chat app shows the page's general image, not the person's card: that would need a server. Post the PNG for that.
 
@@ -36,30 +50,37 @@ A link preview in a chat app shows the page's general image, not the person's ca
 | C | Copy the link |
 | D | Download the PNG |
 | T | Next finish |
+| P | Next pattern |
+| F | Full view, and back |
+| Esc | Leave full view |
 
 `?`, `[`, `]` and `Shift+D` are the shared shortcuts.
 
 ## Architecture
 
 ```
-js/data/options.js      finishes, shapes, sections, limits, sample handle
+js/data/options.js      finishes, patterns, shapes, sections, limits, sample handle
 js/core/link.js         address <-> state, and reading what people type
-js/core/profile.js      GitHub's answers -> the card's model, text summary
-js/core/github.js       requests, cache, error kinds
-js/core/seal.js         username -> engraving, activity -> bezel
+js/core/profile.js      sums, shares, activity and the text summary, the same for every site
+js/core/sites/site.js   the class every site extends; one file for each site beside it
+js/core/sites.js        the list of sites, and which one an address belongs to
+js/core/client.js       requests, cache, error kinds
+js/core/seal.js         username + pattern -> engraving, activity -> bezel
+js/core/patterns/*.js   one file for each pattern; kit.js says what a pattern takes and returns
 js/core/scene.js        lays the card out as a flat list of shapes
 js/core/svg.js          paints a scene as SVG, for the page
 js/ui/painter.js        measures text, loads the avatar, paints a scene to canvas, for the PNG
 js/ui/options-panel.js  finish, shape and section controls
+js/ui/pattern-picker.js the pattern choices, previewed with the visitor's own seal
 js/main.js              composition root
 ```
 
-The card is laid out once and painted twice, so the PNG always matches the screen. To add a finish, add an entry to `themes`: a test checks the contrast of every word against the lit surface behind it.
+The card is laid out once and painted twice, so the PNG always matches the screen. To add a finish, add an entry to `themes`: a test checks the contrast of every word against the lit surface behind it. To add a pattern, add a file to `core/patterns/`, list it in `bundle.json` and name it in `patterns` in `options.js`. To add a site, extend `Site` (its comment lists what it needs), add it to `sites.js` and `bundle.json`, and put a recorded answer in `tests/fixtures.js`.
 
 ## Tests
 
 ```bash
 cd experiments
 node tools/test-unit.mjs handle-card
-node tests/e2e/run.mjs handle-card --shots     # GitHub is stubbed
+node tests/e2e/run.mjs handle-card --shots     # the sites are stubbed
 ```

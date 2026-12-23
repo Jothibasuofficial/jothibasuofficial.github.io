@@ -16,6 +16,11 @@
 .hc-swatch::before { content: ''; position: absolute; left: 7px; top: 50%; width: 26%; height: 5px; margin-top: -2.5px; border-radius: 3px; background: var(--ink); }
 .hc-swatch i { position: absolute; right: 5px; top: 50%; width: 26px; height: 26px; margin-top: -13px; border-radius: 50%; background: linear-gradient(135deg, var(--foil)); -webkit-mask-image: repeating-radial-gradient(circle, transparent 0 5.5px, #000 6px 7px, transparent 7.5px 8.5px); mask-image: repeating-radial-gradient(circle, transparent 0 5.5px, #000 6px 7px, transparent 7.5px 8.5px); }
 
+/* the visitor's own seal, small */
+.hc-seal { width: 100%; aspect-ratio: 1; padding: 4px; border-radius: var(--jb-r-sm); box-shadow: 0 0 0 1px var(--jb-line-strong); transition: box-shadow var(--jb-t-fast); background: radial-gradient(circle at 70% 35%, color-mix(in srgb, var(--light) 50%, transparent), transparent 75%), linear-gradient(115deg, var(--base)); }
+.hc-theme:hover .hc-seal { box-shadow: 0 0 0 1px var(--jb-subtle); }
+.hc-seal svg { display: block; width: 100%; height: 100%; }
+
 .hc-frame { display: grid; place-items: center; background: var(--jb-elevated); }
 .hc-frame::before { content: ''; border: 2px solid currentColor; border-radius: 3px; width: 34px; height: 19px; }
 .hc-frame.portrait::before { width: 22px; height: 28px; }
@@ -40,8 +45,12 @@
 }
 @media (max-width: 520px) {
   .hc-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--jb-s2); }
+  .hc-field { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 46px 50px; height: auto; }
+  .hc-site { grid-column: 1 / -1; margin: 0 -4px 0 0; border-bottom: 1px solid var(--jb-line); }
+  .hc-site select { width: 100%; border: 0; }
+  .hc-field input { padding-left: 14px; }
   .hc-result { padding: var(--jb-s4); }
-  .hc-actions .jb-btn { flex: 1; min-width: 0; padding-inline: 0.7rem; }
+  .hc-actions .jb-btn { flex: 1 1 auto; min-width: 0; padding-inline: 0.7rem; white-space: nowrap; }
   .hc-linkbar { flex-basis: 100%; }
   .hc-linkbar .jb-btn { flex: none; min-width: 8rem; }
 }

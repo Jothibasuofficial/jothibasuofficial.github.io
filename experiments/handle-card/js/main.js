@@ -2,5 +2,5 @@
 JB.dom.ready(() => {
   const app = {}; // what the parts share: views, state and actions
   const { main } = JB.pg.handleCard;
-  [main.render, main.load, main.address, main.share, main.state, main.events, main.start].forEach((install) => install(app));
+  [main.render, main.load, main.address, main.view, main.share, main.state, main.events, main.start].forEach((install) => install(app));
 });

@@ -4,17 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Handle Card | Interactive Playground | Jothibasu</title>
-  <meta name="description" content="Type a GitHub username and get a profile card with your own engraved seal and a link that recreates it: eight finishes, four shapes, and an image to share. No sign-in, everything runs in your browser.">
+  <meta name="description" content="Type a username from GitHub, GitLab, DEV, Stack Overflow, Bluesky and more, and get a profile card with your own engraved seal and a link that recreates it: eight engraved patterns, eight finishes, four shapes, and an image to share. No sign-in, everything runs in your browser.">
   <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://jothibasuofficial.github.io/experiments/handle-card/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Handle Card | Jothibasu">
-  <meta property="og:description" content="A GitHub username becomes a card with its own engraved seal.">
+  <meta property="og:description" content="A username becomes a card with its own engraved seal.">
   <meta property="og:url" content="https://jothibasuofficial.github.io/experiments/handle-card/">
   <meta property="og:image" content="https://jothibasuofficial.github.io/assets/images/jb.jpg">
   <link rel="icon" href="../../assets/images/favicon.png" type="image/png">
   <link rel="preconnect" href="https://api.github.com" crossorigin>
   <script>/* JB_THEME_BOOT */(function(){var t='light';try{t=localStorage.getItem('jb-portfolio-theme')||'light'}catch(e){}document.documentElement.classList.add(t==='dark'?'dark':'light')})();</script>
+  <script>/* a shared link never flashes the editor (same rule as js/core/link.js) */if(/[?&]u=[^&]/.test(location.search)&&!/[?&]edit\b/.test(location.search))document.documentElement.classList.add('hc-full')</script>
   <link rel="preload" href="../../assets/fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../../assets/css/fonts-icons.css">
   <link rel="stylesheet" href="../shared/dist/jb.css">
@@ -29,13 +30,13 @@
         <span class="jb-pg-icon" aria-hidden="true"><i class="fa-solid fa-id-card"></i></span>
         <div>
           <h1>Handle Card</h1>
-          <p>Your GitHub profile, struck as a card with a seal no one else has.</p>
+          <p>Your public profile, struck as a card with a seal no one else has.</p>
         </div>
       </div>
       <form class="hc-form" id="hc-form" novalidate>
         <label for="hc-handle">Make yours</label>
         <div class="hc-field">
-          <span aria-hidden="true">github.com/</span>
+          <span class="hc-site"><i aria-hidden="true"></i><select id="hc-site" aria-label="Site"></select></span>
           <input id="hc-handle" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go" aria-describedby="hc-error">
           <button type="submit" class="jb-btn primary">Make card</button>
         </div>
@@ -61,12 +62,20 @@
             </div>
             <button type="button" class="jb-btn" id="hc-image" disabled><i class="fa-solid fa-image" aria-hidden="true"></i> <span>Copy image</span></button>
             <button type="button" class="jb-btn" id="hc-png" disabled><i class="fa-solid fa-download" aria-hidden="true"></i> <span>Download PNG</span></button>
+            <button type="button" class="jb-btn" id="hc-full"><i class="fa-solid fa-expand" aria-hidden="true"></i> <span>Full view</span></button>
           </div>
         </div>
+        <nav class="hc-bar" aria-label="Card">
+          <button type="button" class="jb-btn primary" id="hc-own"><i class="fa-solid fa-id-card" aria-hidden="true"></i> Make yours</button>
+          <button type="button" class="jb-btn" id="hc-edit"><i class="fa-solid fa-sliders" aria-hidden="true"></i> Customize this card</button>
+          <a class="jb-btn" id="hc-profile" target="_blank" rel="noopener"></a>
+          <a class="jb-btn" id="hc-website" target="_blank" rel="noopener" hidden><i class="fa-solid fa-globe" aria-hidden="true"></i> Visit website</a>
+        </nav>
       </section>
 
       <aside class="jb-panel hc-options jb-scroll" id="hc-options" aria-label="Card options">
         <fieldset><legend>Finish</legend><div class="hc-themes" id="hc-themes"></div></fieldset>
+        <fieldset><legend>Pattern</legend><div class="hc-themes" id="hc-patterns"></div></fieldset>
         <fieldset><legend>Shape</legend><div class="hc-shapes" id="hc-layouts"></div></fieldset>
         <fieldset><legend>Show on the card</legend><div id="hc-sections"></div>
           <p class="hc-fit" id="hc-fit" hidden>The strip has room for the numbers and the bezel only.</p></fieldset>

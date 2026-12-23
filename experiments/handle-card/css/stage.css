@@ -5,11 +5,18 @@
 .hc .jb-pg-head { position: relative; z-index: 2; }
 .hc-form { position: relative; z-index: 2; margin-left: auto; display: flex; align-items: center; gap: var(--jb-s3); }
 .hc-form label { font-size: var(--jb-fs-sm); font-weight: 700; white-space: nowrap; }
-.hc-field { display: flex; align-items: center; width: min(430px, 100%); height: 48px; padding: 0 4px 0 14px; border-radius: var(--jb-r-md); background: var(--jb-elevated); border: 1px solid var(--jb-line-strong); transition: border-color var(--jb-t-fast), box-shadow var(--jb-t-fast); }
+.hc-field { display: flex; align-items: center; width: 480px; max-width: 100%; height: 48px; padding: 0 4px 0 0; border-radius: var(--jb-r-md); background: var(--jb-elevated); border: 1px solid var(--jb-line-strong); transition: border-color var(--jb-t-fast), box-shadow var(--jb-t-fast); }
 .hc-field:hover { border-color: var(--jb-subtle); }
 .hc-field:focus-within { border-color: var(--jb-accent); box-shadow: var(--jb-ring); }
 .hc-field:has([aria-invalid]) { border-color: var(--jb-danger); }
-.hc-field > span { color: var(--jb-muted); font-size: 0.92rem; font-weight: 500; }
+.hc-site { position: relative; display: flex; align-items: center; height: 100%; margin-right: 10px; color: var(--jb-muted); transition: color var(--jb-t-fast); }
+.hc-site:hover, .hc-site:focus-within { color: var(--jb-text); }
+.hc-site i { position: absolute; left: 14px; width: 18px; text-align: center; pointer-events: none; }
+.hc-site select { appearance: none; -webkit-appearance: none; height: 100%; padding: 0 28px 0 40px; border: 0; border-right: 1px solid var(--jb-line); background: none; color: inherit; font: inherit; font-size: 0.9rem; font-weight: 700; cursor: pointer; outline: none; }
+.hc-site select:focus-visible { outline: 2px solid var(--jb-accent); outline-offset: -5px; border-radius: var(--jb-r-md); }
+.hc-site select option { color: var(--jb-text); background: var(--jb-elevated); }
+.hc-site::after { content: ''; position: absolute; right: 14px; top: 50%; width: 6px; height: 6px; margin-top: -5px; border: solid currentColor; border-width: 0 1.8px 1.8px 0; transform: rotate(45deg); pointer-events: none; }
+.hc-field input::placeholder { color: var(--jb-subtle); font-weight: 500; }
 .hc-field input { flex: 1; min-width: 0; height: 100%; padding: 0 8px 0 1px; border: 0; background: none; outline: none; font-size: 0.92rem; font-weight: 700; }
 .hc-field .jb-btn { min-height: 38px; border-radius: var(--jb-r-sm); }
 .jb-pg-head .hc-error { position: absolute; right: 0; top: calc(100% + 6px); z-index: 5; padding: 8px 12px; border-radius: var(--jb-r-sm); background: var(--jb-elevated); border: 1px solid color-mix(in srgb, var(--jb-danger) 45%, var(--jb-line)); box-shadow: var(--jb-shadow-2); color: var(--jb-danger); font-weight: 600; }
@@ -31,12 +38,12 @@
 
 .hc-card.loading svg { animation: hc-wait 1.3s ease-in-out infinite alternate; }
 @keyframes hc-wait { from { opacity: 1; } to { opacity: 0.72; } }
-/* When a profile arrives its seal is engraved line by line, then the bezel appears */
-.hc-card .arrive .hc-weave { stroke-dasharray: 1; animation: hc-engrave 1.5s cubic-bezier(0.6, 0, 0.2, 1) backwards; }
-.hc-card .arrive .hc-weave:nth-of-type(3n) { animation-delay: 0.12s; }
-.hc-card .arrive .hc-weave:nth-of-type(3n + 1) { animation-delay: 0.24s; }
+/* When a profile arrives, or another pattern is picked, the seal is engraved line by line, then the bezel appears */
+.hc-card :is(.arrive, .engrave) .hc-weave { animation: hc-engrave 1.5s cubic-bezier(0.6, 0, 0.2, 1) backwards; }
+.hc-card :is(.arrive, .engrave) .hc-weave:nth-of-type(3n) { animation-delay: 0.12s; }
+.hc-card :is(.arrive, .engrave) .hc-weave:nth-of-type(3n + 1) { animation-delay: 0.24s; }
 .hc-card .arrive .hc-bezel { animation: hc-show 0.7s ease 0.9s backwards; }
-@keyframes hc-engrave { from { stroke-dashoffset: 1; } }
+@keyframes hc-engrave { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
 @keyframes hc-show { from { opacity: 0; } }
 
 .hc-notice { max-width: 440px; display: grid; justify-items: center; gap: var(--jb-s3); text-align: center; }

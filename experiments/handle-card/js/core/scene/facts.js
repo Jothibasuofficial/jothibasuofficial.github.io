@@ -1,10 +1,14 @@
-/** Numbers, languages and repositories. */
+/** Numbers, shares and best work. */
 JB.module('pg.handleCard.parts.SceneFacts', (JB) => {
   const { compact } = JB.require('pg.handleCard.profile');
   const { fade } = JB.require('pg.handleCard.parts.SceneKit');
   const CardSceneSeal = JB.require('pg.handleCard.parts.SceneSeal');
 
-  const STAR = 'M12 1.8l3.1 6.6 7.1.9-5.2 5 1.3 7.1L12 18l-6.3 3.4L7 14.3l-5.2-5 7.1-.9z'; // 24 x 24
+  const MARKS = { // what a score counts, 24 x 24
+    star: 'M12 1.8l3.1 6.6 7.1.9-5.2 5 1.3 7.1L12 18l-6.3 3.4L7 14.3l-5.2-5 7.1-.9z',
+    heart: 'M12 21.2C5.6 16.4 2 12.9 2 8.6 2 5.5 4.4 3.2 7.3 3.2c1.9 0 3.6 1 4.7 2.6 1.1-1.6 2.8-2.6 4.7-2.6 2.9 0 5.3 2.3 5.3 5.4 0 4.3-3.6 7.8-10 12.6z',
+    up: 'M12 4.2l9.6 15.6H2.4z',
+  };
 
   class CardSceneFacts extends CardSceneSeal {
     /** Numbers over labels from `x` in `dir`, made smaller together if they would not fit in `w`. `y`: baseline of the numbers. */
@@ -27,11 +31,11 @@ JB.module('pg.handleCard.parts.SceneFacts', (JB) => {
 
     /** A bar over up to three rows; `ys` are four shared baselines. */
     languageColumn(x, ys, w, size) {
-      const h = size * 0.45, gap = h * 0.35, room = w - gap * (this.m.languages.length - 1), y = ys[0] - size * 0.55;
+      const h = size * 0.45, gap = h * 0.35, room = w - gap * (this.m.mix.length - 1), y = ys[0] - size * 0.55;
       const inks = [this.t.foil[0], this.t.foil[1], this.t.foil[2], fade(this.t.text, 0.22)];
       let at = x;
-      this.m.languages.forEach((l, i) => { const seg = room * l.share; this.rect(at, y, seg, h, Math.min(h / 2, seg / 2), this.m.pending ? this.quiet : inks[i]); at += seg + gap; });
-      this.m.languages.slice(0, 3).forEach((l, i) => {
+      this.m.mix.forEach((l, i) => { const seg = room * l.share; this.rect(at, y, seg, h, Math.min(h / 2, seg / 2), this.m.pending ? this.quiet : inks[i]); at += seg + gap; });
+      this.m.mix.slice(0, 3).forEach((l, i) => {
         const d = size * 0.56;
         if (!this.m.pending) this.rect(x, ys[i + 1] - d * 1.12, d, d, d / 2, inks[i]);
         const pw = this.say(this.percent(l), x + w, ys[i + 1], size, 500, this.t.muted, { anchor: 'end' });
@@ -40,15 +44,15 @@ JB.module('pg.handleCard.parts.SceneFacts', (JB) => {
     }
 
     repoColumn(x, ys, w, size) {
-      this.say(this.m.top.length ? 'Top repositories' : 'No public repositories yet', x, ys[0], size, 500, this.t.muted, { max: w });
+      this.say(this.m.top.length ? this.site.labels.top : this.site.labels.none, x, ys[0], size, 500, this.t.muted, { max: w });
       this.m.top.forEach((r, i) => {
         const y = ys[i + 1];
         let used = 0;
-        if (r.stars) {
-          used = this.say(compact(r.stars), x + w, y, size, 600, this.t.text, { anchor: 'end' });
-          if (!this.m.pending) this.nodes.push({ type: 'path', d: STAR, x: x + w - used - size * 1.14, y: y - size * 0.83, scale: size / 25, fill: this.t.foil[1] });
+        if (r.score) {
+          used = this.say(compact(r.score), x + w, y, size, 600, this.t.text, { anchor: 'end' });
+          if (!this.m.pending) this.nodes.push({ type: 'path', d: MARKS[this.site.mark], x: x + w - used - size * 1.14, y: y - size * 0.83, scale: size / 25, fill: this.t.foil[1] });
           used += size * 1.7;
-        } else if (r.language) used = this.say(r.language, x + w, y, size, 500, this.t.muted, { anchor: 'end' }) + size;
+        } else if (r.note) used = this.say(r.note, x + w, y, size, 500, this.t.muted, { anchor: 'end' }) + size;
         this.say(r.name, x, y, size, 600, this.t.text, { max: w - used });
       });
     }

@@ -5,19 +5,19 @@ const { setup, O, all, layouts, draw, span, PEOPLE } = require('./support');
 
 test('github: missing activity still gives a card, asked again sooner; missing repositories do not', async () => {
   const s = setup(); s.world.events = () => s.reply(500, {});
-  assert.equal((await s.client.load('mira')).model.activity, null);
+  assert.equal((await s.load('mira')).model.activity, null);
   s.clock.t += 6 * 60e3;
-  assert.equal((await s.client.load('mira')).from, 'network');
+  assert.equal((await s.load('mira')).from, 'network');
   const p = setup(); p.world.repos = () => p.reply(500, {});
-  await assert.rejects(p.client.load('mira'), { kind: 'server' });
+  await assert.rejects(p.load('mira'), { kind: 'server' });
 });
 
 test('github: storage keeps only the newest cards', async () => {
   const s = setup();
-  for (let i = 0; i < O.cache.max + 5; i++) { s.clock.t += 1000; await s.client.load('user' + i); }
-  assert.equal(s.client.read('user0'), null);
-  assert.ok(s.client.read('user' + (O.cache.max + 4)));
-  assert.equal(Object.keys(s.client.store.get('cards')).length, O.cache.max);
+  for (let i = 0; i < O.cache.max + 5; i++) { s.clock.t += 1000; await s.load('user' + i); }
+  assert.equal(s.read('user0'), null);
+  assert.ok(s.read('user' + (O.cache.max + 4)));
+  assert.equal(Object.keys(s.store.get('profiles')).length, O.cache.max);
 });
 
 test('scene: nothing leaves the card or overlaps on its line, for any profile, shape and mix of sections', () => {

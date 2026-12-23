@@ -2,8 +2,8 @@
 PLAYGROUND_CATALOG.push({
   id: 'handle-card', name: 'Handle Card', path: 'handle-card/index.html', category: 'Interface', status: 'live', isNew: true,
   icon: 'fa-id-card', color: '#6b5cff', cta: 'Make your card',
-  summary: 'Turn a GitHub username into a card with its own engraved seal, in finishes from obsidian to brushed titanium. Share it with one link that recreates it, or as an image.',
-  tags: ['GitHub API', 'Shareable links', 'Generative art', 'PNG export'],
+  summary: 'Turn a username from GitHub, GitLab, DEV, Stack Overflow, Bluesky and more into a card with its own engraved seal, in eight patterns and finishes from obsidian to brushed titanium. Share it with one link that recreates it, or as an image.',
+  tags: ['Public APIs', 'Shareable links', 'Generative art', 'PNG export'],
   os: { id: 'handle-card', glyph: '🪪', c1: '#8F8CFF', c2: '#5546FF', topic: 'Profile' }
 }, {
   id: 'os-portfolio', name: 'macOS Desktop Portfolio', path: 'os-portfolio/index.html', category: 'Interface', status: 'live',

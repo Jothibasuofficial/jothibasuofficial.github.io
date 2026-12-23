@@ -1,0 +1,17 @@
+/* ---------- Full view: what a shared link opens. Only the card, and the way to the editor ---------- */
+.hc-plate { view-transition-name: hc-plate; }
+/* only the card moves; the rest of the page changes at once and takes clicks right away */
+:root { view-transition-name: none; }
+::view-transition { pointer-events: none; }
+.hc-bar { display: none; }
+.hc-full :is(.jb-top, .jb-skip, .jb-pg-head, .hc-options, .hc-result) { display: none; }
+.hc-full .jb-app.hc { height: 100vh; height: 100dvh; overflow: clip; }
+.hc-full .hc-ws { display: block; padding: 0; }
+.hc-full .hc-stage { height: 100%; border: 0; border-radius: 0; }
+.hc-full .hc-stage::before { background: radial-gradient(60% 70% at 78% 20%, color-mix(in srgb, var(--light, transparent) 46%, transparent), transparent), radial-gradient(60% 70% at 15% 85%, color-mix(in srgb, var(--light2, transparent) 38%, transparent), transparent); }
+.hc-full .hc-view { container-type: size; min-height: 0; margin: clamp(16px, 4.5vmin, 56px) clamp(16px, 4.5vmin, 56px) 0; }
+.hc-full .hc-plate { width: min(100cqw, 100cqh * var(--ratio, 1.905)); }
+.hc-full .hc-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--jb-s2); padding: clamp(14px, 3vmin, 28px) var(--jb-s4) max(clamp(14px, 3vmin, 28px), env(safe-area-inset-bottom)); }
+.hc-bar .jb-btn { min-height: 44px; }
+@media (max-width: 520px) { .hc-bar #hc-own { flex: 1 1 100%; } .hc-bar .jb-btn { flex: 1 1 auto; padding-inline: 0.7rem; white-space: nowrap; } }
+@media (max-height: 480px) { .hc-bar .jb-btn { min-height: 38px; } }

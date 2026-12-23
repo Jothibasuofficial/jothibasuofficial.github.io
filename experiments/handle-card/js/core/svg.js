@@ -13,7 +13,7 @@ JB.module('pg.handleCard.svg', (JB) => {
       if (!defs.has(key)) defs.set(key, 'hc-g' + defs.size);
       return 'url(#' + defs.get(key) + ')';
     };
-    const at = (s) => (s.x || s.y || s.scale !== 1 ? ' transform="translate(' + n(s.x) + ' ' + n(s.y) + ')' + (s.scale === 1 ? '' : ' scale(' + n(s.scale) + ')') + '"' : '');
+    const at = (s) => (s.x || s.y || s.scale !== 1 ? ' transform="translate(' + n(s.x) + ' ' + n(s.y) + ')' + (s.scale === 1 ? '' : ' scale(' + +s.scale.toFixed(4) + ')') + '"' : '');
     const role = (s) => (s.role ? ' class="hc-' + s.role + '"' : '');
 
     const paint = {

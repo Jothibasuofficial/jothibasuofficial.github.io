@@ -5,9 +5,9 @@ JB.module('pg.handleCard.main.render', (JB) => (app) => {
   Object.assign(app, { draw, setView, renderStatus });
 
   /* ---------- derived ---------- */
-  const shape = () => (app.state.layout === 'auto' ? O.layout(app.small.matches ? 'portrait' : 'wide') : O.layout(app.state.layout));
+  const shape = () => (app.state.layout === 'auto' ? O.layout((app.state.edit ? app.small : app.upright).matches ? 'portrait' : 'wide') : O.layout(app.state.layout));
   const shown = app.shown = () => O.sections.map((s) => s.id).filter((id) => !app.state.hide.includes(id));
-  const compose = app.compose = (model) => scene.build(model, { theme: O.theme(app.state.theme), layout: shape(), show: shown() }, painter.measure);
+  const compose = app.compose = (model) => scene.build(model, { theme: O.theme(app.state.theme), pattern: app.state.pattern, layout: shape(), show: shown() }, painter.measure);
   const shareUrl = app.shareUrl = () => {
     const canonical = qs('link[rel="canonical"]').href;
     return (location.protocol === 'file:' ? canonical : location.origin + location.pathname.replace(/index\.html$/, '')) + link.query(app.state);
@@ -17,18 +17,23 @@ JB.module('pg.handleCard.main.render', (JB) => (app) => {
 
   /* ---------- render ---------- */
   function draw(opts) {
-    const s = compose(app.data ? app.data.model : scene.placeholder(app.state.handle));
+    const s = compose(app.data ? app.data.model : scene.placeholder(app.state.handle, app.state.site));
     const finish = O.theme(app.state.theme);
     app.plate.style.setProperty('--ratio', s.w / s.h);
     app.stage.style.setProperty('--light', finish.lights[0][3]);
     app.stage.style.setProperty('--light2', finish.lights[1][3]);
     app.stage.style.setProperty('--foil', finish.foil.join(','));
     app.stage.dataset.grain = finish.grain;
-    app.card.innerHTML = svg(s, { label: app.data ? profile.summary(app.data.model, shown()) : 'Loading the card for ' + app.state.handle, picture: app.picture, texture: painter.texture(finish.grain).url });
+    app.card.innerHTML = svg(s, { label: app.data ? profile.summary(app.data.model, app.site(), shown()) : 'Loading the card for ' + app.state.handle, picture: app.picture, texture: painter.texture(finish.grain).url });
     app.card.classList.toggle('loading', !app.data);
-    if (opts && opts.arrive && !prefersReducedMotion()) app.card.firstChild.classList.add('arrive');
-    app.panel.update(app.state, shape());
+    if (opts && !prefersReducedMotion()) app.card.firstChild.classList.add(opts.arrive ? 'arrive' : 'engrave');
+    app.panel.update(app.state, shape(), app.site());
     app.linkBox.value = shareUrl();
+    const site = app.site(), website = app.data && app.data.model.website;
+    app.profileLink.href = site.address(app.state.handle);
+    app.profileLink.replaceChildren(h('i', { class: site.icon, 'aria-hidden': 'true' }), ' Open on ' + site.name);
+    app.websiteLink.hidden = !website;
+    if (website) app.websiteLink.href = website;
     showLinkEnd();
   }
 
@@ -42,16 +47,19 @@ JB.module('pg.handleCard.main.render', (JB) => (app) => {
   }
 
   function renderStatus() {
-    if (!app.data) { app.status.textContent = 'Loading from GitHub…'; return; }
+    const site = app.site();
+    if (!app.data) { app.status.textContent = 'Loading from ' + site.name + '…'; return; }
     const age = Date.now() - app.data.at;
     const kept = 'This is a copy saved ' + minutes(age) + ' ago. ';
-    const why = !app.data.problem ? '' : app.data.problem.kind === 'rate-limit' ? kept + 'GitHub’s hourly limit is used up until ' + clock(app.data.problem.resetAt) + '.' : kept + 'GitHub could not be reached.';
+    const why = !app.data.problem ? '' : app.data.problem.kind === 'rate-limit' ? kept + site.name + '’s ' + site.limit + ' is used up until ' + clock(app.data.problem.resetAt) + '.' : kept + site.name + ' could not be reached.';
     const { model } = app.data;
+    const notes = [model.note && shown().includes('stats') ? model.note : '', site.pictures === false ? site.name + ' does not let other sites copy its pictures, so the card shows an initial.' : ''].filter(Boolean);
     app.status.replaceChildren(
       h('span', { class: app.data.problem ? 'warn' : null }, why || (age < 60e3 ? 'Updated just now.' : 'Updated ' + minutes(age) + ' ago.')), ' ',
       h('button', { type: 'button', id: 'hc-refresh', onclick: () => app.load({ fresh: true }) }, 'Refresh'), ' ',
-      h('a', { href: 'https://github.com/' + encodeURIComponent(model.login), target: '_blank', rel: 'noopener' }, 'Open on GitHub'), ' ',
+      h('a', { href: site.address(model.handle), target: '_blank', rel: 'noopener' }, 'Open on ' + site.name), ' ',
+      model.website ? h('a', { href: model.website, target: '_blank', rel: 'noopener' }, 'Website') : '', model.website ? ' ' : '',
       h('button', { type: 'button', id: 'hc-text', onclick: app.copyText }, 'Copy as text'),
-      model.starsPartial && shown().includes('stats') ? h('span', { class: 'note' }, 'Stars are counted from the 100 most recently updated repositories.') : '');
+      notes.length ? h('span', { class: 'note' }, notes.join(' ')) : '');
   }
 });
