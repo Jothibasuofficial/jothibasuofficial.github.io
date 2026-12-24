@@ -1,13 +1,242 @@
 /*! Built from the parts listed in bundle.json. Edit those, then run "npm run build". */
+'use strict';
+
+/* ---- experiments/shared/js/core/namespace.js ---- */
+/**
+ * JB namespace + tiny module registry.
+ *
+ * Why not ES modules? Playgrounds must also open from file:// (double-click),
+ * where browsers block module scripts. Classic scripts + one global namespace
+ * keep that working while still giving every file an explicit, testable API.
+ *
+ *   JB.module('motion.Reveal', function (JB) { ...; return Reveal; });
+ *   JB.require('motion.Reveal')     // -> Reveal (throws if not loaded)
+ *
+ * Unit tests run the very same files in Node (see tools/lib/load.cjs).
+ */
+(function (root) {
+  'use strict';
+  var JB = root.JB || (root.JB = {});
+  if (JB.module) return;
+
+  JB.version = '2.0.0';
+
+  function walk(path, create) {
+    var parts = path.split('.'), node = JB;
+    for (var i = 0; i < parts.length - 1; i++) {
+      if (!node[parts[i]]) { if (!create) return { parent: null, key: null }; node[parts[i]] = {}; }
+      node = node[parts[i]];
+    }
+    return { parent: node, key: parts[parts.length - 1] };
+  }
+
+  /** Register a module once; later registrations of the same name are ignored (idempotent loading). */
+  JB.module = function (name, factory) {
+    var at = walk(name, true);
+    if (at.parent[at.key] === undefined) at.parent[at.key] = factory(JB);
+    return at.parent[at.key];
+  };
+
+  /** Fetch a registered module or fail loudly with the missing dependency name. */
+  JB.require = function (name) {
+    var at = walk(name, false);
+    var v = at.parent ? at.parent[at.key] : undefined;
+    if (v === undefined) throw new Error('[JB] Missing module "' + name + '". Check the order in bundle.json.');
+    return v;
+  };
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+/* ---- experiments/shared/js/services/address.js ---- */
+/**
+ * Clean addresses: links point at folders ("../", "caching/"), so visitors never see index.html.
+ *
+ *   location.href = JB.address.page('../caching/')      use this when a script opens a page
+ *
+ * An old link that still ends in index.html works, and the address bar drops it. Opened from disk
+ * (file://) a folder shows a list of files instead, so there the file name is put back.
+ */
+JB.module('address', () => {
+  const inPage = typeof document !== 'undefined' && typeof location !== 'undefined';
+  const onDisk = inPage && location.protocol === 'file:';
+  const withFile = (path) => path.replace(/^([^?#]*\/)(?=[?#]|$)/, '$1index.html');
+  const page = (path) => (onDisk ? withFile(path) : path);
+
+  if (onDisk) {
+    addEventListener('click', (e) => {
+      const a = e.target.closest && e.target.closest('a[href]');
+      if (a && a.protocol === 'file:' && a.pathname.endsWith('/')) a.setAttribute('href', withFile(a.getAttribute('href')));
+    }, true);
+  } else if (inPage && location.pathname.endsWith('/index.html')) {
+    history.replaceState(history.state, '', location.pathname.replace(/index\.html$/, '') + location.search + location.hash);
+  }
+  return { page, withFile };
+});
+
+/* ---- experiments/shared/js/services/theme-sky/paint.js ---- */
+/**
+ * The light that travels with a theme change, on one canvas above the page:
+ *   night  a violet and pink edge, stars that light up behind it, a few shooting stars
+ *   day    a golden edge, sunbeams and drifting sparks
+ * `at` is where it starts, `far` how far it must travel, `progress()` how far it is (0 to 1).
+ */
+JB.module('themeSkyPaint', () => {
+  const EDGE = {
+    night: [[0, '110,150,255,0'], [.5, '110,150,255,.16'], [.8, '255,82,189,.4'], [.94, '255,226,247,.95'], [1, '255,82,189,0']],
+    day: [[0, '255,190,60,0'], [.5, '255,190,60,.22'], [.8, '255,120,90,.42'], [.94, '255,250,225,.95'], [1, '255,170,40,0']],
+  };
+  const TINT = { night: ['255,255,255', '190,206,255', '255,176,226'], day: ['255,176,32', '255,122,89', '238,30,158'] };
+  const AFTERGLOW = 1500; // ms the last lights need once the edge has passed
+  const any = (list) => list[Math.floor(Math.random() * list.length)];
+  const between = (a, b) => a + Math.random() * (b - a);
+
+  function glint(c, x, y, r) {
+    c.beginPath(); c.moveTo(x, y - r);
+    c.quadraticCurveTo(x, y, x + r, y); c.quadraticCurveTo(x, y, x, y + r); c.quadraticCurveTo(x, y, x - r, y); c.quadraticCurveTo(x, y, x, y - r);
+    c.fill();
+  }
+
+  return function paint(at, far, dark) {
+    const w = innerWidth, h = innerHeight, sharp = Math.min(devicePixelRatio || 1, 1.5), kind = dark ? 'night' : 'day';
+    const el = document.createElement('canvas'), c = el.getContext('2d');
+    el.className = 'theme-sky'; el.width = w * sharp; el.height = h * sharp; el.setAttribute('aria-hidden', 'true');
+    const lights = Array.from({ length: Math.round(Math.max(50, Math.min(140, w * h / 9000))) }, () => {
+      const x = between(0, w), y = between(0, h);
+      return { x, y, far: Math.hypot(x - at.x, y - at.y), size: Math.random() < .16 ? between(9, 15) : between(2.5, 6), life: between(700, 1400), tint: any(TINT[kind]), born: 0 };
+    });
+    const shots = dark ? [0, 1, 2].map((i) => { const x = (between(.05, .2) + i * .26) * w, y = between(.05, .3) * h; return { x, y, far: Math.hypot(x - at.x, y - at.y) + 20, wait: i * 170, len: between(.16, .26) * w, born: 0 }; }) : [];
+    let start = 0, passed = 0, raf = 0, ended = false;
+
+    function edge(p, r) {
+      const wide = 90 + r * .22, fill = c.createRadialGradient(at.x, at.y, Math.max(0, r - wide), at.x, at.y, r + 18);
+      EDGE[kind].forEach(([stop, ink]) => fill.addColorStop(stop, `rgba(${ink})`));
+      c.globalAlpha = Math.min(1, p * 8) * Math.min(1, (1 - p) * 5); c.fillStyle = fill; c.fillRect(0, 0, w, h);
+    }
+    function beams(t, r) {
+      const strength = Math.min(1, t / 260) * Math.max(0, 1 - t / 1700); if (!strength) return;
+      const reach = Math.max(1, r * .95), fill = c.createRadialGradient(at.x, at.y, 0, at.x, at.y, reach);
+      fill.addColorStop(0, 'rgba(255,196,64,.55)'); fill.addColorStop(.45, 'rgba(255,176,60,.2)'); fill.addColorStop(1, 'rgba(255,176,60,0)');
+      c.globalAlpha = strength; c.fillStyle = fill; c.beginPath();
+      for (let i = 0; i < 18; i++) { const a = i / 18 * Math.PI * 2 + t / 5200, wide = i % 2 ? .07 : .035; c.moveTo(at.x, at.y); c.arc(at.x, at.y, reach, a - wide, a + wide); }
+      c.fill();
+    }
+    function light(s, now, r) {
+      if (!s.born) { if (r < s.far) return; s.born = now; }
+      const age = (now - s.born) / s.life; if (age >= 1) return;
+      const glow = Math.sin(Math.PI * Math.pow(age, .6)); c.globalAlpha = glow; c.fillStyle = `rgb(${s.tint})`;
+      if (dark) glint(c, s.x, s.y, s.size * (.4 + glow * .6));
+      else { const push = 1 + age * 60 / Math.max(60, s.far); c.beginPath(); c.arc(at.x + (s.x - at.x) * push, at.y + (s.y - at.y) * push, s.size * .42 * glow, 0, 7); c.fill(); }
+    }
+    function shot(s, now, r) {
+      if (!s.born) { if (r < s.far) return; s.born = now + s.wait; }
+      const p = (now - s.born) / 520; if (p <= 0 || p >= 1) return;
+      const head = 1 - Math.pow(1 - p, 2), x = s.x + s.len * 1.6 * head, y = s.y + s.len * .8 * head, tail = s.len * .6 * Math.sin(Math.PI * p);
+      const ink = c.createLinearGradient(x, y, x - tail, y - tail / 2); ink.addColorStop(0, '#fff'); ink.addColorStop(1, 'rgba(160,180,255,0)');
+      c.globalAlpha = Math.sin(Math.PI * p); c.strokeStyle = ink; c.lineWidth = 2; c.lineCap = 'round'; c.beginPath(); c.moveTo(x, y); c.lineTo(x - tail, y - tail / 2); c.stroke();
+    }
+    function end() { ended = true; cancelAnimationFrame(raf); el.remove(); }
+
+    return {
+      end,
+      show() { if (!ended) document.body.appendChild(el); }, // a change that was cut short may end before it is shown
+      play(progress) {
+        const frame = (now) => {
+          start = start || now; const t = now - start, p = progress(t), r = p * far;
+          if (p >= 1 && !passed) passed = now;
+          if (passed && now - passed > AFTERGLOW) return end();
+          c.setTransform(sharp, 0, 0, sharp, 0, 0); c.globalAlpha = 1; c.clearRect(0, 0, w, h);
+          if (!dark) beams(t, r);
+          lights.forEach((s) => light(s, now, r)); shots.forEach((s) => shot(s, now, r));
+          if (p < 1) edge(p, r);
+          raf = requestAnimationFrame(frame);
+        };
+        raf = requestAnimationFrame(frame);
+      },
+    };
+  };
+});
+
+/* ---- experiments/shared/js/services/theme-sky/index.js ---- */
+/**
+ * Changing the theme is a sunset or a sunrise: the new theme spreads over the page from the button.
+ * Used by the home page, the Labs and the macOS view.
+ *
+ *   JB.themeSky.run(change, { dark: true, from: button })   change() must switch the theme when called
+ *
+ * With reduced motion, in a hidden tab or outside a browser, change() simply runs. A browser without
+ * View Transitions changes the colours at once and still gets the light passing over the page.
+ */
+JB.module('themeSky', (JB) => {
+  const paint = JB.require('themeSkyPaint');
+  const LENGTH = 1050, EASE = 'cubic-bezier(.55,0,.2,1)';
+  const inPage = typeof document !== 'undefined' && typeof document.createElement === 'function' && typeof matchMedia === 'function';
+  let tap = null, sky = null, turn = 0;
+  if (inPage) addEventListener('pointerdown', (e) => { tap = { x: e.clientX, y: e.clientY, when: Date.now() }; }, { capture: true, passive: true });
+
+  /** The button if it can be seen, else where the visitor just clicked, else the top right corner. */
+  function origin(from) {
+    const r = from && from.getBoundingClientRect ? from.getBoundingClientRect() : null;
+    if (r && r.width && r.bottom > 0 && r.top < innerHeight) return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+    return tap && Date.now() - tap.when < 1500 ? tap : { x: innerWidth - 48, y: 40 };
+  }
+
+  /** While the light travels the browser gives every click to the page itself: finish at once and pass it on. */
+  function handOnClicks(move, over) {
+    const root = document.documentElement;
+    const onClick = (e) => {
+      if (e.target !== root || !e.isTrusted) return;
+      move.skipTransition();
+      over().then(() => {
+        const el = document.elementFromPoint(e.clientX, e.clientY); if (!el) return;
+        const field = el.closest('a, button, input, select, textarea, [tabindex]'); if (field) field.focus({ preventScroll: true });
+        el.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window, clientX: e.clientX, clientY: e.clientY }));
+      });
+    };
+    addEventListener('click', onClick, true);
+    return () => removeEventListener('click', onClick, true);
+  }
+
+  function run(change, { dark, from } = {}) {
+    if (!inPage || document.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches) { change(); return; }
+    const root = document.documentElement, mine = ++turn, at = origin(from);
+    const far = Math.hypot(Math.max(at.x, innerWidth - at.x), Math.max(at.y, innerHeight - at.y)) + 20;
+    if (sky) sky.end();
+    const mySky = sky = paint(at, far, dark);
+    if (!document.startViewTransition) {
+      change(); mySky.show();
+      mySky.play((t) => 1 - Math.pow(1 - Math.min(1, t / LENGTH), 3));
+      return;
+    }
+    root.classList.add('sky-change');
+    const move = document.startViewTransition(() => { change(); if (mine === turn) mySky.show(); });
+    move.ready.then(() => {
+      const circle = (r) => `circle(${r}px at ${at.x}px ${at.y}px)`;
+      const grow = root.animate({ clipPath: [circle(0), circle(far)] }, { duration: LENGTH, easing: EASE, fill: 'both', pseudoElement: '::view-transition-new(root)' });
+      let last = 0; // the canvas follows the very clock of the circle; once that is gone, the trip is over
+      mySky.play((t) => { const p = grow.effect.getComputedTiming().progress; return (last = p === null || t > LENGTH * 3 ? 1 : Math.max(last, p)); });
+    }).catch(() => mySky.end()); // skipped by the next click
+    const over = move.finished.catch(() => {}).then(() => { stop(); if (mine === turn) root.classList.remove('sky-change'); });
+    const stop = handOnClicks(move, () => over);
+  }
+
+  /** Sun that turns into a crescent moon; the look is in css/components/theme-sky.css. */
+  let icons = 0;
+  function icon() {
+    const id = 'sm-' + (++icons);
+    return '<svg class="theme-ico" viewBox="0 0 24 24" aria-hidden="true"><mask id="' + id + '"><path fill="#fff" d="M0 0h24v24H0z"/><circle class="sm-bite" cx="12" cy="12" r="8"/></mask>' +
+      '<path class="sm-rays" d="M12 1.500v2.700M12 19.800v2.700M1.500 12h2.700M19.800 12h2.700M4.600 4.600l1.900 1.900M17.500 17.500l1.900 1.900M4.600 19.400l1.900-1.900M17.500 6.500l1.900-1.900"/>' +
+      '<g mask="url(#' + id + ')"><circle class="sm-disc" cx="12" cy="12" r="9"/></g><path class="sm-star" d="M18 3q0 3 3 3q-3 0-3 3q0-3-3-3q3 0 3-3z"/><path class="sm-star two" d="M20.500 11q0 2 2 2q-2 0-2 2q0-2-2-2q2 0 2-2z"/></svg>';
+  }
+
+  return { run, icon };
+});
 
 /* ---- src/home/js/page.js ---- */
 function switchView(v) {
   try { localStorage.setItem('jb-view', v); } catch (e) {}
-  if (v === 'os') window.location.href = 'experiments/os-portfolio/index.html';
+  if (v === 'os') window.location.href = JB.address.page('experiments/os-portfolio/');
 }
 const htmlEl = document.documentElement;
 const themeToggleBtn = document.getElementById('theme-toggle-btn');
-const themeIcon = document.getElementById('theme-icon');
 const yearSpan = document.getElementById('year');
 yearSpan.textContent = new Date().getFullYear();
 
@@ -379,23 +608,23 @@ if (location.hash) syncFromHash(true);
 })();
 
 /* ---- src/home/js/theme.js ---- */
-// THEME TOGGLE
+// THEME: the page changes with a sunset or a sunrise from the button (experiments/shared/js/services/theme-sky)
+const savedTheme = () => localStorage.getItem('jb-portfolio-theme') === 'dark' ? 'dark' : 'light';
 const syncTheme = (mode) => {
-  if (mode === 'dark') {
-    htmlEl.classList.add('dark');
-    themeIcon.className = 'fa-solid fa-moon text-indigo-400';
-  } else {
-    htmlEl.classList.remove('dark');
-    themeIcon.className = 'fa-solid fa-sun text-amber-500';
-  }
-  localStorage.setItem('jb-portfolio-theme', mode);
+  const dark = mode === 'dark';
+  htmlEl.classList.toggle('dark', dark);
+  themeToggleBtn.setAttribute('aria-pressed', dark);
+  themeToggleBtn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+  themeToggleBtn.title = dark ? 'Light mode' : 'Dark mode';
 };
-
+themeToggleBtn.innerHTML = JB.themeSky.icon();
 themeToggleBtn.addEventListener('click', () => {
-  syncTheme(htmlEl.classList.contains('dark') ? 'light' : 'dark');
+  const mode = savedTheme() === 'dark' ? 'light' : 'dark';
+  localStorage.setItem('jb-portfolio-theme', mode);
+  JB.themeSky.run(() => syncTheme(mode), { dark: mode === 'dark', from: themeToggleBtn });
 });
 
-syncTheme(localStorage.getItem('jb-portfolio-theme') || 'light');
+syncTheme(savedTheme());
 
 // SCROLL REVEAL ANIMATIONS
 const revealCallback = (entries, observer) => {

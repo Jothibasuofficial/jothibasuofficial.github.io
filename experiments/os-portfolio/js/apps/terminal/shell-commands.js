@@ -41,7 +41,7 @@ var TERM_RUN = Object.assign(Object.create(null), {
     var p = PROJECTS.find(function (x) { return slug(x.name) === slug(key); });
     if (p) { openOrFocusWindow('finder', { project: p.id }); out('Opening ' + esc(p.name) + '…'); return; }
     var l = LABS.find(function (x) { return slug(x.name) === slug(key); });
-    if (l) { openOrFocusWindow('safari', { url: 'jothibasuofficial.github.io/' + l.path.replace('/index.html', '') }); out('Opening ' + esc(l.name) + '…'); return; }
+    if (l) { openOrFocusWindow('safari', { url: 'jothibasuofficial.github.io/' + l.path.replace(/\/$/, '') }); out('Opening ' + esc(l.name) + '…'); return; }
     out('<span class="t-red">open: ' + esc(name) + ': not found</span>');
   },
   theme: function (out, args) {

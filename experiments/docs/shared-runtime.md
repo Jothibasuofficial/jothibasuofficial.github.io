@@ -37,6 +37,8 @@ Script order matters. Scripts sit at the end of `<body>`, without `defer`.
 | Feedback | `JB.toast(msg, { type: 'success' | 'error' | 'info' })` |
 | Shortcuts | `JB.shortcuts.register({ key: 'space', label: 'Play / pause', run })` (reserved: `?`, `[`, `]`, `shift+d`) |
 | Share | a `<button data-share>` anywhere (the shared header has one); logic in `shared/js/services/share.js` |
-| Theme | `JB.theme.get()/toggle()/onChange(fn)` (canvas renderers should re-read colours on change) |
+| Theme | `JB.theme.get()/toggle()/onChange(fn)` (canvas renderers should re-read colours on change). `toggle()` saves the choice at once and changes the page a moment later, with a sunset or a sunrise: `JB.themeSky`, in `js/services/theme-sky/` |
+| Links | point at folders (`../caching/`), never at `index.html`; from a script use `JB.address.page('../caching/')` |
+| Phones | `desktop: true` in the catalogue shows a note once: "better on a bigger screen", with a way to go on. `JB.smallScreen.show(el)` brings a result into view after a tap. `.only-touch` / `.only-keys` hold words for a finger or a keyboard |
 | Declarative motion | `data-reveal`, `data-stagger`, `data-magnetic`, `data-spotlight`, `data-tilt`, `data-count-up`, `data-letters`, `data-ripple`; call `JB.motion.refresh(el)` after injecting markup |
 | Tokens in canvas/SVG | `getComputedStyle(document.documentElement).getPropertyValue('--jb-accent')` |

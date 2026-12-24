@@ -1,5 +1,9 @@
 {
   "dist/app.js": [
+    "../shared/js/services/address.js",
+    "../shared/js/services/small-screen.js",
+    "../shared/js/services/theme-sky/paint.js",
+    "../shared/js/services/theme-sky/index.js",
     "js/data/portfolio-data.js",
     "js/data/portfolio-data/people.js",
     "js/data/portfolio-data/career.js",
@@ -69,7 +73,9 @@
     "css/apps/books.css",
     "css/apps/mail.css",
     "css/apps/system-settings.css",
-    "css/responsive.css"
+    "css/responsive.css",
+    "../shared/css/components/theme-sky.css",
+    "../shared/css/components/small-screen.css"
   ],
   "index.html": [
     "html/head.html",

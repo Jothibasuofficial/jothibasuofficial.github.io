@@ -78,8 +78,8 @@ var ARCHIVE = [
 // Sites the in-OS Safari knows about (display URL → metadata). 'src' means it can be embedded.
 function projectDesc(id) { return PROJECTS.filter(function (p) { return p.id === id; })[0].desc; }
 var SITES = {
-  'jothibasuofficial.github.io': { title: 'Jothibasu — Co-Founder & CTSO', src: ROOT + 'index.html', desc: 'The main portfolio.' },
-  'jothibasuofficial.github.io/experiments': { title: 'Interactive Playgrounds', src: ROOT + 'experiments/index.html', desc: 'Interactive playgrounds for growing engineers.' },
+  'jothibasuofficial.github.io': { title: 'Jothibasu — Co-Founder & CTSO', src: JB.address.page(ROOT), desc: 'The main portfolio.' },
+  'jothibasuofficial.github.io/experiments': { title: 'Interactive Playgrounds', src: JB.address.page(ROOT + 'experiments/'), desc: 'Interactive playgrounds for growing engineers.' },
   'developer.exchange-data.com': { title: 'EDI Client Portal', ext: 'https://developer.exchange-data.com/', img: ROOT + '2019/img/projects/edi/home.png', desc: projectDesc('edi') },
   'smartaudit.co': { title: 'Smart Audit', ext: 'https://smartaudit.co', img: ROOT + 'assets/images/projects/smart-audit/home.png', desc: projectDesc('smartaudit') },
   'compliancebox.co': { title: 'Compliance Box', ext: 'https://compliancebox.co', img: ROOT + 'assets/images/projects/compliance-box/hero.png', desc: projectDesc('compliancebox') },
@@ -91,5 +91,5 @@ var SITES = {
   'medium.com/@jothibasuofficial': { title: 'Jothibasu on Medium', ext: PERSON.links.medium, desc: 'Latest writing and thought leadership.' }
 };
 LABS.forEach(function (l) {
-  SITES['jothibasuofficial.github.io/' + l.path.replace('/index.html', '')] = { title: l.name, src: ROOT + l.path, desc: l.desc };
+  SITES['jothibasuofficial.github.io/' + l.path.replace(/\/$/, '')] = { title: l.name, src: JB.address.page(ROOT + l.path), desc: l.desc };
 });

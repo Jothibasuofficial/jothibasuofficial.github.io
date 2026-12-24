@@ -24,6 +24,7 @@ JB.module('boot', (JB) => {
     document.querySelectorAll('[data-share]').forEach((b) => JB.share.bind(b));
     JB.motion.refresh(document);
     api.booted = true;
+    if (pg && JB.chrome.entry.desktop) JB.smallScreen.notice(JB.chrome.entry.name);
     document.dispatchEvent(new CustomEvent('jb:ready'));
   }
 

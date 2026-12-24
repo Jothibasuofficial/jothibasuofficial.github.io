@@ -38,8 +38,19 @@ export async function smoke({ browser, base, shots }, entry, spec) {
         const over = await page.eval(`document.documentElement.scrollWidth - document.documentElement.clientWidth`);
         await shot('mobile');
         assert.ok(over <= 1, `page is ${over}px wider than the viewport`);
+        const tight = await page.eval(`[...document.querySelectorAll('.jb-btn')].filter((b) => b.offsetWidth && b.scrollWidth > b.clientWidth + 1).map((b) => b.id + ' ' + b.textContent.trim())`);
+        assert.deepEqual(tight, [], 'buttons too narrow for their words');
         const errs = filterErrors(page.errors, ignore);
         assert.deepEqual(errs, [], errs.join('\n'));
+      });
+      if (entry.desktop) await step('mobile: "better on a bigger screen" can be skipped, once and for all', async () => {
+        await page.goto(url + '?note=1', { waitFor: shell ? 'jb' : 'load' });
+        await page.waitFor(`document.querySelector('.big-note[open]')`, 5000);
+        await page.sleep(500);
+        await shot('mobile-note');
+        await page.click('.big-note .go');
+        await page.waitFor(`!document.querySelector('.big-note')`, 3000);
+        assert.equal(await page.eval(`localStorage.getItem('jb-small-screen')`), 'ok');
       });
     });
   } finally { await browser.closePage(page); }

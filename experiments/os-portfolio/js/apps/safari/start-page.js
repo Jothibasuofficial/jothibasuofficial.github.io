@@ -20,7 +20,7 @@ function safariStart() {
       return '<a href="' + a.url + '" target="_blank" rel="noopener"><span class="sf-read-img"><img src="' + a.cover + '" alt="" loading="lazy"></span><b>' + esc(a.title) + '</b><i>' + esc(a.source) + '</i></a>';
     }).join('') + '</div>' +
     '<h2>Playgrounds</h2><div class="sf-labs">' + LABS.map(function (l) {
-      return '<button onclick="safariGo(\'jothibasuofficial.github.io/' + l.path.replace('/index.html', '') + '\')"><span class="sf-folder">' + labFolder(l) + '</span><div><b>' + esc(l.name) + '</b><i>' + esc(l.topic) + '</i></div></button>';
+      return '<button onclick="safariGo(\'jothibasuofficial.github.io/' + l.path.replace(/\/$/, '') + '\')"><span class="sf-folder">' + labFolder(l) + '</span><div><b>' + esc(l.name) + '</b><i>' + esc(l.topic) + '</i></div></button>';
     }).join('') + '</div></div>';
 }
 

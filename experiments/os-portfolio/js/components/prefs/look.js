@@ -24,7 +24,10 @@ function applyTheme() {
 function setThemePref(mode) {
   prefs.theme = mode;
   savePrefs();
-  applyTheme();
+  var dark = mode === 'auto' ? systemPrefersDark() : mode === 'dark';
+  if (dark === (currentTheme === 'dark')) { applyTheme(); return; }
+  currentTheme = dark ? 'dark' : 'light';
+  JB.themeSky.run(applyTheme, { dark: dark });
 }
 
 function toggleTheme() {

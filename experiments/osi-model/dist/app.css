@@ -89,6 +89,7 @@
 .osi-browser[data-state='standby'] .osi-view-standby, .osi-browser[data-state='loading'] .osi-view-loading, .osi-browser[data-state='page'] .osi-view-page { opacity: 1; transform: none; }
 .osi-spinner { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--jb-accent-soft); border-top-color: var(--jb-accent); animation: jb-spin 0.8s linear infinite; }
 .osi-view-page { transform: translateY(100%); place-content: center start; justify-items: start; text-align: left; text-transform: none; letter-spacing: 0; padding: 12px 16px; background: var(--jb-bg); transition: opacity 0.3s, transform 0.7s var(--jb-ease-out); }
+@media (pointer: coarse) { .osi-ip-btn { width: 32px; height: 32px; } }
 
 /* ---- css/browser.css ---- */
 /* Mini portfolio page: a scaled-down copy of the live hero (index.html), laid out at 460px and zoomed to fit. */
@@ -255,6 +256,7 @@
 .osi-bits .jb-label { flex: none; font-size: 0.6rem; }
 .osi-bits code { min-width: 0; flex: 1; overflow: hidden; white-space: nowrap; font-size: 0.64rem; color: var(--jb-subtle); -webkit-mask-image: linear-gradient(90deg, #000 80%, transparent); mask-image: linear-gradient(90deg, #000 80%, transparent); }
 .osi-bits.is-live code { color: var(--osi-l1); text-indent: 0; animation: osi-ticker 3s linear infinite; }
+@media (pointer: coarse) { .osi-lv-tab { min-height: 28px; } }
 
 /* ---- css/inspector.css ---- */
 /* ---------------------------------------------------------------- inspector */

@@ -1,20 +1,20 @@
-// THEME TOGGLE
+// THEME: the page changes with a sunset or a sunrise from the button (experiments/shared/js/services/theme-sky)
+const savedTheme = () => localStorage.getItem('jb-portfolio-theme') === 'dark' ? 'dark' : 'light';
 const syncTheme = (mode) => {
-  if (mode === 'dark') {
-    htmlEl.classList.add('dark');
-    themeIcon.className = 'fa-solid fa-moon text-indigo-400';
-  } else {
-    htmlEl.classList.remove('dark');
-    themeIcon.className = 'fa-solid fa-sun text-amber-500';
-  }
-  localStorage.setItem('jb-portfolio-theme', mode);
+  const dark = mode === 'dark';
+  htmlEl.classList.toggle('dark', dark);
+  themeToggleBtn.setAttribute('aria-pressed', dark);
+  themeToggleBtn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+  themeToggleBtn.title = dark ? 'Light mode' : 'Dark mode';
 };
-
+themeToggleBtn.innerHTML = JB.themeSky.icon();
 themeToggleBtn.addEventListener('click', () => {
-  syncTheme(htmlEl.classList.contains('dark') ? 'light' : 'dark');
+  const mode = savedTheme() === 'dark' ? 'light' : 'dark';
+  localStorage.setItem('jb-portfolio-theme', mode);
+  JB.themeSky.run(() => syncTheme(mode), { dark: mode === 'dark', from: themeToggleBtn });
 });
 
-syncTheme(localStorage.getItem('jb-portfolio-theme') || 'light');
+syncTheme(savedTheme());
 
 // SCROLL REVEAL ANIMATIONS
 const revealCallback = (entries, observer) => {

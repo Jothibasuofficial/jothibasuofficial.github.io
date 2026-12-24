@@ -1737,7 +1737,7 @@ JB.module('pg.osiModel.main.panels', (JB) => (app) => {
     const st = app.tx.step;
     app.ui.scrub.setAttribute('aria-valuetext', st ? 'Step ' + (i + 1) + ' of ' + app.steps.length + ': ' + st.label : 'Not started');
     app.ui.count.textContent = JB.math.pad(i + 1) + '/' + JB.math.pad(app.steps.length);
-    app.ui.label.textContent = st ? st.label : 'Ready. Press Send request or Space.';
+    app.ui.label.textContent = st ? st.label : 'Ready. Press Send request.';
     app.ui.stage.classList.toggle('is-running', app.tx.running);
     document.body.classList.toggle('osi-running', app.tx.running);
   }

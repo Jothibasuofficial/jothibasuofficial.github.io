@@ -1,7 +1,7 @@
     <div class="jb-workspace osi-ws">
       <!-- Left: the reference stack (expandable layer cards) -->
       <aside class="jb-panel osi-side" aria-label="Protocol stack">
-        <div class="jb-panel-head"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Protocol stack <span class="end jb-muted">1–7 to open</span></div>
+        <div class="jb-panel-head"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Protocol stack <span class="end jb-muted"><span class="only-keys">1–7 to open</span><span class="only-touch">tap to open</span></span></div>
         <ol class="osi-stack jb-scroll" id="osi-stack" role="list"></ol>
         <div class="osi-bits" id="osi-bits" data-tip="Ethernet preamble + SFD, then frame bits" data-tip-pos="up">
           <span class="jb-label">Bit stream</span>
@@ -27,5 +27,5 @@
             <span>Follow</span>
           </label>
         </div>
-        <p class="osi-step-label" id="osi-step-label" aria-live="polite">Ready. Press Send request or Space.</p>
+        <p class="osi-step-label" id="osi-step-label" aria-live="polite">Ready. Press Send request<span class="only-keys"> or Space</span>.</p>
 

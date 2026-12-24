@@ -60,6 +60,6 @@ function restartSystem() { shutdownSystem(); setTimeout(powerOn, 900); }
 /* ---------- Welcome sequence once unlocked ---------- */
 function welcome() {
   document.body.classList.add('desktop-ready');
-  showNotification('assets/images/macOS/portfolio.svg', 'Portfolio', 'Hi, I’m ' + PERSON.name, 'Explore the apps in the Dock — or press ⌘K to search.');
+  showNotification('assets/images/macOS/portfolio.svg', 'Portfolio', 'Hi, I’m ' + PERSON.name, matchMedia('(hover: none)').matches ? 'Tap an app in the Dock to explore.' : 'Explore the apps in the Dock — or press ⌘K to search.');
   setTimeout(function () { if (!windows.size) openOrFocusWindow('notes', { note: 'about' }); }, 700);
 }

@@ -16,6 +16,7 @@ JB.module('pg.mongoArchitect.main.actions', (JB) => (app) => {
     app.engine.setText(app.editor.value);
     const r = app.engine.analyze(reason || 'run');
     app.editor.flash();
+    if (reason === 'run' && r) JB.smallScreen.show(qs('.ma-plan'));
     if (reason === 'run' || reason === 'shortcut') {
       if (r) JB.toast('Plan analyzed: ' + r.metrics.stages + ' steps, ' + r.metrics.speed.toLowerCase(), { type: 'success', icon: 'fa-play' });
       else JB.toast('Fix the query first: ' + app.engine.error.message, { type: 'error' });

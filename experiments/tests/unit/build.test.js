@@ -29,8 +29,8 @@ test('the shared runtime starts with the namespace and ends with boot', () => {
 
 test('cardHTML escapes content and renders live vs lab cards differently', async () => {
   const { cardHTML } = await load();
-  const live = cardHTML({ id: 'x', name: 'A <b>', path: 'x/index.html', category: 'C & D', status: 'live', icon: 'fa-bolt', color: '#123456', cta: 'Go', summary: '"quoted"', tags: ['t1'] });
-  assert.match(live, /<a class="pg-card" href="x\/index.html"/);
+  const live = cardHTML({ id: 'x', name: 'A <b>', path: 'x/', category: 'C & D', status: 'live', icon: 'fa-bolt', color: '#123456', cta: 'Go', summary: '"quoted"', tags: ['t1'] });
+  assert.match(live, /<a class="pg-card" href="x\/"/);
   assert.match(live, /A &lt;b&gt;/);
   assert.match(live, /data-cat="C &amp; D"/);
   assert.match(live, /&quot;quoted&quot;/);

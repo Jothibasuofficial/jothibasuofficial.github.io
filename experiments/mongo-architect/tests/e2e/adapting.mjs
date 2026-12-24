@@ -10,11 +10,13 @@ export default async function (t) {
     await page.sleep(300);
     const a = await page.eval(read);
     await page.eval(`JB.theme.toggle()`);
+    await page.settle();
     await page.waitFor(`getComputedStyle(document.querySelector('.ma-node-card')).fill !== ${JSON.stringify(a.fill)}`, T);
     await page.sleep(1500); // let the 0.15-0.3s colour transitions settle even at a few fps
     const b = await page.eval(read);
     assert.notEqual(a.card, b.card); assert.notEqual(a.fill, b.fill); assert.notEqual(a.arc, b.arc);
     await page.eval(`JB.theme.toggle(); document.getElementById('no-tx').remove()`);
+    await page.settle();
   });
 
   await step('shortcuts sheet lists the playground keys', async () => {

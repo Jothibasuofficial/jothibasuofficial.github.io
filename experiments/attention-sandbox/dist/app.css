@@ -137,6 +137,7 @@ button.as-token:active { transform: scale(0.95); }
 .as-node.is-focus circle { fill: var(--jb-accent-2); }
 .as-flow-svg .as-node.is-focus .lbl { fill: var(--jb-accent-2); opacity: 1; }
 .as-cap { font: 800 10px var(--jb-font); letter-spacing: 0.12em; fill: var(--jb-subtle); }
+@media (pointer: coarse) { .as-tokens .as-token { min-height: 36px; } }
 
 /* ---- css/heatmap.css ---- */
 /* ---------- Heatmap ---------- */

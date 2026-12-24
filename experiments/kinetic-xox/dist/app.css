@@ -154,7 +154,7 @@
   .kx .jb-pg-head .actions { gap: var(--jb-s2); }
 }
 @media (max-width: 420px) {
-  .kx .jb-pg-head .actions > .jb-btn { flex: 1; }
+  .kx .jb-pg-head .actions { flex-wrap: wrap; } .kx .jb-pg-head .actions > .jb-btn { flex: 1 0 auto; }
   .kx .jb-seg button { padding-inline: 0.65rem; }
   .kx-status { font-size: var(--jb-fs-xs); }
 }

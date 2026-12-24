@@ -27,6 +27,7 @@ export default async function (spec) {
 
   await step('log clear button empties the log', async () => {
     await page.eval(`${S}.pause()`);
+    await page.waitFor(`document.querySelector('#briefing').hidden`, T); // it fades out first
     await page.click('#log-clear');
     assert.equal(await page.count('#console-output .dt-line'), 1);
   });

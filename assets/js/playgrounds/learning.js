@@ -15,31 +15,31 @@
 var PLAYGROUND_CATALOG = [];
 
 PLAYGROUND_CATALOG.push({
-  id: 'ai-agents', name: 'AI Agents Course', path: 'ai-agents/index.html', category: 'AI & ML', status: 'live', isNew: true, course: true,
+  id: 'ai-agents', name: 'AI Agents Course', path: 'ai-agents/', category: 'AI & ML', status: 'live', isNew: true, course: true,
   icon: 'fa-robot', color: '#7c3aed', cta: 'Start the course',
   summary: 'Learn AI agents from zero in 17 short animated lessons, told with what you like: tools, memory, MCP, safety and testing, ending with a live team of agents in 3D.',
   tags: ['Course', 'AI agents', 'MCP', 'Evals'],
   os: { id: 'ai-agents', glyph: '🤖', c1: '#A78BFA', c2: '#7C3AED', topic: 'AI' }
 }, {
-  id: 'attention-sandbox', name: 'Transformer Attention Map', path: 'attention-sandbox/index.html', category: 'AI & ML', status: 'live',
+  id: 'attention-sandbox', name: 'Transformer Attention Map', path: 'attention-sandbox/', category: 'AI & ML', status: 'live', desktop: true,
   icon: 'fa-bolt', color: '#7c3aed', cta: 'Open the attention map',
   summary: 'A tokenization and attention-weight visualizer: watch text split into tokens, map into vector space and compute self-attention in real time.',
   tags: ['Transformers', 'Tokenization', 'Self-attention', 'LLMs'],
   os: { id: 'attention-sandbox', glyph: '🧠', c1: '#FF5C8A', c2: '#FF2D55', topic: 'AI' }
 }, {
-  id: 'caching', name: 'Caching Course', path: 'caching/index.html', category: 'Full-Stack', status: 'live', isNew: true, course: true,
+  id: 'caching', name: 'Caching Course', path: 'caching/', category: 'Full-Stack', status: 'live', isNew: true, course: true,
   icon: 'fa-bolt-lightning', color: '#0284c7', cta: 'Start the course',
   summary: 'Learn caching from zero in 17 short animated lessons, told with what you like: everyday life, sports, movies, music or games. It ends with a busy live system in 3D.',
   tags: ['Course', 'CDN', 'Redis', 'Three.js'],
   os: { id: 'caching', glyph: '⚡', c1: '#38BDF8', c2: '#0284C7', topic: 'Performance' }
 }, {
-  id: 'mern-lifecycle-map', name: 'MERN Lifecycle Map', path: 'mern-lifecycle-map/index.html', category: 'Full-Stack', status: 'live',
+  id: 'mern-lifecycle-map', name: 'MERN Lifecycle Map', path: 'mern-lifecycle-map/', category: 'Full-Stack', status: 'live', desktop: true,
   icon: 'fa-arrows-spin', color: '#f97316', cta: 'Open the lifecycle map',
   summary: 'Follow a request end to end: React state change, Express API, down to the MongoDB document, and back to the UI.',
   tags: ['React', 'Express', 'MongoDB', 'Data flow'],
   os: { id: 'mern-lifecycle', glyph: '🔄', c1: '#FF9F0A', c2: '#FF6A00', topic: 'Architecture' }
 }, {
-  id: 'mongo-architect', name: 'MongoQuery Architect', path: 'mongo-architect/index.html', category: 'Databases', status: 'live',
+  id: 'mongo-architect', name: 'MongoQuery Architect', path: 'mongo-architect/', category: 'Databases', status: 'live', desktop: true,
   icon: 'fa-leaf', color: '#10b981', cta: 'Open the plan visualizer',
   summary: 'A D3.js execution-plan mapper that draws the explain-plan tree so you can spot slow collection scans and fix missing indexes.',
   tags: ['MongoDB', 'Explain plan', 'Indexing', 'D3.js'],

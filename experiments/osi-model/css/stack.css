@@ -65,3 +65,4 @@
 .osi-bits .jb-label { flex: none; font-size: 0.6rem; }
 .osi-bits code { min-width: 0; flex: 1; overflow: hidden; white-space: nowrap; font-size: 0.64rem; color: var(--jb-subtle); -webkit-mask-image: linear-gradient(90deg, #000 80%, transparent); mask-image: linear-gradient(90deg, #000 80%, transparent); }
 .osi-bits.is-live code { color: var(--osi-l1); text-indent: 0; animation: osi-ticker 3s linear infinite; }
+@media (pointer: coarse) { .osi-lv-tab { min-height: 28px; } }

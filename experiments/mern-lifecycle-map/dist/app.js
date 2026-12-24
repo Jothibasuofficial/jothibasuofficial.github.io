@@ -86,7 +86,7 @@ JB.module('pg.mernLifecycleMap.copy', () => {
     standby: {
       label: 'Core logic',
       title: 'Architectural awareness',
-      body: 'System on standby. Run the simulation (Space) to follow one request from a React state change, through Express and MongoDB, and back to the UI. Step with ← / →, or drag the timeline.',
+      body: 'System on standby. Run the simulation to follow one request from a React state change, through Express and MongoDB, and back to the UI. Step through it, or drag the timeline.',
     },
     complete: {
       success: (sc, status) => ({ title: 'Round trip complete · ' + status, body: 'One request, ' + sc.steps.length + ' steps, four tiers. Press Space to replay, pick another scenario, or click any step on the right to revisit it.' }),

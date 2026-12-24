@@ -18,31 +18,31 @@
 var PLAYGROUND_CATALOG = [];
 
 PLAYGROUND_CATALOG.push({
-  id: 'ai-agents', name: 'AI Agents Course', path: 'ai-agents/index.html', category: 'AI & ML', status: 'live', isNew: true, course: true,
+  id: 'ai-agents', name: 'AI Agents Course', path: 'ai-agents/', category: 'AI & ML', status: 'live', isNew: true, course: true,
   icon: 'fa-robot', color: '#7c3aed', cta: 'Start the course',
   summary: 'Learn AI agents from zero in 17 short animated lessons, told with what you like: tools, memory, MCP, safety and testing, ending with a live team of agents in 3D.',
   tags: ['Course', 'AI agents', 'MCP', 'Evals'],
   os: { id: 'ai-agents', glyph: '🤖', c1: '#A78BFA', c2: '#7C3AED', topic: 'AI' }
 }, {
-  id: 'attention-sandbox', name: 'Transformer Attention Map', path: 'attention-sandbox/index.html', category: 'AI & ML', status: 'live',
+  id: 'attention-sandbox', name: 'Transformer Attention Map', path: 'attention-sandbox/', category: 'AI & ML', status: 'live', desktop: true,
   icon: 'fa-bolt', color: '#7c3aed', cta: 'Open the attention map',
   summary: 'A tokenization and attention-weight visualizer: watch text split into tokens, map into vector space and compute self-attention in real time.',
   tags: ['Transformers', 'Tokenization', 'Self-attention', 'LLMs'],
   os: { id: 'attention-sandbox', glyph: '🧠', c1: '#FF5C8A', c2: '#FF2D55', topic: 'AI' }
 }, {
-  id: 'caching', name: 'Caching Course', path: 'caching/index.html', category: 'Full-Stack', status: 'live', isNew: true, course: true,
+  id: 'caching', name: 'Caching Course', path: 'caching/', category: 'Full-Stack', status: 'live', isNew: true, course: true,
   icon: 'fa-bolt-lightning', color: '#0284c7', cta: 'Start the course',
   summary: 'Learn caching from zero in 17 short animated lessons, told with what you like: everyday life, sports, movies, music or games. It ends with a busy live system in 3D.',
   tags: ['Course', 'CDN', 'Redis', 'Three.js'],
   os: { id: 'caching', glyph: '⚡', c1: '#38BDF8', c2: '#0284C7', topic: 'Performance' }
 }, {
-  id: 'mern-lifecycle-map', name: 'MERN Lifecycle Map', path: 'mern-lifecycle-map/index.html', category: 'Full-Stack', status: 'live',
+  id: 'mern-lifecycle-map', name: 'MERN Lifecycle Map', path: 'mern-lifecycle-map/', category: 'Full-Stack', status: 'live', desktop: true,
   icon: 'fa-arrows-spin', color: '#f97316', cta: 'Open the lifecycle map',
   summary: 'Follow a request end to end: React state change, Express API, down to the MongoDB document, and back to the UI.',
   tags: ['React', 'Express', 'MongoDB', 'Data flow'],
   os: { id: 'mern-lifecycle', glyph: '🔄', c1: '#FF9F0A', c2: '#FF6A00', topic: 'Architecture' }
 }, {
-  id: 'mongo-architect', name: 'MongoQuery Architect', path: 'mongo-architect/index.html', category: 'Databases', status: 'live',
+  id: 'mongo-architect', name: 'MongoQuery Architect', path: 'mongo-architect/', category: 'Databases', status: 'live', desktop: true,
   icon: 'fa-leaf', color: '#10b981', cta: 'Open the plan visualizer',
   summary: 'A D3.js execution-plan mapper that draws the explain-plan tree so you can spot slow collection scans and fix missing indexes.',
   tags: ['MongoDB', 'Explain plan', 'Indexing', 'D3.js'],
@@ -52,31 +52,31 @@ PLAYGROUND_CATALOG.push({
 /* ---- assets/js/playgrounds/systems.js ---- */
 /* Playgrounds: runtimes, networks and planets. */
 PLAYGROUND_CATALOG.push({
-  id: 'js-visualize', name: 'JS-Visualizer Pro', path: 'js-visualize/index.html', category: 'Runtime & Memory', status: 'live',
+  id: 'js-visualize', name: 'JS-Visualizer Pro', path: 'js-visualize/', category: 'Runtime & Memory', status: 'live', desktop: true,
   icon: 'fa-code-branch', color: '#f59e0b', cta: 'Open the debugger',
   summary: 'A runtime analyzer that maps micro and macro task event loops, call stacks and heap updates, so you can step through asynchronous JavaScript one tick at a time.',
   tags: ['Event loop', 'Call stack', 'Promises', 'Async JS'],
   os: { id: 'js-visualizer', glyph: '⚙️', c1: '#FFB800', c2: '#FF8A00', topic: 'Runtime' }
 }, {
-  id: 'stack-vs-heap', name: 'Stack vs Heap Arena', path: 'stack-vs-heap/index.html', category: 'Runtime & Memory', status: 'live',
+  id: 'stack-vs-heap', name: 'Stack vs Heap Arena', path: 'stack-vs-heap/', category: 'Runtime & Memory', status: 'live', desktop: true,
   icon: 'fa-cubes', color: '#ef4444', cta: 'Open the visualizer',
   summary: 'A visual memory tracker showing how fixed values sit in the fast stack while complex objects get reference pointers into the dynamic heap.',
   tags: ['Stack', 'Heap', 'References', 'Memory model'],
   os: { id: 'stack-vs-heap', glyph: '🧊', c1: '#FF6B6B', c2: '#FF3B30', topic: 'Memory' }
 }, {
-  id: 'osi-model', name: 'OSI Model Explorer', path: 'osi-model/index.html', category: 'Networking & DevOps', status: 'live',
+  id: 'osi-model', name: 'OSI Model Explorer', path: 'osi-model/', category: 'Networking & DevOps', status: 'live', desktop: true,
   icon: 'fa-layer-group', color: '#8b5cf6', cta: 'Open the protocol stack',
   summary: 'An interactive protocol stack that shows data encapsulation across the seven OSI layers, with animated packet flow between network nodes.',
   tags: ['OSI model', 'Encapsulation', 'Packets', 'TCP/IP'],
   os: { id: 'osi-model', glyph: '🌐', c1: '#BF5AF2', c2: '#7D3CFF', topic: 'Networking' }
 }, {
-  id: 'devops-tycoon', name: 'DevOps Load Simulator', path: 'devops-tycoon/index.html', category: 'Networking & DevOps', status: 'live',
+  id: 'devops-tycoon', name: 'DevOps Load Simulator', path: 'devops-tycoon/', category: 'Networking & DevOps', status: 'live', desktop: true,
   icon: 'fa-server', color: '#d97706', cta: 'Enter the command center',
   summary: 'An SRE playground: simulate global traffic spikes, manage regional node capacity and run emergency infrastructure commands across a distributed system.',
   tags: ['SRE', 'Load balancing', 'Capacity', 'Incident response'],
   os: { id: 'devops-tycoon', glyph: '🛰️', c1: '#FFD60A', c2: '#FF9F0A', topic: 'SRE' }
 }, {
-  id: 'earth-axis', name: 'Earth Axis Explorer', path: 'earth-axis/index.html', category: 'Science', status: 'live',
+  id: 'earth-axis', name: 'Earth Axis Explorer', path: 'earth-axis/', category: 'Science', status: 'live', desktop: true,
   icon: 'fa-earth-americas', color: '#3b82f6', cta: 'Open the planet',
   summary: 'A 3D planetary simulation of geographic versus magnetic poles that explains axial tilt, magnetic drift and polar phenomena.',
   tags: ['3D', 'Geomagnetism', 'Axial tilt', 'Simulation'],
@@ -86,19 +86,19 @@ PLAYGROUND_CATALOG.push({
 /* ---- assets/js/playgrounds/interface.js ---- */
 /* Playgrounds: interfaces, and what comes next. */
 PLAYGROUND_CATALOG.push({
-  id: 'handle-card', name: 'Handle Card', path: 'handle-card/index.html', category: 'Interface', status: 'live', isNew: true,
+  id: 'handle-card', name: 'Handle Card', path: 'handle-card/', category: 'Interface', status: 'live', isNew: true,
   icon: 'fa-id-card', color: '#6b5cff', cta: 'Make your card',
   summary: 'Turn a username from GitHub, GitLab, DEV, Stack Overflow, Bluesky and more into a card with its own engraved seal, in eight patterns and finishes from obsidian to brushed titanium. Share it with one link that recreates it, or as an image.',
   tags: ['Public APIs', 'Shareable links', 'Generative art', 'PNG export'],
   os: { id: 'handle-card', glyph: '🪪', c1: '#8F8CFF', c2: '#5546FF', topic: 'Profile' }
 }, {
-  id: 'os-portfolio', name: 'macOS Desktop Portfolio', path: 'os-portfolio/index.html', category: 'Interface', status: 'live',
+  id: 'os-portfolio', name: 'macOS Desktop Portfolio', path: 'os-portfolio/', category: 'Interface', status: 'live', desktop: true,
   icon: 'fa-desktop', color: '#4f46e5', cta: 'Open the desktop',
   summary: 'This portfolio as a working macOS-style desktop: draggable and snappable windows, Finder with Quick Look, Safari, Messages, Mail, Notes, Terminal, System Settings, Spotlight search, Control Center, and light/dark themes.',
   tags: ['Vanilla JS', 'Window manager', 'Spotlight', 'Dark mode'],
   shell: false
 }, {
-  id: 'kinetic-xox', name: 'Kinetic XOX Arena', path: 'kinetic-xox/index.html', category: 'Interface', status: 'live',
+  id: 'kinetic-xox', name: 'Kinetic XOX Arena', path: 'kinetic-xox/', category: 'Interface', status: 'live',
   icon: 'fa-xmarks-lines', color: '#0d9488', cta: 'Enter the arena',
   summary: 'An interaction study: a spring-physics grid that warps under the cursor, procedurally drawn vector marks and a custom Web Audio synth.',
   tags: ['Spring physics', 'Web Audio', 'Canvas', 'Motion design'],

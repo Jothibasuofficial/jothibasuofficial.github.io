@@ -10,6 +10,7 @@
 JB.module('theme', (JB) => {
   const Emitter = JB.require('core.Emitter');
   const Store = JB.require('core.Store');
+  const sky = JB.require('themeSky');
 
   const KEY = 'jb-portfolio-theme';
   const MODES = ['light', 'dark'];
@@ -38,19 +39,27 @@ JB.module('theme', (JB) => {
     }
 
     set(mode) { this.store.set(KEY, mode); return this.apply(mode); }
-    toggle() { return this.set(this.get() === 'dark' ? 'light' : 'dark'); }
+
+    /** Flip the theme with a sunset or a sunrise. The choice is saved at once; the page follows a moment later. */
+    toggle(from) {
+      const mode = this.get() === 'dark' ? 'light' : 'dark';
+      this.store.set(KEY, mode);
+      sky.run(() => this.apply(mode), { dark: mode === 'dark', from: from || this.button });
+      return mode;
+    }
     onChange(fn) { return this.on('change', fn); }
 
-    /** Wire a toggle button: keeps its icon + aria state in sync and animates on flip. */
+    /** Wire a toggle button: keeps its aria state in sync; the sun and moon follow the page's theme in CSS. */
     bind(btn) {
       if (!btn) return () => {};
       const paint = (mode) => {
-        btn.innerHTML = '<i class="fa-solid ' + (mode === 'dark' ? 'fa-moon' : 'fa-sun') + '" aria-hidden="true"></i>';
         btn.setAttribute('aria-pressed', String(mode === 'dark'));
         btn.setAttribute('aria-label', mode === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
         btn.dataset.tip = mode === 'dark' ? 'Light mode' : 'Dark mode';
       };
-      const onClick = () => { this.toggle(); JB.dom && JB.dom.replay(btn, 'flip'); };
+      const onClick = () => this.toggle(btn);
+      this.button = btn;
+      btn.innerHTML = sky.icon();
       btn.classList.add('jb-theme-btn');
       btn.addEventListener('click', onClick);
       paint(this.get());

@@ -1387,7 +1387,7 @@ JB.module('pg.attentionSandbox.Inspector', (JB) => {
       if (!stats) {
         this.lastKey = '';
         this.focusEl.innerHTML = '<div class="jb-empty as-focus-empty"><i class="fa-regular fa-hand-pointer" aria-hidden="true"></i>' +
-          '<span>Hover or tap a token, or press <kbd class="jb-kbd">←</kbd> <kbd class="jb-kbd">→</kbd>, to see where it looks.</span></div>';
+          '<span class="only-touch">Tap a token to see where it looks.</span><span class="only-keys">Hover or tap a token, or press <kbd class="jb-kbd">←</kbd> <kbd class="jb-kbd">→</kbd>, to see where it looks.</span></div>';
         return;
       }
       const t = stats.token;

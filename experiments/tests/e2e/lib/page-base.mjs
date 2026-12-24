@@ -19,6 +19,8 @@ export class PageBase {
 
   async init(viewport) {
     await Promise.all(['Page.enable', 'Runtime.enable', 'Log.enable', 'Network.enable'].map((m) => this.s.send(m)));
+    // the phone note would cover every page; ?note=1 brings it back for the check that needs it
+    await this.s.send('Page.addScriptToEvaluateOnNewDocument', { source: `try { if (/note=1/.test(location.search)) localStorage.removeItem('jb-small-screen'); else localStorage.setItem('jb-small-screen', 'ok'); } catch (e) {}` });
     await this.viewport(viewport || {});
   }
 

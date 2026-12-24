@@ -30,6 +30,16 @@ test('theme: an unknown stored value falls back to light', () => {
   assert.equal(new JB.theme.ThemeService(store, fakeRoot()).get(), 'light');
 });
 
+test('theme sky: outside a page the change simply happens, and every icon has its own mask', () => {
+  let changed = 0;
+  JB.themeSky.run(() => { changed++; }, { dark: true });
+  assert.equal(changed, 1);
+  const mask = (svg) => svg.match(/mask id="([^"]+)"/)[1];
+  const [a, b] = [JB.themeSky.icon(), JB.themeSky.icon()];
+  assert.notEqual(mask(a), mask(b));
+  assert.ok(a.includes('url(#' + mask(a) + ')'));
+});
+
 test('shortcuts: combo normalisation and matching', () => {
   const S = JB.shortcuts;
   assert.equal(S.normalise('Cmd+K'), 'mod+k');

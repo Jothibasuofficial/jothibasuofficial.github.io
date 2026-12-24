@@ -39,11 +39,6 @@
 .jb-icon-btn:active { transform: scale(0.94); transition-duration: 0.12s; }
 .jb-icon-btn:disabled { opacity: 0.35; pointer-events: none; }
 .jb-icon-btn.sm { width: 32px; height: 32px; border-radius: var(--jb-r-sm); font-size: 0.78rem; }
-.jb-theme-btn i { transition: transform 0.5s var(--jb-ease), opacity 0.2s; }
-.jb-theme-btn:hover i { transform: rotate(18deg); }
-.jb-theme-btn .fa-sun { color: #f59e0b; } .jb-theme-btn .fa-moon { color: var(--jb-blue); }
-.jb-theme-btn.flip i { animation: jb-spin-in 0.5s var(--jb-ease-spring); }
-@keyframes jb-spin-in { from { transform: rotate(-120deg) scale(0.4); opacity: 0; } to { transform: none; opacity: 1; } }
 
 /* ---------- Eyebrow / section title ---------- */
 .jb-eyebrow { display: inline-flex; align-items: center; gap: var(--jb-s2); font-size: var(--jb-fs-xs); font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--jb-accent); }

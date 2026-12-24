@@ -64,6 +64,7 @@ JB.module('catalog', () => {
         if (e.color && !/^#[0-9a-f]{6}$/i.test(e.color)) errs.push(at + ': color must be #rrggbb');
         if (e.icon && !/^fa-[a-z0-9-]+$/.test(e.icon)) errs.push(at + ': icon must be a Font Awesome class like fa-bolt');
         if (e.status === 'live' && !e.path) errs.push(at + ': live playgrounds need a path');
+        if (e.path && !e.path.endsWith('/')) errs.push(at + ': path must be a folder that ends in "/"');
         if (e.status === 'live' && !e.cta) errs.push(at + ': live playgrounds need a cta label');
         if (!Array.isArray(e.tags) || !e.tags.length) errs.push(at + ': tags must be a non-empty array');
       });

@@ -17,10 +17,10 @@ JB.module('chrome', (JB) => {
     const link = (e, dir) => e ? '<a class="jb-icon-btn sm hide-sm" href="' + esc(up + e.path) + '" data-nav="' + dir + '" aria-label="' + (dir === 'prev' ? 'Previous' : 'Next') + ' playground: ' + esc(e.name) + '" data-tip="' + esc(e.name) + '"><i class="fa-solid fa-chevron-' + (dir === 'prev' ? 'left' : 'right') + '" aria-hidden="true"></i></a>' : '';
     return '' +
       '<div class="jb-top-in">' +
-        '<a class="jb-logo" href="' + site + 'index.html" aria-label="Jothibasu, portfolio home" data-magnetic="0.15"><img src="' + site + '2019/img/logo.png" alt="Jothibasu" width="94" height="30"></a>' +
+        '<a class="jb-logo" href="' + site + '" aria-label="Jothibasu, portfolio home" data-magnetic="0.15"><img src="' + site + '2019/img/logo.png" alt="Jothibasu" width="94" height="30"></a>' +
         '<nav class="jb-crumbs" aria-label="Breadcrumb">' +
           '<span class="sep hide-sm" aria-hidden="true">/</span>' +
-          '<a href="' + up + 'index.html" class="hide-sm"><i class="fa-solid fa-flask" aria-hidden="true"></i> Playgrounds</a>' +
+          '<a href="' + up + '" class="hide-sm"><i class="fa-solid fa-flask" aria-hidden="true"></i> Playgrounds</a>' +
           '<span class="sep" aria-hidden="true">/</span>' +
           '<span class="here" aria-current="page"><i class="fa-solid ' + esc(entry.icon) + '" aria-hidden="true"></i><span>' + esc(entry.name) + '</span></span>' +
         '</nav>' +
@@ -64,7 +64,7 @@ JB.module('chrome', (JB) => {
 
       const sc = JB.require('shortcuts');
       header.querySelector('[data-shortcuts]').addEventListener('click', () => sc.toggleHelp());
-      const go = (e) => { if (e) location.href = '../'.repeat(o.depth) + e.path; };
+      const go = (e) => { if (e) location.href = JB.require('address').page('../'.repeat(o.depth) + e.path); };
       sc.register({ key: '[', label: 'Previous playground', group: 'Navigation', run: () => go(nav.prev) });
       sc.register({ key: ']', label: 'Next playground', group: 'Navigation', run: () => go(nav.next) });
       sc.register({ key: 'shift+d', label: 'Toggle dark mode', group: 'General', run: () => JB.require('theme').toggle() });

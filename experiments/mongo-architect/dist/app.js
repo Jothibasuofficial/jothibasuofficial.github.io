@@ -210,7 +210,7 @@ JB.module('pg.mongoArchitect.presets', () => {
  */
 JB.module('pg.mongoArchitect.copy', () => {
   return {
-    detailPlaceholder: 'Click any stage box inside the map above. A senior developer’s plain-English code review of that step will appear right here.',
+    detailPlaceholder: 'Pick any stage box in the map above. A senior developer’s plain-English code review of that step will appear right here.',
     goldenRule: 'Golden rule: nReturned should be close to totalKeysExamined and totalDocsExamined. Every key or document read but not returned is wasted work.',
     flowNote: 'Data flows from the bottom up: leaves read from storage, each parent pulls documents from its child.',
     simulated: 'Simulated explain("executionStats"): a deterministic cost model over sample collection statistics, not a live server.',
@@ -2437,6 +2437,7 @@ JB.module('pg.mongoArchitect.main.actions', (JB) => (app) => {
     app.engine.setText(app.editor.value);
     const r = app.engine.analyze(reason || 'run');
     app.editor.flash();
+    if (reason === 'run' && r) JB.smallScreen.show(qs('.ma-plan'));
     if (reason === 'run' || reason === 'shortcut') {
       if (r) JB.toast('Plan analyzed: ' + r.metrics.stages + ' steps, ' + r.metrics.speed.toLowerCase(), { type: 'success', icon: 'fa-play' });
       else JB.toast('Fix the query first: ' + app.engine.error.message, { type: 'error' });

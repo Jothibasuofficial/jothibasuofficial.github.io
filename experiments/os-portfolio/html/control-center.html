@@ -47,7 +47,7 @@
 </div>
 
 <!-- LOCK / LOGIN SCREEN -->
-<div id="lock-screen" role="dialog" aria-label="Login">
+<div id="lock-screen" role="dialog" aria-label="Login" onclick="closeLockScreen()">
   <div class="lock-top"><div id="lock-date">Thursday, January 1</div><h2 id="lock-time">12:00</h2></div>
   <div class="lock-user">
     <div class="lock-avatar"><img src="../../assets/images/profile.jpg" alt="Jothibasu"></div>
@@ -56,7 +56,7 @@
       <span id="lock-pass"><span class="ph">Enter Password</span><span class="dots" id="lock-dots"></span></span>
       <span class="lock-go"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
     </button>
-    <div class="lock-hint">Click or press Return to enter</div>
+    <div class="lock-hint"><span class="only-keys">Click or press Return to enter</span><span class="only-touch">Tap to enter</span></div>
   </div>
 </div>
 

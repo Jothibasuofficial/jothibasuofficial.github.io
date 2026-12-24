@@ -53,9 +53,11 @@ export default async function (spec) {
     assert.ok(painted > 500, 'chart has pixels: ' + painted);
     const before = await page.eval(`${APP}.chart.colors.traffic`);
     await page.eval(`JB.theme.toggle()`);
+    await page.settle();
     const after = await page.eval(`${APP}.chart.colors.traffic`);
     assert.notEqual(before, after);
     assert.equal(await page.eval(`document.querySelector('#traffic-chart').dataset.theme`), await page.eval(`JB.theme.get()`));
     await page.eval(`JB.theme.toggle()`);
+    await page.settle();
   });
 }

@@ -54,9 +54,14 @@
     "src/home/css/small-screens.css",
     "src/home/css/case-study-modal.css",
     "src/home/css/enterprise-design-layer.css",
-    "src/home/css/refined-button-motion.css"
+    "src/home/css/refined-button-motion.css",
+    "experiments/shared/css/components/theme-sky.css"
   ],
   "assets/dist/home.js": [
+    "experiments/shared/js/core/namespace.js",
+    "experiments/shared/js/services/address.js",
+    "experiments/shared/js/services/theme-sky/paint.js",
+    "experiments/shared/js/services/theme-sky/index.js",
     "src/home/js/page.js",
     "src/home/js/layouts.js",
     "src/home/js/projects.js",

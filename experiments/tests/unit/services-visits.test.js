@@ -13,6 +13,21 @@ test('visits: record, recent ordering and clear', () => {
   assert.deepEqual(v.all(), {});
 });
 
+test('address: a folder link gets its file name back on disk, and only then', () => {
+  const { page, withFile } = JB.address;
+  assert.equal(page('../caching/'), '../caching/');
+  assert.equal(withFile('../caching/'), '../caching/index.html');
+  assert.equal(withFile('../../?view=classic'), '../../index.html?view=classic');
+  assert.equal(withFile('#main'), '#main');
+  assert.equal(withFile('../cv.pdf'), '../cv.pdf');
+});
+
+test('no page links to index.html', () => {
+  const fs = require('node:fs'), path = require('node:path'), SITE = path.join(__dirname, '..', '..', '..');
+  const pages = ['index.html', 'experiments/index.html'].concat(globalThis.PLAYGROUND_CATALOG.filter((e) => e.path).map((e) => 'experiments/' + e.path + 'index.html'));
+  pages.forEach((f) => assert.doesNotMatch(fs.readFileSync(path.join(SITE, f), 'utf8'), /(href|content)="[^"]*index\.html/, f));
+});
+
 test('share: link keeps query and hash, drops index.html, and falls back to canonical on file://', () => {
   const { pageUrl } = JB.share;
   const at = (href) => new URL(href);
@@ -50,9 +65,9 @@ test('chrome: header markup links to site, catalogue and neighbours', () => {
   const cat = JB.catalog.catalog;
   const e = cat.byId('osi-model');
   const html = JB.chrome.headerHTML(e, cat.neighbors('osi-model'), 1);
-  assert.match(html, /href="\.\.\/\.\.\/index\.html"/);
-  assert.match(html, /href="\.\.\/index\.html"/);
+  assert.match(html, /href="\.\.\/\.\.\/"/);
+  assert.match(html, /href="\.\.\/"/);
   assert.match(html, /OSI Model Explorer/);
-  assert.match(html, /data-nav="prev"[^>]*|href="\.\.\/mern-lifecycle-map\/index\.html"/);
+  assert.match(html, /data-nav="prev"[^>]*|href="\.\.\/mern-lifecycle-map\/"/);
   assert.match(html, /data-theme-toggle/);
 });

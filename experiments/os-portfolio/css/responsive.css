@@ -40,6 +40,7 @@
   .sf-bar { padding-left: 84px; } .sf-acts { display: none; }
   .ml-bar { padding-left: 84px; } .tm-bar { padding: 0 84px; }
   .st-page { padding: 4px 16px 24px; } .st-ctl { width: 150px; } .ap-prev { width: 82px; height: 56px; }
+  .st-item:has(.swatches) { flex-wrap: wrap; gap: 12px; }
   .ql-panel { max-height: 92vh; }
   #notification-stack { width: calc(100vw - 16px); right: 8px; }
   .bubble { max-width: 84%; }

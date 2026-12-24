@@ -19,7 +19,7 @@ export default async function (t) {
     await page.waitFor(`!!(window.JB && JB.home && JB.home.app)`, 5000);
     assert.match(await page.text(card + ' .pg-course small'), /2 of 17 lessons done. Next: Best before/);
     assert.match(await page.text(card + ' .pg-cta'), /Continue the course/i);
-    assert.match(await page.eval(`document.querySelector('${card} a').href`), /caching\/index\.html#fresh$/);
+    assert.match(await page.eval(`document.querySelector('${card} a').href`), /caching\/#fresh$/);
     assert.match(await page.text('#continue'), /2 of 17 lessons/);
     await shot('course-progress');
     await page.eval(`JB.home.app.courses.cards.forEach((c) => localStorage.setItem('jb.' + c.id + '.course:done', JSON.stringify(c.levels.flatMap((l) => l.lessons.map((x) => x[0]))))); JB.home.app.courses.refresh()`);

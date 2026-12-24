@@ -38,6 +38,6 @@ export default async function (t) {
     await page.type(null, 'osi');
     await page.sleep(100);
     await page.press('Enter');
-    await page.waitFor(`location.pathname.endsWith('/osi-model/index.html') && window.JB && JB.boot && JB.boot.booted`, 8000); // the visit is saved on boot
+    await page.waitFor(`location.pathname.endsWith('/osi-model/') && window.JB && JB.boot && JB.boot.booted`, 8000); // the visit is saved on boot
   });
 }

@@ -16,7 +16,7 @@ export async function shellChecks({ page, entry, shot, step }) {
   await step('theme toggle switches and persists', async () => {
     const before = await page.eval(`document.documentElement.classList.contains('dark')`);
     await page.click('[data-theme-toggle]');
-    await page.sleep(150);
+    await page.waitFor(`document.documentElement.classList.contains('dark') !== ${before}`, 3000); // the page follows the sunset
     const after = await page.eval(`document.documentElement.classList.contains('dark')`);
     assert.notEqual(after, before);
     assert.equal(await page.eval(`localStorage.getItem('jb-portfolio-theme')`), after ? 'dark' : 'light');

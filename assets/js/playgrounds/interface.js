@@ -1,18 +1,18 @@
 /* Playgrounds: interfaces, and what comes next. */
 PLAYGROUND_CATALOG.push({
-  id: 'handle-card', name: 'Handle Card', path: 'handle-card/index.html', category: 'Interface', status: 'live', isNew: true,
+  id: 'handle-card', name: 'Handle Card', path: 'handle-card/', category: 'Interface', status: 'live', isNew: true,
   icon: 'fa-id-card', color: '#6b5cff', cta: 'Make your card',
   summary: 'Turn a username from GitHub, GitLab, DEV, Stack Overflow, Bluesky and more into a card with its own engraved seal, in eight patterns and finishes from obsidian to brushed titanium. Share it with one link that recreates it, or as an image.',
   tags: ['Public APIs', 'Shareable links', 'Generative art', 'PNG export'],
   os: { id: 'handle-card', glyph: '🪪', c1: '#8F8CFF', c2: '#5546FF', topic: 'Profile' }
 }, {
-  id: 'os-portfolio', name: 'macOS Desktop Portfolio', path: 'os-portfolio/index.html', category: 'Interface', status: 'live',
+  id: 'os-portfolio', name: 'macOS Desktop Portfolio', path: 'os-portfolio/', category: 'Interface', status: 'live', desktop: true,
   icon: 'fa-desktop', color: '#4f46e5', cta: 'Open the desktop',
   summary: 'This portfolio as a working macOS-style desktop: draggable and snappable windows, Finder with Quick Look, Safari, Messages, Mail, Notes, Terminal, System Settings, Spotlight search, Control Center, and light/dark themes.',
   tags: ['Vanilla JS', 'Window manager', 'Spotlight', 'Dark mode'],
   shell: false
 }, {
-  id: 'kinetic-xox', name: 'Kinetic XOX Arena', path: 'kinetic-xox/index.html', category: 'Interface', status: 'live',
+  id: 'kinetic-xox', name: 'Kinetic XOX Arena', path: 'kinetic-xox/', category: 'Interface', status: 'live',
   icon: 'fa-xmarks-lines', color: '#0d9488', cta: 'Enter the arena',
   summary: 'An interaction study: a spring-physics grid that warps under the cursor, procedurally drawn vector marks and a custom Web Audio synth.',
   tags: ['Spring physics', 'Web Audio', 'Canvas', 'Motion design'],

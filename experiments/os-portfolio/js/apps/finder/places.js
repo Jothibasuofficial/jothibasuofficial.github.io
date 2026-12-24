@@ -13,7 +13,7 @@ function finderBuild(loc) {
   }
   if (loc === 'playgrounds') {
     return LABS.map(function (l) {
-      return { id: l.id, name: l.name, sub: l.topic, kind: 'Playground', desc: l.desc, glyph: l.glyph, c1: l.c1, c2: l.c2, type: 'lab', go: function () { openOrFocusWindow('safari', { url: 'jothibasuofficial.github.io/' + l.path.replace('/index.html', '') }); } };
+      return { id: l.id, name: l.name, sub: l.topic, kind: 'Playground', desc: l.desc, glyph: l.glyph, c1: l.c1, c2: l.c2, type: 'lab', go: function () { openOrFocusWindow('safari', { url: 'jothibasuofficial.github.io/' + l.path.replace(/\/$/, '') }); } };
     });
   }
   if (loc === 'documents') {

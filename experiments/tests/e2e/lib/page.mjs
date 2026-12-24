@@ -23,12 +23,17 @@ export class Page extends PageBase {
 
   /** Real pointer click at the element centre (exercises hit-testing, not just .click()). */
   async click(sel) {
+    await this.settle();
     const { x, y } = await this.box(sel);
     await this.mouse('mouseMoved', x, y);
     await this.mouse('mousePressed', x, y, { button: 'left', clickCount: 1 });
     await this.mouse('mouseReleased', x, y, { button: 'left', clickCount: 1 });
     await this.sleep(60);
+    await this.settle();
   }
+
+  /** A theme change travels over the page for a second: wait until it is there. */
+  settle() { return this.waitFor(`!document.documentElement.classList.contains('sky-change')`, 5000); }
 
   async hover(sel) { const { x, y } = await this.box(sel); await this.mouse('mouseMoved', x, y); await this.sleep(60); }
   mouse(type, x, y, extra) { return this.s.send('Input.dispatchMouseEvent', Object.assign({ type, x, y, button: 'none', pointerType: 'mouse' }, extra)); }

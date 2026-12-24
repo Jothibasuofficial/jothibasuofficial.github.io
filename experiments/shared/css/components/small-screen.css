@@ -1,0 +1,37 @@
+/* The note on phones: "better on a bigger screen" (js/services/small-screen.js). Works without the design tokens too. */
+.big-note {
+  --n-bg: #fff; --n-text: #11111c; --n-soft: #5a5a70; --n-line: #dcdce8; --n-blue: #1447e6; --n-pink: #ee1e9e;
+  position: fixed; inset: auto 0 0; width: 100%; max-width: 460px; max-height: 92dvh; margin: 0 auto; padding: 22px 22px max(20px, env(safe-area-inset-bottom)); overflow: auto;
+  border: 0; border-radius: 26px 26px 0 0; background: var(--n-bg); color: var(--n-text); text-align: center; font-family: inherit; line-height: 1.5; box-shadow: 0 -20px 60px -20px rgba(9, 9, 14, .45);
+  animation: big-note-in .5s cubic-bezier(.2, 1, .3, 1);
+}
+:is(.dark, [data-theme="dark"]) .big-note { --n-bg: #15151f; --n-text: #f5f5fa; --n-soft: #a9a9bd; --n-line: #34343f; --n-blue: #6e96ff; --n-pink: #ff52bd; }
+.big-note::backdrop { background: rgba(9, 9, 14, .5); animation: big-note-fade .3s ease; }
+.big-note svg { display: block; width: 172px; height: auto; margin: 0 auto 14px; }
+.big-note .l { fill: none; stroke: var(--n-text); stroke-width: 3; stroke-linejoin: round; }
+.big-note .p { fill: var(--n-blue); transform-box: fill-box; transform-origin: center; animation: big-note-pop .5s cubic-bezier(.3, 1.5, .5, 1) .35s both; }
+.big-note .p.b { fill: var(--n-pink); animation-delay: .5s; } .big-note .p.c { opacity: .45; animation-name: big-note-pop-soft; animation-delay: .65s; }
+.big-note h2 { margin: 0 0 6px; font-size: 1.35rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.2; }
+.big-note p { margin: 0 auto 18px; max-width: 34ch; color: var(--n-soft); font-size: .95rem; }
+.big-note button { display: block; width: 100%; min-height: 48px; padding: .6rem 1rem; border: 0; border-radius: 14px; font-family: inherit; font-size: .95rem; font-weight: 700; line-height: 1.2; cursor: pointer; }
+.big-note .go { background: var(--n-blue); color: #fff; } .big-note .send { margin-top: 8px; background: none; color: var(--n-text); box-shadow: inset 0 0 0 1px var(--n-line); }
+:is(.dark, [data-theme="dark"]) .big-note .go { color: #0b0b14; }
+.big-note button:active { transform: scale(.98); }
+.big-note button:focus-visible { outline: 3px solid color-mix(in srgb, var(--n-blue) 45%, transparent); outline-offset: 2px; }
+@media (max-height: 480px) { .big-note svg { display: none; } .big-note { padding-top: 18px; } .big-note p { max-width: none; margin-bottom: 12px; } }
+@media (prefers-reduced-motion: reduce) { .big-note, .big-note .p, .big-note::backdrop { animation: none; } }
+@keyframes big-note-in { from { transform: translateY(100%); } }
+@keyframes big-note-fade { from { opacity: 0; } }
+@keyframes big-note-pop { from { opacity: 0; transform: scale(.4); } }
+@keyframes big-note-pop-soft { from { opacity: 0; transform: scale(.4); } to { opacity: .45; } }
+
+/* Words for a finger or for a keyboard: .only-touch and .only-keys. Key hints mean nothing without keys. */
+.only-touch { display: none; }
+@media (hover: none) and (pointer: coarse) {
+  .only-touch { display: inline; }
+  .only-keys, .jb-kbd { display: none !important; }
+  .jb-range { height: 8px; }
+  .jb-range::-webkit-slider-thumb { width: 26px; height: 26px; }
+  .jb-range::-moz-range-thumb { width: 24px; height: 24px; }
+  .jb-seg button { min-height: 34px; }
+}

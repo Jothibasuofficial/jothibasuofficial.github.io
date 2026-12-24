@@ -83,6 +83,6 @@ The page skeleton and everything `shared/` offers: [docs/shared-runtime.md](docs
 
 ## Adding a playground
 
-1. Add an entry to a file in `assets/js/playgrounds/` (status `live`, `path: '<id>/index.html'`).
+1. Add an entry to a file in `assets/js/playgrounds/` (status `live`, `path: '<id>/'`, and `desktop: true` when a phone should first see the "better on a bigger screen" note).
 2. Create the folder from the structure above, and list its files in `bundle.json`.
 3. `npm run build && npm test`. The smoke suite automatically covers the new page; add `tests/<id>.e2e.mjs` for its features.

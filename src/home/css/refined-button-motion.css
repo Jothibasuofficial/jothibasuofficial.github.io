@@ -20,7 +20,7 @@ body.glow-on #grid-glow { opacity: 1; }
 .btn-cv i, .btn-main i { transition: transform .35s var(--ease-pro); }
 .btn-cv:hover i { transform: translateX(2px) scale(1.08); }
 .view-switch button.active { transition: all .35s var(--ease-pro); }
-#theme-toggle-btn:hover i { transform: rotate(18deg); } #theme-toggle-btn i { transition: transform .5s var(--ease-pro); }
+
 @media (max-width: 1280px) { main { overflow-x: clip; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition-duration: .01ms !important; } }
 :focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 3px; border-radius: 6px; }

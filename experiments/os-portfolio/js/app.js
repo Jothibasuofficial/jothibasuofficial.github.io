@@ -42,5 +42,6 @@ document.addEventListener('DOMContentLoaded', function () {
   initDock();
   initControlCenter();
   initDesktop();
+  if (!skip) JB.smallScreen.notice('This desktop');
   runBoot();
 });

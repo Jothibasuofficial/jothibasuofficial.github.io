@@ -13,6 +13,7 @@ JB.module('pg.earthAxis.main.places', (JB) => (app) => {
     act(true, true);
     app.explorer.set({ selected: id });
     app.placeList.setSelected(id);
+    JB.smallScreen.show(document.getElementById('ea-stage'));
     const pos = app.explorer.placePosition(place);
     if (app.view === 'globe' && app.globeStatus === 'ready') {
       app.globe.flyTo(pos, places.FOCUS_ALTITUDE, config.flyMs);

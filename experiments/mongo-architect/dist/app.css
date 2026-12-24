@@ -211,6 +211,7 @@ svg.ma-dim .ma-link, svg.ma-dim .ma-flow-label, svg.ma-dim .ma-dot-flow { opacit
 .ma-tip dd { margin: 0; font: 700 0.72rem var(--jb-mono); text-align: right; font-variant-numeric: tabular-nums; }
 .ma-tip-ix { margin-top: 6px; display: flex; gap: 6px; align-items: center; font: 600 0.68rem var(--jb-mono); color: var(--jb-success); }
 .ma-tip-hint { margin-top: 6px; font-size: 0.64rem; color: var(--jb-subtle); font-weight: 600; }
+@media (pointer: coarse) { .ma-legend-item { min-height: 32px; padding-inline: 10px; } }
 
 /* ---- css/stage-explanation.css ---- */
 /* ---------- Stage explanation ---------- */

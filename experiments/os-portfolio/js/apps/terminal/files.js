@@ -30,7 +30,7 @@ function termCat(item) {
 
 function termOpenItem(item) {
   if (item.kind === 'project') openOrFocusWindow('finder', { project: item.ref.id });
-  else if (item.kind === 'lab') openOrFocusWindow('safari', { url: 'jothibasuofficial.github.io/' + item.ref.path.replace('/index.html', '') });
+  else if (item.kind === 'lab') openOrFocusWindow('safari', { url: 'jothibasuofficial.github.io/' + item.ref.path.replace(/\/$/, '') });
   else if (item.kind === 'article') window.open(item.ref.url, '_blank');
   else if (item.kind === 'pdf') window.open(PERSON.resume, '_blank');
   else if (item.kind === 'app') openOrFocusWindow(item.ref);

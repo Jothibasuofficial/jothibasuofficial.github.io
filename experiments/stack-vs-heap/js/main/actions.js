@@ -37,6 +37,7 @@ JB.module('pg.stackVsHeap.main.actions', (JB) => (app) => {
     if (trace.error) JB.toast(trace.error.name + ' on line ' + trace.error.line + ': see the last step', { type: 'error' });
     else if (trace.truncated) JB.toast('Stopped after ' + config.limits.maxSteps + ' steps (runaway loop?)', { type: 'info', icon: 'fa-hand' });
     else if (!o.quiet) JB.toast('Traced ' + trace.steps.length + ' steps', { type: 'success' });
+    if (!o.quiet) JB.smallScreen.show(qs('#svh-transport'));
     if (o.play) app.transport.play();
     return trace;
   }

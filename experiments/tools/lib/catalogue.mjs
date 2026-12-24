@@ -12,7 +12,7 @@ export function loadCatalog() {
   const list = globalThis.PLAYGROUND_CATALOG;
   const errors = Catalog.validate(list);
   for (const e of list.filter((x) => x.status === 'live')) {
-    if (!existsSync(join(EXP, e.path))) errors.push(`${e.id}: path "${e.path}" does not exist`);
+    if (!existsSync(join(EXP, e.path, 'index.html'))) errors.push(`${e.id}: path "${e.path}" does not exist`);
   }
   if (errors.length) throw new Error('Catalogue is invalid:\n  - ' + errors.join('\n  - '));
   return new Catalog(list);

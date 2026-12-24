@@ -63,7 +63,7 @@ JB.module('pg.kineticXox.config', () => {
 
     copy: {
       gateTitle: 'Kinetic Arena',
-      gateSub: 'Engage neural interface · click to start',
+      gateSub: 'Engage neural interface',
       toMove: (name, mark) => name + ' to move',
       thinking: 'AI is thinking…',
       wins: (name) => name === 'You' ? 'You win!' : name + ' wins',

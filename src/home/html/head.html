@@ -30,10 +30,11 @@
   <script>
     // before the first paint: the macOS view if that was the last choice (shared with experiments/os-portfolio), and the theme
     try {
-      const view = new URLSearchParams(location.search).get('view');
+      const ask = new URLSearchParams(location.search), view = ask.get('view'), disk = location.protocol === 'file:';
       if (view === 'classic' || view === 'os') localStorage.setItem('jb-view', view);
-      if (localStorage.getItem('jb-view') === 'os') location.replace('experiments/os-portfolio/index.html');
+      if (localStorage.getItem('jb-view') === 'os' && top === window) location.replace('experiments/os-portfolio/' + (disk ? 'index.html' : ''));
       document.documentElement.classList.toggle('dark', localStorage.getItem('jb-portfolio-theme') === 'dark');
+      if (view && !disk) { ask.delete('view'); history.replaceState(null, '', location.pathname + (String(ask) && '?' + ask) + location.hash); }
     } catch (e) {}
   </script>
 

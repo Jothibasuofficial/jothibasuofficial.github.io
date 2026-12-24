@@ -3,7 +3,7 @@
 // View preference shared with the classic site ('os' | 'classic')
 function goClassic() {
   try { localStorage.setItem('jb-view', 'classic'); } catch (e) {}
-  window.location.href = '../../index.html?view=classic';
+  window.location.href = JB.address.page('../../?view=classic');
 }
 var PREFS_KEY = 'jb-os-prefs-v3';
 var DEFAULT_PREFS = { theme: 'auto', wallpaper: 'portrait', accent: 'blue', brightness: 100, dockSize: 56, dockMag: true };

@@ -10,12 +10,12 @@ const EXP = path.join(__dirname, '..', '..');
 
 test('catalogue is valid and every live path exists on disk', () => {
   assert.deepEqual(Catalog.validate(list), []);
-  list.filter((e) => e.status === 'live').forEach((e) => assert.ok(fs.existsSync(path.join(EXP, e.path)), e.path));
+  list.filter((e) => e.status === 'live').forEach((e) => assert.ok(fs.existsSync(path.join(EXP, e.path, 'index.html')), e.path));
 });
 
 test('every live playground folder declares the matching data-playground id', () => {
   list.filter((e) => e.status === 'live' && e.shell !== false).forEach((e) => {
-    const html = fs.readFileSync(path.join(EXP, e.path), 'utf8');
+    const html = fs.readFileSync(path.join(EXP, e.path, 'index.html'), 'utf8');
     assert.match(html, new RegExp('data-playground="' + e.id + '"'), e.id + ' index.html must have <body data-playground="' + e.id + '">');
   });
 });
@@ -57,7 +57,7 @@ test('filter(): AND search over name/category/summary/tags, plus category', () =
 test('href() resolves from any depth', () => {
   const c = new Catalog(list);
   const e = c.byId('osi-model');
-  assert.equal(c.href(e, 0), 'osi-model/index.html');
-  assert.equal(c.href(e, 1), '../osi-model/index.html');
+  assert.equal(c.href(e, 0), 'osi-model/');
+  assert.equal(c.href(e, 1), '../osi-model/');
   assert.equal(c.href(c.byId('dom-tree'), 1), null);
 });

@@ -10,6 +10,7 @@ JB.module('pg.jsVisualize.main.trace', (JB) => (app) => {
     app.setStale(false);
     if (!res.ok) { app.showError(res.error); return res; }
     JB.toast(res.limited ? app.t('toastLimit') : app.t('toastTraced', { n: res.total }), { type: res.limited ? 'error' : 'success', icon: res.limited ? 'fa-hand' : 'fa-route' });
+    JB.smallScreen.show(document.getElementById('transport'));
     if (auto) app.player.play();
     return res;
   }
