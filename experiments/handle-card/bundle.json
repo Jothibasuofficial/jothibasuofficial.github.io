@@ -1,6 +1,7 @@
 {
   "dist/app.js": [
     "js/data/options.js",
+    "js/core/year.js",
     "js/core/profile.js",
     "js/core/sites/site.js",
     "js/core/sites/github.js",
@@ -28,6 +29,7 @@
     "js/core/scene/words.js",
     "js/core/scene/seal.js",
     "js/core/scene/facts.js",
+    "js/core/scene/panels.js",
     "js/core/scene/shapes.js",
     "js/core/scene.js",
     "js/core/svg.js",
@@ -35,6 +37,7 @@
     "js/ui/pattern-picker.js",
     "js/ui/options-panel.js",
     "js/main/render.js",
+    "js/main/year.js",
     "js/main/load.js",
     "js/main/address.js",
     "js/main/view.js",

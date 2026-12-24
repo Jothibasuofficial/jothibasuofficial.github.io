@@ -4,11 +4,11 @@ JB.module('pg.handleCard.main.events', (JB) => (app) => {
   const { link, siteList: sites, OptionsPanel } = JB.pg.handleCard;
 
   window.addEventListener('popstate', () => {
-    const before = app.site().key(app.state.handle);
+    const before = app.site().key(app.state.handle), year = app.state.year;
     app.state = link.parse(location.search);
     app.input.value = app.state.handle; app.showSite(app.state.site); app.showFieldError('');
     app.showView();
-    if (app.site().key(app.state.handle) !== before || !app.data) app.load(); else app.draw();
+    if (app.site().key(app.state.handle) !== before || !app.data) app.load(); else { if (app.state.year !== year) app.loadYear(); app.draw(); app.renderStatus(); app.ready(); }
   });
   app.form.addEventListener('submit', (e) => {
     e.preventDefault();

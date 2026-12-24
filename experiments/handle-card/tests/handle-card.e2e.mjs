@@ -8,7 +8,7 @@ import states from './e2e/states.mjs';
 import fullView from './e2e/full-view.mjs';
 import motion from './e2e/motion.mjs';
 
-export const ignoreErrors = [/api\.github\.com|avatars\.githubusercontent\.com/]; // the smoke check before this spec asks the real GitHub
+export const ignoreErrors = [/api\.github\.com|avatars\.githubusercontent\.com|github-contributions-api\.jogruber\.de|r\.jina\.ai/]; // the smoke check before this spec asks the real sites
 
 export default async function (t) {
   for (const part of [setup, links, form, sharing, sites, states, motion, fullView]) await part(t);

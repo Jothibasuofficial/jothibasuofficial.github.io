@@ -1,8 +1,8 @@
 /**
  * Link: the page address is the state.
- *   ?u=torvalds&site=gitlab&theme=aurora&pattern=knot&layout=wide&hide=bio,repos
+ *   ?u=torvalds&site=gitlab&theme=aurora&pattern=knot&layout=wide&year=2024&hide=bio,repos
  * A link with a username shows only the card, in full view. The editor marks its own address with `edit`.
- * Defaults are left out, so links stay short. Unknown values fall back to the default.
+ * Defaults are left out, so links stay short. Unknown values fall back to the default. `hide=none` shows every section.
  */
 JB.module('pg.handleCard.link', (JB) => {
   const O = JB.require('pg.handleCard.options');
@@ -23,7 +23,7 @@ JB.module('pg.handleCard.link', (JB) => {
   function parse(search) {
     const q = new URLSearchParams(search);
     const known = O.sections.map((s) => s.id);
-    const hide = (q.get('hide') || '').split(',');
+    const hide = (q.get('hide') || '').split(','), hidden = known.filter((id) => hide.includes(id)), year = Number(q.get('year'));
     const { handle, site } = readHandle(q.get('u'), q.get('site'));
     return {
       edit: q.has('edit') || !handle,
@@ -32,7 +32,8 @@ JB.module('pg.handleCard.link', (JB) => {
       theme: O.theme(q.get('theme')).id,
       pattern: O.pattern(q.get('pattern')).id,
       layout: O.layout(q.get('layout')).id,
-      hide: known.filter((id) => hide.includes(id)),
+      year: Number.isInteger(year) && year >= 2005 && year <= new Date().getUTCFullYear() ? year : O.defaults.year,
+      hide: hidden.length || hide.includes('none') ? hidden : O.defaults.hide.slice(),
     };
   }
 
@@ -43,7 +44,8 @@ JB.module('pg.handleCard.link', (JB) => {
     if (state.theme !== O.defaults.theme) parts.push('theme=' + state.theme);
     if (state.pattern !== O.defaults.pattern) parts.push('pattern=' + state.pattern);
     if (state.layout !== O.defaults.layout) parts.push('layout=' + state.layout);
-    if (state.hide.length) parts.push('hide=' + state.hide.join(','));
+    if (state.year && sites.byId(state.site).years) parts.push('year=' + state.year);
+    if (state.hide.join() !== O.defaults.hide.join()) parts.push('hide=' + (state.hide.join(',') || 'none'));
     return '?' + parts.join('&');
   }
 

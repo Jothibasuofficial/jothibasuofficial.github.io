@@ -28,6 +28,10 @@ JB.module('pg.handleCard.main.state', (JB) => (app) => {
 
   app.state = link.parse(location.search);
   app.data = null;       // { model, at, from, problem } of the card on screen
+  app.parts = {};        // calendar and overview of the chosen year, as they come
+  app.waiting = [];      // the ones still on their way
+  app.missed = [];       // the ones that did not come
+  app.still = 0;         // until when the arriving card is left alone
   app.picture = '';      // its avatar as a data address
   app.running = null;    // AbortController of the request in flight
 });

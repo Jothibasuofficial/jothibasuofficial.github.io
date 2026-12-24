@@ -17,8 +17,8 @@ JB.module('pg.handleCard.main.share', (JB) => (app) => {
     catch (e) { app.linkBox.focus(); app.linkBox.select(); JB.toast('Your browser blocked copying. The link is selected, so copy it from there.', { type: 'error', duration: 4000 }); }
   }
   app.copyLink = () => { if (app.data) copy(app.shareUrl(), app.copyBtn, 'Link copied'); };
-  app.copyText = () => copy(profile.summary(app.data.model, app.site(), app.shown()) + '\n' + app.shareUrl(), null, 'Text copied');
-  const png = () => painter.toPNG(app.compose(app.data.model), app.picture);
+  app.copyText = () => copy(profile.summary(app.model(), app.site(), app.shown()) + '\n' + app.shareUrl(), null, 'Text copied');
+  const png = () => painter.toPNG(app.compose(app.model()), app.picture);
   async function copyImage() {
     // handed over as a promise: Safari only allows it inside the click itself
     try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': png() })]); confirm(app.imageBtn, 'Copied'); JB.toast('Image copied. Paste it into a post or message.', { type: 'success', duration: 3000 }); }

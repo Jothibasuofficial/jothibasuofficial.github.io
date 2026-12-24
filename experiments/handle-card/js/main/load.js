@@ -34,7 +34,8 @@ JB.module('pg.handleCard.main.load', (JB) => (app) => {
     if (!keep) { app.data = null; app.picture = ''; }
     document.title = app.state.handle + ' | Handle Card | Jothibasu';
     app.setView('card'); app.stage.setAttribute('aria-busy', 'true');
-    app.buttons.forEach((b) => { b.disabled = !keep; });
+    let year = app.loadYear(opts);
+    app.ready();
     await painter.fontsFor(app.state.handle);
     if (!current()) return;
     app.draw(); app.renderStatus();
@@ -45,13 +46,14 @@ JB.module('pg.handleCard.main.load', (JB) => (app) => {
       if (!current()) return;
       app.data = next; app.picture = face || app.picture;
       if (key(next.model.handle) !== key(app.state.handle)) { app.state.handle = next.model.handle; app.save(false); } // found by name, kept by number
-      app.buttons.forEach((b) => { b.disabled = false; });
+      if (app.state.year && next.model.since && app.state.year < next.model.since) { app.state.year = null; app.save(false); year = app.loadYear(); } // before their time
+      app.arrived(); app.ready();
       app.draw({ arrive: true }); app.renderStatus();
       if (opts && opts.fresh) JB.toast(next.problem ? 'Still showing the saved copy' : 'Card updated', { type: next.problem ? 'info' : 'success' });
     } catch (e) {
       if (!current() || e.name === 'AbortError') return;
       app.data = null;
       fail(e instanceof client.ProfileError ? e : new client.ProfileError('server'));
-    } finally { if (current()) app.stage.removeAttribute('aria-busy'); }
+    } finally { year.catch(() => {}).then(() => { if (current()) app.stage.removeAttribute('aria-busy'); }); }
   }
 });

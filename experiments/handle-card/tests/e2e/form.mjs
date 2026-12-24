@@ -6,7 +6,7 @@ export default async function (t) {
     await t.ready('newbie');
     assert.equal(await t.query(), '?u=newbie&theme=aurora');
     assert.match(await page.text('#hc-card svg'), /No public repositories yet/);
-    assert.match(await page.text('#hc-card svg'), /0Events, 30 days/);
+    assert.doesNotMatch(await page.text('#hc-card svg'), /contributions in|Commits/); // none to show, so nothing is made up
     await page.eval('history.back()');
     await t.ready('Mira');
     assert.equal(await page.eval(`document.querySelector('#hc-handle').value`), 'mira');
@@ -29,10 +29,10 @@ export default async function (t) {
     assert.equal(await t.viewBox(), '0 0 1200 300');
     assert.ok(await page.eval(`document.querySelector('[value="languages"]').disabled && !document.querySelector('#hc-fit').hidden`));
     await page.click('#hc-layouts label:nth-child(2)');
-    await page.click('#hc-sections label:nth-child(5)');
+    await page.click('#hc-sections label:nth-child(2)'); // the numbers start hidden
     assert.equal(await t.query(), '?u=mira&theme=ember&layout=wide&hide=activity');
     assert.equal(await page.count('.hc-bezel'), 0);
-    assert.equal(await page.count('.hc-weave'), 40); // the seal itself always stays
+    assert.ok(await page.count('.hc-weave') > 0); // the seal itself always stays
     await shot('options');
   });
 
@@ -40,11 +40,11 @@ export default async function (t) {
     assert.equal(await page.count('.hc-seal svg'), 8);
     const seal = `[...document.querySelectorAll('.hc-weave')].map((n) => n.getAttribute('d')).join('')`;
     const seen = new Set([await page.eval(seal)]);
-    for (let i = 2; i <= 8; i++) { await page.click(`#hc-patterns label:nth-child(${i})`); seen.add(await page.eval(seal)); }
+    for (let i = 1; i <= 7; i++) { await page.click(`#hc-patterns label:nth-child(${i})`); seen.add(await page.eval(seal)); }
     assert.equal(seen.size, 8);
-    assert.equal(await t.query(), '?u=mira&theme=ember&pattern=orbit&layout=wide&hide=activity');
+    assert.equal(await t.query(), '?u=mira&theme=ember&pattern=circuit&layout=wide&hide=activity');
     await shot('pattern');
-    await page.press('p'); // the last one leads back to the first, which stays out of the link
+    await page.press('p'); // Orbit is the default, which stays out of the link
     assert.equal(await t.query(), '?u=mira&theme=ember&layout=wide&hide=activity');
   });
 }

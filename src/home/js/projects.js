@@ -35,6 +35,7 @@ function renderProjects() {
       <div class="mini"><span><i class="fa-solid ${DOM_ICON[p.domain] || 'fa-tag'}"></i> ${esc(p.domain)}</span>${p.keywords.slice(0, 2).map(k => `<span>${esc(k)}</span>`).join('')}</div>
       <span class="go">Read case study <i class="fa-solid fa-arrow-right-long"></i></span>
     </button>`).join('');
+  relayout(grid);
   document.getElementById('proj-count').textContent = `${list.length} of ${P.length} projects` + (view.tech ? ` using ${view.tech}` : '') + (view.q ? ` matching “${view.q}”` : '');
   const pill = document.getElementById('tech-pill');
   pill.hidden = !view.tech;

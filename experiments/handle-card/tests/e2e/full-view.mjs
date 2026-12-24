@@ -8,7 +8,7 @@ export default async function (t) {
     await page.goto(t.at('?u=mira&theme=aurora&pattern=knot'), { waitFor: 'jb' });
     await t.ready('Mira');
     for (const sel of ['.jb-top', '.jb-pg-head', '#hc-options', '#hc-result']) assert.equal(await visible(sel), false, sel);
-    assert.ok(await page.eval(`document.querySelector('#hc-plate').getBoundingClientRect().width / innerWidth`) > 0.85);
+    assert.ok(await page.eval(`(() => { const card = document.querySelector('#hc-plate').getBoundingClientRect(), room = document.querySelector('.hc-view').getBoundingClientRect(); return Math.max(card.width / room.width, card.height / room.height); })()`) > 0.98); // as wide or as high as there is room
     assert.ok(await page.eval('document.documentElement.scrollHeight <= innerHeight'));
     await shot('full');
   });

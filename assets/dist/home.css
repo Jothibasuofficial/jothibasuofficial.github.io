@@ -43,6 +43,9 @@ body {
   line-height: 1.6;
 }
 
+/* Tailwind leaves buttons with the arrow cursor */
+button:not(:disabled), [role="button"], summary, select { cursor: pointer; }
+
 .font-mono { font-family: 'JetBrains Mono', monospace; }
 
 .theme-card {
@@ -332,6 +335,55 @@ body {
 .cs-side .cs-cta a, .cs-side .cs-cta button { width: 100%; }
 .cs-facts li span:last-child { min-width: 0; overflow-wrap: break-word; text-wrap: balance; }
 @media (max-width: 640px) { .cs-cta a, .cs-cta button { white-space: normal; text-align: center; } .proj-search { max-width: none; margin-left: 0; } }
+
+/* ---- src/home/css/layouts.css ---- */
+/* ===== Layouts: cards or a list, for the projects and the writing (switch: js/layouts.js) ===== */
+/* The switch: two quiet icons at the right end of the heading row */
+.head-row { display: flex; align-items: center; gap: .75rem 1.25rem; }
+.layout-switch { flex: none; display: flex; gap: 2px; margin-left: auto; }
+.layout-switch button { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 9px; font-size: .8rem; color: var(--text-muted); opacity: .7; transition: opacity .25s, color .25s, background-color .25s; }
+.layout-switch button:hover { opacity: 1; color: var(--text-main); }
+.layout-switch button.active { opacity: 1; color: var(--text-main); background: color-mix(in srgb, var(--text-main) 7%, transparent); }
+.head-links { display: flex; align-items: center; gap: 1rem; margin-left: auto; } .head-links + .layout-switch { margin-left: 0; }
+@media (max-width: 767px) {
+  .layout-switch button { width: 38px; height: 38px; font-size: .9rem; }
+  .head-row { flex-wrap: wrap; } .head-row h2 { flex: 1 1 0; } /* links go under the heading, the switch stays beside it */
+  .head-links { order: 1; flex-basis: 100%; margin: 1.25rem 0 0; }
+}
+.relayout, .relayout * { transition: none !important; }
+
+/* Cards is the page as written. A list treats both writing grids as one set, always visible. */
+#writing[data-layout="list"] > div { display: contents; }
+#writing[data-layout="list"] .stagger-item { opacity: 1; transform: none; }
+#writing[data-layout="list"] img { filter: none; }
+@media (prefers-reduced-motion: reduce) { .pcard { opacity: 1; transform: none; } }
+
+/* --- List: a picture, the text and an arrow on each row --- */
+[data-layout="list"] { display: grid; grid-template-columns: minmax(0, 1fr); gap: .9rem; }
+[data-layout="list"] .theme-card { display: grid; grid-template-columns: 210px minmax(0, 1fr) auto; gap: 0 1.6rem; align-content: center; align-items: center; padding: 1rem 1.5rem 1rem 1rem; }
+[data-layout="list"] .theme-card > * { grid-column: 2; margin: 0; }
+[data-layout="list"] .pcard .cover { grid-area: 1 / 1 / span 4; }
+[data-layout="list"] .pcard .cat { margin: .1rem 0 .5rem; }
+[data-layout="list"] .pcard p.sum { -webkit-line-clamp: 2; margin-bottom: .7rem; }
+[data-layout="list"] .pcard .go { grid-area: 1 / 3 / span 4; }
+[data-layout="list"] .writing-main .aspect-video { grid-area: 1 / 1 / span 3; }
+[data-layout="list"] .writing-main h3 { margin: .3rem 0 .35rem; }
+[data-layout="list"] .writing-brief img { grid-area: 1 / 1 / span 2; width: 100%; height: auto; aspect-ratio: 16/9; border-radius: 10px; }
+[data-layout="list"] .writing-brief p { grid-area: 1 / 2; margin: 0; align-self: end; }
+[data-layout="list"] .writing-brief h4 { grid-area: 2 / 2; align-self: start; margin-top: .3rem; font-size: 1.25rem; line-height: 1.25; }
+[data-layout="list"] .writing-brief .theme-card > div { display: contents; }
+[data-layout="list"] .writing-card::after { content: '\f08e'; font: 900 .78rem 'Font Awesome 6 Free'; color: var(--accent-blue); grid-column: 3; grid-row: 1 / span 3; opacity: .55; transition: opacity .25s; }
+[data-layout="list"] .writing-card:hover::after { opacity: 1; }
+
+@media (max-width: 767px) {
+  [data-layout="list"] .theme-card { grid-template-columns: 96px minmax(0, 1fr); gap: 0 1rem; padding: .8rem; }
+  [data-layout="list"] :is(.cover .kind, .sum, .mini, .go, .writing-main p) { display: none; }
+  [data-layout="list"] .theme-card :is(.cover, .aspect-video, img) { aspect-ratio: 1; }
+  [data-layout="list"] .theme-card :is(h3, h4) { font-size: 1.05rem; margin-bottom: 0; } [data-layout="list"] .pcard .cat { margin-bottom: 0; }
+  [data-layout="list"] .theme-card > :is(.cover, .aspect-video) { grid-row: 1 / span 2; }
+  [data-layout="list"] .theme-card :is(.pcard h3, .writing-main .flex) { align-self: end; } [data-layout="list"] .theme-card :is(.cat, .writing-main h3) { align-self: start; }
+  [data-layout="list"] .writing-card::after { display: none; }
+}
 
 /* ---- src/home/css/small-screens.css ---- */
 /* ===== Small screens ===== */

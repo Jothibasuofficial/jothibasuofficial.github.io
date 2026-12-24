@@ -32,7 +32,7 @@ JB.module('pg.handleCard.parts.SceneWords', (JB) => {
       const { anchor = 'start', max = Infinity } = o || {};
       const s = this.clip(text, size, weight, max), w = this.measure(s, size, weight);
       const left = anchor === 'end' ? x - w : anchor === 'middle' ? x - w / 2 : x;
-      if (this.m.pending) this.nodes.push({ type: 'rect', x: left, y: y - size * 0.72, w, h: size * 0.72, r: size * 0.2, fill: this.quiet });
+      if (this.m.pending || this.hush) this.nodes.push({ type: 'rect', x: left, y: y - size * 0.72, w, h: size * 0.72, r: size * 0.2, fill: this.quiet });
       else this.nodes.push({ type: 'text', x, y, text: s, size, weight, fill, anchor });
       return w;
     }

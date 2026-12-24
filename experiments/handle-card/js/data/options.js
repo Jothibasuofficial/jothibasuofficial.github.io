@@ -33,16 +33,18 @@ JB.module('pg.handleCard.options', () => {
     { id: 'contour', name: 'Contour' }, { id: 'facet', name: 'Facet' }, { id: 'circuit', name: 'Circuit' }, { id: 'orbit', name: 'Orbit' },
   ];
 
-  /** `languages` and `repos` are named by the site: languages on GitHub, topics and articles on DEV. */
+  /** `languages` and `repos` are named by the site: languages on GitHub, topics and articles on DEV. `calendar` and `overview` only where the site has them. */
   const sections = [
     { id: 'bio', name: 'Bio and location' },
     { id: 'stats', name: 'Numbers' },
     { id: 'languages', name: 'Languages' },
     { id: 'repos', name: 'Top repositories' },
+    { id: 'calendar', name: 'Contributions' },
+    { id: 'overview', name: 'Activity overview' },
     { id: 'activity', name: 'Activity bezel' },
   ];
 
-  /** `fits`: the sections a shape has room for. `auto` is wide on large screens and portrait on phones. */
+  /** `h` is the least height: a card with everything on it grows. `fits`: the sections a shape has room for. `auto` is wide on large screens and portrait on phones. */
   const ALL = sections.map((s) => s.id);
   const layouts = [
     { id: 'auto', name: 'Fit screen', fits: ALL },
@@ -51,16 +53,18 @@ JB.module('pg.handleCard.options', () => {
     { id: 'strip', name: 'Strip', w: 1200, h: 300, fits: ['stats', 'activity'] },
   ];
 
-  const byId = (list, id) => list.find((x) => x.id === id) || null;
+  const defaults = { site: 'github', theme: 'titanium', pattern: 'orbit', layout: 'auto', year: null, hide: ['stats', 'activity'] };
+  const find = (list, id, other) => list.find((x) => x.id === id) || list.find((x) => x.id === other);
 
   return {
     themes, patterns, layouts, sections,
-    sample: 'jothibasuofficial',
-    defaults: { site: 'github', theme: 'obsidian', pattern: 'banknote', layout: 'auto', hide: [] },
-    theme: (id) => byId(themes, id) || themes[0],
-    pattern: (id) => byId(patterns, id) || patterns[0],
-    layout: (id) => byId(layouts, id) || layouts[0],
-    cache: { ttl: 60 * 60e3, partialTtl: 5 * 60e3, keep: 7 * 24 * 60 * 60e3, max: 12 },
+    sample: 'jothibasu-smartaudit',
+    defaults,
+    theme: (id) => find(themes, id, defaults.theme),
+    pattern: (id) => find(patterns, id, defaults.pattern),
+    layout: (id) => find(layouts, id, defaults.layout),
+    /** ttl: reuse a card; partialTtl: reuse one with parts missing; version: of the model; extra: longest wait for a part a card can do without; years: how many to keep */
+    cache: { ttl: 60 * 60e3, partialTtl: 5 * 60e3, version: 3, extra: 12e3, years: 40, keep: 7 * 24 * 60 * 60e3, max: 12 },
     columns: 30, // steps around the bezel
   };
 });

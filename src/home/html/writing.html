@@ -1,15 +1,17 @@
     <!-- 2. BLOG SECTION -->
     <section id="blog" class="mb-52 scroll-mt-32">
       <div class="section-title reveal-slide-right"><i class="fa-solid fa-pen-nib"></i><span>Thought Leadership</span></div>
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-20 gap-8">
+      <div class="head-row mb-20">
         <h2 class="text-4xl md:text-6xl font-black tracking-tighter reveal-slide-up">Latest Writing</h2>
-        <div class="flex items-center gap-4 reveal-zoom-in">
-           <a href="https://medium.com/@jothibasuofficial" target="_blank" class="h-10 w-10 rounded-full border border-slate-200 flex items-center justify-center hover:bg-pink-500 hover:text-white transition-all"><i class="fa-brands fa-medium"></i></a>
-           <a href="https://www.linkedin.com/in/jothibasuofficial/" target="_blank" class="h-10 w-10 rounded-full border border-slate-200 flex items-center justify-center hover:bg-blue-600 hover:text-white transition-all"><i class="fa-brands fa-linkedin"></i></a>
+        <div class="head-links reveal-zoom-in">
+          <a href="https://medium.com/@jothibasuofficial" target="_blank" class="h-10 w-10 rounded-full border border-slate-200 flex items-center justify-center hover:bg-pink-500 hover:text-white transition-all"><i class="fa-brands fa-medium"></i></a>
+          <a href="https://www.linkedin.com/in/jothibasuofficial/" target="_blank" class="h-10 w-10 rounded-full border border-slate-200 flex items-center justify-center hover:bg-blue-600 hover:text-white transition-all"><i class="fa-brands fa-linkedin"></i></a>
         </div>
+        <div class="layout-switch reveal-zoom-in" data-for="writing" data-label="How to show the articles"></div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div id="writing" data-layout="cards">
+      <div class="writing-main grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         <!-- From Medium, newest first -->
         <a href="https://medium.com/@jothibasuofficial/the-big-thirst-is-ai-taking-our-water-434f42b736a5" target="_blank" rel="noopener" class="theme-card writing-card rounded-[32px] p-8 block group stagger-item">
           <div class="overflow-hidden rounded-2xl mb-6 bg-slate-100 dark:bg-slate-900 aspect-video">

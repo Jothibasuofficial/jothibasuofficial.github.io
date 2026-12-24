@@ -21,14 +21,14 @@ test('github: storage keeps only the newest cards', async () => {
 });
 
 test('scene: nothing leaves the card or overlaps on its line, for any profile, shape and mix of sections', () => {
-  for (const [who, m] of Object.entries(PEOPLE)) for (const l of layouts) for (let mask = 0; mask < 32; mask++) {
+  for (const [who, m] of Object.entries(PEOPLE)) for (const l of layouts) for (let mask = 0; mask < 1 << all.length; mask++) {
     const show = all.filter((_, i) => mask & (1 << i));
     const at = who + '/' + l.id + '/' + show;
-    const texts = draw(m, l, show).nodes.filter((n) => n.type === 'text');
+    const card = draw(m, l, show), texts = card.nodes.filter((n) => n.type === 'text');
     texts.forEach((n) => {
       const [a, b] = span(n);
       assert.ok(a >= 30 && b <= l.w - 30, at + ': "' + n.text + '" spans ' + a.toFixed() + ' to ' + b.toFixed());
-      assert.ok(n.y - n.size * 0.7 >= 20 && n.y <= l.h - 20 && n.size > 10, at + ': "' + n.text + '" y ' + n.y);
+      assert.ok(n.y - n.size * 0.7 >= 20 && n.y <= card.h - 20 && n.size > 10, at + ': "' + n.text + '" y ' + n.y);
     });
     for (const n of texts) for (const o of texts) {
       if (n === o || n.role || o.role || Math.abs(n.y - o.y) > 4) continue;
@@ -36,7 +36,7 @@ test('scene: nothing leaves the card or overlaps on its line, for any profile, s
       assert.ok(b <= c + 1 || d <= a + 1, at + ': "' + n.text + '" meets "' + o.text + '"');
     }
     // no words on the engraving
-    const face = draw(m, l, show).nodes.find((n) => n.type === 'avatar'), R = face.r / 0.365;
+    const face = card.nodes.find((n) => n.type === 'avatar'), R = face.r / 0.365;
     texts.forEach((n) => {
       const [a, b] = span(n), dx = Math.max(a - face.x, face.x - b, 0), dy = Math.max(n.y - n.size * 0.7 - face.y, face.y - n.y, 0);
       assert.ok(Math.hypot(dx, dy) >= R, at + ': "' + n.text + '" touches the seal');

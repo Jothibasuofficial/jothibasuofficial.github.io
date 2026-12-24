@@ -37,16 +37,18 @@ JB.module('pg.handleCard.options', () => {
     { id: 'contour', name: 'Contour' }, { id: 'facet', name: 'Facet' }, { id: 'circuit', name: 'Circuit' }, { id: 'orbit', name: 'Orbit' },
   ];
 
-  /** `languages` and `repos` are named by the site: languages on GitHub, topics and articles on DEV. */
+  /** `languages` and `repos` are named by the site: languages on GitHub, topics and articles on DEV. `calendar` and `overview` only where the site has them. */
   const sections = [
     { id: 'bio', name: 'Bio and location' },
     { id: 'stats', name: 'Numbers' },
     { id: 'languages', name: 'Languages' },
     { id: 'repos', name: 'Top repositories' },
+    { id: 'calendar', name: 'Contributions' },
+    { id: 'overview', name: 'Activity overview' },
     { id: 'activity', name: 'Activity bezel' },
   ];
 
-  /** `fits`: the sections a shape has room for. `auto` is wide on large screens and portrait on phones. */
+  /** `h` is the least height: a card with everything on it grows. `fits`: the sections a shape has room for. `auto` is wide on large screens and portrait on phones. */
   const ALL = sections.map((s) => s.id);
   const layouts = [
     { id: 'auto', name: 'Fit screen', fits: ALL },
@@ -55,24 +57,59 @@ JB.module('pg.handleCard.options', () => {
     { id: 'strip', name: 'Strip', w: 1200, h: 300, fits: ['stats', 'activity'] },
   ];
 
-  const byId = (list, id) => list.find((x) => x.id === id) || null;
+  const defaults = { site: 'github', theme: 'titanium', pattern: 'orbit', layout: 'auto', year: null, hide: ['stats', 'activity'] };
+  const find = (list, id, other) => list.find((x) => x.id === id) || list.find((x) => x.id === other);
 
   return {
     themes, patterns, layouts, sections,
-    sample: 'jothibasuofficial',
-    defaults: { site: 'github', theme: 'obsidian', pattern: 'banknote', layout: 'auto', hide: [] },
-    theme: (id) => byId(themes, id) || themes[0],
-    pattern: (id) => byId(patterns, id) || patterns[0],
-    layout: (id) => byId(layouts, id) || layouts[0],
-    cache: { ttl: 60 * 60e3, partialTtl: 5 * 60e3, keep: 7 * 24 * 60 * 60e3, max: 12 },
+    sample: 'jothibasu-smartaudit',
+    defaults,
+    theme: (id) => find(themes, id, defaults.theme),
+    pattern: (id) => find(patterns, id, defaults.pattern),
+    layout: (id) => find(layouts, id, defaults.layout),
+    /** ttl: reuse a card; partialTtl: reuse one with parts missing; version: of the model; extra: longest wait for a part a card can do without; years: how many to keep */
+    cache: { ttl: 60 * 60e3, partialTtl: 5 * 60e3, version: 3, extra: 12e3, years: 40, keep: 7 * 24 * 60 * 60e3, max: 12 },
     columns: 30, // steps around the bezel
   };
+});
+
+/* ---- js/core/year.js ---- */
+/** Year: a contribution calendar and what the contributions were. Pure. */
+JB.module('pg.handleCard.year', () => {
+  const DAY = 864e5;
+
+  /**
+   * Days with contributions [{ at: ms, n, level }] as weeks: { year, total, levels }. Without a `year`, the last twelve months.
+   * `levels` has one digit from 0 to 4 for each day and starts on a Sunday; days before 1 January are '-'. A site that has
+   * no levels of its own gets them from its busiest day. `total` is what the site itself counts, when it says so.
+   */
+  function calendar(days, now, { year = null, total } = {}) {
+    const last = Math.floor((year ? Date.UTC(year, 11, 31) : now) / DAY), first = year ? Date.UTC(year, 0, 1) / DAY : last - 364, start = first - (first + 4) % 7; // day 0 was a Thursday
+    const blank = year ? first - start : 0; // squares before 1 January
+    const count = new Array(last - start + 1).fill(0), level = [];
+    days.forEach((d) => { const i = Math.floor(d.at / DAY) - start; if (i >= blank && i < count.length) { count[i] += d.n; level[i] = d.level; } });
+    const peak = Math.max(...count, 1);
+    return { year, total: total == null ? count.reduce((s, n) => s + n, 0) : total, levels: count.map((n, i) => (i < blank ? '-' : Math.min(4, level[i] == null ? Math.ceil(4 * n / peak) : level[i]))).join('') };
+  }
+
+  /** Shares of the four kinds of work from { name: percent }, or null when there was none. Clockwise from the top, as on GitHub. */
+  const KINDS = ['Code review', 'Issues', 'Pull requests', 'Commits'];
+  function overview(percents) {
+    const list = KINDS.map((name) => ({ name, share: (Number(percents[name]) || 0) / 100 }));
+    return list.some((k) => k.share) ? list : null;
+  }
+
+  const calendarText = (c) => c.total.toLocaleString('en-US') + (c.total === 1 ? ' contribution' : ' contributions') + ' in ' + (c.year || 'the last year');
+  const percent = (part) => (part.share && part.share < 0.01 ? '<1%' : Math.round(part.share * 100) + '%');
+
+  return { calendar, overview, calendarText, percent, KINDS };
 });
 
 /* ---- js/core/profile.js ---- */
 /** Profile: the small, site-independent model behind a card, and the sums and words made from it. Pure. */
 JB.module('pg.handleCard.profile', (JB) => {
   const O = JB.require('pg.handleCard.options');
+  const { calendarText, percent } = JB.require('pg.handleCard.year');
   const DAY = 864e5, MONTH = 30, YEAR = 365;
 
   /** 950 -> "950", 1234 -> "1.2k", 240123 -> "240k" */
@@ -134,12 +171,14 @@ JB.module('pg.handleCard.profile', (JB) => {
 
   /** Plain text for chats and posts; also what a screen reader hears for the card. */
   function summary(m, site, show) {
-    const on = (id) => !show || show.includes(id);
+    const on = (id) => !show || show.includes(id), here = (id) => on(id) && m[id] && !(m.waiting || []).includes(id);
     const lines = [(m.name === m.login ? m.login : m.name + ' (@' + m.login + ')') + ' on ' + site.name + (m.since ? ' since ' + m.since : '')];
     if (on('bio') && m.bio) lines.push(m.bio);
     if (on('stats')) lines.push(m.stats.map((s) => count(s) + ' ' + label(s).toLowerCase()).join(', '));
     if (on('languages') && m.mix.length) lines.push(site.labels.mix + ': ' + m.mix.map((l) => l.name + ' ' + Math.round(l.share * 100) + '%').join(', '));
     if (on('repos') && m.top.length) lines.push(site.labels.top + ': ' + m.top.map((r) => r.name).join(', '));
+    if (here('calendar')) lines.push(calendarText(m.calendar));
+    if (here('overview')) lines.push('Activity overview: ' + m.overview.slice().sort((a, b) => b.share - a.share).map((k) => k.name + ' ' + percent(k)).join(', '));
     if (on('activity')) lines.push(activityText(m.activity));
     return lines.join('\n');
   }
@@ -151,9 +190,11 @@ JB.module('pg.handleCard.profile', (JB) => {
 /**
  * Site: a place with public profiles that a browser may read without a sign-in. One subclass for each.
  *   card(handle, api) -> the model of a card; `api` asks the site, see client.js
+ *   year(handle, year, api) -> { calendar, overview } as promises, for a site with `years`: null is not there, undefined did not come
  * To add a site: a subclass here, an entry in ../sites.js and its file in bundle.json.
  */
 JB.module('pg.handleCard.sites.Site', (JB) => {
+  const O = JB.require('pg.handleCard.options');
   const { tidy } = JB.require('pg.handleCard.profile');
 
   class Site {
@@ -162,10 +203,11 @@ JB.module('pg.handleCard.sites.Site', (JB) => {
      *   valid: what a username looks like, rule: the same in words, hint: placeholder of the field,
      *   labels: { mix, top, none }, mark: 'star' | 'heart' | 'up' (what a score counts),
      *   pictures: false when the site does not let other pages copy its avatars, 'none' when it has none,
+     *   extras: which of the sections 'calendar' and 'overview' it has, years: true when a visitor can pick their year,
      *   limit, why: name and reason of the request limit, caseful: true when MIRA is not mira
      */
     constructor(def) {
-      Object.assign(this, { mark: 'star', hint: 'username', pictures: true, caseful: false, limit: 'request limit', why: def.name + ' answers a limited number of requests at a time.' }, def);
+      Object.assign(this, { mark: 'star', hint: 'username', pictures: true, extras: [], years: false, caseful: false, limit: 'request limit', why: def.name + ' answers a limited number of requests at a time.' }, def);
     }
 
     /** The part after `home`, if this text is an address of the site. */
@@ -197,7 +239,8 @@ JB.module('pg.handleCard.sites.Site', (JB) => {
     model(m) {
       const website = String(m.website || '').trim();
       const link = /^https?:\/\//i.test(website) ? website : /^[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(website) ? 'https://' + website : '';
-      return Object.assign({ place: '', since: null, avatar: '', mix: [], top: [], activity: null }, m, {
+      return Object.assign({ place: '', since: null, avatar: '', mix: [], top: [], activity: null, calendar: null, overview: null }, m, {
+        v: O.cache.version,
         site: this.id, handle: m.handle || m.login, name: tidy(m.name) || m.login, bio: tidy(m.bio), place: tidy(m.place), website: link,
       });
     }
@@ -206,15 +249,21 @@ JB.module('pg.handleCard.sites.Site', (JB) => {
 });
 
 /* ---- js/core/sites/github.js ---- */
-/** GitHub: the user, up to 100 of their repositories and up to 100 public events. */
+/**
+ * GitHub: the user, up to 100 of their repositories and up to 100 public events.
+ * The calendar and the activity overview of a profile are public, but GitHub does not let other pages read them. Two free
+ * services pass them on: github-contributions-api (the calendar) and Jina Reader (the overview, straight from the profile).
+ */
 JB.module('pg.handleCard.sites.GitHub', (JB) => {
   const Site = JB.require('pg.handleCard.sites.Site');
   const { activity, tally, sum } = JB.require('pg.handleCard.profile');
-  const API = 'https://api.github.com/users/';
+  const { calendar, overview } = JB.require('pg.handleCard.year');
+  const API = 'https://api.github.com/users/', CALENDAR = 'https://github-contributions-api.jogruber.de/v4/', READER = 'https://r.jina.ai/https://github.com/users/';
+  const ONLY = { 'x-respond-with': 'html', 'x-target-selector': '[data-percentages]' }; // the one element that is needed
 
   class GitHub extends Site {
     constructor() {
-      super({ id: 'github', name: 'GitHub', icon: 'fa-brands fa-github', home: 'github.com/', valid: /^[a-z\d][a-z\d_-]{0,38}$/i, rule: 'Usernames use letters, numbers and hyphens, up to 39 characters.',
+      super({ id: 'github', name: 'GitHub', icon: 'fa-brands fa-github', home: 'github.com/', extras: ['calendar', 'overview'], years: true, valid: /^[a-z\d][a-z\d_-]{0,38}$/i, rule: 'Usernames use letters, numbers and hyphens, up to 39 characters.',
         labels: { mix: 'Languages', top: 'Top repositories', none: 'No public repositories yet' },
         limit: 'hourly limit', why: 'Without a sign-in, GitHub allows 60 requests an hour from one network, enough for about 20 new cards.' });
     }
@@ -233,6 +282,22 @@ JB.module('pg.handleCard.sites.GitHub', (JB) => {
         api.maybe(id + '/events/public?per_page=100'), // the card is still true without it
       ]);
       return this.shape(user, repos, events, api.now());
+    }
+
+    /** As on the profile, private work included when its owner shows that. An owner can also turn the overview off. */
+    year(handle, year, api) {
+      const who = encodeURIComponent(handle);
+      return {
+        calendar: api.extra(CALENDAR + who + '?y=' + (year || 'last')).then((r) => {
+          const all = r && r.status === 200 && JSON.parse(r.text);
+          return all ? calendar(all.contributions.map((d) => ({ at: Date.parse(d.date), n: d.count, level: d.level })), api.now(), { year, total: all.total[year || 'lastYear'] }) : undefined;
+        }).catch(api.missing),
+        overview: api.extra(READER + who + '/contributions' + (year ? '?from=' + year + '-01-01&to=' + year + '-12-31' : ''), ONLY).then((r) => {
+          if (r && r.status === 422) return null; // the profile has no such element
+          const found = r && r.status === 200 && /data-percentages="([^"]+)"/.exec(r.text);
+          return found ? overview(JSON.parse(found[1].replace(/&quot;/g, '"'))) : undefined;
+        }).catch(api.missing),
+      };
     }
 
     shape(user, repos, events, now) {
@@ -291,12 +356,13 @@ JB.module('pg.handleCard.sites.GitLab', (JB) => {
 JB.module('pg.handleCard.sites.Codeberg', (JB) => {
   const Site = JB.require('pg.handleCard.sites.Site');
   const { activity, tally, sum } = JB.require('pg.handleCard.profile');
+  const { calendar } = JB.require('pg.handleCard.year');
   const API = 'https://codeberg.org/api/v1/users/';
 
   class Codeberg extends Site {
     constructor() {
       super({ id: 'codeberg', name: 'Codeberg', icon: 'fa-solid fa-mountain', home: 'codeberg.org/', valid: /^[a-z\d_][\w.-]{0,39}$/i, rule: 'Usernames use letters, numbers, dots, hyphens and underscores, up to 40 characters.',
-        labels: { mix: 'Languages', top: 'Top repositories', none: 'No public repositories yet' }, pictures: false });
+        labels: { mix: 'Languages', top: 'Top repositories', none: 'No public repositories yet' }, pictures: false, extras: ['calendar'] });
     }
 
     async card(handle, api) {
@@ -309,6 +375,7 @@ JB.module('pg.handleCard.sites.Codeberg', (JB) => {
         mix: tally(own.map((r) => r.language)),
         top: own.sort((a, b) => b.stars_count - a.stars_count).slice(0, 3).map((r) => ({ name: r.name, score: r.stars_count, note: r.language })),
         activity: days && activity(days.flatMap((d) => new Array(d.contributions).fill(d.timestamp * 1000)), api.now(), { unit: 'contribution' }),
+        calendar: days && calendar(days.map((d) => ({ at: d.timestamp * 1000, n: d.contributions })), api.now()),
       });
     }
   }
@@ -502,9 +569,9 @@ JB.module('pg.handleCard.siteList', (JB) => {
 /* ---- js/core/link.js ---- */
 /**
  * Link: the page address is the state.
- *   ?u=torvalds&site=gitlab&theme=aurora&pattern=knot&layout=wide&hide=bio,repos
+ *   ?u=torvalds&site=gitlab&theme=aurora&pattern=knot&layout=wide&year=2024&hide=bio,repos
  * A link with a username shows only the card, in full view. The editor marks its own address with `edit`.
- * Defaults are left out, so links stay short. Unknown values fall back to the default.
+ * Defaults are left out, so links stay short. Unknown values fall back to the default. `hide=none` shows every section.
  */
 JB.module('pg.handleCard.link', (JB) => {
   const O = JB.require('pg.handleCard.options');
@@ -525,7 +592,7 @@ JB.module('pg.handleCard.link', (JB) => {
   function parse(search) {
     const q = new URLSearchParams(search);
     const known = O.sections.map((s) => s.id);
-    const hide = (q.get('hide') || '').split(',');
+    const hide = (q.get('hide') || '').split(','), hidden = known.filter((id) => hide.includes(id)), year = Number(q.get('year'));
     const { handle, site } = readHandle(q.get('u'), q.get('site'));
     return {
       edit: q.has('edit') || !handle,
@@ -534,7 +601,8 @@ JB.module('pg.handleCard.link', (JB) => {
       theme: O.theme(q.get('theme')).id,
       pattern: O.pattern(q.get('pattern')).id,
       layout: O.layout(q.get('layout')).id,
-      hide: known.filter((id) => hide.includes(id)),
+      year: Number.isInteger(year) && year >= 2005 && year <= new Date().getUTCFullYear() ? year : O.defaults.year,
+      hide: hidden.length || hide.includes('none') ? hidden : O.defaults.hide.slice(),
     };
   }
 
@@ -545,7 +613,8 @@ JB.module('pg.handleCard.link', (JB) => {
     if (state.theme !== O.defaults.theme) parts.push('theme=' + state.theme);
     if (state.pattern !== O.defaults.pattern) parts.push('pattern=' + state.pattern);
     if (state.layout !== O.defaults.layout) parts.push('layout=' + state.layout);
-    if (state.hide.length) parts.push('hide=' + state.hide.join(','));
+    if (state.year && sites.byId(state.site).years) parts.push('year=' + state.year);
+    if (state.hide.join() !== O.defaults.hide.join()) parts.push('hide=' + (state.hide.join(',') || 'none'));
     return '?' + parts.join('&');
   }
 
@@ -562,6 +631,7 @@ JB.module('pg.handleCard.link', (JB) => {
  *   - when a site cannot answer, a saved copy up to a week old is shown instead
  *   - after a request limit nothing more is sent to that site until it resets, unless the visitor asks for it
  *
+ * year() asks for the calendar and overview of a year, and hands over each part as it comes.
  * load() resolves { model, at, from: 'network' | 'cache' | 'saved', problem? } or throws ProfileError.
  */
 JB.module('pg.handleCard.client', (JB) => {
@@ -581,7 +651,10 @@ JB.module('pg.handleCard.client', (JB) => {
       ['cards', 'limited-until'].forEach((old) => this.store.remove(old)); // from when there was only GitHub
     }
 
-    /** What a site uses to ask: json(url), page(url) with headers, maybe(url) for parts a card can do without. */
+    /**
+     * What a site uses to ask: json(url), page(url) with headers, maybe(url) for parts a card can do without,
+     * extra(url, headers) -> { status, text } or null for such parts from elsewhere, with missing(e) for what is not readable.
+     */
     api(site, signal) {
       const page = async (url) => {
         let res;
@@ -596,14 +669,20 @@ JB.module('pg.handleCard.client', (JB) => {
       };
       const json = async (url) => (await page(url)).body;
       const maybe = (url) => json(url).catch((e) => { if (e.name === 'AbortError') throw e; return null; });
-      return { page, json, maybe, now: this.now, fail: (kind) => { throw new ProfileError(kind); } };
+      const missing = (e) => { if (e.name === 'AbortError') throw e; };
+      const extra = (url, headers) => Promise.race([
+        this.fetch(url, { signal, headers }).then(async (res) => ({ status: res.status, text: await res.text() })).catch((e) => { missing(e); return null; }),
+        new Promise((done) => { const t = setTimeout(done, O.cache.extra, null); if (t.unref) t.unref(); }),
+      ]);
+      return { page, json, maybe, extra, missing, now: this.now, fail: (kind) => { throw new ProfileError(kind); } };
     }
 
     async load(site, handle, opts) {
       const { fresh, signal } = opts || {};
       const saved = this.read(site, handle);
       const age = saved ? this.now() - saved.at : Infinity;
-      if (!fresh && saved && age < (saved.model.activity ? O.cache.ttl : O.cache.partialTtl)) return { model: saved.model, at: saved.at, from: 'cache' };
+      const good = !saved || saved.model.v !== O.cache.version ? 0 : saved.model.activity ? O.cache.ttl : O.cache.partialTtl;
+      if (!fresh && saved && age < good) return { model: saved.model, at: saved.at, from: 'cache' };
       try {
         const until = Number(this.store.get('limited-' + site.id, 0));
         if (!fresh && until > this.now()) throw new ProfileError('rate-limit', until);
@@ -622,10 +701,24 @@ JB.module('pg.handleCard.client', (JB) => {
       return hit && hit.model && this.now() - hit.at < O.cache.keep ? hit : null;
     }
 
-    /** Keeps the newest few cards, so storage never grows without end. */
-    write(site, handle, entry) {
-      this.store.update('profiles', (cards) => Object.fromEntries(
-        Object.entries(Object.assign({}, cards, { [site.key(handle)]: entry })).sort((a, b) => b[1].at - a[1].at).slice(0, O.cache.max)), {});
+    /** `got(id, part)` is called for each part: null is not there, undefined did not come this time. */
+    async year(site, handle, year, opts, got) {
+      const { fresh, signal } = opts || {}, key = site.key(handle) + '/' + (year || 'last');
+      const saved = this.store.get('years', {})[key], past = year && year < new Date(this.now()).getUTCFullYear();
+      if (!fresh && saved && this.now() - saved.at < (!saved.full ? O.cache.partialTtl : past ? O.cache.keep : O.cache.ttl)) { site.extras.forEach((id) => got(id, saved.parts[id])); return; }
+      const parts = {}, old = (saved && saved.parts) || {};
+      await Promise.all(Object.entries(site.year(handle, year, this.api(site, signal))).map(async ([id, asked]) => {
+        parts[id] = await asked;
+        got(id, parts[id] === undefined ? old[id] : parts[id]);
+      }));
+      const came = Object.entries(parts).filter(([, p]) => p !== undefined);
+      this.keep('years', key, { at: this.now(), full: came.length === site.extras.length, parts: Object.assign(old, Object.fromEntries(came)) }, O.cache.years);
+    }
+    write(site, handle, entry) { this.keep('profiles', site.key(handle), entry, O.cache.max); }
+
+    /** Keeps the newest few, so storage never grows without end. */
+    keep(list, key, entry, max) {
+      this.store.update(list, (all) => Object.fromEntries(Object.entries(Object.assign({}, all, { [key]: entry })).sort((a, b) => b[1].at - a[1].at).slice(0, max)), {});
     }
   }
 
@@ -990,7 +1083,7 @@ JB.module('pg.handleCard.parts.SceneWords', (JB) => {
       const { anchor = 'start', max = Infinity } = o || {};
       const s = this.clip(text, size, weight, max), w = this.measure(s, size, weight);
       const left = anchor === 'end' ? x - w : anchor === 'middle' ? x - w / 2 : x;
-      if (this.m.pending) this.nodes.push({ type: 'rect', x: left, y: y - size * 0.72, w, h: size * 0.72, r: size * 0.2, fill: this.quiet });
+      if (this.m.pending || this.hush) this.nodes.push({ type: 'rect', x: left, y: y - size * 0.72, w, h: size * 0.72, r: size * 0.2, fill: this.quiet });
       else this.nodes.push({ type: 'text', x, y, text: s, size, weight, fill, anchor });
       return w;
     }
@@ -1114,22 +1207,100 @@ JB.module('pg.handleCard.parts.SceneFacts', (JB) => {
   return CardSceneFacts;
 });
 
+/* ---- js/core/scene/panels.js ---- */
+/** The year of contributions, and the activity overview. */
+JB.module('pg.handleCard.parts.ScenePanels', (JB) => {
+  const { fade } = JB.require('pg.handleCard.parts.SceneKit');
+  const { calendarText, percent } = JB.require('pg.handleCard.year');
+  const CardSceneFacts = JB.require('pg.handleCard.parts.SceneFacts');
+  const LEVELS = [0, 0.32, 0.55, 0.78, 1]; // strength of the foil for a quiet to a busy day
+
+  class CardScenePanels extends CardSceneFacts {
+    /** Draws a panel, in quiet blocks while its facts are on their way. */
+    panel(id, draw) { this.hush = !!this.m.pending || (this.m.waiting || []).includes(id); const out = draw(); this.hush = false; return out; }
+
+    weeks() { return Math.ceil(this.m.calendar.levels.length / 7); }
+
+    /** One square a day, a column for each week. All squares of a level are one path. `x`, `y`: top left; `step`: from day to day. */
+    calendarGrid(x, y, step) {
+      const s = step * 0.8, r = s * 0.24, days = ['', '', '', '', ''], n = (v) => v.toFixed(1), turn = (dx, dy) => 'a' + n(r) + ' ' + n(r) + ' 0 0 1 ' + n(dx * r) + ' ' + n(dy * r);
+      const square = 'h' + n(s - 2 * r) + turn(1, 1) + 'v' + n(s - 2 * r) + turn(-1, 1) + 'h' + n(2 * r - s) + turn(-1, -1) + 'v' + n(2 * r - s) + turn(1, -1) + 'z';
+      Array.from(this.m.calendar.levels).forEach((level, i) => { if (level !== '-') days[level] += 'M' + n(x + Math.floor(i / 7) * step + r) + ' ' + n(y + (i % 7) * step) + square; });
+      const foil = this.foil(x, y, x + this.weeks() * step, y);
+      days.forEach((d, level) => {
+        if (d) this.nodes.push({ type: 'path', role: 'calendar', d, x: 0, y: 0, scale: 1, fill: level ? { line: foil.line, stops: foil.stops.map(([at, c]) => [at, fade(c, LEVELS[level])]) } : fade(this.t.text, 0.1) });
+      });
+    }
+
+    /** Four arms from a centre, as on a GitHub profile. `r`: the length of an arm that stands for everything. */
+    overviewArms(cx, cy, r, size) {
+      const o = this.m.overview, arms = [[0, -1], [1, 0], [0, 1], [-1, 0]], quiet = this.hush;
+      const path = (d, stroke, width, opacity) => this.nodes.push({ type: 'path', role: 'calendar', d, x: 0, y: 0, scale: 1, stroke, width, opacity });
+      const to = (i, share) => (cx + arms[i][0] * r * share).toFixed(1) + ' ' + (cy + arms[i][1] * r * share).toFixed(1);
+      path('M' + to(0, 1) + 'L' + to(2, 1) + 'M' + to(3, 1) + 'L' + to(1, 1), this.t.text, 1.5, 0.3);
+      if (!quiet) {
+        const most = Math.max(...o.map((k) => k.share)), d = 'M' + o.map((k, i) => to(i, k.share / most)).join('L') + 'Z', foil = this.foil(cx - r, cy - r, cx + r, cy + r);
+        this.nodes.push({ type: 'path', role: 'calendar', d, x: 0, y: 0, scale: 1, fill: { line: foil.line, stops: foil.stops.map(([at, c]) => [at, fade(c, 0.28)]) } });
+        path(d, foil, 2.5, 1);
+        path(o.map((k, i) => 'M' + to(i, k.share / most) + 'h.01').join(''), foil, 8, 1);
+      }
+      const words = (i) => percent(o[i]) + ' ' + o[i].name;
+      this.say(words(0), cx, cy - r - 9, size, 500, this.t.muted, { anchor: 'middle' });
+      this.say(words(2), cx, cy + r + 9 + size * 0.74, size, 500, this.t.muted, { anchor: 'middle' });
+      [[1, 'start', 1], [3, 'end', -1]].forEach(([i, anchor, side]) => {
+        this.say(percent(o[i]), cx + side * (r + 12), cy - 3, size, 700, this.t.text, { anchor });
+        this.say(o[i].name, cx + side * (r + 12), cy + size, size, 500, this.t.muted, { anchor });
+      });
+    }
+
+    /** The same as four columns: a bar over a share over its name. `y`: baseline of the names. */
+    overviewRow(x, y, w, big, small, gap) {
+      const col = (w - gap * 3) / 4, h = small * 0.34, top = y - small * 1.5 - big * 0.74 - h * 3.4, foil = this.foil(x, 0, x + w, 0);
+      const list = [3, 0, 2, 1].map((i) => this.m.overview[i]); // commits first when read as a row
+      list.forEach((k, i) => {
+        const at = x + i * (col + gap);
+        this.rect(at, top, col, h, h / 2, fade(this.t.text, 0.12));
+        if (k.share && !this.hush) this.rect(at, top, Math.max(h, col * k.share), h, h / 2, foil);
+        this.say(percent(k), at, y - small * 1.5, big, 700, this.t.text);
+        this.say(k.name, at, y, small, 500, this.t.muted, { max: col });
+      });
+      return top;
+    }
+
+    /** The band of the wide shape. `y`: its top. */
+    panelRow(x, y, w) {
+      const step = 13.4, size = 18, year = this.hasCalendar && this.weeks() * step, both = this.hasCalendar && this.hasOverview;
+      if (this.hasCalendar) this.panel('calendar', () => {
+        this.calendarGrid(both ? x : x + w - year, y + (both ? 48 : 39), step);
+        if (both) { this.say(calendarText(this.m.calendar), x, y + 34, size, 500, this.t.muted, { max: year }); return; }
+        this.say(this.m.calendar.total.toLocaleString('en-US'), x, y + 84, 42, 700, this.t.text);
+        this.say(calendarText(this.m.calendar).replace(/^\S+ /, ''), x, y + 114, size, 500, this.t.muted, { max: w - year - 40 });
+      });
+      if (this.hasOverview) this.panel('overview', () => (both ? this.overviewArms(x + w - 166, y + 87, 42, 16) : this.overviewRow(x, y + 121, w, 34, size, 40)));
+    }
+  }
+
+  return CardScenePanels;
+});
+
 /* ---- js/core/scene/shapes.js ---- */
 /** The three shapes. */
 JB.module('pg.handleCard.parts.SceneShapes', (JB) => {
-  const CardSceneFacts = JB.require('pg.handleCard.parts.SceneFacts');
+  const CardScenePanels = JB.require('pg.handleCard.parts.ScenePanels');
 
-  class CardSceneShapes extends CardSceneFacts {
+  const { calendarText } = JB.require('pg.handleCard.year');
+
+  class CardSceneShapes extends CardScenePanels {
     /* ---------- shapes ---------- */
     wide() {
-      const P = 64, floor = this.details ? 454 : this.H, f = this.details ? 1 : 1.16;
-      const R = this.details ? 196 : 250, cx = this.W - P - R + (this.details ? 0 : 6), cy = floor / 2 + (this.details ? 6 : 0), w = cx - R - 52 - P;
+      const P = 64, BAND = 170, low = this.details || this.panels, floor = low ? 454 : this.H, f = low ? 1 : 1.16;
+      const R = low ? 196 : 250, cx = this.W - P - R + (low ? 0 : 6), cy = floor / 2 + (low ? 6 : 0), w = cx - R - 52 - P;
       this.medallion(cx, cy, R);
 
       const name = 25 * f, big = this.headlineSize(w, 104 * f), small = 20 * f, lead = 30 * f, num = 42 * f, label = 17.5 * f;
       const bio = this.on('bio') && this.m.bio ? this.wrap(this.m.bio, small, 500, w, 2) : [];
       const rows = [name * 0.74, 20 * f + big * 0.76, big * 0.24 + small * 0.9 + 10 * f + (bio.length ? (bio.length - 1) * lead : 0), bio.length ? lead + 4 * f : 0, this.stats.length ? 38 * f + num * 0.74 + label * 1.6 : 0];
-      let y = (floor - rows.reduce((a, b) => a + b, 0)) / 2 + (this.details ? 6 : 0);
+      let y = (floor - rows.reduce((a, b) => a + b, 0)) / 2 + (low ? 6 : 0);
       this.say(this.above, P, y += rows[0], name, 600, this.t.text, { max: w });
       this.headline(P, y += rows[1], big);
       y += rows[2];
@@ -1137,17 +1308,28 @@ JB.module('pg.handleCard.parts.SceneShapes', (JB) => {
       this.say(this.meta, P, y += rows[3], small * (bio.length ? 0.92 : 1), 500, this.t.muted, { max: w });
       if (this.stats.length) this.statRow(P, y + rows[4] - label * 1.6, w, num, label, 40 * f, 1);
 
-      if (this.details) { this.rule(P, this.W - P, floor + 4); this.detailRow(P, [500, 529, 555, 581].map((v) => v - 2), this.W - P * 2, 18, 72); }
+      let top = floor + 4;
+      if (this.panels) { this.rule(P, this.W - P, top); this.panelRow(P, top, this.W - P * 2); top += BAND; }
+      if (this.details) { this.rule(P, this.W - P, top); this.detailRow(P, [40, 69, 95, 121].map((v) => top + v), this.W - P * 2, 18, 72); }
+      if (this.panels && this.details) this.H += BAND; // one band fits, two need a taller card
     }
 
     portrait() {
-      const P = 80, w = this.W - P * 2, mid = this.W / 2;
+      const P = 80, w = this.W - P * 2, mid = this.W / 2, step = this.hasCalendar ? w / this.weeks() : 0;
+      const need = (this.hasCalendar ? step * 7 + 41 : 0) + (this.hasOverview ? 92 : 0) + (this.hasCalendar && this.hasOverview ? 46 : 0) + 94;
+      if (this.panels) this.H += Math.round(this.details ? need : Math.max(0, need - 300)); // hidden details leave their room
       let floor = this.H - 84;
       if (this.details) {
         const ys = [0, 1, 2, 3].map((i) => this.H - 78 - (3 - i) * 45);
         this.detailRow(P, ys, w, 30, 64);
         floor = ys[0] - 68;
         this.rule(P, this.W - P, floor);
+        floor -= 48;
+      }
+      if (this.panels) {
+        if (this.hasOverview) floor = this.panel('overview', () => this.overviewRow(P, floor, w, 34, 25, 32)) - (this.hasCalendar ? 46 : 0);
+        if (this.hasCalendar) this.panel('calendar', () => { floor -= step * 7; this.calendarGrid(P, floor, step); this.say(calendarText(this.m.calendar), P, floor -= 20, 29, 500, this.t.muted, { max: w }); floor -= 21; });
+        this.rule(P, this.W - P, floor -= 46);
         floor -= 48;
       }
       if (this.stats.length) {
@@ -1201,16 +1383,20 @@ JB.module('pg.handleCard.parts.SceneShapes', (JB) => {
 JB.module('pg.handleCard.scene', (JB) => {
   const O = JB.require('pg.handleCard.options');
   const { compact, count, label, units, period } = JB.require('pg.handleCard.profile');
+  const { KINDS } = JB.require('pg.handleCard.year');
   const sites = JB.require('pg.handleCard.siteList');
   const { fade, TRACK } = JB.require('pg.handleCard.parts.SceneKit');
   const CardSceneShapes = JB.require('pg.handleCard.parts.SceneShapes');
 
-  /** Stand-in used while loading: same layout, quiet blocks instead of words. */
+  /** Stand-ins used while loading: same layout, quiet blocks instead of words. `waiting` in a model lists the parts that are one. */
+  const waiting = { calendar: { total: 1000, levels: '0'.repeat(368) }, overview: KINDS.map((name) => ({ name, share: 0.25 })) };
   const placeholder = (login, site) => ({
     pending: true, site, login, name: 'Loading name', bio: 'Loading a short biography for this card', place: '', since: 2020,
     stats: ['Followers', 'Repos', 'Stars'].map((many) => ({ n: 100, many })), mix: [{ name: 'Language', share: 0.6 }, { name: 'Another', share: 0.3 }, { name: 'Third', share: 0.1 }],
     top: [{ name: 'first-repository', score: 10 }, { name: 'second-one', score: 10 }, { name: 'third-repo', score: 10 }],
     activity: { steps: new Array(O.columns).fill(0), total: 100, days: 30, unit: 'event' },
+    calendar: sites.byId(site).extras.includes('calendar') ? waiting.calendar : null,
+    overview: sites.byId(site).extras.includes('overview') ? waiting.overview : null,
   });
 
   function build(m, opts, measure) { return new CardScene(m, opts, measure).run(); }
@@ -1237,17 +1423,20 @@ JB.module('pg.handleCard.scene', (JB) => {
       this.hasLanguages = this.on('languages') && this.m.mix.length > 0;
       this.hasRepos = this.on('repos');
       this.details = this.hasLanguages || this.hasRepos;
+      this.hasCalendar = this.on('calendar') && !!this.m.calendar;
+      this.hasOverview = this.on('overview') && !!this.m.overview;
+      this.panels = this.hasCalendar || this.hasOverview;
 
       this.meta = (this.on('bio') && this.m.place ? this.m.place + ', on ' : 'On ') + this.site.name + (this.m.since ? ' since ' + this.m.since : '');
       this.above = this.m.name === this.m.login ? this.site.name : this.m.name; // never the same word twice
 
-      this[this.shape.id](); // wide, portrait or strip
+      this[this.shape.id](); // wide, portrait or strip; may make the card taller
       const reach = Math.max(this.W, this.H);
       return { w: this.W, h: this.H, base: this.t.base, grain: this.t.grain, lights: this.t.lights.map(([x, y, r, c, a]) => ({ x: x * this.W, y: y * this.H, r: r * reach, inner: fade(c, a), mid: fade(c, a * 0.42), outer: fade(c, 0) })), nodes: this.nodes };
     }
   }
 
-  return { build, placeholder, TRACK };
+  return { build, placeholder, waiting, TRACK };
 });
 
 /* ---- js/core/svg.js ---- */
@@ -1437,16 +1626,20 @@ JB.module('pg.handleCard.OptionsPanel', (JB) => {
       qs('#hc-sections', this.el).append(...O.sections.map((s) => h('label', { class: 'hc-toggle' }, this.names[s.id],
         h('span', { class: 'jb-switch' }, h('input', { type: 'checkbox', name: 'hc-section', value: s.id }), h('span')))));
 
+      this.year = qs('#hc-year', this.el);
+
       this.listen(this.el, 'change', () => {
         const picked = (name) => qs('input[name="' + name + '"]:checked', this.el).value;
-        this.emit('change', { theme: picked('hc-theme'), pattern: picked('hc-pattern'), layout: picked('hc-layout'), hide: qsa('input[name="hc-section"]', this.el).filter((i) => !i.checked).map((i) => i.value) });
+        this.emit('change', { theme: picked('hc-theme'), pattern: picked('hc-pattern'), layout: picked('hc-layout'), year: Number(this.year.value) || null, hide: qsa('input[name="hc-section"]', this.el).filter((i) => !i.checked).map((i) => i.value) });
       });
     }
 
-    /** Show `state` of a card from `site`; `shape` is the layout really on screen, whose size decides which sections fit. */
-    update(state, shape, site) {
+    /** Show `state` of a card from `site`; `shape` is the layout really on screen, whose size decides which sections fit; `since`: the first year. */
+    update(state, shape, site, since) {
+      this.showYears(state.year, site.years, since);
       this.names.languages.textContent = site.labels.mix;
       this.names.repos.textContent = site.labels.top;
+      qsa('input[name="hc-section"]', this.el).forEach((i) => { i.closest('label').hidden = ['calendar', 'overview'].includes(i.value) && !site.extras.includes(i.value); });
       this.patterns.draw(state.handle, O.theme(state.theme));
       ['theme', 'pattern', 'layout'].forEach((key) => qsa('input[name="hc-' + key + '"]', this.el).forEach((i) => { i.checked = i.value === state[key]; }));
       let missing = 0;
@@ -1457,6 +1650,13 @@ JB.module('pg.handleCard.OptionsPanel', (JB) => {
         missing += i.disabled;
       });
       qs('#hc-fit', this.el).hidden = !missing;
+    }
+
+    showYears(picked, offered, since) {
+      const now = new Date().getUTCFullYear(), first = Math.min(since || now, picked || now);
+      qs('#hc-year-row', this.el).hidden = !offered;
+      if (this.year.length !== now - first + 2) this.year.replaceChildren(h('option', { value: '' }, 'Last 12 months'), ...Array.from({ length: now - first + 1 }, (_, i) => h('option', { value: now - i }, String(now - i))));
+      this.year.value = picked || '';
     }
   }
   return OptionsPanel;
@@ -1482,17 +1682,17 @@ JB.module('pg.handleCard.main.render', (JB) => (app) => {
 
   /* ---------- render ---------- */
   function draw(opts) {
-    const s = compose(app.data ? app.data.model : scene.placeholder(app.state.handle, app.state.site));
+    const s = compose(app.data ? app.model() : scene.placeholder(app.state.handle, app.state.site));
     const finish = O.theme(app.state.theme);
     app.plate.style.setProperty('--ratio', s.w / s.h);
     app.stage.style.setProperty('--light', finish.lights[0][3]);
     app.stage.style.setProperty('--light2', finish.lights[1][3]);
     app.stage.style.setProperty('--foil', finish.foil.join(','));
     app.stage.dataset.grain = finish.grain;
-    app.card.innerHTML = svg(s, { label: app.data ? profile.summary(app.data.model, app.site(), shown()) : 'Loading the card for ' + app.state.handle, picture: app.picture, texture: painter.texture(finish.grain).url });
+    app.card.innerHTML = svg(s, { label: app.data ? profile.summary(app.model(), app.site(), shown()) : 'Loading the card for ' + app.state.handle, picture: app.picture, texture: painter.texture(finish.grain).url });
     app.card.classList.toggle('loading', !app.data);
     if (opts && !prefersReducedMotion()) app.card.firstChild.classList.add(opts.arrive ? 'arrive' : 'engrave');
-    app.panel.update(app.state, shape(), app.site());
+    app.panel.update(app.state, shape(), app.site(), app.data && app.data.model.since);
     app.linkBox.value = shareUrl();
     const site = app.site(), website = app.data && app.data.model.website;
     app.profileLink.href = site.address(app.state.handle);
@@ -1518,7 +1718,8 @@ JB.module('pg.handleCard.main.render', (JB) => (app) => {
     const kept = 'This is a copy saved ' + minutes(age) + ' ago. ';
     const why = !app.data.problem ? '' : app.data.problem.kind === 'rate-limit' ? kept + site.name + '’s ' + site.limit + ' is used up until ' + clock(app.data.problem.resetAt) + '.' : kept + site.name + ' could not be reached.';
     const { model } = app.data;
-    const notes = [model.note && shown().includes('stats') ? model.note : '', site.pictures === false ? site.name + ' does not let other sites copy its pictures, so the card shows an initial.' : ''].filter(Boolean);
+    const notes = [model.note && shown().includes('stats') ? model.note : '', site.pictures === false ? site.name + ' does not let other sites copy its pictures, so the card shows an initial.' : '',
+      app.missed.length ? (app.missed.length > 1 ? 'The contributions and the activity overview' : app.missed[0] === 'overview' ? 'The activity overview' : 'The contributions') + ' could not be read this time. Refresh tries again.' : ''].filter(Boolean);
     app.status.replaceChildren(
       h('span', { class: app.data.problem ? 'warn' : null }, why || (age < 60e3 ? 'Updated just now.' : 'Updated ' + minutes(age) + ' ago.')), ' ',
       h('button', { type: 'button', id: 'hc-refresh', onclick: () => app.load({ fresh: true }) }, 'Refresh'), ' ',
@@ -1526,6 +1727,54 @@ JB.module('pg.handleCard.main.render', (JB) => (app) => {
       model.website ? h('a', { href: model.website, target: '_blank', rel: 'noopener' }, 'Website') : '', model.website ? ' ' : '',
       h('button', { type: 'button', id: 'hc-text', onclick: app.copyText }, 'Copy as text'),
       notes.length ? h('span', { class: 'note' }, notes.join(' ')) : '');
+  }
+});
+
+/* ---- js/main/year.js ---- */
+/** The contributions and the activity overview of the chosen year. They come after the card and never hold it up. */
+JB.module('pg.handleCard.main.year', (JB) => (app) => {
+  const { prefersReducedMotion } = JB.dom;
+  const { scene } = JB.pg.handleCard;
+  const ENGRAVING = 1700; // ms the arriving card is left alone
+  Object.assign(app, { loadYear, model, ready, arrived });
+
+  async function loadYear(opts) {
+    if (app.asking) app.asking.abort();
+    const mine = app.asking = new AbortController(), site = app.site();
+    app.parts = {}; app.missed = [];
+    app.waiting = site.years ? site.extras.slice() : [];
+    if (!site.years) return;
+    try {
+      await app.client.year(site, app.state.handle, app.state.year, { fresh: opts && opts.fresh, signal: mine.signal }, (id, part) => {
+        if (app.asking !== mine) return;
+        app.parts[id] = part;
+        app.waiting = app.waiting.filter((x) => x !== id);
+        if (part === undefined) app.missed.push(id);
+        show();
+      });
+    } catch (e) { if (e.name !== 'AbortError') throw e; }
+  }
+
+  /** The profile with the year in it, as it is drawn and shared. */
+  function model() {
+    if (!app.site().years) return app.data.model;
+    const part = (id) => (app.waiting.includes(id) ? scene.waiting[id] : app.parts[id] || null);
+    return Object.assign({}, app.data.model, { calendar: part('calendar'), overview: part('overview'), waiting: app.waiting });
+  }
+
+  /** Redraws with what has come, but not in the middle of the engraving. */
+  function show() {
+    clearTimeout(app.later);
+    if (!app.data) return;
+    const left = app.still - performance.now();
+    if (left > 0) app.later = setTimeout(show, left); else { app.draw(); app.renderStatus(); ready(); }
+  }
+  function arrived() { app.still = prefersReducedMotion() ? 0 : performance.now() + ENGRAVING; }
+
+  /** A link can be copied at once; an image only when nothing on it is still on its way. */
+  function ready() {
+    const half = app.waiting.some((id) => app.shown().includes(id));
+    app.buttons.forEach((b) => { b.disabled = !app.data || (b !== app.copyBtn && half); });
   }
 });
 
@@ -1566,7 +1815,8 @@ JB.module('pg.handleCard.main.load', (JB) => (app) => {
     if (!keep) { app.data = null; app.picture = ''; }
     document.title = app.state.handle + ' | Handle Card | Jothibasu';
     app.setView('card'); app.stage.setAttribute('aria-busy', 'true');
-    app.buttons.forEach((b) => { b.disabled = !keep; });
+    let year = app.loadYear(opts);
+    app.ready();
     await painter.fontsFor(app.state.handle);
     if (!current()) return;
     app.draw(); app.renderStatus();
@@ -1577,14 +1827,15 @@ JB.module('pg.handleCard.main.load', (JB) => (app) => {
       if (!current()) return;
       app.data = next; app.picture = face || app.picture;
       if (key(next.model.handle) !== key(app.state.handle)) { app.state.handle = next.model.handle; app.save(false); } // found by name, kept by number
-      app.buttons.forEach((b) => { b.disabled = false; });
+      if (app.state.year && next.model.since && app.state.year < next.model.since) { app.state.year = null; app.save(false); year = app.loadYear(); } // before their time
+      app.arrived(); app.ready();
       app.draw({ arrive: true }); app.renderStatus();
       if (opts && opts.fresh) JB.toast(next.problem ? 'Still showing the saved copy' : 'Card updated', { type: next.problem ? 'info' : 'success' });
     } catch (e) {
       if (!current() || e.name === 'AbortError') return;
       app.data = null;
       fail(e instanceof client.ProfileError ? e : new client.ProfileError('server'));
-    } finally { if (current()) app.stage.removeAttribute('aria-busy'); }
+    } finally { year.catch(() => {}).then(() => { if (current()) app.stage.removeAttribute('aria-busy'); }); }
   }
 });
 
@@ -1622,9 +1873,10 @@ JB.module('pg.handleCard.main.address', (JB) => (app) => {
     app.input.toggleAttribute('aria-invalid', !!msg);
   }
   function change(patch) {
-    const engrave = patch.pattern && patch.pattern !== app.state.pattern;
+    const engrave = patch.pattern && patch.pattern !== app.state.pattern, year = 'year' in patch && patch.year !== app.state.year;
     Object.assign(app.state, patch); save(false);
-    app.draw(engrave && { engrave }); app.renderStatus();
+    if (year) app.loadYear();
+    app.draw(engrave && { engrave }); app.renderStatus(); app.ready();
   }
 });
 
@@ -1671,8 +1923,8 @@ JB.module('pg.handleCard.main.share', (JB) => (app) => {
     catch (e) { app.linkBox.focus(); app.linkBox.select(); JB.toast('Your browser blocked copying. The link is selected, so copy it from there.', { type: 'error', duration: 4000 }); }
   }
   app.copyLink = () => { if (app.data) copy(app.shareUrl(), app.copyBtn, 'Link copied'); };
-  app.copyText = () => copy(profile.summary(app.data.model, app.site(), app.shown()) + '\n' + app.shareUrl(), null, 'Text copied');
-  const png = () => painter.toPNG(app.compose(app.data.model), app.picture);
+  app.copyText = () => copy(profile.summary(app.model(), app.site(), app.shown()) + '\n' + app.shareUrl(), null, 'Text copied');
+  const png = () => painter.toPNG(app.compose(app.model()), app.picture);
   async function copyImage() {
     // handed over as a promise: Safari only allows it inside the click itself
     try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': png() })]); confirm(app.imageBtn, 'Copied'); JB.toast('Image copied. Paste it into a post or message.', { type: 'success', duration: 3000 }); }
@@ -1720,6 +1972,10 @@ JB.module('pg.handleCard.main.state', (JB) => (app) => {
 
   app.state = link.parse(location.search);
   app.data = null;       // { model, at, from, problem } of the card on screen
+  app.parts = {};        // calendar and overview of the chosen year, as they come
+  app.waiting = [];      // the ones still on their way
+  app.missed = [];       // the ones that did not come
+  app.still = 0;         // until when the arriving card is left alone
   app.picture = '';      // its avatar as a data address
   app.running = null;    // AbortController of the request in flight
 });
@@ -1731,11 +1987,11 @@ JB.module('pg.handleCard.main.events', (JB) => (app) => {
   const { link, siteList: sites, OptionsPanel } = JB.pg.handleCard;
 
   window.addEventListener('popstate', () => {
-    const before = app.site().key(app.state.handle);
+    const before = app.site().key(app.state.handle), year = app.state.year;
     app.state = link.parse(location.search);
     app.input.value = app.state.handle; app.showSite(app.state.site); app.showFieldError('');
     app.showView();
-    if (app.site().key(app.state.handle) !== before || !app.data) app.load(); else app.draw();
+    if (app.site().key(app.state.handle) !== before || !app.data) app.load(); else { if (app.state.year !== year) app.loadYear(); app.draw(); app.renderStatus(); app.ready(); }
   });
   app.form.addEventListener('submit', (e) => {
     e.preventDefault();
@@ -1778,6 +2034,11 @@ JB.module('pg.handleCard.main.start', (JB) => (app) => {
   JB.shortcuts.register({ key: 't', label: 'Next finish', run: next(O.themes, 'theme') });
   JB.shortcuts.register({ key: 'p', label: 'Next pattern', run: next(O.patterns, 'pattern') });
 
+  JB.shortcuts.register({ key: 'y', label: 'Contributions of the year before', run: () => {
+    const { year } = app.panel, i = (year.selectedIndex + 1) % year.length;
+    if (app.data && app.site().years) app.change({ year: Number(year.options[i].value) || null });
+  } });
+
   JB.shortcuts.register({ key: 'f', label: 'Full view, and back', run: () => app.openView(!app.state.edit) });
   JB.shortcuts.register({ key: 'esc', label: 'Leave full view', hidden: true, when: () => !app.state.edit, run: () => app.openView(true) });
 
@@ -1793,5 +2054,5 @@ JB.module('pg.handleCard.main.start', (JB) => (app) => {
 JB.dom.ready(() => {
   const app = {}; // what the parts share: views, state and actions
   const { main } = JB.pg.handleCard;
-  [main.render, main.load, main.address, main.view, main.share, main.state, main.events, main.start].forEach((install) => install(app));
+  [main.render, main.year, main.load, main.address, main.view, main.share, main.state, main.events, main.start].forEach((install) => install(app));
 });

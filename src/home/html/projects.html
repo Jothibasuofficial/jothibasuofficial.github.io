@@ -15,7 +15,10 @@
     <!-- 1. PROJECTS SECTION -->
     <section id="projects" class="mb-52 scroll-mt-32">
       <div class="section-title reveal-slide-left"><i class="fa-solid fa-layer-group"></i><span>Selected work</span></div>
-      <h2 class="text-4xl md:text-6xl font-black tracking-tighter mb-6 reveal-slide-up">Production Ecosystems</h2>
+      <div class="head-row mb-6">
+        <h2 class="text-4xl md:text-6xl font-black tracking-tighter reveal-slide-up">Production Ecosystems</h2>
+        <div class="layout-switch reveal-zoom-in" data-for="project-grid" data-label="How to show the projects"></div>
+      </div>
       <p class="max-w-3xl text-lg theme-text-muted font-medium mb-12 reveal-slide-up">Platforms I have architected and shipped across audit, compliance, healthcare, fintech and events. Open any project for the full case study: capabilities, engineering decisions, stack and screens.</p>
 
       <div class="proj-tools reveal-slide-up">
@@ -24,7 +27,7 @@
         <button type="button" id="tech-pill" class="tech-pill" hidden></button>
       </div>
       <p id="proj-count" class="proj-count" aria-live="polite"></p>
-      <div id="project-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+      <div id="project-grid" data-layout="cards" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
       <noscript><p class="theme-text-muted">Smart Audit, Compliance Box, GLUKOIN Web, Glukoin Mobile App, Glukoin LIMS, 121Event, EDI Client Portal and Strakin.com. Enable JavaScript to browse the case studies.</p></noscript>
     </section>
 

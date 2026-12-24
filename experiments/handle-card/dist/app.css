@@ -45,7 +45,7 @@
 .hc-card :is(.arrive, .engrave) .hc-weave { animation: hc-engrave 1.5s cubic-bezier(0.6, 0, 0.2, 1) backwards; }
 .hc-card :is(.arrive, .engrave) .hc-weave:nth-of-type(3n) { animation-delay: 0.12s; }
 .hc-card :is(.arrive, .engrave) .hc-weave:nth-of-type(3n + 1) { animation-delay: 0.24s; }
-.hc-card .arrive .hc-bezel { animation: hc-show 0.7s ease 0.9s backwards; }
+.hc-card .arrive :is(.hc-bezel, .hc-calendar) { animation: hc-show 0.7s ease 0.9s backwards; }
 @keyframes hc-engrave { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
 @keyframes hc-show { from { opacity: 0; } }
 
@@ -75,6 +75,10 @@
 .hc-options { padding: var(--jb-s5); display: grid; align-content: start; gap: var(--jb-s6); box-shadow: none; }
 .hc-options fieldset { min-width: 0; padding: 0; border: 0; }
 .hc-options legend { padding: 0; margin-bottom: var(--jb-s3); font-size: var(--jb-fs-md); font-weight: 800; letter-spacing: -0.01em; }
+.hc-year { display: flex; align-items: center; justify-content: space-between; gap: var(--jb-s3); font-size: var(--jb-fs-md); font-weight: 800; letter-spacing: -0.01em; }
+.hc-year select { appearance: none; -webkit-appearance: none; min-height: 38px; padding: 0 34px 0 14px; border: 1px solid var(--jb-line-strong); border-radius: var(--jb-r-sm); color: var(--jb-text); font: inherit; font-size: var(--jb-fs-sm); font-weight: 700; letter-spacing: 0; cursor: pointer; background: var(--jb-elevated) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23888' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5'/%3E%3C/svg%3E") no-repeat right 12px center / 12px; transition: border-color var(--jb-t-fast); }
+.hc-year select:hover { border-color: var(--jb-subtle); }
+.hc-year select:focus-visible { outline: 2px solid var(--jb-accent); outline-offset: 2px; }
 .hc-themes, .hc-shapes { display: grid; gap: var(--jb-s3) var(--jb-s2); }
 .hc-themes, .hc-shapes { grid-template-columns: repeat(4, 1fr); }
 .hc-theme, .hc-shape { position: relative; display: grid; gap: 6px; justify-items: center; cursor: pointer; font-size: var(--jb-fs-xs); font-weight: 600; color: var(--jb-muted); white-space: nowrap; }

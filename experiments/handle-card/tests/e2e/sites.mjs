@@ -1,5 +1,6 @@
 export default async function (t) {
   const { page, assert, shot, step } = t;
+  const visible = (sel) => page.eval(`!!document.querySelector('${sel}').closest('label').getClientRects().length`);
   const picked = () => page.eval(`document.querySelector('#hc-site').value`);
 
   await step('another site: a pasted address picks it, and the card, options and links follow', async () => {
@@ -10,8 +11,9 @@ export default async function (t) {
     await page.press('Enter');
     await t.ready('ada');
     assert.equal(await t.query(), '?u=ada&site=dev');
-    assert.match(await page.text('#hc-card svg'), /Ada LadaNotes on enginesOn DEV since 2019.*70Reactions.*Article, 1 year.*An analytical engine/);
+    assert.match(await page.text('#hc-card svg'), /Ada LadaNotes on enginesOn DEV since 2019.*An analytical engine/);
     assert.match(await page.text('#hc-sections'), /TopicsTop articles/);
+    assert.equal(await visible('[value="calendar"]'), false); // only sites with a calendar offer it
     assert.match(await page.text('#hc-status'), /Open on DEV Website/);
     await shot('dev');
   });

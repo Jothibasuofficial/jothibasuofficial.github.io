@@ -31,8 +31,9 @@ JB.module('pg.handleCard.main.address', (JB) => (app) => {
     app.input.toggleAttribute('aria-invalid', !!msg);
   }
   function change(patch) {
-    const engrave = patch.pattern && patch.pattern !== app.state.pattern;
+    const engrave = patch.pattern && patch.pattern !== app.state.pattern, year = 'year' in patch && patch.year !== app.state.year;
     Object.assign(app.state, patch); save(false);
-    app.draw(engrave && { engrave }); app.renderStatus();
+    if (year) app.loadYear();
+    app.draw(engrave && { engrave }); app.renderStatus(); app.ready();
   }
 });

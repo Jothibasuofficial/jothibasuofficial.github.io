@@ -10,6 +10,11 @@ JB.module('pg.handleCard.main.start', (JB) => (app) => {
   JB.shortcuts.register({ key: 't', label: 'Next finish', run: next(O.themes, 'theme') });
   JB.shortcuts.register({ key: 'p', label: 'Next pattern', run: next(O.patterns, 'pattern') });
 
+  JB.shortcuts.register({ key: 'y', label: 'Contributions of the year before', run: () => {
+    const { year } = app.panel, i = (year.selectedIndex + 1) % year.length;
+    if (app.data && app.site().years) app.change({ year: Number(year.options[i].value) || null });
+  } });
+
   JB.shortcuts.register({ key: 'f', label: 'Full view, and back', run: () => app.openView(!app.state.edit) });
   JB.shortcuts.register({ key: 'esc', label: 'Leave full view', hidden: true, when: () => !app.state.edit, run: () => app.openView(true) });
 

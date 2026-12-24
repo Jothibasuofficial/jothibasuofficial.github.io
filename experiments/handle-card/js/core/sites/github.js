@@ -1,12 +1,18 @@
-/** GitHub: the user, up to 100 of their repositories and up to 100 public events. */
+/**
+ * GitHub: the user, up to 100 of their repositories and up to 100 public events.
+ * The calendar and the activity overview of a profile are public, but GitHub does not let other pages read them. Two free
+ * services pass them on: github-contributions-api (the calendar) and Jina Reader (the overview, straight from the profile).
+ */
 JB.module('pg.handleCard.sites.GitHub', (JB) => {
   const Site = JB.require('pg.handleCard.sites.Site');
   const { activity, tally, sum } = JB.require('pg.handleCard.profile');
-  const API = 'https://api.github.com/users/';
+  const { calendar, overview } = JB.require('pg.handleCard.year');
+  const API = 'https://api.github.com/users/', CALENDAR = 'https://github-contributions-api.jogruber.de/v4/', READER = 'https://r.jina.ai/https://github.com/users/';
+  const ONLY = { 'x-respond-with': 'html', 'x-target-selector': '[data-percentages]' }; // the one element that is needed
 
   class GitHub extends Site {
     constructor() {
-      super({ id: 'github', name: 'GitHub', icon: 'fa-brands fa-github', home: 'github.com/', valid: /^[a-z\d][a-z\d_-]{0,38}$/i, rule: 'Usernames use letters, numbers and hyphens, up to 39 characters.',
+      super({ id: 'github', name: 'GitHub', icon: 'fa-brands fa-github', home: 'github.com/', extras: ['calendar', 'overview'], years: true, valid: /^[a-z\d][a-z\d_-]{0,38}$/i, rule: 'Usernames use letters, numbers and hyphens, up to 39 characters.',
         labels: { mix: 'Languages', top: 'Top repositories', none: 'No public repositories yet' },
         limit: 'hourly limit', why: 'Without a sign-in, GitHub allows 60 requests an hour from one network, enough for about 20 new cards.' });
     }
@@ -25,6 +31,22 @@ JB.module('pg.handleCard.sites.GitHub', (JB) => {
         api.maybe(id + '/events/public?per_page=100'), // the card is still true without it
       ]);
       return this.shape(user, repos, events, api.now());
+    }
+
+    /** As on the profile, private work included when its owner shows that. An owner can also turn the overview off. */
+    year(handle, year, api) {
+      const who = encodeURIComponent(handle);
+      return {
+        calendar: api.extra(CALENDAR + who + '?y=' + (year || 'last')).then((r) => {
+          const all = r && r.status === 200 && JSON.parse(r.text);
+          return all ? calendar(all.contributions.map((d) => ({ at: Date.parse(d.date), n: d.count, level: d.level })), api.now(), { year, total: all.total[year || 'lastYear'] }) : undefined;
+        }).catch(api.missing),
+        overview: api.extra(READER + who + '/contributions' + (year ? '?from=' + year + '-01-01&to=' + year + '-12-31' : ''), ONLY).then((r) => {
+          if (r && r.status === 422) return null; // the profile has no such element
+          const found = r && r.status === 200 && /data-percentages="([^"]+)"/.exec(r.text);
+          return found ? overview(JSON.parse(found[1].replace(/&quot;/g, '"'))) : undefined;
+        }).catch(api.missing),
+      };
     }
 
     shape(user, repos, events, now) {

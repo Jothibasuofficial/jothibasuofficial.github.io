@@ -1,6 +1,7 @@
 /** Profile: the small, site-independent model behind a card, and the sums and words made from it. Pure. */
 JB.module('pg.handleCard.profile', (JB) => {
   const O = JB.require('pg.handleCard.options');
+  const { calendarText, percent } = JB.require('pg.handleCard.year');
   const DAY = 864e5, MONTH = 30, YEAR = 365;
 
   /** 950 -> "950", 1234 -> "1.2k", 240123 -> "240k" */
@@ -62,12 +63,14 @@ JB.module('pg.handleCard.profile', (JB) => {
 
   /** Plain text for chats and posts; also what a screen reader hears for the card. */
   function summary(m, site, show) {
-    const on = (id) => !show || show.includes(id);
+    const on = (id) => !show || show.includes(id), here = (id) => on(id) && m[id] && !(m.waiting || []).includes(id);
     const lines = [(m.name === m.login ? m.login : m.name + ' (@' + m.login + ')') + ' on ' + site.name + (m.since ? ' since ' + m.since : '')];
     if (on('bio') && m.bio) lines.push(m.bio);
     if (on('stats')) lines.push(m.stats.map((s) => count(s) + ' ' + label(s).toLowerCase()).join(', '));
     if (on('languages') && m.mix.length) lines.push(site.labels.mix + ': ' + m.mix.map((l) => l.name + ' ' + Math.round(l.share * 100) + '%').join(', '));
     if (on('repos') && m.top.length) lines.push(site.labels.top + ': ' + m.top.map((r) => r.name).join(', '));
+    if (here('calendar')) lines.push(calendarText(m.calendar));
+    if (here('overview')) lines.push('Activity overview: ' + m.overview.slice().sort((a, b) => b.share - a.share).map((k) => k.name + ' ' + percent(k)).join(', '));
     if (on('activity')) lines.push(activityText(m.activity));
     return lines.join('\n');
   }

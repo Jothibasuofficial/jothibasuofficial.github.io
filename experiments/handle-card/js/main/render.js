@@ -17,17 +17,17 @@ JB.module('pg.handleCard.main.render', (JB) => (app) => {
 
   /* ---------- render ---------- */
   function draw(opts) {
-    const s = compose(app.data ? app.data.model : scene.placeholder(app.state.handle, app.state.site));
+    const s = compose(app.data ? app.model() : scene.placeholder(app.state.handle, app.state.site));
     const finish = O.theme(app.state.theme);
     app.plate.style.setProperty('--ratio', s.w / s.h);
     app.stage.style.setProperty('--light', finish.lights[0][3]);
     app.stage.style.setProperty('--light2', finish.lights[1][3]);
     app.stage.style.setProperty('--foil', finish.foil.join(','));
     app.stage.dataset.grain = finish.grain;
-    app.card.innerHTML = svg(s, { label: app.data ? profile.summary(app.data.model, app.site(), shown()) : 'Loading the card for ' + app.state.handle, picture: app.picture, texture: painter.texture(finish.grain).url });
+    app.card.innerHTML = svg(s, { label: app.data ? profile.summary(app.model(), app.site(), shown()) : 'Loading the card for ' + app.state.handle, picture: app.picture, texture: painter.texture(finish.grain).url });
     app.card.classList.toggle('loading', !app.data);
     if (opts && !prefersReducedMotion()) app.card.firstChild.classList.add(opts.arrive ? 'arrive' : 'engrave');
-    app.panel.update(app.state, shape(), app.site());
+    app.panel.update(app.state, shape(), app.site(), app.data && app.data.model.since);
     app.linkBox.value = shareUrl();
     const site = app.site(), website = app.data && app.data.model.website;
     app.profileLink.href = site.address(app.state.handle);
@@ -53,7 +53,8 @@ JB.module('pg.handleCard.main.render', (JB) => (app) => {
     const kept = 'This is a copy saved ' + minutes(age) + ' ago. ';
     const why = !app.data.problem ? '' : app.data.problem.kind === 'rate-limit' ? kept + site.name + '’s ' + site.limit + ' is used up until ' + clock(app.data.problem.resetAt) + '.' : kept + site.name + ' could not be reached.';
     const { model } = app.data;
-    const notes = [model.note && shown().includes('stats') ? model.note : '', site.pictures === false ? site.name + ' does not let other sites copy its pictures, so the card shows an initial.' : ''].filter(Boolean);
+    const notes = [model.note && shown().includes('stats') ? model.note : '', site.pictures === false ? site.name + ' does not let other sites copy its pictures, so the card shows an initial.' : '',
+      app.missed.length ? (app.missed.length > 1 ? 'The contributions and the activity overview' : app.missed[0] === 'overview' ? 'The activity overview' : 'The contributions') + ' could not be read this time. Refresh tries again.' : ''].filter(Boolean);
     app.status.replaceChildren(
       h('span', { class: app.data.problem ? 'warn' : null }, why || (age < 60e3 ? 'Updated just now.' : 'Updated ' + minutes(age) + ' ago.')), ' ',
       h('button', { type: 'button', id: 'hc-refresh', onclick: () => app.load({ fresh: true }) }, 'Refresh'), ' ',

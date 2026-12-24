@@ -47,6 +47,7 @@
     "src/home/css/buttons.css",
     "src/home/css/reveal.css",
     "src/home/css/projects-grid.css",
+    "src/home/css/layouts.css",
     "src/home/css/small-screens.css",
     "src/home/css/case-study-modal.css",
     "src/home/css/enterprise-design-layer.css",
@@ -54,6 +55,7 @@
   ],
   "assets/dist/home.js": [
     "src/home/js/page.js",
+    "src/home/js/layouts.js",
     "src/home/js/projects.js",
     "src/home/js/project-filters.js",
     "src/home/js/case-study-markup.js",

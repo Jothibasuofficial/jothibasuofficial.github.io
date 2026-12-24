@@ -40,6 +40,9 @@ body {
   line-height: 1.6;
 }
 
+/* Tailwind leaves buttons with the arrow cursor */
+button:not(:disabled), [role="button"], summary, select { cursor: pointer; }
+
 .font-mono { font-family: 'JetBrains Mono', monospace; }
 
 .theme-card {

@@ -12,7 +12,7 @@ for (const p of PROJECT_CATALOG) {
   for (const s of p.images) for (const w of [480, 960, 2000]) IMAGES.push([s, w]);
 }
 for (const s of ['engineering.jpeg', 'time.gif', 'c_lang.jpg']) for (const w of [480, 960]) IMAGES.push([`2019/img/blog/${s}`, w]);
-for (const s of ['linked-list.png', 'lifi.jpg']) IMAGES.push([`2019/img/blog/${s}`, 160]);
+for (const s of ['linked-list.png', 'lifi.jpg']) for (const w of [160, 480]) IMAGES.push([`2019/img/blog/${s}`, w]);
 for (const s of ['strakin.png', '121Event.jpg', 'search_anything.png', 'pega.png', 'acceletrade.png', 'hcl.png', 'accenture.png', 'mphasis.png']) IMAGES.push([`2019/img/testimonials/${s}`, 120]);
 IMAGES.push(['2019/img/logo.png', 96]);
 for (const s of new Set(IMAGES.map(([s]) => s).filter((s) => s.endsWith('.gif')))) IMAGES.push([s, 'live']);

@@ -13,7 +13,7 @@ export default async function (t) {
 
   await step('Copy as text, Copy image and Download PNG', async () => {
     await page.click('#hc-text');
-    assert.match(await t.clipboard(), /24k followers, 2 repos, 857 stars[^]*Top repositories: tinylex, sable\nhttp/);
+    assert.match(await t.clipboard(), /24k followers, 2 repos, 857 stars[^]*Top repositories: tinylex, sable\n2,795 contributions in the last year\nActivity overview: Commits 62%, Code review 38%[^\n]*\nhttp/);
     await page.click('#hc-image');
     await page.waitFor(`window.copiedImage === 'image/pngtrue'`, 5000);
     const size = await page.eval(`new Promise((ok) => {
@@ -21,7 +21,7 @@ export default async function (t) {
       HTMLAnchorElement.prototype.click = async function () { HTMLAnchorElement.prototype.click = click; const b = await createImageBitmap(await (await fetch(this.href)).blob()); ok(this.download + ' ' + b.width + 'x' + b.height); };
       document.querySelector('#hc-png').click();
     })`);
-    assert.equal(size, 'handle-card-Mira.png 2400x1260');
+    assert.equal(size, 'handle-card-Mira.png 2400x1600');
   });
 
   await step('shortcuts: T next finish, C copy, / username', async () => {

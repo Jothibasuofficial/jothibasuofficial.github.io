@@ -42,7 +42,7 @@
 .hc-card :is(.arrive, .engrave) .hc-weave { animation: hc-engrave 1.5s cubic-bezier(0.6, 0, 0.2, 1) backwards; }
 .hc-card :is(.arrive, .engrave) .hc-weave:nth-of-type(3n) { animation-delay: 0.12s; }
 .hc-card :is(.arrive, .engrave) .hc-weave:nth-of-type(3n + 1) { animation-delay: 0.24s; }
-.hc-card .arrive .hc-bezel { animation: hc-show 0.7s ease 0.9s backwards; }
+.hc-card .arrive :is(.hc-bezel, .hc-calendar) { animation: hc-show 0.7s ease 0.9s backwards; }
 @keyframes hc-engrave { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
 @keyframes hc-show { from { opacity: 0; } }
 

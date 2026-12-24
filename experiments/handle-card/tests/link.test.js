@@ -5,14 +5,22 @@ const { O, link, profile, shape, NOW, USER, REPOS, model } = require('./support'
 
 /* ---------------------------------------------------------------- link */
 test('link: every choice survives a round trip and defaults stay out of the address', () => {
-  const s = { edit: false, handle: 'mira', site: 'dev', theme: 'aurora', pattern: 'knot', layout: 'strip', hide: ['bio', 'repos'] };
+  const s = { edit: false, handle: 'mira', site: 'dev', theme: 'aurora', pattern: 'knot', layout: 'strip', year: null, hide: ['bio', 'repos'] };
   assert.equal(link.query(s), '?u=mira&site=dev&theme=aurora&pattern=knot&layout=strip&hide=bio,repos');
   assert.deepEqual(link.parse(link.query(s)), s);
   assert.equal(link.query({ handle: 'mira', ...O.defaults }), '?u=mira');
 });
 
+test('link: a year goes with sites that have them, and every section can be shown', () => {
+  const s = { edit: false, handle: 'mira', ...O.defaults, year: 2024, hide: [] };
+  assert.equal(link.query(s), '?u=mira&year=2024&hide=none');
+  assert.deepEqual(link.parse(link.query(s)), s);
+  assert.equal(link.query({ ...s, site: 'dev' }), '?u=mira&site=dev&hide=none');
+  ['1999', '2999', 'x', ''].forEach((y) => assert.equal(link.parse('?u=mira&year=' + y).year, null, y));
+});
+
 test('link: an empty or damaged address still gives a card', () => {
-  const plain = { edit: true, handle: O.sample, site: 'github', theme: 'obsidian', pattern: 'banknote', layout: 'auto', hide: [] };
+  const plain = { edit: true, handle: O.sample, site: 'github', theme: 'titanium', pattern: 'orbit', layout: 'auto', year: null, hide: ['stats', 'activity'] };
   assert.deepEqual(link.parse(''), plain);
   assert.deepEqual(link.parse('?u=%3Cscript%3E&theme=nope&pattern=plaid&layout=huge&hide=x,,y'), plain);
 });
