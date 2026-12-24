@@ -8,7 +8,7 @@ const { join } = require('node:path');
 const vm = require('node:vm');
 
 const EXP = join(__dirname, '..', '..');
-const NO_PAGE_NEEDED = /js\/(data|core)\/|shared\/course\/(sim|art)/;
+const NO_PAGE_NEEDED = /js\/(data|core)\/|shared\/course\/(sim|art|likes)/;
 const loaded = new Set();
 
 function run(file) {

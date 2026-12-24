@@ -8,7 +8,9 @@
  * A course extends it and supplies `static get config()`:
  *   { words: { story, real }, seed: { lessonId(sim) }, rules: { lessonId(sim, actionId) } }
  */
-JB.module('course.Sim', () => {
+JB.module('course.Sim', (JB) => {
+  const { fill } = JB.require('course.likes');
+
   class Sim {
     constructor(lesson, view, mode) {
       this.lesson = lesson;
@@ -44,7 +46,7 @@ JB.module('course.Sim', () => {
 
     /* ---------- helpers used by the rules ---------- */
     get icon() { return (this.lesson.icon || {})[this.view] || 'fa-circle'; }
-    text(s) { return s.replace(/\{(\w+)\}/g, (m, w) => (this.words[w] != null ? this.words[w] : m)); }
+    text(s) { return fill(s, this.words); }
     beat(say, o) { this.beats.push(Object.assign({ say: this.text(say || ''), snap: this.snap() }, { icon: this.icon }, o)); }
 
     put(node, key, o) {

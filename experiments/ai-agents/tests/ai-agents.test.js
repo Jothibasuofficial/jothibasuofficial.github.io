@@ -85,3 +85,8 @@ test('swarm: changing the team loses no work', () => {
   assert.equal(w.agents.length, 3);
   assert.throws(() => w.setTeam('nope', 3), RangeError);
 });
+
+require('../../tests/helpers/likes')(JB, JB.pg.aiAgents, {
+  mine: /restaurant|table for|\bcakes?\b|flight|paris|rome|nuts|dessert|vegetarian|should I cook|curry|chairs|surgeon|plaster|soup|recipe|painter|living room|party/i,
+  paths: Object.fromEntries(Object.entries(PATHS).map(([id, [good]]) => [id, good])),
+});

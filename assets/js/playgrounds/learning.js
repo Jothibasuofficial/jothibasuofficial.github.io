@@ -17,7 +17,7 @@ var PLAYGROUND_CATALOG = [];
 PLAYGROUND_CATALOG.push({
   id: 'ai-agents', name: 'AI Agents Course', path: 'ai-agents/index.html', category: 'AI & ML', status: 'live', isNew: true, course: true,
   icon: 'fa-robot', color: '#7c3aed', cta: 'Start the course',
-  summary: 'Learn AI agents from zero in 17 short animated lessons: tools, memory, MCP, safety and testing, ending with a live team of agents in 3D.',
+  summary: 'Learn AI agents from zero in 17 short animated lessons, told with what you like: tools, memory, MCP, safety and testing, ending with a live team of agents in 3D.',
   tags: ['Course', 'AI agents', 'MCP', 'Evals'],
   os: { id: 'ai-agents', glyph: '🤖', c1: '#A78BFA', c2: '#7C3AED', topic: 'AI' }
 }, {
@@ -29,7 +29,7 @@ PLAYGROUND_CATALOG.push({
 }, {
   id: 'caching', name: 'Caching Course', path: 'caching/index.html', category: 'Full-Stack', status: 'live', isNew: true, course: true,
   icon: 'fa-bolt-lightning', color: '#0284c7', cta: 'Start the course',
-  summary: 'Learn caching from zero in 17 short animated lessons, from a loaf of bread in the cupboard to a busy live system in 3D.',
+  summary: 'Learn caching from zero in 17 short animated lessons, told with what you like: everyday life, sports, movies, music or games. It ends with a busy live system in 3D.',
   tags: ['Course', 'CDN', 'Redis', 'Three.js'],
   os: { id: 'caching', glyph: '⚡', c1: '#38BDF8', c2: '#0284C7', topic: 'Performance' }
 }, {

@@ -1,7 +1,9 @@
 {
   "dist/app.js": [
+    "../shared/course/likes.js",
     "../shared/course/sim.js",
     "../shared/course/art.js",
+    "../shared/course/art-likes.js",
     "../shared/course/stage/places.js",
     "../shared/course/stage/travel.js",
     "../shared/course/stage.js",
@@ -10,6 +12,7 @@
     "../shared/course/player/story.js",
     "../shared/course/player/try.js",
     "../shared/course/player.js",
+    "../shared/course/app/likes.js",
     "../shared/course/app/home.js",
     "../shared/course/app/lesson.js",
     "../shared/course/app.js",
@@ -18,6 +21,10 @@
     "js/data/lessons/level-2.js",
     "js/data/lessons/level-3.js",
     "js/data/lessons/level-4.js",
+    "js/data/likes/sports.js",
+    "js/data/likes/movies.js",
+    "js/data/likes/music.js",
+    "js/data/likes/games.js",
     "js/data/lessons.js",
     "js/core/lab/kit.js",
     "js/core/lab/rules-basics.js",

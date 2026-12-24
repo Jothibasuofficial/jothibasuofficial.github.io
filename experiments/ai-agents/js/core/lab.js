@@ -7,7 +7,7 @@ JB.module('pg.aiAgents.Sim', (JB) => {
   class Sim extends Base {
     static get config() { return { words: WORDS, seed: SEED, rules: RULES }; }
     get icon() { return 'fa-file-lines'; }
-    think(text) { this.tags[1] = { think: text }; }
+    think(text) { this.tags[1] = { think: this.text(text) }; }
   }
 
   /** Starting pictures. */
@@ -17,7 +17,7 @@ JB.module('pg.aiAgents.Sim', (JB) => {
       if (s.mode === 'weather') s.put(1, 'tool', { icon: 'fa-phone' });
       else s.off = [2];
     },
-    desk(s) { s.put(1, 'rule', { icon: 'fa-ban', note: 'no nuts' }); s.read = 0; },
+    desk(s) { s.put(1, 'rule', { icon: 'fa-ban', note: s.text('{rule}') }); s.read = 0; },
     memory(s) { s.told = false; s.slept = false; if (s.mode === 'none') s.off = [2]; },
     plug(s) { s.links = s.mode === 'shared' ? 3 : 0; s.tools = 0; if (s.mode === 'own') s.off = [1]; s.meter = 'Connections: ' + s.links; },
     check(s) { if (s.mode === 'send') s.off = [1]; },

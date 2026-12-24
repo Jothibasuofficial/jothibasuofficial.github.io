@@ -1,6 +1,65 @@
 /*! Built from the parts listed in bundle.json. Edit those, then run "npm run build". */
 'use strict';
 
+/* ---- shared/course/likes.js ---- */
+/**
+ * course.likes: one course, taught with the visitor's own interests. A lesson says what stays the same; a "like" says
+ * what the everyday picture is about. The default is the lesson as it is written.
+ *
+ * A course has one file for each like in js/data/likes/:
+ *   { start, want,                   words for the course page: what it starts with, what the first picture is after
+ *     words, nodes, items,           for the story of every lesson: its {words}, its places, its things
+ *     lessons: { lessonId: {
+ *       story, title, say, icon,     the text, the caption of the second half, and what is carried around
+ *       nodes, words,                places and {words} of the story only
+ *       fill } } }                   {words} of the whole lesson: the story, the exercise, its buttons and its code
+ */
+JB.module('course.likes', () => {
+  const LIST = [
+    { id: 'everyday', name: 'Everyday life', icon: 'fa-mug-hot' },
+    { id: 'sports', name: 'Sports', icon: 'fa-futbol' },
+    { id: 'movies', name: 'Movies', icon: 'fa-film' },
+    { id: 'music', name: 'Music', icon: 'fa-music' },
+    { id: 'games', name: 'Games', icon: 'fa-gamepad' },
+  ];
+
+  /** "The {near} is empty" with words. {Near} is the same word with a capital. Unknown words stay as they are. */
+  function fill(text, words) {
+    return text.replace(/\{(\w+)\}/g, (all, key) => {
+      if (words[key] != null) return words[key];
+      const low = key[0].toLowerCase() + key.slice(1), word = low === key ? null : words[low];
+      return word == null ? all : word[0].toUpperCase() + word.slice(1);
+    });
+  }
+
+  /** The lesson in the clothes of a like. */
+  function dress(lesson, like) {
+    const own = ((like && like.lessons) || {})[lesson.id] || {}, base = lesson.words || {}, both = Object.assign({}, lesson.fill, own.fill);
+    const words = { story: Object.assign({}, both, like && like.words, base.story, own.words), real: Object.assign({}, both, base.real) };
+    const places = (list, view) => list.map(([art, name]) => [fill(art, words[view]), fill(name, words[view])]);
+    const out = Object.assign({}, lesson, { words, items: like && like.items, icon: Object.assign({}, lesson.icon, own.icon && { story: own.icon }) });
+    ['title', 'try', 'goal', 'code'].forEach((k) => { out[k] = fill(own[k] || lesson[k], words.real); });
+    if (lesson.live) return out;
+    out.story = fill(own.story || lesson.story, words.story);
+    out.nodes = { story: places(own.nodes || (like && like.nodes) || lesson.nodes.story, 'story'), real: places(lesson.nodes.real, 'real') };
+    out.actions = lesson.actions.map(([id, label, icon]) => [id, fill(label, words.real), fill(icon, words.real)]);
+    if (lesson.modes) out.modes = lesson.modes.map(([id, label]) => [id, fill(label, words.real)]);
+    if (own.say) out.demo = lesson.demo.map((d) => (d.say ? Object.assign({}, d, { say: own.say }) : d));
+    return out;
+  }
+
+  /** What a course offers from its lessons: the list and look-ups, and the same for another like. */
+  function wardrobe(lessons, likes) {
+    const wear = (id) => {
+      const list = lessons.map((l) => dress(l, likes[id]));
+      return { list, byId: (x) => list.find((l) => l.id === x) || null, inLevel: (n) => list.filter((l) => l.level === n) };
+    };
+    return Object.assign({ likes, wear }, wear('everyday'));
+  }
+
+  return { LIST, fill, dress, wardrobe };
+});
+
 /* ---- shared/course/sim.js ---- */
 /**
  * course.Sim: base class for the logic behind a lesson picture. `act(id)` runs
@@ -12,7 +71,9 @@
  * A course extends it and supplies `static get config()`:
  *   { words: { story, real }, seed: { lessonId(sim) }, rules: { lessonId(sim, actionId) } }
  */
-JB.module('course.Sim', () => {
+JB.module('course.Sim', (JB) => {
+  const { fill } = JB.require('course.likes');
+
   class Sim {
     constructor(lesson, view, mode) {
       this.lesson = lesson;
@@ -48,7 +109,7 @@ JB.module('course.Sim', () => {
 
     /* ---------- helpers used by the rules ---------- */
     get icon() { return (this.lesson.icon || {})[this.view] || 'fa-circle'; }
-    text(s) { return s.replace(/\{(\w+)\}/g, (m, w) => (this.words[w] != null ? this.words[w] : m)); }
+    text(s) { return fill(s, this.words); }
     beat(say, o) { this.beats.push(Object.assign({ say: this.text(say || ''), snap: this.snap() }, { icon: this.icon }, o)); }
 
     put(node, key, o) {
@@ -95,6 +156,38 @@ JB.module('course.art', () => {
     db: '<path class="blue" d="M12 22v42c0 16 56 16 56 0V22z"/><ellipse class="paper" cx="40" cy="22" rx="28" ry="10"/><path class="line" d="M12 37c0 15 56 15 56 0M12 51c0 15 56 15 56 0"/>',
   };
   return { person, add: (more) => Object.assign(ART, more), svg: (name) => '<svg viewBox="0 0 80 80" aria-hidden="true" class="art-' + name + '">' + ART[name] + '</svg>', has: (name) => name in ART };
+});
+
+/* ---- shared/course/art-likes.js ---- */
+/** Drawings for the examples a visitor can choose (sports, movies, music, games). Same 80 x 80 box as course.art. */
+JB.module('course.artLikes', (JB) => {
+  const art = JB.require('course.art');
+  const awning = (c) => [0, 1, 2, 3, 4].map((i) => '<path class="' + (i % 2 ? 'paper' : c) + '" d="M' + (8 + i * 12.8) + ' 30h12.8v9a6.4 5 0 0 1-12.8 0z"/>').join('');
+  const shop = (c, sign) => '<rect class="paper" x="12" y="36" width="56" height="40" rx="3"/><rect class="deep" x="48" y="52" width="13" height="24" rx="2"/><rect class="deep" x="18" y="51" width="24" height="16" rx="2"/>' + awning(c) + sign;
+  const disc = (x, y, r) => '<circle class="hair" cx="' + x + '" cy="' + y + '" r="' + r + '"/><circle class="gold" cx="' + x + '" cy="' + y + '" r="' + r * 0.36 + '"/>';
+  const tv = (x, y, w, h, c) => '<rect class="paper" x="' + (x - w / 2) + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="3"/><path class="' + c + '" d="M' + (x - 4) + ' ' + (y + h / 2 - 5) + 'l9 5-9 5z"/><path class="line" d="M' + (x - 6) + ' 76h12M' + x + ' ' + (y + h) + 'V76"/>';
+  const amp = (x, y, w) => '<rect class="blue" x="' + (x - w / 2) + '" y="' + y + '" width="' + w + '" height="' + (76 - y) + '" rx="3"/><circle class="paper" cx="' + x + '" cy="' + (y + 9) + '" r="4"/><circle class="paper" cx="' + x + '" cy="' + (76 - w * 0.55) + '" r="' + w * 0.36 + '"/>';
+  art.add({
+    friend: art.person(40, 'pink', 0.95),
+    doctor: art.person(40, 'paper', 0.98) + '<path class="pink" d="M37 53h6v5h5v6h-5v5h-6v-5h-5v-6h5z"/>',
+    board: '<rect class="blue" x="15" y="16" width="50" height="60" rx="6"/><rect class="paper" x="21" y="26" width="38" height="44" rx="2"/><rect class="gold" x="29" y="10" width="22" height="13" rx="4"/><path class="line" d="M28 38h24M28 48h24M28 58h15"/>',
+    stadium: '<path class="line" d="M13 40V14M67 40V14"/><rect class="gold" x="6" y="8" width="14" height="9" rx="2"/><rect class="gold" x="60" y="8" width="14" height="9" rx="2"/><path class="paper" d="M4 40c0-14 72-14 72 0l-6 36H10z"/><ellipse class="blue" cx="40" cy="41" rx="28" ry="7"/><path class="line" d="M22 54v16M40 56v18M58 54v16"/>',
+    pitch: '<path class="blue" d="M16 40h48l12 36H4z"/><path class="line" d="M40 40v36M10 58h60"/><path class="line" d="M28 40V20h24v20M28 28h24M36 20v20M44 20v20"/>',
+    cinema: '<rect class="paper" x="10" y="26" width="60" height="50" rx="3"/><path class="pink" d="M5 30h70v13H5z"/><path class="line" d="M13 36.500h54"/><rect class="deep" x="31" y="52" width="18" height="24" rx="2"/><path class="line" d="M40 52v24"/><path class="gold" d="M40 4l3.500 7 7.500 1-5.500 5.300 1.300 7.500L40 21.200l-6.800 3.600 1.300-7.500L29 12l7.500-1z"/>',
+    hall: '<rect class="deep" x="8" y="14" width="64" height="62" rx="4"/><path class="pink" d="M8 18a4 4 0 0 1 4-4h56a4 4 0 0 1 4 4v7c-10 7-22 2-32 2s-22 5-32-2z"/><path class="pink" d="M8 24h10c2 18-2 32-10 40zM72 24H62c-2 18 2 32 10 40z"/><path class="paper" d="M8 64h64v12H8z"/><circle class="gold" cx="40" cy="38" r="5"/><path class="line" d="M40 43v21M34 64h12"/>',
+    arcade: shop('blue', '<rect class="gold" x="22" y="10" width="36" height="17" rx="8.500"/><path class="line" d="M32 14.500v8M28 18.500h8"/><circle class="pink" cx="49" cy="18.500" r="2.500"/>'),
+    records: shop('pink', disc(40, 17, 12)),
+    sportshop: shop('blue', '<path class="gold" d="M28 10l7-4c2 4 8 4 10 0l7 4 4 8-7 3v7H31v-7l-7-3z"/>'),
+    screen: '<path class="line" d="M28 76h24M40 62v14"/><rect class="paper" x="7" y="16" width="66" height="46" rx="5"/><rect class="blue" x="14" y="23" width="52" height="32" rx="2"/><path class="gold" d="M34 30l15 9-15 9z"/>',
+    screens: tv(15, 44, 24, 20, 'pink') + tv(65, 44, 24, 20, 'pink') + tv(40, 26, 30, 26, 'blue'),
+    amps: amp(14, 42, 22) + amp(66, 42, 22) + amp(40, 24, 26),
+    crate: disc(29, 36, 17) + disc(50, 33, 17) + '<rect class="gold" x="9" y="42" width="62" height="34" rx="3"/><path class="line" d="M9 53h62M9 65h62M32 47h16"/>',
+    backpack: '<path class="line" d="M29 18c0-14 22-14 22 0"/><path class="pink" d="M15 38c0-32 50-32 50 0v33a5 5 0 0 1-5 5H20a5 5 0 0 1-5-5z"/><rect class="paper" x="23" y="46" width="34" height="23" rx="4"/><path class="line" d="M23 55h34M40 52v7"/><path class="line" d="M26 32h28"/>',
+    chest: '<path class="gold" d="M10 44c0-26 60-26 60 0z"/><rect class="gold" x="10" y="44" width="60" height="32" rx="3"/><path class="line" d="M10 44h60M22 27v49M58 27v49"/><rect class="paper" x="33" y="39" width="14" height="14" rx="3"/><path class="line" d="M40 45v3"/>',
+    village: '<rect class="paper" x="5" y="50" width="28" height="26" rx="2"/><path class="pink" d="M19 32l18 18H1z"/><rect class="deep" x="15" y="60" width="9" height="16"/><rect class="paper" x="47" y="50" width="28" height="26" rx="2"/><path class="pink" d="M61 32l18 18H43z"/><rect class="deep" x="57" y="60" width="9" height="16"/><rect class="paper" x="31" y="28" width="18" height="48" rx="2"/><path class="blue" d="M40 6l13 22H27z"/><rect class="gold" x="37" y="37" width="6" height="8"/>',
+    disk: '<path class="blue" d="M12 18a5 5 0 0 1 5-5h38l13 13v45a5 5 0 0 1-5 5H17a5 5 0 0 1-5-5z"/><rect class="paper" x="24" y="13" width="26" height="19" rx="2"/><rect class="deep" x="40" y="16" width="6" height="12"/><rect class="paper" x="21" y="44" width="38" height="32" rx="2"/><path class="line" d="M28 54h24M28 63h16"/>',
+  });
+  return art;
 });
 
 /* ---- shared/course/stage/places.js ---- */
@@ -501,12 +594,57 @@ JB.module('course.Player', (JB) => {
   return Player;
 });
 
+/* ---- shared/course/app/likes.js ---- */
+/** What the visitor likes: asked on the course page, changed there or in any lesson, and shared by all courses. */
+JB.module('course.parts.AppLikes', (JB) => {
+  const { LIST, fill } = JB.require('course.likes');
+
+  class CourseAppLikes {
+    constructor(course) { this.course = course; this.memory = new JB.core.Store('jb.courses'); this.wear(this.memory.get('like')); }
+
+    /** Teach with these examples from now on. */
+    wear(id) {
+      const { wear, likes } = this.course.lessons;
+      this.like = likes[id] ? id : LIST[0].id;
+      Object.assign(this, wear(this.like));
+      this.words = (text) => fill(text, likes[this.like]);
+    }
+
+    choose(id) { this.wear(id); this.memory.set('like', this.like); }
+
+    /* ---------- course page ---------- */
+    likesHTML() {
+      return '<fieldset class="cx-likes"><legend>What do you like? We’ll teach with it.</legend>' + LIST.map((x) =>
+        '<label><input class="jb-sr" type="radio" name="cx-like" value="' + x.id + '"' + (x.id === this.like ? ' checked' : '') + '><span><i class="fa-solid ' + x.icon + '" aria-hidden="true"></i> ' + this.esc(x.name) + '</span></label>').join('') + '</fieldset>';
+    }
+
+    /** Only what the choice changes is drawn again, so the choice keeps its focus. */
+    askLikes(box, redraw) { box.addEventListener('change', (e) => { this.choose(e.target.value); redraw(); }); }
+
+    /* ---------- lesson ---------- */
+    likePicker() {
+      const { h } = JB.dom;
+      const select = h('select', { id: 'cx-like' }, ...LIST.map((x) => h('option', { value: x.id }, x.name)));
+      select.value = this.like;
+      select.addEventListener('change', () => {
+        const old = this.player, l = old.opts.lesson;
+        this.choose(select.value);
+        this.openLesson(this.byId(l.id), old.step + 1, old.reached); // the same step, with what was already reached
+        this.qs('#cx-like').focus({ preventScroll: true });
+      });
+      return h('label', { class: 'cx-like', for: 'cx-like', title: 'Change the examples' }, h('span', null, 'Examples'), h('i', { class: 'fa-solid ' + LIST.find((x) => x.id === this.like).icon, 'aria-hidden': 'true' }), select);
+    }
+  }
+
+  return CourseAppLikes;
+});
+
 /* ---- shared/course/app/home.js ---- */
 /** The course page. */
-JB.module('course.parts.AppHome', () => {
-  class CourseAppHome {
-    constructor(course) { this.course = course; }
+JB.module('course.parts.AppHome', (JB) => {
+  const CourseAppLikes = JB.require('course.parts.AppLikes');
 
+  class CourseAppHome extends CourseAppLikes {
     nextOpen() { return this.list.find((l) => !this.done.has(l.id)) || null; }
 
     isDone(level) { return this.inLevel(level).every((l) => this.done.has(l.id)); }
@@ -516,7 +654,7 @@ JB.module('course.parts.AppHome', () => {
       this.close();
       const next = this.nextOpen(), started = this.done.size > 0;
       this.root.innerHTML = '<div class="cx-home"><section class="cx-hero"><div><h1>' + this.esc(this.course.title) + '</h1>' +
-        '<p>' + this.esc(this.course.intro) + '</p>' +
+        '<p class="cx-intro">' + this.esc(this.words(this.course.intro)) + '</p>' + this.likesHTML() +
         '<a class="jb-btn primary lg" href="#' + (next || this.list[0]).id + '">' + (next ? (started ? 'Continue: ' + this.esc(next.title) : 'Start the first lesson') : 'Start again') + '</a>' +
         '<p class="cx-progress"><span class="jb-meter" style="--v:0%"><i></i></span>' + (started ? this.done.size + ' of ' + this.list.length + ' lessons done' : this.list.length + ' short lessons, no experience needed') + '</p></div><div class="cx-demo"></div></section>' +
         this.LEVELS.map((lv, n) => {
@@ -527,14 +665,28 @@ JB.module('course.parts.AppHome', () => {
         }).join('') + '</div>';
       requestAnimationFrame(() => { const m = this.qs('.cx-progress .jb-meter'); if (m) m.style.setProperty('--v', (this.done.size / this.list.length) * 100 + '%'); });
       this.demo(this.qs('.cx-demo'));
+      this.askLikes(this.qs('.cx-likes'), () => this.retell());
       document.title = this.pageTitle;
+    }
+
+    /** Another like was chosen: the introduction, the titles and the picture change, the rest stays. */
+    retell() {
+      this.qs('.cx-intro').textContent = this.words(this.course.intro);
+      this.list.forEach((l) => { this.qs('.cx-stops a[href="#' + l.id + '"] b').textContent = l.title; });
+      const next = this.nextOpen(), start = this.qs('.cx-hero .jb-btn');
+      if (next && this.done.size) start.textContent = 'Continue: ' + next.title;
+      this.close();
+      const box = this.qs('.cx-demo'), fresh = box.cloneNode(false);
+      fresh.className = 'cx-demo';
+      box.replaceWith(fresh);
+      this.demo(fresh);
     }
 
     /** The first lesson’s picture, played once as an invitation. */
     async demo(box) {
       const l = this.list[0], { say, mode, actions } = this.course.hello, sim = new this.course.Sim(l, 'story', mode);
       const stage = this.hero = new this.M.Stage(box).mount();
-      stage.setNodes(l.nodes.story, l); stage.apply(sim.snap()); stage.say(say);
+      stage.setNodes(l.nodes.story, l); stage.apply(sim.snap()); stage.say(this.words(say));
       await new Promise((r) => setTimeout(r, 1100));
       for (const a of actions) if (this.hero !== stage || !(await stage.play(sim.act(a).beats, 1))) return;
     }
@@ -555,7 +707,7 @@ JB.module('course.parts.AppLesson', (JB) => {
 
   class CourseAppLesson extends CourseAppHome {
     /* ---------- lesson ---------- */
-    openLesson(l, step) {
+    openLesson(l, step, reached) {
       if (!this.player || this.player.opts.lesson !== l) {
         this.close();
         this.root.innerHTML = '<div class="cx-player"></div>';
@@ -566,6 +718,8 @@ JB.module('course.parts.AppLesson', (JB) => {
         this.player.on('finish', () => { location.hash = after ? after.id : 'course'; });
         this.player.on('done', ((...a) => this.finished(...a)));
         this.player.mount();
+        if (reached) this.player.reached = reached;
+        this.qs('.cx-where').append(this.likePicker());
         document.title = l.title + ' | ' + this.course.name + ' | Jothibasu';
       }
       this.player.show(Math.min(Math.max(1, step || 1), l.steps.length) - 1);
@@ -603,8 +757,8 @@ JB.module('course.parts.AppLesson', (JB) => {
 /**
  * course.start(course): runs a whole course in #main. Routes between the course
  * page (#course) and a lesson step (#hit/2), and remembers finished lessons.
- *   { key, name, title, intro, lessons: { LEVELS, list, byId, inLevel }, Sim, Live, hello: { say, mode, actions } }
- * See README.md, "Courses".
+ *   { key, name, title, intro, lessons: { LEVELS, likes, wear, … }, Sim, Live, hello: { say, mode, actions } }
+ * `intro` and `hello.say` may use the {start} and {want} of a like. See docs/courses.md.
  */
 JB.module('course.start', (JB) => {
   const CourseAppLesson = JB.require('course.parts.AppLesson');
@@ -617,8 +771,7 @@ JB.module('course.start', (JB) => {
       const { qs, h, esc } = JB.dom;
       Object.assign(this, { qs, h, esc });
       this.M = JB.course;
-      const { LEVELS, list, byId, inLevel } = this.course.lessons;
-      Object.assign(this, { LEVELS, list, byId, inLevel });
+      this.LEVELS = this.course.lessons.LEVELS; // list, byId and inLevel depend on what the visitor likes, see app/likes.js
       this.store = new JB.core.Store(this.course.key);
       this.done = new Set(this.store.get('done', []).filter(this.byId));
       this.root = this.qs('#main');
@@ -884,6 +1037,145 @@ JB.module('pg.caching.parts.LessonsLevel4', (JB) => {
   ];
 });
 
+/* ---- js/data/likes/sports.js ---- */
+/** Caching, taught with sports. What each field does: ../../../../shared/course/likes.js */
+JB.module('pg.caching.likes.Sports', () => ({
+  start: 'the score of a match', want: 'to know the score',
+  words: { near: 'notebook', far: 'stadium', item: 'score' },
+  nodes: [['person', 'You'], ['note', 'Notebook'], ['stadium', 'Stadium']],
+  items: { a: ['score', 'fa-list-ol'], b: ['fixture list', 'fa-calendar-days'], c: ['team sheet', 'fa-users'], d: ['league table', 'fa-ranking-star'], e: ['ground map', 'fa-map'], f: ['match photo', 'fa-camera'] },
+  lessons: {
+    what: { story: 'The stadium is a long walk away. Write the score in your notebook and the next look takes a minute.', say: 'Now keep a note of it.' },
+    hit: { story: 'It is in your notebook: that is a hit. It is not there: that is a miss, and you walk to the stadium.' },
+    fresh: { story: 'A score does not stay right for ever, and neither do copies. So each one gets an end time.' },
+    places: { story: 'There is a note in your notebook, a screen in the café and a board at the club. Each one saves part of the walk.',
+      nodes: [['person', 'You'], ['note', 'Notebook'], ['screen', 'Café screen'], ['board', 'Club board'], ['stadium', 'Stadium']] },
+    aside: { story: 'You already know the routine: look in the notebook, go out if you must, and write it down for next time.' },
+    etag: { story: 'Your fixture list is old. You could walk over for a new one, or phone and ask if it has changed.', words: { item: 'fixture list' }, icon: 'fa-calendar-days' },
+    clear: { story: 'You keep a note of the ticket price. The club changes it. Your note is now wrong and nobody told you.' },
+    full: { title: 'When the notebook is full', story: 'The page has room for only three things. To add something new, something has to go. Which one would you miss least?' },
+    swr: { story: 'The score from ten minutes ago is fine for a chat. Use it now, and have someone fetch the new one while you talk.' },
+    names: { story: 'The team changes, but the sheet has the same title, so you keep reading the old one. A new date in the title fixes that.', words: { item: 'team sheet' }, icon: 'fa-users', say: 'Now the title changes too.' },
+    write: { story: 'You keep score at a match. Copy each point into the score book now, or leave it on the notepad and copy it later. Notepads get lost.',
+      nodes: [['person', 'You'], ['note', 'Notepad'], ['book', 'Score book']], words: { near: 'notepad', far: 'score book', item: 'point' }, icon: 'fa-list-ol' },
+    private: { story: 'A shared locker is great for footballs. It is a terrible place for Asha’s medical report.',
+      nodes: [['people', 'Asha and Ben'], ['cupboard', 'Shared locker'], ['doctor', 'Team doctor']], words: { near: 'shared locker', far: 'team doctor', item: 'medical report' }, icon: 'fa-file-medical' },
+    crowd: { story: 'A goal goes in, the old score is no use, and 100 fans run to the stadium at once. It would be calmer to send one person.',
+      nodes: [['people', '100 fans'], ['note', 'Notebook'], ['stadium', 'Stadium']] },
+    spread: { story: 'Write every note on Monday and they all go out of date on the same day. Write them on different days instead.' },
+    missing: { story: 'People keep asking for the score of a match that was never played, so every trip is wasted. Leave a note: no such match.', words: { item: 'such match' }, icon: 'fa-circle-question' },
+    servers: { story: 'Two notebooks are full, so you buy a third. Do you rewrite everything, or move only a few pages over?',
+      nodes: [['person', 'You'], ['note', 'Notebook A'], ['note', 'Notebook B'], ['note', 'Notebook C']] },
+  },
+}));
+
+/* ---- js/data/likes/movies.js ---- */
+/** Caching, taught with movies. What each field does: ../../../../shared/course/likes.js */
+JB.module('pg.caching.likes.Movies', () => {
+  const guide = { words: { item: 'film guide' }, icon: 'fa-newspaper' };
+
+  return {
+    start: 'a film for tonight', want: 'to watch a film',
+    words: { near: 'cabinet', far: 'film library', item: 'film' },
+    nodes: [['person', 'You'], ['cupboard', 'Cabinet'], ['bank', 'Film library']],
+    items: { a: ['film', 'fa-film'], b: ['poster', 'fa-image'], c: ['script', 'fa-file-lines'], d: ['soundtrack', 'fa-music'], e: ['trailer', 'fa-clapperboard'], f: ['film guide', 'fa-newspaper'] },
+    lessons: {
+      what: { story: 'The film library is across town. Keep a film in your cabinet and the next movie night starts in a minute.', say: 'Now keep one at home.' },
+      hit: { story: 'It is in the cabinet: that is a hit. It is not there: that is a miss, and you cross town.' },
+      fresh: { ...guide, story: 'A film guide does not stay right for ever, and neither do copies. So each one gets a best-before time.' },
+      places: { story: 'There is your cabinet, a friend next door and a kiosk in town. Each one saves part of the trip.',
+        nodes: [['person', 'You'], ['cupboard', 'Cabinet'], ['friend', 'Friend'], ['shop', 'Kiosk'], ['bank', 'Film library']] },
+      aside: { story: 'You already know the routine: look in the cabinet, cross town if you must, and put a copy away for next time.' },
+      etag: { ...guide, story: 'Your film guide is old. You could cross town for a new one, or phone and ask if it has changed.' },
+      clear: { story: 'You keep a note of the ticket price. The cinema changes it. Your note is now wrong and nobody told you.',
+        nodes: [['person', 'You'], ['note', 'Notebook'], ['cinema', 'Cinema']], words: { near: 'notebook', far: 'cinema' } },
+      full: { title: 'When the cabinet is full', story: 'There are only three spaces. To fit something new, something has to go. Which one would you miss least?' },
+      swr: { ...guide, story: 'Last week’s film guide will do while the popcorn pops. Read it now, and have the new one delivered while you do.' },
+      names: { story: 'The film gets a better ending, but the box looks the same, so you keep watching the old one. A new title fixes that.', words: { item: 'film' }, icon: 'fa-film', say: 'Now the title changes too.' },
+      write: { story: 'You sell a cinema seat. Copy it into the booking book now, or leave it on the notepad and copy it later. Notepads get lost.',
+        nodes: [['person', 'You'], ['note', 'Notepad'], ['book', 'Booking book']], words: { near: 'notepad', far: 'booking book', item: 'booking' }, icon: 'fa-ticket' },
+      private: { story: 'A shared cabinet is great for films. It is a terrible place for Asha’s bank letter.',
+        nodes: [['people', 'Asha and Ben'], ['cupboard', 'Shared cabinet'], ['bank', 'Bank']], words: { near: 'shared cabinet' } },
+      crowd: { story: 'The film everyone wants is due back, and 100 people cross town at once. It would be calmer to send one person.',
+        nodes: [['people', '100 film fans'], ['cupboard', 'Cabinet'], ['bank', 'Film library']] },
+      spread: { story: 'Borrow everything on Monday and it is all due back on the same day. Borrow on different days instead.' },
+      missing: { story: 'People keep asking for a sequel that was never made, so every trip is wasted. Leave a note: no such sequel.', words: { item: 'such sequel' }, icon: 'fa-film' },
+      servers: { story: 'Two cabinets are full, so you buy a third. Do you re-sort every film, or move only a few over?',
+        nodes: [['person', 'You'], ['cupboard', 'Cabinet A'], ['cupboard', 'Cabinet B'], ['cupboard', 'Cabinet C']] },
+    },
+  };
+});
+
+/* ---- js/data/likes/music.js ---- */
+/** Caching, taught with music. What each field does: ../../../../shared/course/likes.js */
+JB.module('pg.caching.likes.Music', () => {
+  const chart = { words: { item: 'music chart' }, icon: 'fa-chart-simple' };
+
+  return {
+    start: 'a favourite record', want: 'to hear a record',
+    words: { near: 'record box', far: 'record shop', item: 'record' },
+    nodes: [['person', 'You'], ['crate', 'Record box'], ['records', 'Record shop']],
+    items: { a: ['record', 'fa-record-vinyl'], b: ['CD', 'fa-compact-disc'], c: ['songbook', 'fa-book-open'], d: ['poster', 'fa-image'], e: ['guitar pick', 'fa-guitar'], f: ['microphone', 'fa-microphone'] },
+    lessons: {
+      what: { story: 'The record shop is a long walk away. Keep a record in your box and the next song starts in a minute.', say: 'Now keep one at home.' },
+      hit: { story: 'It is in the record box: that is a hit. It is not there: that is a miss, and you walk to the shop.' },
+      fresh: { ...chart, story: 'A music chart does not stay right for ever, and neither do copies. So each one gets a best-before time.' },
+      places: { story: 'There is your record box, a friend next door and a stall at the market. Each one saves part of the walk.',
+        nodes: [['person', 'You'], ['crate', 'Record box'], ['friend', 'Friend'], ['shop', 'Market stall'], ['records', 'Record shop']] },
+      aside: { story: 'You already know the routine: look in the record box, go out if you must, and put a copy away for next time.' },
+      etag: { story: 'Your list of tour dates is old. You could walk over for a new one, or phone and ask if it has changed.', words: { item: 'tour list' }, icon: 'fa-calendar-days' },
+      clear: { story: 'You keep a note of the ticket price. The concert hall changes it. Your note is now wrong and nobody told you.',
+        nodes: [['person', 'You'], ['note', 'Notebook'], ['hall', 'Concert hall']], words: { near: 'notebook', far: 'concert hall' } },
+      full: { title: 'When the record box is full', story: 'There are only three spaces. To fit something new, something has to go. Which one would you miss least?' },
+      swr: { ...chart, story: 'Last week’s chart is fine to start the party. Play it now, and have the new one delivered while you dance.' },
+      names: { story: 'The band records the song again, but the sleeve looks the same, so you keep playing the old one. A new sleeve fixes that.', words: { item: 'record' }, icon: 'fa-record-vinyl', say: 'Now the sleeve changes too.' },
+      write: { story: 'You take song requests at a party. Copy each one into the request book now, or leave it on the notepad and copy it later. Notepads get lost.',
+        nodes: [['person', 'You'], ['note', 'Notepad'], ['book', 'Request book']], words: { near: 'notepad', far: 'request book', item: 'request' }, icon: 'fa-music' },
+      private: { story: 'A shared record box is great for records. It is a terrible place for Asha’s bank letter.',
+        nodes: [['people', 'Asha and Ben'], ['crate', 'Shared box'], ['bank', 'Bank']], words: { near: 'shared box' } },
+      crowd: { story: 'The hit of the summer is worn out, and 100 fans run to the record shop at once. It would be calmer to send one person.',
+        nodes: [['people', '100 fans'], ['crate', 'Record box'], ['records', 'Record shop']] },
+      spread: { story: 'Borrow everything on Monday and it all has to go back on the same day. Borrow on different days instead.' },
+      missing: { story: 'People keep asking for an album the band never made, so every trip is wasted. Leave a note: no such album.', words: { item: 'such album' }, icon: 'fa-record-vinyl' },
+      servers: { story: 'Two record boxes are full, so you buy a third. Do you re-sort every record, or move only a few over?',
+        nodes: [['person', 'You'], ['crate', 'Box A'], ['crate', 'Box B'], ['crate', 'Box C']] },
+    },
+  };
+});
+
+/* ---- js/data/likes/games.js ---- */
+/** Caching, taught with games. What each field does: ../../../../shared/course/likes.js */
+JB.module('pg.caching.likes.Games', () => ({
+  start: 'a healing potion', want: 'a healing potion',
+  words: { near: 'backpack', far: 'village', item: 'potion' },
+  nodes: [['person', 'You'], ['backpack', 'Backpack'], ['village', 'Village']],
+  items: { a: ['potion', 'fa-flask'], b: ['shield', 'fa-shield-halved'], c: ['key', 'fa-key'], d: ['map', 'fa-map'], e: ['gem', 'fa-gem'], f: ['scroll', 'fa-scroll'] },
+  lessons: {
+    what: { story: 'The village is a long ride away. Keep a spare potion in your backpack and the next one takes a minute.', say: 'Now carry a spare one.' },
+    hit: { story: 'It is in your backpack: that is a hit. It is not there: that is a miss, and you ride to the village.' },
+    fresh: { story: 'A potion does not keep its power for ever, and copies go out of date too. So each one gets a best-before time.' },
+    places: { story: 'There is your backpack, a chest at the camp and a trader on the road. Each one saves part of the ride.',
+      nodes: [['person', 'You'], ['backpack', 'Backpack'], ['chest', 'Camp chest'], ['shop', 'Trader'], ['village', 'Village']] },
+    aside: { story: 'You already know the routine: look in the backpack, ride out if you must, and pack a spare for next time.' },
+    etag: { story: 'Your map is old. You could ride back for a new one, or send a message and ask if it has changed.', words: { item: 'map' }, icon: 'fa-map' },
+    clear: { story: 'You keep a note of the price of a shield. The trader changes it. Your note is now wrong and nobody told you.',
+      nodes: [['person', 'You'], ['note', 'Notebook'], ['shop', 'Trader']], words: { near: 'notebook', far: 'trader' } },
+    full: { title: 'When the backpack is full', story: 'There are only three slots. To fit something new, something has to go. Which one would you miss least?' },
+    swr: { story: 'Yesterday’s potion is a little weak, but it works. Drink it now, and have a fresh one delivered while you play.' },
+    names: { story: 'The spell gets stronger, but the scroll keeps its name, so you keep casting the old one. A new name fixes that.', words: { item: 'spell' }, icon: 'fa-scroll', say: 'Now the name changes too.' },
+    write: { story: 'You find treasure. Save your game now, or play on and save later. If the game crashes, what you did not save is gone.',
+      nodes: [['person', 'You'], ['screen', 'Game'], ['disk', 'Save file']], words: { near: 'game', far: 'save file', item: 'treasure' }, icon: 'fa-gem', say: 'This time, save it straight away.' },
+    private: { story: 'A shared chest is great for potions. It is a terrible place for Asha’s house key.',
+      nodes: [['people', 'Asha and Ben'], ['chest', 'Shared chest'], ['shop', 'Locksmith']], words: { near: 'shared chest', far: 'locksmith', item: 'house key' }, icon: 'fa-key' },
+    crowd: { story: 'The big fight starts, the potion has gone bad, and 100 players ride to the village at once. It would be calmer to send one rider.',
+      nodes: [['people', '100 players'], ['backpack', 'Backpack'], ['village', 'Village']] },
+    spread: { story: 'Pack everything on Monday and it all goes bad on the same day. Pack on different days instead.' },
+    missing: { story: 'Players keep asking for a sword that is not in the game, so every ride is wasted. Leave a note: no such sword.', words: { item: 'such sword' }, icon: 'fa-circle-question' },
+    servers: { story: 'Two chests are full, so you build a third. Do you re-sort everything, or move only a few things over?',
+      nodes: [['person', 'You'], ['chest', 'Chest A'], ['chest', 'Chest B'], ['chest', 'Chest C']] },
+  },
+}));
+
 /* ---- js/data/lessons.js ---- */
 /**
  * Caching course content. Every lesson has the same four steps:
@@ -892,7 +1184,8 @@ JB.module('pg.caching.parts.LessonsLevel4', (JB) => {
  *   check   one question
  *   recap   one sentence, the real term, code and tips
  * `nodes` are [art, name] pairs from left to right. Words in {braces} are filled
- * in by the simulation, so one script can speak both "bakery" and "server".
+ * in by the simulation, so one script can speak both "bakery" and "server". The other everyday
+ * pictures a visitor can choose are in ./likes/; see ../../../shared/course/likes.js.
  */
 JB.module('pg.caching.lessons', (JB) => {
   const LEVELS = [
@@ -923,9 +1216,9 @@ JB.module('pg.caching.lessons', (JB) => {
     ...JB.require('pg.caching.parts.LessonsLevel4'),
   ];
   list.forEach((l) => { l.nodes = Object.assign({}, NODES, l.nodes); l.tips = [['If you build screens', l.ui], ['If you build servers', l.backend]]; l.steps = l.live ? ['try', 'check', 'recap'] : ['story', 'try', 'check', 'recap']; });
-  const byId = (id) => list.find((l) => l.id === id) || null;
-  const inLevel = (n) => list.filter((l) => l.level === n);
-  return { LEVELS, WORDS, ITEMS, list, byId, inLevel };
+  const { Sports, Movies, Music, Games } = JB.pg.caching.likes;
+  const likes = { everyday: { start: 'a loaf of bread', want: 'some bread' }, sports: Sports, movies: Movies, music: Music, games: Games };
+  return Object.assign({ LEVELS, WORDS, ITEMS }, JB.require('course.likes').wardrobe(list, likes));
 });
 
 /* ---- js/core/cache.js ---- */
@@ -1271,7 +1564,7 @@ JB.module('pg.caching.Sim', (JB) => {
     static get config() { return { words: WORDS, seed: SEED, rules: RULES }; }
     start() { this.version = 1; this.tries = 0; this.hits = 0; this.trips = 0; this.found = new Set(); }
     setMode(mode) { super.setMode(mode); if (this.lesson.id === 'full') mark(this); }
-    item(key) { return ITEMS[this.view][key] || ITEMS[this.view].a; }
+    item(key) { const all = (this.view === 'story' && this.lesson.items) || ITEMS[this.view]; return all[key] || all.a; }
     get icon() { return (this.lesson.icon || {})[this.view] || this.item('a')[1]; }
     result(fast, ok, label) { return { fast, ok: ok !== false, label: label || (fast ? this.words.fast : this.words.slow) }; }
 
@@ -1935,8 +2228,8 @@ JB.dom.ready(() => {
   M.app = JB.course.start({
     key: 'jb.caching.course', name: 'Caching Course',
     title: 'Learn caching, one small step at a time',
-    intro: 'Why some pages open at once and others make you wait. Start with a loaf of bread, finish by running a busy system.',
+    intro: 'Why some pages open at once and others make you wait. Start with {start}, finish by running a busy system.',
     lessons: M.lessons, Sim: M.Sim, Live: M.LiveView,
-    hello: { say: 'You want some bread.', mode: 'on', actions: ['open', 'open'] },
+    hello: { say: 'You want {want}.', mode: 'on', actions: ['open', 'open'] },
   });
 });

@@ -1,6 +1,6 @@
 # AI Agents Course
 
-Seventeen short lessons in four levels, written for people who have never used an AI agent. Each one tells an everyday story, shows the same picture as a real system with a goal, asks one question and ends with a recap.
+Seventeen short lessons in four levels, written for people who have never used an AI agent. Each one tells an everyday story, shows the same picture as a real system with a goal, asks one question and ends with a recap. The visitor chooses what the examples are about: everyday life, sports, movies, music or games.
 
 | Level | Lessons |
 |---|---|
@@ -10,6 +10,7 @@ Seventeen short lessons in four levels, written for people who have never used a
 | Expert | teams of agents, coordination, evals, sandboxing, a live team |
 
 - `js/data/lessons.js`: all lesson text. `js/core/lab.js`: what each lesson does.
+- `js/data/likes/`: the same lessons told with sports, movies, music and games (see `../docs/courses.md`).
 - `js/core/swarm.js`: the simulated team in the last lesson. `js/ui/scene.js`: its 3D view (three.js 0.170.0 from jsDelivr, unpkg as backup). `js/ui/live.js`: its controls.
 - `js/ui/art.js`: drawings only this course needs.
 

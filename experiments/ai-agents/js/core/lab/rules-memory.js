@@ -7,25 +7,25 @@ JB.module('pg.aiAgents.parts.LabRulesMemory', (JB) => {
   return {
     memory(s, id) {
       if (id === 'tell') {
-        s.told = true; s.put(1, 'veg', { icon: 'fa-leaf' });
+        s.told = true; s.put(1, 'fact', { icon: s.words.icon });
         s.beat('It hears you, and knows it for now.', { move: [0, 1], carry: 'say', land: 'good' });
-        if (s.mode === 'book') { s.put(2, 'veg', { icon: 'fa-leaf' }); s.beat('It also writes it down.', { move: [1, 2], carry: 'note', land: 'good' }); }
+        if (s.mode === 'book') { s.put(2, 'fact', { icon: s.words.icon }); s.beat('It also writes it down.', { move: [1, 2], carry: 'note', land: 'good' }); }
         return;
       }
       if (id === 'day') { s.slept = s.told; s.drop(1); s.beat('A new day. It starts with a clear head.', { land: 'miss', at: 1 }); return; }
-      s.beat('“What should I cook?”', { move: [0, 1], carry: 'say' });
-      if (!s.get(1, 'veg') && s.get(2, 'veg')) {
+      s.beat('“{q}”', { move: [0, 1], carry: 'say' });
+      if (!s.get(1, 'fact') && s.get(2, 'fact')) {
         s.beat('It checks what it wrote down.', { move: [1, 2], carry: 'ask' });
-        s.put(1, 'veg', { icon: 'fa-leaf' });
-        s.beat('“Vegetarian.” Now it knows again.', { move: [2, 1], carry: 'note', land: 'good' });
+        s.put(1, 'fact', { icon: s.words.icon });
+        s.beat('“{Fact}.” Now it knows again.', { move: [2, 1], carry: 'note', land: 'good' });
       }
-      const knows = !!s.get(1, 'veg');
-      s.beat(knows ? 'A dinner that suits you.' : s.told ? 'It has forgotten all about it.' : 'You have not told it anything yet.', { move: [1, 0], carry: 'say', land: knows ? 'good' : 'bad', result: knows ? ok('Vegetable curry') : bad('Beef stew') });
+      const knows = !!s.get(1, 'fact');
+      s.beat(knows ? '{a} that suits you.' : s.told ? 'It has forgotten all about it.' : 'You have not told it anything yet.', { move: [1, 0], carry: 'say', land: knows ? 'good' : 'bad', result: knows ? ok(s.text('{good}')) : bad(s.text('{bad}')) });
       if (knows && s.slept) s.done = true;
     },
     plug(s) {
       if (s.tools === 3) s.reset();
-      const [name, icon] = TOOLS[s.view][s.tools];
+      const [name, icon] = ((s.view === 'story' && s.lesson.items && s.lesson.items.plug) || TOOLS[s.view])[s.tools];
       s.tools++;
       s.put(2, name, { icon });
       s.links += s.mode === 'own' ? 3 : 1;
@@ -54,7 +54,7 @@ JB.module('pg.aiAgents.parts.LabRulesMemory', (JB) => {
       work('It sorts and files. Easy to undo, so no need to ask.', 'good');
       if (s.mode === 'never') {
         work('Then it {bins} 40 old {things}.', 'bad');
-        s.beat('Your concert ticket was one of them.', { land: 'bad', at: 0, result: bad('Ticket gone') });
+        s.beat('Your {ticket} was one of them.', { land: 'bad', at: 0, result: bad('Ticket gone') });
         return;
       }
       count(1);

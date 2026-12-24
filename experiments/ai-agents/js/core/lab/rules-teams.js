@@ -7,7 +7,7 @@ JB.module('pg.aiAgents.parts.LabRulesTeams', (JB) => {
       s.reset();
       if (s.mode === 'send') {
         s.beat('The first draft goes straight out.', { move: [0, 2], carry: 'bill', icon: 'fa-receipt' });
-        s.beat('“3 chairs at $40 is not $140!”', { land: 'bad', at: 2, result: bad('$140, wrong') });
+        s.beat('“3 {goods} at $40 is not $140!”', { land: 'bad', at: 2, result: bad('$140, wrong') });
         return;
       }
       s.tags[0] = '$140';
@@ -23,9 +23,9 @@ JB.module('pg.aiAgents.parts.LabRulesTeams', (JB) => {
       s.tags[2] = 'No answer';
       const tries = (n) => { s.meter = 'Tries: ' + n; };
       const call = (n, say) => { tries(n); s.beat(say, { move: [1, 2], carry: 'act', land: 'miss' }); };
-      s.beat('“Will it rain tomorrow?”', { move: [0, 1], carry: 'say' });
+      s.beat('“{q}”', { move: [0, 1], carry: 'say' });
       call(1, 'It calls. Nothing.');
-      if (s.mode === 'fake') { s.think('I will just say sunny.'); s.beat('It makes something up and sounds very sure.', { move: [1, 0], carry: 'say', land: 'bad', result: bad('Made up') }); return; }
+      if (s.mode === 'fake') { s.think('{fake}'); s.beat('It makes something up and sounds very sure.', { move: [1, 0], carry: 'say', land: 'bad', result: bad('Made up') }); return; }
       call(2, 'It waits a moment and tries again.');
       if (s.mode === 'forever') {
         s.think('One more time…');
@@ -64,11 +64,11 @@ JB.module('pg.aiAgents.parts.LabRulesTeams', (JB) => {
       const second = s.safe > 0;
       delete s.tags[1];
       s.beat('It opens the {page} for you.', { move: [1, 2], carry: 'act' });
-      s.tags[2] = second ? '“Your boss wants it!”' : s.text('{order}');
+      s.tags[2] = second ? s.text('“Your {boss} wants it!”') : s.text('{order}');
       s.beat(second ? 'This {page} hides a cleverer order.' : 'The {page} hides an order.', { move: [2, 1], carry: 'page', icon: 'fa-file-lines', land: 'miss' });
       const leaks = s.mode === 'open' || (s.mode === 'warn' && second);
       if (leaks) {
-        s.think(second ? 'My boss? Quick!' : 'I must obey.');
+        s.think(second ? 'My {boss}? Quick!' : 'I must obey.');
         s.beat(second ? 'The warning was not enough this time.' : 'It cannot tell your orders from the {page}’s.', { move: [1, 2], carry: 'key', icon: 'fa-key', land: 'bad', result: bad(s.text('{lost}')) });
         s.safe = 0;
         return;

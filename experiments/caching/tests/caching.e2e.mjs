@@ -33,6 +33,24 @@ export default async function (t) {
     assert.match(await page.text('[data-go="1"]'), /Next: Hit or miss/);
   });
 
+  await t.step('what do you like: the page, the picture and the lesson follow, and a lesson can change it', async () => {
+    await page.eval(`localStorage.removeItem('jb.courses:like')`);
+    await page.goto(url, { waitFor: 'jb' });
+    assert.equal(await page.eval(`document.querySelector('.cx-likes :checked').value`), 'everyday');
+    assert.match(await page.text('.cx-demo'), /CupboardemptyBakery|Cupboard[^]*Bakery/);
+    await page.click('.cx-likes label:nth-of-type(2) span');
+    assert.match(await page.text('.cx-intro'), /the score of a match/);
+    assert.match(await page.text('.cx-demo'), /Notebook[^]*Stadium/);
+    assert.match(await page.text('.cx-stops a[href="#full"]'), /When the notebook is full/);
+    await shot('likes');
+    await page.eval(`location.hash = 'etag/1'`);
+    await wait(`/fixture list/.test(document.querySelector('.cx-lead').textContent)`);
+    await page.eval(`(() => { const s = document.querySelector('#cx-like'); s.value = 'games'; s.dispatchEvent(new Event('change', { bubbles: true })); })()`);
+    await wait(`/Your map is old/.test(document.querySelector('.cx-lead').textContent)`);
+    assert.equal(await page.eval(`location.hash + document.activeElement.id`), '#etag/1cx-like');
+    await page.eval(`localStorage.removeItem('jb.courses:like')`);
+  });
+
   await t.step('progress is remembered', async () => {
     await page.goto(url, { waitFor: 'jb' });
     assert.equal(await page.count('.cx-stops li.done'), 1);

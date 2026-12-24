@@ -1,7 +1,8 @@
 /**
  * AI Agents course content. Same shape as every course (see ../../README.md,
  * "Courses"): story, try, check, recap. `talks` leaves room for thought bubbles;
- * `holds` lists the nodes that keep things on a shelf.
+ * `holds` lists the nodes that keep things on a shelf. `fill` has the {words} that an
+ * example of ./likes/ can change; see ../../../shared/course/likes.js.
  */
 JB.module('pg.aiAgents.lessons', (JB) => {
   const LEVELS = [
@@ -19,7 +20,7 @@ JB.module('pg.aiAgents.lessons', (JB) => {
     ...JB.require('pg.aiAgents.parts.LessonsLevel4'),
   ];
   list.forEach((l) => { l.tips = [['If you use agents', l.use], ['If you build agents', l.build]]; if (l.empty == null) l.empty = ''; l.steps = l.live ? ['try', 'check', 'recap'] : ['story', 'try', 'check', 'recap']; });
-  const byId = (id) => list.find((l) => l.id === id) || null;
-  const inLevel = (n) => list.filter((l) => l.level === n);
-  return { LEVELS, WORDS, list, byId, inLevel };
+  const { Sports, Movies, Music, Games } = JB.pg.aiAgents.likes;
+  const likes = { everyday: { start: 'a dinner booking', want: 'a table for tonight' }, sports: Sports, movies: Movies, music: Music, games: Games };
+  return Object.assign({ LEVELS, WORDS }, JB.require('course.likes').wardrobe(list, likes));
 });

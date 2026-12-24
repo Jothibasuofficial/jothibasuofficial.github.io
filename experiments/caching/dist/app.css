@@ -10,6 +10,14 @@
 .cx-hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; gap: 40px; padding: clamp(32px, 7vh, 72px) 0 clamp(36px, 7vh, 72px); }
 .cx-hero h1 { font-size: clamp(2.1rem, 4.4vw, 3.3rem); }
 .cx-hero p { margin: 18px 0 26px; font-size: 1.06rem; color: var(--jb-muted); max-width: 44ch; }
+.cx-hero .cx-intro { margin-bottom: 22px; }
+/* What do you like? */
+.cx-likes { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; margin: 0 0 26px; padding: 0; border: 0; }
+.cx-likes legend { margin-bottom: 10px; padding: 0; font-size: 0.95rem; font-weight: 700; }
+.cx-likes span { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--jb-line-strong); background: var(--jb-elevated); color: var(--jb-muted); font-size: 0.86rem; font-weight: 700; cursor: pointer; transition: color var(--jb-t-fast), border-color var(--jb-t-fast), background var(--jb-t-fast); }
+.cx-likes span:hover { color: var(--jb-text); border-color: var(--jb-accent); }
+.cx-likes :checked + span { color: var(--jb-accent); border-color: var(--jb-accent); background: color-mix(in srgb, var(--jb-accent) 9%, var(--jb-elevated)); box-shadow: inset 0 0 0 1px var(--jb-accent); }
+.cx-likes :focus-visible + span { outline: 2px solid var(--jb-accent); outline-offset: 3px; }
 .cx-hero .cx-progress { display: flex; align-items: center; gap: 12px; margin: 22px 0 0; font-size: 0.85rem; font-weight: 600; }
 .cx-progress .jb-meter { width: 110px; flex: none; }
 .cx-level { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 24px 40px; padding: 30px 0; border-top: 1px solid var(--jb-line); }
@@ -33,7 +41,11 @@
 .cx-back { display: inline-flex; align-items: center; gap: 8px; justify-self: start; transition: color var(--jb-t-fast); }
 .cx-back i { transition: transform 0.3s var(--jb-ease); }
 .cx-back:hover { color: var(--jb-text); } .cx-back:hover i { transform: translateX(-3px); }
-.cx-where { justify-self: end; }
+.cx-where { justify-self: end; display: flex; align-items: center; gap: 14px; white-space: nowrap; }
+.cx-like { position: relative; } .cx-like span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.cx-like i { position: absolute; left: 12px; top: 50%; width: 16px; translate: 0 -50%; text-align: center; font-size: 0.8rem; pointer-events: none; }
+.cx-like select { appearance: none; -webkit-appearance: none; min-height: 34px; padding: 0 28px 0 34px; border: 1px solid var(--jb-line-strong); border-radius: 999px; color: var(--jb-text); font: inherit; font-weight: 700; cursor: pointer; background: var(--jb-elevated) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23888' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5'/%3E%3C/svg%3E") no-repeat right 11px center / 11px; transition: border-color var(--jb-t-fast); }
+.cx-like select:hover { border-color: var(--jb-accent); } .cx-like select:focus-visible { outline: 2px solid var(--jb-accent); outline-offset: 2px; }
 .cx-segs { display: flex; gap: 6px; }
 .cx-segs li { flex: 1; text-align: center; font-size: 0.72rem; color: var(--jb-subtle); }
 .cx-segs li::before { content: ''; display: block; height: 5px; margin-bottom: 6px; border-radius: 5px; background: linear-gradient(var(--jb-accent), var(--jb-accent)) left / 0% 100% no-repeat var(--jb-line); transition: background-size 0.5s var(--jb-ease-out); }

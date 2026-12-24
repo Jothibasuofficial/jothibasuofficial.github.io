@@ -98,3 +98,8 @@ test('final lesson: only renewing early meets the goal at high load', () => {
   assert.ok(p95('off') > 500 && p95('none') > 50 && p95('lock') > 50, [p95('off'), p95('none'), p95('lock')].join());
   assert.ok(p95('early') < 50, String(p95('early')));
 });
+
+require('../../tests/helpers/likes')(JB, JB.pg.caching, {
+  mine: /bread|loaf|bak(e|er|ery)\b|cupboard|cheese|cookie|recipe|\bjam\b|cake|shared shelf|\begg\b/i,
+  paths: Object.fromEntries(Object.entries(PATHS).map(([id, [good]]) => [id, good])),
+});

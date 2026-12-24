@@ -4,8 +4,8 @@ JB.dom.ready(() => {
   M.app = JB.course.start({
     key: 'jb.ai-agents.course', name: 'AI Agents Course',
     title: 'Learn AI agents, one small step at a time',
-    intro: 'What happens when an AI stops only talking and starts doing things. Start with a dinner booking, finish by running a team of agents.',
+    intro: 'What happens when an AI stops only talking and starts doing things. Start with {start}, finish by running a team of agents.',
     lessons: M.lessons, Sim: M.Sim, Live: M.LiveTeam,
-    hello: { say: 'You want a table for tonight.', mode: 'agent', actions: ['book'] },
+    hello: { say: 'You want {want}.', mode: 'agent', actions: ['book'] },
   });
 });

@@ -1,8 +1,8 @@
 /**
  * course.start(course): runs a whole course in #main. Routes between the course
  * page (#course) and a lesson step (#hit/2), and remembers finished lessons.
- *   { key, name, title, intro, lessons: { LEVELS, list, byId, inLevel }, Sim, Live, hello: { say, mode, actions } }
- * See README.md, "Courses".
+ *   { key, name, title, intro, lessons: { LEVELS, likes, wear, … }, Sim, Live, hello: { say, mode, actions } }
+ * `intro` and `hello.say` may use the {start} and {want} of a like. See docs/courses.md.
  */
 JB.module('course.start', (JB) => {
   const CourseAppLesson = JB.require('course.parts.AppLesson');
@@ -15,8 +15,7 @@ JB.module('course.start', (JB) => {
       const { qs, h, esc } = JB.dom;
       Object.assign(this, { qs, h, esc });
       this.M = JB.course;
-      const { LEVELS, list, byId, inLevel } = this.course.lessons;
-      Object.assign(this, { LEVELS, list, byId, inLevel });
+      this.LEVELS = this.course.lessons.LEVELS; // list, byId and inLevel depend on what the visitor likes, see app/likes.js
       this.store = new JB.core.Store(this.course.key);
       this.done = new Set(this.store.get('done', []).filter(this.byId));
       this.root = this.qs('#main');

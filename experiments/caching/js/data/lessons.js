@@ -5,7 +5,8 @@
  *   check   one question
  *   recap   one sentence, the real term, code and tips
  * `nodes` are [art, name] pairs from left to right. Words in {braces} are filled
- * in by the simulation, so one script can speak both "bakery" and "server".
+ * in by the simulation, so one script can speak both "bakery" and "server". The other everyday
+ * pictures a visitor can choose are in ./likes/; see ../../../shared/course/likes.js.
  */
 JB.module('pg.caching.lessons', (JB) => {
   const LEVELS = [
@@ -36,7 +37,7 @@ JB.module('pg.caching.lessons', (JB) => {
     ...JB.require('pg.caching.parts.LessonsLevel4'),
   ];
   list.forEach((l) => { l.nodes = Object.assign({}, NODES, l.nodes); l.tips = [['If you build screens', l.ui], ['If you build servers', l.backend]]; l.steps = l.live ? ['try', 'check', 'recap'] : ['story', 'try', 'check', 'recap']; });
-  const byId = (id) => list.find((l) => l.id === id) || null;
-  const inLevel = (n) => list.filter((l) => l.level === n);
-  return { LEVELS, WORDS, ITEMS, list, byId, inLevel };
+  const { Sports, Movies, Music, Games } = JB.pg.caching.likes;
+  const likes = { everyday: { start: 'a loaf of bread', want: 'some bread' }, sports: Sports, movies: Movies, music: Music, games: Games };
+  return Object.assign({ LEVELS, WORDS, ITEMS }, JB.require('course.likes').wardrobe(list, likes));
 });

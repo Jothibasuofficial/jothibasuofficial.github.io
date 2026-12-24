@@ -11,7 +11,7 @@ JB.module('pg.caching.Sim', (JB) => {
     static get config() { return { words: WORDS, seed: SEED, rules: RULES }; }
     start() { this.version = 1; this.tries = 0; this.hits = 0; this.trips = 0; this.found = new Set(); }
     setMode(mode) { super.setMode(mode); if (this.lesson.id === 'full') mark(this); }
-    item(key) { return ITEMS[this.view][key] || ITEMS[this.view].a; }
+    item(key) { const all = (this.view === 'story' && this.lesson.items) || ITEMS[this.view]; return all[key] || all.a; }
     get icon() { return (this.lesson.icon || {})[this.view] || this.item('a')[1]; }
     result(fast, ok, label) { return { fast, ok: ok !== false, label: label || (fast ? this.words.fast : this.words.slow) }; }
 

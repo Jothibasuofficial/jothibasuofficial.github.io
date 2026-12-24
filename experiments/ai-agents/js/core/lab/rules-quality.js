@@ -49,7 +49,7 @@ JB.module('pg.aiAgents.parts.LabRulesQuality', (JB) => {
       if (s.mode === 'real') {
         s.beat('{goes}', { move: [0, 2], carry: 'act' });
         s.drop(2, 'photos');
-        s.beat('{oops}', { land: 'bad', at: 2, result: bad('Photos gone') });
+        s.beat('{oops}', { land: 'bad', at: 2, result: bad(s.text('{gone}')) });
         return;
       }
       FILES.forEach(([k, icon]) => s.put(1, k, { icon }));

@@ -29,6 +29,18 @@ export default async function (t) {
     assert.match(await page.text('[data-go="1"]'), /Next: Give it hands/);
   });
 
+  await t.step('another example changes the exercise too, and keeps what was reached', async () => {
+    await page.eval(`location.hash = 'memory/2'`);
+    await wait(`/dinner ideas/.test(document.querySelector('.cx-goal').textContent)`);
+    await page.click('[data-mode="book"]');
+    for (const act of ['tell', 'day', 'ask']) { await page.click('[data-act="' + act + '"]'); }
+    await wait(`document.querySelector('.cx-goal.met')`);
+    await page.eval(`(() => { const s = document.querySelector('#cx-like'); s.value = 'movies'; s.dispatchEvent(new Event('change', { bubbles: true })); })()`);
+    await wait(`/film ideas/.test(document.querySelector('.cx-goal.met').textContent)`);
+    assert.match(await page.text('.cx-actions'), /Say you love comedies/);
+    await page.eval(`localStorage.removeItem('jb.courses:like')`);
+  });
+
   await t.step('a wrong step in the agent loop gives a hint', async () => {
     await page.eval(`location.hash = 'loop/2'`);
     await wait(`document.querySelector('[data-act="finish"]')`);

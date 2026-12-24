@@ -4,7 +4,7 @@ JB.module('course.parts.AppLesson', (JB) => {
 
   class CourseAppLesson extends CourseAppHome {
     /* ---------- lesson ---------- */
-    openLesson(l, step) {
+    openLesson(l, step, reached) {
       if (!this.player || this.player.opts.lesson !== l) {
         this.close();
         this.root.innerHTML = '<div class="cx-player"></div>';
@@ -15,6 +15,8 @@ JB.module('course.parts.AppLesson', (JB) => {
         this.player.on('finish', () => { location.hash = after ? after.id : 'course'; });
         this.player.on('done', ((...a) => this.finished(...a)));
         this.player.mount();
+        if (reached) this.player.reached = reached;
+        this.qs('.cx-where').append(this.likePicker());
         document.title = l.title + ' | ' + this.course.name + ' | Jothibasu';
       }
       this.player.show(Math.min(Math.max(1, step || 1), l.steps.length) - 1);
