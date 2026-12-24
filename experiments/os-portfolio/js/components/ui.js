@@ -54,10 +54,10 @@ function el(html) {
   return t.content.firstChild;
 }
 
-// Tech name → brand icon slug (icons live in ../../2019/img/brands)
+// Tech name → chip with its logo (paths come from techLogo in ../../assets/js/projects/lookup.js)
 function techChip(t) {
-  var m = (typeof TECH_META !== 'undefined' && TECH_META[t]) || {};
-  var icon = m.svg ? '<img loading="lazy" decoding="async" src="' + skillIcon(m.svg) + '" alt="" width="14" height="14">' : '<i class="mono">' + esc(t.charAt(0)) + '</i>';
+  var src = typeof techLogo === 'function' ? techLogo(t) : '';
+  var icon = src ? '<img loading="lazy" decoding="async"' + (TECH_META[t].ink ? ' class="ink"' : '') + ' src="' + ROOT + src + '" alt="" width="14" height="14">' : '<i class="mono">' + esc(t.charAt(0)) + '</i>';
   return '<span class="chip">' + icon + esc(t) + '</span>';
 }
 

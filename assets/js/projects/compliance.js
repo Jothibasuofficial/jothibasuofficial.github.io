@@ -18,8 +18,26 @@ PROJECT_CATALOG.push({
     ['Compliance dashboard', 'Clients, screenings, monitored cases and upcoming actions on one screen.', 'dashboard|Clients,Screenings,Monitoring,Upcoming']
   ],
   responsibilities: ['Built from scratch to production', 'Architecture, full-stack development and AWS deployment', 'Product design in Sketch, handed off through Zeplin'],
-  engineering: ['MERN stack end to end: MongoDB, Express, React and Node.js', 'Hosted on AWS and running in production', 'Refinitiv World-Check One integration for screening', 'Monitoring service that re-checks clients and raises alerts when something changes', 'Credit-based scanning, with a history of every search', 'CDD reports generated as PDF documents', 'Enterprise-ready workflow with review stages, sign-off and activity logs', 'Interface designed in Sketch and specified in Zeplin'],
-  stack: { Frontend: ['React', 'JavaScript', 'HTML5', 'CSS3'], Backend: ['Node.js', 'Express'], Data: ['MongoDB'], Infrastructure: ['AWS'], Design: ['Sketch', 'Zeplin'] },
+  engineering: [
+    'MERN stack end to end: MongoDB, Express, React and Node.js',
+    'Hosted on AWS and running in production',
+    'Refinitiv World-Check One integration for screening',
+    'Monitoring service that re-checks clients and raises alerts when something changes',
+    'Credit-based scanning, with a history of every search',
+    'CDD reports generated as PDF documents',
+    'Enterprise-ready workflow with review stages, sign-off and activity logs',
+    'Risk scoring across customer, geography, service, industry and delivery channel',
+    'Reminders ahead of ID expiry and checks that are due',
+    'Interface designed in Sketch and specified in Zeplin'
+  ],
+  stack: {
+    Frontend: ['React', 'JavaScript', 'HTML5', 'CSS3'],
+    Backend: ['Node.js', 'Express'],
+    Data: ['MongoDB'],
+    Infrastructure: ['AWS'],
+    Design: ['Sketch', 'Photoshop', 'Adobe XD', 'Zeplin'],
+    Tools: ['Git', 'npm', 'Postman', 'VS Code']
+  },
   link: 'https://compliancebox.co', linkLabel: 'Visit compliancebox.co',
   cover: 'assets/images/projects/compliance-box/demo.jpg',
   images: ['hero.png', 'dashboard.png', 'cdd-dashboard.png', 'workflow.png'].map(function (f) { return 'assets/images/projects/compliance-box/' + f; })

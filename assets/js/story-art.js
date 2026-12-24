@@ -10,6 +10,7 @@ JB.module('caseArt.storyArt', (JB) => {
   var ART = {
     ...JB.require('caseArt.parts.StoryArtScenesProducts'),
     ...JB.require('caseArt.parts.StoryArtScenesHealth'),
+    ...JB.require('caseArt.parts.StoryArtScenesEducation'),
     ...JB.require('caseArt.parts.StoryArtScenesPlatforms'),
   };
 

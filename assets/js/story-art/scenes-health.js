@@ -22,13 +22,13 @@ JB.module('caseArt.parts.StoryArtScenesHealth', (JB) => {
       o += path('M330 250C350 230 360 196 378 214S404 256 424 208 452 188 470 228', 14, ink.C, 4);
       o += g(30, '<circle cx="470" cy="228" r="7" fill="' + ink.C + '"/>');
       o += g(34, box(330, 286, 140, 54, 12, 'color-mix(in srgb,' + ink.C + ' 14%,' + CARD + ')', 'transparent') + t(346, 310, 'Report ready', 13, 700) + t(346, 328, 'HbA1c · 6.4%', 12, 500, MUT));
-      var n = [[40, 90, 'Lab report ready', 'Uploaded to your account', 24], [500, 150, 'Reading in range', 'Great job today', 44], [40, 230, 'Gokul viewed your report', 'Shared securely', 62], [500, 290, 'Ragu left a note', 'Review in app', 76]];
+      var n = [[40, 90, 'Lab report ready', 'Uploaded to your account', 24], [500, 150, 'Time for your pill', 'Night dose · 8:00 PM', 44], [40, 230, 'Gokul viewed your report', 'Shared securely', 62], [500, 290, 'Ragu left a note', 'Review in app', 76]];
       n.forEach(function (a) {
         var l = a[0] < 300;
         o += g(a[4], '<g class="float">' + box(a[0], a[1], 250, 62, 14) + '<circle cx="' + (a[0] + 28) + '" cy="' + (a[1] + 31) + '" r="14" fill="' + ink.C + '"/>' + check(a[0] + 28, a[1] + 32, '#fff', .75) + t(a[0] + 52, a[1] + 28, a[2], 14, 700) + t(a[0] + 52, a[1] + 47, a[3], 12, 500, MUT) + '</g>');
         o += '<path d="M' + (l ? a[0] + 250 : a[0]) + ' ' + (a[1] + 31) + 'L' + (l ? 310 : 490) + ' ' + (a[1] + 31 < 190 ? 150 : 250) + '" stroke="' + LINE + '" stroke-dasharray="4 5" style="animation:sa-s' + a[4] + ' 10s infinite both"/>';
       });
-      return scene(o, ['Log readings', 'See trends', 'Get alerts', 'Share care']);
+      return scene(o, ['Log readings', 'See trends', 'Get reminders', 'Share care']);
     },
     glims: function () {
       var X = [110, 300, 500, 690], o = '';

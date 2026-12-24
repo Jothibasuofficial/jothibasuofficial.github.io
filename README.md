@@ -8,6 +8,7 @@ The site is made of small files, each with one job and under 100 lines. A build 
 |---|---|
 | Home page | `src/home/html`, `src/home/css`, `src/home/js` (not `index.html`, it is generated) |
 | Projects, playground catalogue | `assets/js/projects/`, `assets/js/playgrounds/` |
+| Technology logos | `assets/images/brands/` (older ones stay in `2019/img/brands/`), named in `TECH_META` in `assets/js/projects/lookup.js` |
 | Case study drawings and sections | `assets/js/story-art/`, `case-art/`, `eng-art.js`, `case-sections/`, `assets/css/case-study/` |
 | Labs | `experiments/`, see its [README](experiments/README.md) |
 

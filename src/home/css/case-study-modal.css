@@ -54,7 +54,7 @@
 .cs-tech { display: flex; flex-wrap: wrap; gap: .5rem; }
 .tech { display: inline-flex; align-items: center; gap: .5rem; font-size: .8rem; font-weight: 700; padding: .45rem .8rem .45rem .6rem; border-radius: 10px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-main); cursor: pointer; transition: all .3s var(--ease-pro); }
 .tech:hover { border-color: var(--accent-pink); color: var(--accent-pink); transform: translateY(-2px); }
-.tech img { width: 18px; height: 18px; object-fit: contain; } .tech .mono { width: 18px; height: 18px; border-radius: 5px; background: color-mix(in srgb, var(--accent-blue) 15%, transparent); color: var(--accent-blue); display: grid; place-items: center; font-size: .65rem; font-weight: 800; }
+.tech img { width: 18px; height: 18px; object-fit: contain; } .dark img.ink { filter: invert(1); } .tech .mono { width: 18px; height: 18px; border-radius: 5px; background: color-mix(in srgb, var(--accent-blue) 15%, transparent); color: var(--accent-blue); display: grid; place-items: center; font-size: .65rem; font-weight: 800; }
 .tech small { font: 600 .62rem 'JetBrains Mono', monospace; color: var(--text-muted); margin-left: .15rem; }
 .cs-hint { font-size: .78rem; color: var(--text-muted); margin-top: 1rem; }
 .cs-shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }

@@ -305,8 +305,8 @@ button:not(:disabled), [role="button"], summary, select { cursor: pointer; }
 .pcard .kind { position: absolute; left: 10px; top: 10px; font-size: .62rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; padding: .22rem .6rem; border-radius: 999px; background: rgba(255,255,255,.9); color: #0f172a; backdrop-filter: blur(6px); }
 .pcard h3 { font-size: 1.35rem; font-weight: 800; letter-spacing: -.02em; }
 .pcard .cat { font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-blue); margin: .3rem 0 .9rem; }
-.pcard p.sum { font-size: .88rem; color: var(--text-muted); line-height: 1.65; flex: 1; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 1.1rem; }
-.pcard .mini { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1.1rem; }
+.pcard p.sum { font-size: .88rem; color: var(--text-muted); line-height: 1.65; flex: none; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 1.1rem; }
+.pcard .mini { display: flex; flex-wrap: wrap; gap: .4rem; margin: auto 0 1.1rem; }
 .pcard .mini span { font: 600 .66rem 'JetBrains Mono', monospace; padding: .2rem .55rem; border-radius: 6px; border: 1px solid var(--border-color); color: var(--text-muted); background: var(--bg-main); }
 .pcard .go { font-size: .78rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-blue); display: inline-flex; gap: .6rem; align-items: center; }
 .pcard .go i { transition: transform .35s var(--ease-pro); } .pcard:hover .go i { transform: translateX(6px); }
@@ -481,7 +481,7 @@ html { -webkit-text-size-adjust: 100%; }
 .cs-tech { display: flex; flex-wrap: wrap; gap: .5rem; }
 .tech { display: inline-flex; align-items: center; gap: .5rem; font-size: .8rem; font-weight: 700; padding: .45rem .8rem .45rem .6rem; border-radius: 10px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-main); cursor: pointer; transition: all .3s var(--ease-pro); }
 .tech:hover { border-color: var(--accent-pink); color: var(--accent-pink); transform: translateY(-2px); }
-.tech img { width: 18px; height: 18px; object-fit: contain; } .tech .mono { width: 18px; height: 18px; border-radius: 5px; background: color-mix(in srgb, var(--accent-blue) 15%, transparent); color: var(--accent-blue); display: grid; place-items: center; font-size: .65rem; font-weight: 800; }
+.tech img { width: 18px; height: 18px; object-fit: contain; } .dark img.ink { filter: invert(1); } .tech .mono { width: 18px; height: 18px; border-radius: 5px; background: color-mix(in srgb, var(--accent-blue) 15%, transparent); color: var(--accent-blue); display: grid; place-items: center; font-size: .65rem; font-weight: 800; }
 .tech small { font: 600 .62rem 'JetBrains Mono', monospace; color: var(--text-muted); margin-left: .15rem; }
 .cs-hint { font-size: .78rem; color: var(--text-muted); margin-top: 1rem; }
 .cs-shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }

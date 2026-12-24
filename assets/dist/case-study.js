@@ -265,10 +265,10 @@ JB.module('caseArt.parts.CaseArtScenesPeople', (JB) => {
       return o + bell(318, 46, 2.05);
     },
     /* only the people you choose */
-    share: function () {
-      var o = doc(34, 62, 124, 156, 0) + a('up', .1, sk(54, 92, 50, tint(C, 50), 9) + sk(54, 116, 84) + sk(54, 134, 64)) + a('pop', .4, r(76, 170, 40, 32, 8, C) + ln('M85 170v-7a11 11 0 0 1 22 0v7', C, 4) + dot(96, 185, 4, K));
+    share: function (p) {
+      var L = split(p[0], 'Family,Doctor,Others'), o = doc(34, 62, 124, 156, 0) + a('up', .1, sk(54, 92, 50, tint(C, 50), 9) + sk(54, 116, 84) + sk(54, 134, 64)) + a('pop', .4, r(76, 170, 40, 32, 8, C) + ln('M85 170v-7a11 11 0 0 1 22 0v7', C, 4) + dot(96, 185, 4, K));
       [58, 140, 222].forEach(function (y, i) { var on = i < 2; o += on ? draw('M158 140C212 140 206 ' + y + ' 262 ' + y, .7 + i * .35, .5) : '<path d="M158 140C212 140 206 ' + y + ' 262 ' + y + '" fill="none" stroke="' + LINE + '" stroke-width="2.500" stroke-dasharray="4 7" stroke-linecap="round"/>'; o += face(288, y, 24, on ? C : MUT, .2 + i * .1) + (on ? tick(308, y + 17, 1.25 + i * .35, OK, 10) : ''); });
-      return o + a('up', 1.2, t(322, 54, 'Family', 13.5, 700) + t(322, 136, 'Doctor', 13.5, 700) + t(322, 218, 'Others', 13.5, 600, MUT));
+      return o + a('up', 1.2, t(322, 54, L[0], 13.5, 700) + t(322, 136, L[1], 13.5, 700) + t(322, 218, L[2] || 'Others', 13.5, 600, MUT));
     },
     /* the line against its healthy range */
     glucose: function (p) {
@@ -345,6 +345,52 @@ JB.module('caseArt.parts.CaseArtScenesNumbers', (JB) => {
   };
 });
 
+/* ---- assets/js/case-art/scenes-daily.js ---- */
+/** Scenes: daily habits, from pills to lessons. */
+JB.module('caseArt.parts.CaseArtScenesDaily', (JB) => {
+  const { C, K, LINE, a, card, t, tick, split, MUT, dot, draw, tint, ln, sk, r, OK, WARN, BAD, BG, TXT, bell } = JB.require('caseArt.parts.CaseArtPen');
+
+  function capsule(x, y, col) { return '<g transform="rotate(-35 ' + x + ' ' + y + ')">' + r(x - 15, y - 7, 30, 14, 7, tint(col, 30)) + '<path d="M' + x + ' ' + (y - 7) + 'h8a7 7 0 0 1 0 14h-8z" fill="' + col + '"/></g>'; }
+
+  return {
+    /* the next dose rings, the taken ones are ticked */
+    reminder: function (p) {
+      var o = a('up', 0, card(40, 20, 236, 240));
+      split(p[0], 'Morning,Afternoon,Night').forEach(function (s, i) {
+        var y = 62 + i * 78, next = i === 2;
+        o += (i ? '<path d="M60 ' + (y - 39) + 'H256" stroke="' + LINE + '"/>' : '') + a('up', .1 + i * .1, dot(76, y, 21, tint(C, 12)) + capsule(76, y, C) + t(110, y - 1, s, 14.5, 700) + sk(110, y + 11, [70, 86, 58][i]));
+        o += next ? a('ring', 1.5, '<circle cx="244" cy="' + y + '" r="13" fill="none" stroke="' + C + '" stroke-width="3"/>') + a('pop', 1.3, dot(244, y, 5, C)) : tick(244, y, .5 + i * .4, OK, 12);
+      });
+      return o + draw('M258 218C286 218 296 190 296 164', 1.6, .3, C, 2.5) + a('up', 1.8, card(196, 100, 180, 62) + t(248, 128, p[1] || 'Time for your pill', 13, 800) + sk(248, 140, 84)) + bell(222, 131, 1.95);
+    },
+    /* one number finds its range */
+    bands: function (p) {
+      var L = split(p[1], 'Under,Normal,Over'), col = [WARN, OK, BAD], o = a('up', 0, card(36, 34, 328, 212) + t(60, 72, p[0] || 'Your range', 15, 800)) + a('pop', .3, t(200, 122, '21.3', 36, 800, TXT, 'middle'));
+      L.forEach(function (s, i) { o += '<g class="growx" style="--d:' + (.5 + i * .18) + 's;--t:.4s">' + r(60 + i * 94, 162, 91, 20, 6, tint(col[i], i === 1 ? 100 : 45)) + '</g>' + a('up', .6 + i * .18, t(105 + i * 94, 208, s, 12, i === 1 ? 800 : 600, i === 1 ? TXT : MUT, 'middle')); });
+      return o + '<g class="move" style="--d:1.2s;--dx:-108px"><path d="M200 158l-9-13h18z" fill="' + TXT + '"/></g>' + tick(258, 110, 1.9, OK, 11);
+    },
+    /* a shelf of courses, one is chosen */
+    courses: function (p) {
+      var o = '';
+      split(p[0], 'Basics,Core,Patterns,Streams').forEach(function (s, i) {
+        var x = 44 + (i % 2) * 162, y = 18 + Math.floor(i / 2) * 122 + (i % 2) * 12, on = i === 0;
+        o += a('up', i * .12, '<g class="sh">' + r(x, y, 150, 110, 16, on ? C : BG, on ? 'none' : LINE) + '</g>' + t(x + 16, y + 30, s, 14, 800, on ? K : TXT) + r(x + 16, y + 42, 118, 6, 3, on ? K : LINE, null, on ? 'opacity=".35"' : ''));
+        o += '<g class="growx" style="--d:' + (.6 + i * .15) + 's;--t:.6s">' + r(x + 16, y + 42, [84, 60, 38, 20][i], 6, 3, on ? K : C) + '</g>' + a('up', .2 + i * .12, ln('M' + (x + 75) + ' ' + (y + 68) + 'c-8-6-20-7-28-5v26c8-2 20-1 28 5 8-6 20-7 28-5V' + (y + 63) + 'c-8-2-20-1-28 5v26', on ? K : tint(C, 70), 2.4));
+      });
+      return o + a('ring', 1.5, r(44, 18, 150, 110, 16, 'none', C, 'stroke-width="3"')) + tick(184, 26, 1.4, OK, 14);
+    },
+    /* the ring closes as modules are finished */
+    progress: function (p) {
+      var o = a('up', 0, card(30, 34, 340, 212)) + '<circle cx="118" cy="136" r="54" fill="none" stroke="' + LINE + '" stroke-width="14"/>' + draw('M118 82a54 54 0 1 1-51.400 37.300', .3, 1.6, C, 14) + a('pop', 1.4, t(118, 144, '80%', 23, 800, TXT, 'middle')) + a('up', .1, t(118, 224, p[0] || 'Course', 13.5, 700, MUT, 'middle'));
+      split(p[1], 'Module 1,Module 2,Module 3').forEach(function (s, i) {
+        var y = 78 + i * 58;
+        o += a('up', .2 + i * .1, t(206, y, s, 14, 700) + sk(206, y + 13, 118, LINE, 8)) + '<g class="growx" style="--d:' + (.5 + i * .4) + 's;--t:.45s">' + sk(206, y + 13, [118, 118, 50][i], i < 2 ? OK : C, 8) + '</g>' + (i < 2 ? tick(344, y + 8, .95 + i * .4, OK, 10) : a('pop', 1.6, dot(344, y + 8, 5, WARN)));
+      });
+      return o;
+    },
+  };
+});
+
 /* ---- assets/js/case-art.js ---- */
 /* Case-study drawings.
    CapArt.scene('status|Sent,Testing,Ready')  one animated scene per capability (400 x 280)
@@ -358,9 +404,10 @@ JB.module('caseArt.CapArt', (JB) => {
     ...JB.require('caseArt.parts.CaseArtScenesChecks'),
     ...JB.require('caseArt.parts.CaseArtScenesPeople'),
     ...JB.require('caseArt.parts.CaseArtScenesNumbers'),
+    ...JB.require('caseArt.parts.CaseArtScenesDaily'),
   };
 
-  var ICON = { checklist: 'list-check', mapping: 'shuffle', scatter: 'magnifying-glass-chart', docscan: 'file-circle-check', sampling: 'braille', flow: 'arrows-turn-to-dots', signature: 'signature', request: 'comments', report: 'file-lines', idcheck: 'id-card', screening: 'user-shield', match: 'code-compare', gauge: 'gauge-high', alert: 'triangle-exclamation', monitor: 'heart-pulse', slots: 'folder-open', stages: 'user-check', dashboard: 'table-columns', library: 'folder', chart: 'chart-column', community: 'circle-nodes', status: 'bell', share: 'user-lock', glucose: 'chart-line', invoice: 'receipt', kanban: 'arrow-right-arrow-left', roles: 'key', layout: 'object-group', qr: 'qrcode', subs: 'toggle-on', brand: 'swatchbook', gallery: 'images', responsive: 'laptop-code' };
+  var ICON = { checklist: 'list-check', mapping: 'shuffle', scatter: 'magnifying-glass-chart', docscan: 'file-circle-check', sampling: 'braille', flow: 'arrows-turn-to-dots', signature: 'signature', request: 'comments', report: 'file-lines', idcheck: 'id-card', screening: 'user-shield', match: 'code-compare', gauge: 'gauge-high', alert: 'triangle-exclamation', monitor: 'heart-pulse', slots: 'folder-open', stages: 'user-check', dashboard: 'table-columns', library: 'folder', chart: 'chart-column', community: 'circle-nodes', status: 'bell', share: 'user-lock', glucose: 'chart-line', invoice: 'receipt', kanban: 'arrow-right-arrow-left', roles: 'key', layout: 'object-group', qr: 'qrcode', subs: 'toggle-on', brand: 'swatchbook', gallery: 'images', responsive: 'laptop-code', reminder: 'pills', bands: 'weight-scale', courses: 'book-open', progress: 'chart-pie' };
 
   function parse(s) { var p = String(s || '').split('|'); return { k: S[p[0]] ? p[0] : 'checklist', p: p.slice(1) }; }
   return {
@@ -409,11 +456,18 @@ JB.module('caseArt.EngArt', () => {
     access: function () { return [16, 42, 68].map(function (y, i) { var on = i !== 1; return g('pop', i * .1, c('n', 18, y, 8) + c(on ? 'b' : 'q', 18, y, 3)) + p(on ? 'k' : 'l', 'M28 ' + y + (on ? 'H88' : 'H56'), .4 + i * .2, .4) + (on ? run('M28 ' + y + 'H88', .8 + i * .2, .6) : p('l', 'M60 36l10 12M70 36L60 48', .8, .3)) + p('l', box(90, y - 9, 30, 18, 5), .2 + i * .1, .5); }).join(''); },
     scan: function () { return p('k', 'M36 24V10h14M82 10h14v14M96 60v14H82M50 74H36V60', 0, .6) + g('fade', .4, '<path class="q" d="M46 20h14v14H46zM72 20h14v14H72zM46 50h14v14H46zM72 50h6v6h-6zM80 58h6v6h-6zM64 38h6v6h-6zM74 40h10v4H74z"/>') + '<g class="scan" style="--d:.6s;--dy:52px"><path class="k" d="M30 16h72"/></g>'; },
     cubes: function () { function q(x, y, d, k) { return g('drop', d, '<path class="' + (k ? 'k' : 'l') + ' solid" d="M' + x + ' ' + y + 'l17-9 17 9v18l-17 9-17-9z"/><path class="' + (k ? 'k' : 'l') + '" d="M' + x + ' ' + y + 'l17 9 17-9M' + (x + 17) + ' ' + (y + 9) + 'v18"/>'); } return q(26, 46, 0) + q(72, 46, .18) + q(49, 17, .4, 1); },
+    card: function () { return p('l', box(16, 16, 78, 52, 9), 0, .9) + p('k', 'M16 34h78', .5, .4) + p('l', 'M26 54h20', .8, .3) + g('pop', .9, c('n', 98, 56, 17)) + p('k', 'M90 56l6 6 11-12', 1.2, .4) + g('ring', 1.4, c('k', 98, 56, 17)); },
+    reminder: function () { return p('l', 'M66 14a30 30 0 1 0 .1 0', 0, .9) + p('k', 'M66 26v18l12 8', .7, .5) + p('l', 'M40 12L28 22M92 12l12 10', .5, .3) + g('pop', 1.1, c('b', 66, 44, 3.5)) + g('ring', 1.3, c('k', 66, 44, 30)); },
+    list: function () { return [18, 42, 66].map(function (y, i) { return p('l', box(14, y - 8, 16, 16, 5), i * .12, .4) + p('k', 'M18 ' + y + 'l3 3 6-6', .6 + i * .3, .3) + p('l', 'M42 ' + y + 'h' + [74, 56, 66][i], .2 + i * .12, .5); }).join(''); },
+    share: function () { return p('l', 'M34 42L94 18M34 42L94 66', .2, .6) + g('pop', 0, c('n', 28, 42, 12) + c('b', 28, 42, 4)) + g('pop', .6, c('n', 100, 16, 10)) + g('pop', .75, c('n', 100, 68, 10)) + run('M28 42L100 16', .8, .7) + run('M28 42L100 68', 1.1, .7); },
+    archive: function () { return p('l', box(18, 14, 96, 18, 5), 0, .6) + p('l', 'M26 32v32a7 7 0 0 0 7 7h66a7 7 0 0 0 7-7V32', .25, .7) + g('pop', .8, '<rect class="n k" x="54" y="45" width="24" height="18" rx="4"/>') + p('k', 'M59 45v-4a7 7 0 0 1 14 0v4', 1, .3); },
+    tenants: function () { return [8, 50, 92].map(function (x, i) { return p('l', box(x, 14, 32, 40, 6), i * .15, .6) + g('pop', .5 + i * .12, c(i === 1 ? 'b' : 'q', x + 16, 30, 5)) + p('l', 'M' + (x + 9) + ' 44h14', .6, .3) + p('k', 'M' + (x + 16) + ' 54v18', .8 + i * .1, .3); }).join('') + p('l', 'M8 72h116', .4, .6); },
+    browser: function () { return p('l', box(12, 10, 108, 64, 9), 0, .9) + p('l', 'M12 28h108', .4, .4) + g('pop', .5, c('b', 23, 19, 2.6)) + g('pop', .6, c('q', 32, 19, 2.6)) + p('k', 'M46 42l-10 9 10 9M86 42l10 9-10 9M72 38l-12 26', .7, .7); },
     layout: function () { return p('l', box(8, 12, 72, 50, 7), 0, .8) + p('l', box(70, 26, 34, 46, 6), .3, .6) + p('l', box(100, 40, 22, 36, 5), .55, .5) + '<rect class="f fade" style="--d:.6s" x="16" y="20" width="46" height="13" rx="3"/>' + p('k', 'M16 42h24M16 50h16M78 38h18M106 52h10', .8, .4); }
   };
-  var RULES = [[/iso 27001|soc 2|certif/i, 'shield'], [/vpc|firewall/i, 'vpc'], [/\btls\b|encrypt|multi-factor/i, 'lock'], [/devsecops|pipeline|deploy|release/i, 'pipeline'], [/haproxy|load balanc/i, 'balance'], [/webrtc|real-time|realtime|socket/i, 'realtime'], [/kubernetes|container|docker/i, 'cubes'], [/react native|ios and android/i, 'mobile'], [/qr/i, 'scan'], [/role-based|access control/i, 'access'], [/mern|services alongside|spring/i, 'stack'], [/cluster|mongo|mysql|mariadb|sql/i, 'database'], [/redis|cach/i, 'cache'], [/gateway|integration/i, 'plug'], [/visual|insight/i, 'insight'], [/\bai\b/i, 'ai'], [/monitor|alerts/i, 'monitor'], [/credit/i, 'credits'], [/pdf|report|document/i, 'document'], [/sketch|zeplin|after effects|illustrator|photoshop|brand/i, 'design'], [/responsive|bootstrap/i, 'layout'], [/workflow|stage/i, 'workflow'], [/hosted|hosting|cloud|aws/i, 'cloud']];
+  var RULES = [[/payment/i, 'card'], [/remind/i, 'reminder'], [/multi-tenant/i, 'tenants'], [/archived|kept in one record/i, 'archive'], [/sharing/i, 'share'], [/one-time code/i, 'lock'], [/logins|policies|single actions/i, 'access'], [/xcode/i, 'pipeline'], [/insight|totals|side by side|visual reports/i, 'insight'], [/modules and topics|statuses|requests reviewed/i, 'list'], [/lab report status|report status|ticket status/i, 'realtime'], [/route 53/i, 'balance'], [/quickbooks/i, 'plug'], [/scoring/i, 'credits'], [/angular|handlebars|ant design|html5|web address/i, 'browser'], [/print layouts|tabbed layout|page structure/i, 'layout'], [/free for students/i, 'workflow'], [/iso 27001|soc 2|certif/i, 'shield'], [/vpc|firewall/i, 'vpc'], [/\btls\b|encrypt|multi-factor/i, 'lock'], [/devsecops|pipeline|deploy|release/i, 'pipeline'], [/haproxy|load balanc/i, 'balance'], [/webrtc|real-time|realtime|socket/i, 'realtime'], [/kubernetes|container|docker/i, 'cubes'], [/react native|ios and android/i, 'mobile'], [/qr/i, 'scan'], [/role-based|access control/i, 'access'], [/mern|j2ee|services alongside|spring/i, 'stack'], [/cluster|mongo|mysql|mariadb|sql/i, 'database'], [/redis|cach/i, 'cache'], [/gateway|integration/i, 'plug'], [/visual|insight/i, 'insight'], [/\bai\b/i, 'ai'], [/monitor|alerts/i, 'monitor'], [/credit/i, 'credits'], [/pdf|report|document/i, 'document'], [/sketch|zeplin|after effects|illustrator|photoshop|brand/i, 'design'], [/responsive|bootstrap/i, 'layout'], [/workflow|stage/i, 'workflow'], [/hosted|hosting|cloud|aws/i, 'cloud']];
   // left edge of each drawing, so it lines up with the text below it
-  var X = { shield: 35, vpc: 7, lock: 5, database: 9, ai: 14, pipeline: 9, stack: 25, cloud: 19, plug: 5, monitor: 30, credits: 13, document: 39, workflow: 7, design: 8, realtime: 5, cache: 7, balance: 7, mobile: 15, insight: 13, access: 9, scan: 29, cubes: 25, layout: 7 };
+  var X = { shield: 35, vpc: 7, lock: 5, database: 9, ai: 14, pipeline: 9, stack: 25, cloud: 19, plug: 5, monitor: 30, credits: 13, document: 39, workflow: 7, design: 8, realtime: 5, cache: 7, balance: 7, mobile: 15, insight: 13, access: 9, scan: 29, cubes: 25, layout: 7, card: 15, reminder: 27, list: 13, share: 15, archive: 17, tenants: 7, browser: 11 };
 
   function pick(s) { for (var i = 0; i < RULES.length; i++) if (RULES[i][0].test(s)) return RULES[i][1]; return 'workflow'; }
   return { keys: Object.keys(G), pick: pick, glyph: function (s) { var k = pick(s); return '<svg class="eg" viewBox="' + X[k] + ' 0 132 84" aria-hidden="true" focusable="false">' + G[k]() + '</svg>'; } };

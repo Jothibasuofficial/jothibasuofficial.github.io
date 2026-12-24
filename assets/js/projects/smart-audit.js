@@ -22,8 +22,29 @@ PROJECT_CATALOG.push({
     ['Reporting & practice tools', 'Audit report and letter drafting, ISQM and ISCA content, internal audit module and practice management.', 'report|Audit report']
   ],
   responsibilities: ['Architecture, full-stack development and production deployment', 'Technology leadership as CTO (2020–2025)', 'Technology, AI and security leadership as Co-Founder & CTSO (2025–present)'],
-  engineering: ['ISO 27001 certified, with SOC 2 controls, daily backups and redundant infrastructure', 'Hosted on AWS in isolated VPCs with role-based access control and a web application firewall', 'TLS everywhere with HSTS, plus multi-factor authentication', 'MongoDB Atlas with dual redundancy; Node.js services, Redis for caching', 'Smart AI features for mapping, analytics and evidence review', 'Secure-by-design and DevSecOps practices across the delivery pipeline'],
-  stack: { Frontend: ['React', 'Ant Design', 'EJS', 'jQuery', 'HTML5', 'CSS3', 'Bootstrap'], Backend: ['Node.js', 'Express'], Data: ['MongoDB', 'Redis'], Infrastructure: ['AWS', 'Docker', 'Kubernetes'], Design: ['Photoshop', 'Illustrator', 'Sketch'] },
+  engineering: [
+    'ISO 27001 certified, with SOC 2 controls, daily backups and redundant infrastructure',
+    'Hosted on AWS in isolated VPCs with role-based access control and a web application firewall',
+    'TLS everywhere with HSTS, plus multi-factor authentication',
+    'MongoDB Atlas with dual redundancy; Node.js services, Redis for caching',
+    'Smart AI features for mapping, analytics and evidence review',
+    'Secure-by-design and DevSecOps practices across the delivery pipeline',
+    'Services packaged with Docker, on Kubernetes and Amazon ECS',
+    'Route 53, CloudFront and Elastic Load Balancing in front of the application, with CloudWatch behind it',
+    'Integrations with QuickBooks, Xero and Zoho Books, plus Excel, CSV and SAF-T files',
+    'React, Redux and Ant Design for the audit workspace',
+    'Multi-tenant design that keeps the data of every firm separate',
+    'Audit files locked and archived at sign-off, so the record stays as it was signed'
+  ],
+  stack: {
+    Frontend: ['React', 'Redux', 'React Native', 'JavaScript', 'Ant Design', 'EJS', 'jQuery', 'HTML5', 'CSS3', 'Sass', 'Bootstrap'],
+    Backend: ['Node.js', 'Express'],
+    Data: ['MongoDB', 'Redis'],
+    Infrastructure: ['AWS', 'Amazon EC2', 'Amazon S3', 'CloudFront', 'Amazon ECS', 'Elastic Load Balancing', 'Route 53', 'CloudWatch', 'Amazon SES', 'Docker', 'Kubernetes', 'Google Cloud', 'Compute Engine', 'App Engine'],
+    Services: ['PayPal', 'Intercom', 'Google Drive', 'Dropbox'],
+    Design: ['Sketch', 'Photoshop', 'Adobe XD', 'Zeplin', 'Illustrator'],
+    Tools: ['Git', 'GitHub', 'Postman', 'VS Code', 'Sublime Text', 'Sourcetree', 'Slack', 'Trello', 'Google Workspace', 'Gmail']
+  },
   link: 'https://smartaudit.co', linkLabel: 'Visit smartaudit.co',
   cover: 'assets/images/projects/smart-audit/demo.jpg',
   images: ['hero.png', 'import.png', 'email-preview.gif'].map(function (f) { return 'assets/images/projects/smart-audit/' + f; })

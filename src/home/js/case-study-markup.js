@@ -7,15 +7,17 @@ const SECTIONS = [['cs-overview', 'Overview', 'fa-circle-info'], ['cs-caps', 'Ca
 
 const TECH_NAMES = [...new Set([].concat(...P.map(techsOf)))].sort((a, b) => b.length - a.length);
 const techIn = { icon: techIcon, find: s => TECH_NAMES.filter(n => { const re = new RegExp('(^|[^\\w])' + n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![\\w])', 'i'), hit = re.test(s); if (hit) s = s.replace(re, '$1'); return hit; }).slice(0, 4) };
-function techIcon(t) { const m = TECH_META[t] || {}; return m.svg ? `<img src="2019/img/brands/${m.svg}.svg" alt="" loading="lazy" decoding="async">` : m.fa ? `<i class="${m.fa} ti"></i>` : `<span class="mono">${esc(t.charAt(0))}</span>`; }
+function techIcon(t) { const src = techLogo(t); return src ? `<img src="${src}"${TECH_META[t].ink ? ' class="ink"' : ''} alt="" loading="lazy" decoding="async">` : `<span class="mono">${esc(t.charAt(0))}</span>`; }
 function techChip(t) {
   const n = usage(t);
   return `<button type="button" class="tech" data-tech="${esc(t)}" title="${n} project${n > 1 ? 's' : ''} use${n > 1 ? '' : 's'} ${esc(t)}. Click to filter.">${techIcon(t)}${esc(t)}${n > 1 ? `<small>×${n}</small>` : ''}</button>`;
 }
+// Projects are alike when they are built alike: design apps and everyday tools say nothing about that.
+const coreTechs = p => [].concat(...Object.entries(p.stack).filter(([layer]) => !['Design', 'Services', 'Tools'].includes(layer)).map(([, list]) => list));
 function related(p) {
-  const mine = techsOf(p);
+  const mine = coreTechs(p);
   return P.filter(q => q.id !== p.id).map(q => {
-    const shared = techsOf(q).filter(t => mine.includes(t));
+    const shared = coreTechs(q).filter(t => mine.includes(t));
     return { q, shared, score: shared.length * 2 + (q.domain === p.domain ? 4 : 0) + (q.kind === p.kind ? 1 : 0) };
   }).sort((a, b) => b.score - a.score).slice(0, 3);
 }
@@ -32,7 +34,7 @@ function caseHTML(p, i) {
     <h2 class="cs-h1" id="cs-title">${esc(p.name)}</h2>
     <p class="cs-tag">${esc(p.tagline)}</p>
     <div class="cs-cta">
-      ${p.link ? `<a class="primary" href="${p.link}" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> ${esc(p.linkLabel)}</a>` : ''}
+      ${p.link ? `<a class="primary" href="${p.link}" target="_blank" rel="noopener"><i class="${/play\.google/.test(p.link) ? 'fa-brands fa-google-play' : 'fa-solid fa-arrow-up-right-from-square'}"></i> ${esc(p.linkLabel)}</a>` : ''}
       ${p.altLink ? `<a href="${p.altLink}" target="_blank" rel="noopener"><i class="fa-brands fa-apple"></i> ${esc(p.altLabel)}</a>` : ''}
       ${p.demo ? `<a href="${p.demo}" target="_blank" rel="noopener"><i class="fa-brands fa-youtube"></i> Watch demo</a>` : ''}
       <a href="${mail}"><i class="fa-regular fa-comments"></i> Discuss this project</a>

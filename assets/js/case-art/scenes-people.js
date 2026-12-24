@@ -46,10 +46,10 @@ JB.module('caseArt.parts.CaseArtScenesPeople', (JB) => {
       return o + bell(318, 46, 2.05);
     },
     /* only the people you choose */
-    share: function () {
-      var o = doc(34, 62, 124, 156, 0) + a('up', .1, sk(54, 92, 50, tint(C, 50), 9) + sk(54, 116, 84) + sk(54, 134, 64)) + a('pop', .4, r(76, 170, 40, 32, 8, C) + ln('M85 170v-7a11 11 0 0 1 22 0v7', C, 4) + dot(96, 185, 4, K));
+    share: function (p) {
+      var L = split(p[0], 'Family,Doctor,Others'), o = doc(34, 62, 124, 156, 0) + a('up', .1, sk(54, 92, 50, tint(C, 50), 9) + sk(54, 116, 84) + sk(54, 134, 64)) + a('pop', .4, r(76, 170, 40, 32, 8, C) + ln('M85 170v-7a11 11 0 0 1 22 0v7', C, 4) + dot(96, 185, 4, K));
       [58, 140, 222].forEach(function (y, i) { var on = i < 2; o += on ? draw('M158 140C212 140 206 ' + y + ' 262 ' + y, .7 + i * .35, .5) : '<path d="M158 140C212 140 206 ' + y + ' 262 ' + y + '" fill="none" stroke="' + LINE + '" stroke-width="2.500" stroke-dasharray="4 7" stroke-linecap="round"/>'; o += face(288, y, 24, on ? C : MUT, .2 + i * .1) + (on ? tick(308, y + 17, 1.25 + i * .35, OK, 10) : ''); });
-      return o + a('up', 1.2, t(322, 54, 'Family', 13.5, 700) + t(322, 136, 'Doctor', 13.5, 700) + t(322, 218, 'Others', 13.5, 600, MUT));
+      return o + a('up', 1.2, t(322, 54, L[0], 13.5, 700) + t(322, 136, L[1], 13.5, 700) + t(322, 218, L[2] || 'Others', 13.5, 600, MUT));
     },
     /* the line against its healthy range */
     glucose: function (p) {

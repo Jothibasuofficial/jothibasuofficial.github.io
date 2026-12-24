@@ -1,20 +1,20 @@
 /* Safari: start page, search and pages that open outside. */
 function safariStart() {
   var fav = [
-    { n: 'Smart Audit', k: 'smartaudit.co', c: '#0A84FF', t: 'S' },
-    { n: 'Compliance Box', k: 'compliancebox.co', c: '#0E179E', t: 'CB' },
-    { n: 'Glukoin', k: 'glukoin.com', c: '#FF375F', t: 'G' },
-    { n: 'Strakin', k: 'strakin.com', c: '#BF5AF2', t: 'S' },
+    { n: 'Smart Audit', k: 'smartaudit.co', img: '2019/img/experience/smart-audit-new.png' },
+    { n: 'Compliance Box', k: 'compliancebox.co', img: 'assets/images/brands/compliance-box.png' },
+    { n: 'Glukoin', k: 'glukoin.com', img: 'assets/images/brands/glukoin.png' },
+    { n: 'Strakin', k: 'strakin.com', img: '2019/img/experience/strakin.png' },
     { n: 'Portfolio', k: 'jothibasuofficial.github.io', c: '#30B94D', t: '🏠' },
     { n: 'Playgrounds', k: 'jothibasuofficial.github.io/experiments', c: '#FF9F0A', t: '🧪' },
-    { n: 'GitHub', k: 'github.com/jothibasuofficial', c: '#2b2b30', t: 'GH' },
-    { n: 'GitHub (SA)', k: 'github.com/jothibasu-smartaudit', c: '#0A84FF', t: 'GH' },
-    { n: 'LinkedIn', k: 'linkedin.com/in/jothibasuofficial', c: '#0A66C2', t: 'in' },
-    { n: 'Medium', k: 'medium.com/@jothibasuofficial', c: '#111', t: 'M' }
+    { n: 'GitHub', k: 'github.com/jothibasuofficial', img: 'assets/images/brands/github.svg' },
+    { n: 'GitHub (SA)', k: 'github.com/jothibasu-smartaudit', img: 'assets/images/brands/github.svg' },
+    { n: 'LinkedIn', k: 'linkedin.com/in/jothibasuofficial', img: 'assets/images/brands/linkedin.svg' },
+    { n: 'Medium', k: 'medium.com/@jothibasuofficial', img: 'assets/images/brands/medium.svg' }
   ];
   return '<div class="sf-start"><h1>Start Page</h1>' +
     '<h2>Favorites</h2><div class="sf-fav">' + fav.map(function (f) {
-      return '<button onclick="safariGo(\'' + f.k + '\')"><span style="background:' + f.c + '">' + f.t + '</span><i>' + f.n + '</i></button>';
+      return '<button onclick="safariGo(\'' + f.k + '\')">' + (f.img ? '<span class="logo"><img src="' + ROOT + f.img + '" alt="" loading="lazy"></span>' : '<span style="background:' + f.c + '">' + f.t + '</span>') + '<i>' + f.n + '</i></button>';
     }).join('') + '</div>' +
     '<h2>Reading List</h2><div class="sf-read">' + ARTICLES.map(function (a) {
       return '<a href="' + a.url + '" target="_blank" rel="noopener"><span class="sf-read-img"><img src="' + a.cover + '" alt="" loading="lazy"></span><b>' + esc(a.title) + '</b><i>' + esc(a.source) + '</i></a>';

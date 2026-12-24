@@ -6,7 +6,7 @@ const ICON_LEGACY = { 'React Native': 'react-native', 'Angular': 'angular', 'Nod
 const techsOf = p => [].concat(...Object.values(p.stack));
 const usage = t => P.filter(p => techsOf(p).includes(t)).length;
 const view = { domain: 'All', tech: null, q: '' };
-const DOM_ICON = { All: 'fa-border-all', Finance: 'fa-chart-line', Healthcare: 'fa-heart-pulse', 'Event Management': 'fa-ticket', Fintech: 'fa-building-columns', 'Web Development': 'fa-code' };
+const DOM_ICON = { All: 'fa-border-all', Finance: 'fa-chart-line', Healthcare: 'fa-heart-pulse', 'Event Management': 'fa-ticket', Fintech: 'fa-building-columns', 'Web Development': 'fa-code', Education: 'fa-graduation-cap' };
 const KIND_ICON = { SaaS: 'fa-cloud', Mobile: 'fa-mobile-screen-button', Web: 'fa-globe' };
 const haystack = p => [p.name, p.category, p.summary, p.domain, p.platform, p.keywords.join(' '), techsOf(p).join(' ')].join(' ').toLowerCase();
 

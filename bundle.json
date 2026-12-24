@@ -2,6 +2,7 @@
   "assets/dist/projects.js": [
     "assets/js/projects/smart-audit.js",
     "assets/js/projects/compliance.js",
+    "assets/js/projects/education.js",
     "assets/js/projects/health.js",
     "assets/js/projects/platforms.js",
     "assets/js/projects/websites.js",
@@ -18,6 +19,7 @@
     "assets/js/story-art/motion.js",
     "assets/js/story-art/scenes-products.js",
     "assets/js/story-art/scenes-health.js",
+    "assets/js/story-art/scenes-education.js",
     "assets/js/story-art/scenes-platforms.js",
     "assets/js/story-art.js"
   ],
@@ -28,6 +30,7 @@
     "assets/js/case-art/scenes-checks.js",
     "assets/js/case-art/scenes-people.js",
     "assets/js/case-art/scenes-numbers.js",
+    "assets/js/case-art/scenes-daily.js",
     "assets/js/case-art.js",
     "assets/js/eng-art.js",
     "assets/js/case-sections/kit.js",

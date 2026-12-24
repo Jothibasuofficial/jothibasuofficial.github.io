@@ -37,6 +37,7 @@ button.pill:active, a.pill:active { transform: scale(0.96); }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .chip { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px 0 8px; border-radius: 7px; font-size: 12px; font-weight: 500; background: var(--fill); box-shadow: 0 0 0 0.5px var(--border); }
 .chip img { width: 14px; height: 14px; object-fit: contain; }
+[data-theme="dark"] img.ink { filter: invert(1); }
 .chip .mono { width: 14px; height: 14px; border-radius: 4px; background: var(--selected-bg, var(--accent)); color: #fff; font: 700 9px/14px var(--font, inherit); font-style: normal; text-align: center; opacity: .9; flex-shrink: 0; }
 
 .seg { display: inline-flex; padding: 2px; gap: 1px; border-radius: 9px; background: var(--fill-2); }

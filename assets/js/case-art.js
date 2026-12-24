@@ -10,9 +10,10 @@ JB.module('caseArt.CapArt', (JB) => {
     ...JB.require('caseArt.parts.CaseArtScenesChecks'),
     ...JB.require('caseArt.parts.CaseArtScenesPeople'),
     ...JB.require('caseArt.parts.CaseArtScenesNumbers'),
+    ...JB.require('caseArt.parts.CaseArtScenesDaily'),
   };
 
-  var ICON = { checklist: 'list-check', mapping: 'shuffle', scatter: 'magnifying-glass-chart', docscan: 'file-circle-check', sampling: 'braille', flow: 'arrows-turn-to-dots', signature: 'signature', request: 'comments', report: 'file-lines', idcheck: 'id-card', screening: 'user-shield', match: 'code-compare', gauge: 'gauge-high', alert: 'triangle-exclamation', monitor: 'heart-pulse', slots: 'folder-open', stages: 'user-check', dashboard: 'table-columns', library: 'folder', chart: 'chart-column', community: 'circle-nodes', status: 'bell', share: 'user-lock', glucose: 'chart-line', invoice: 'receipt', kanban: 'arrow-right-arrow-left', roles: 'key', layout: 'object-group', qr: 'qrcode', subs: 'toggle-on', brand: 'swatchbook', gallery: 'images', responsive: 'laptop-code' };
+  var ICON = { checklist: 'list-check', mapping: 'shuffle', scatter: 'magnifying-glass-chart', docscan: 'file-circle-check', sampling: 'braille', flow: 'arrows-turn-to-dots', signature: 'signature', request: 'comments', report: 'file-lines', idcheck: 'id-card', screening: 'user-shield', match: 'code-compare', gauge: 'gauge-high', alert: 'triangle-exclamation', monitor: 'heart-pulse', slots: 'folder-open', stages: 'user-check', dashboard: 'table-columns', library: 'folder', chart: 'chart-column', community: 'circle-nodes', status: 'bell', share: 'user-lock', glucose: 'chart-line', invoice: 'receipt', kanban: 'arrow-right-arrow-left', roles: 'key', layout: 'object-group', qr: 'qrcode', subs: 'toggle-on', brand: 'swatchbook', gallery: 'images', responsive: 'laptop-code', reminder: 'pills', bands: 'weight-scale', courses: 'book-open', progress: 'chart-pie' };
 
   function parse(s) { var p = String(s || '').split('|'); return { k: S[p[0]] ? p[0] : 'checklist', p: p.slice(1) }; }
   return {

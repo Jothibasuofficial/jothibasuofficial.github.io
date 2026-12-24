@@ -189,13 +189,13 @@ JB.module('caseArt.parts.StoryArtScenesHealth', (JB) => {
       o += path('M330 250C350 230 360 196 378 214S404 256 424 208 452 188 470 228', 14, ink.C, 4);
       o += g(30, '<circle cx="470" cy="228" r="7" fill="' + ink.C + '"/>');
       o += g(34, box(330, 286, 140, 54, 12, 'color-mix(in srgb,' + ink.C + ' 14%,' + CARD + ')', 'transparent') + t(346, 310, 'Report ready', 13, 700) + t(346, 328, 'HbA1c · 6.4%', 12, 500, MUT));
-      var n = [[40, 90, 'Lab report ready', 'Uploaded to your account', 24], [500, 150, 'Reading in range', 'Great job today', 44], [40, 230, 'Gokul viewed your report', 'Shared securely', 62], [500, 290, 'Ragu left a note', 'Review in app', 76]];
+      var n = [[40, 90, 'Lab report ready', 'Uploaded to your account', 24], [500, 150, 'Time for your pill', 'Night dose · 8:00 PM', 44], [40, 230, 'Gokul viewed your report', 'Shared securely', 62], [500, 290, 'Ragu left a note', 'Review in app', 76]];
       n.forEach(function (a) {
         var l = a[0] < 300;
         o += g(a[4], '<g class="float">' + box(a[0], a[1], 250, 62, 14) + '<circle cx="' + (a[0] + 28) + '" cy="' + (a[1] + 31) + '" r="14" fill="' + ink.C + '"/>' + check(a[0] + 28, a[1] + 32, '#fff', .75) + t(a[0] + 52, a[1] + 28, a[2], 14, 700) + t(a[0] + 52, a[1] + 47, a[3], 12, 500, MUT) + '</g>');
         o += '<path d="M' + (l ? a[0] + 250 : a[0]) + ' ' + (a[1] + 31) + 'L' + (l ? 310 : 490) + ' ' + (a[1] + 31 < 190 ? 150 : 250) + '" stroke="' + LINE + '" stroke-dasharray="4 5" style="animation:sa-s' + a[4] + ' 10s infinite both"/>';
       });
-      return scene(o, ['Log readings', 'See trends', 'Get alerts', 'Share care']);
+      return scene(o, ['Log readings', 'See trends', 'Get reminders', 'Share care']);
     },
     glims: function () {
       var X = [110, 300, 500, 690], o = '';
@@ -208,6 +208,40 @@ JB.module('caseArt.parts.StoryArtScenesHealth', (JB) => {
       o += '<circle r="9" fill="' + ink.C + '"><animateMotion dur="10s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.62;1" calcMode="linear" path="M140 180H660"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.04;.6;.64;1" dur="10s" repeatCount="indefinite"/></circle>';
       o += g(70, t(400, 330, 'Orders · samples · results · billing, tracked end to end', 15, 600, MUT, 'middle'));
       return scene(o, ['Collect', 'Analyse', 'Validate', 'Report']);
+    },
+  };
+});
+
+/* ---- assets/js/story-art/scenes-education.js ---- */
+/** Scenes: education. */
+JB.module('caseArt.parts.StoryArtScenesEducation', (JB) => {
+  const { ink, TXT, MUT, CARD, LINE, g, path, box, t, bar, pill, check, scene } = JB.require('caseArt.parts.StoryArtPen');
+
+  return {
+    'course-tracker': function () {
+      var tint = 'color-mix(in srgb,' + ink.C + ' 12%,' + CARD + ')', BLUE = '#2B5FD9', OK = '#30D158', o = '';
+      // 1. pick a course
+      o += box(40, 24, 188, 346, 28, CARD, LINE) + '<rect x="118" y="36" width="32" height="6" rx="3" fill="' + LINE + '"/>' + g(0, t(60, 76, 'What do you want', 15, 800) + t(60, 96, 'to learn today?', 15, 800));
+      [['Fundamentals', 1], ['Core Java', 0], ['Patterns', 0]].forEach(function (c, i) {
+        var y = 114 + i * 80;
+        o += g(4 + i * 4, box(58, y, 152, 68, 14, c[1] ? ink.C : CARD, c[1] ? ink.C : LINE) + t(74, y + 28, c[0], 14, 700, c[1] ? '#fff' : TXT) + '<rect x="74" y="' + (y + 42) + '" width="120" height="7" rx="3.500" fill="' + (c[1] ? '#fff' : LINE) + '" opacity="' + (c[1] ? .35 : 1) + '"/>') + bar(74, y + 42, [84, 56, 30][i], 10 + i * 4, c[1] ? '#fff' : BLUE, 7);
+      });
+      o += path('M210 148C246 148 246 172 280 172', 20, ink.C, 2.5);
+      // 2. learn it module by module
+      o += g(22, box(282, 44, 226, 306, 18) + t(302, 78, 'Course details', 16, 800) + pill(302, 92, 92, '15 modules', 'color-mix(in srgb,' + BLUE + ' 16%,transparent)', BLUE));
+      [['Datatypes', '8 topics'], ['Input / Output', '2 topics'], ['Variables', '4 topics']].forEach(function (m, i) {
+        var y = 134 + i * 68;
+        o += g(26 + i * 6, (i ? '<line x1="302" x2="488" y1="' + (y - 4) + '" y2="' + (y - 4) + '" stroke="' + LINE + '"/>' : '') + t(302, y + 32, '0' + (i + 1), 20, 800, MUT) + t(346, y + 25, m[0], 14, 700) + t(346, y + 44, m[1], 12, 500, MUT) + '<circle cx="474" cy="' + (y + 28) + '" r="11" fill="' + OK + '"/>' + check(474, y + 29, '#fff', .65));
+      });
+      // 3. share it
+      o += path('M508 120C536 120 536 92 562 92', 46, ink.C, 2.5) + g(48, '<g class="float">' + box(564, 48, 206, 88, 16, tint, ink.C) + '<circle cx="596" cy="80" r="15" fill="' + ink.C + '"/>' + check(596, 81, '#fff', .8) + t(622, 78, 'Progress shared', 14, 700) + t(622, 96, 'Fundamentals', 12, 500, MUT) + '</g>') + bar(584, 114, 128, 54, ink.C, 7);
+      // 4. partners follow along
+      o += path('M508 270C536 270 536 258 562 258', 62, BLUE, 2.5) + g(64, box(564, 166, 206, 204, 16) + t(584, 196, 'Partner view', 14, 700) + t(750, 196, 'B2B', 11, 700, BLUE, 'end'));
+      [['Priya', 116, '#FF9F0A'], ['Thilo', 88, '#5E5CE6'], ['Lia', 62, OK]].forEach(function (s, i) {
+        var y = 230 + i * 46;
+        o += g(68 + i * 4, '<circle cx="598" cy="' + y + '" r="14" fill="' + s[2] + '"/>' + t(598, y + 5, s[0].charAt(0), 13, 700, '#fff', 'middle') + t(622, y - 2, s[0], 13, 600) + '<rect x="622" y="' + (y + 6) + '" width="128" height="7" rx="3.500" fill="' + LINE + '"/>') + bar(622, y + 6, s[1], 70 + i * 4, BLUE, 7);
+      });
+      return scene(o, ['Pick a course', 'Learn', 'Share progress', 'Partners follow']);
     },
   };
 });
@@ -274,6 +308,7 @@ JB.module('caseArt.storyArt', (JB) => {
   var ART = {
     ...JB.require('caseArt.parts.StoryArtScenesProducts'),
     ...JB.require('caseArt.parts.StoryArtScenesHealth'),
+    ...JB.require('caseArt.parts.StoryArtScenesEducation'),
     ...JB.require('caseArt.parts.StoryArtScenesPlatforms'),
   };
 

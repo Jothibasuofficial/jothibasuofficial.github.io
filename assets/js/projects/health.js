@@ -14,8 +14,26 @@ PROJECT_CATALOG.push({
     ['Diabetes tracking', 'Track diabetic markers over time.', 'glucose|Healthy range']
   ],
   responsibilities: ['Full-stack development', 'Production deployment'],
-  engineering: ['Real-time communication with WebRTC', 'Redis for session and cache performance', 'HAProxy load balancing in front of the application tier', 'Hosted on DigitalOcean', 'Motion and brand assets produced in After Effects and Illustrator'],
-  stack: { Frontend: ['Angular', 'HTML5', 'CSS3'], Backend: ['Node.js', 'WebRTC'], Data: ['MySQL', 'Redis'], Infrastructure: ['HAProxy', 'DigitalOcean'], Design: ['Photoshop', 'Illustrator', 'After Effects'] },
+  engineering: [
+    'Real-time communication with WebRTC',
+    'Redis for session and cache performance',
+    'HAProxy load balancing in front of the application tier',
+    'Hosted on DigitalOcean',
+    'Node.js services with MySQL behind them',
+    'Angular and TypeScript front end for the dashboard, reports and friends',
+    'Lab report status shown live, from sample to finished result',
+    'Lab values turned into visual reports and a diabetic trend',
+    'Report sharing limited to the friends and family a person invites',
+    'Motion and brand assets produced in After Effects and Illustrator'
+  ],
+  stack: {
+    Frontend: ['Angular', 'TypeScript', 'JavaScript', 'HTML5', 'CSS3'],
+    Backend: ['Node.js', 'WebRTC'],
+    Data: ['MySQL', 'Redis'],
+    Infrastructure: ['HAProxy', 'DigitalOcean'],
+    Design: ['Sketch', 'Photoshop', 'Adobe XD', 'Zeplin', 'Illustrator', 'After Effects'],
+    Tools: ['Angular CLI', 'Git', 'npm', 'Postman', 'VS Code']
+  },
   link: 'https://glukoin.com', linkLabel: 'Visit glukoin.com', demo: 'https://www.youtube.com/watch?v=jJufuPuTzLM',
   cover: '2019/img/projects/glukoin/demo.jpg',
   images: ['home.png', 'social.png', 'profile.png'].map(function (f) { return '2019/img/projects/glukoin/' + f; })
@@ -24,16 +42,34 @@ PROJECT_CATALOG.push({
   category: 'Digital Health · Mobile', domain: 'Healthcare', platform: 'iOS & Android',
   role: 'Full Stack Developer',
   tagline: 'Organize all your health reports in a single place',
-  summary: 'The mobile companion to Glukoin. Labs powered by Glukoin push live report status to patients, who can collect lab reports or create manual ones and keep all of their health data organised in one app.',
+  summary: 'The mobile companion to Glukoin. Labs powered by Glukoin push live report status to patients, who can collect lab reports or create manual ones, get pill reminders and keep all of their health data organised in one app.',
   features: [
     ['Live status from labs', 'Glukoin-powered labs push live report status so you can plan your day.', 'status|Sample collected,In the lab,Report ready'],
     ['One place for every report', 'Collect lab reports or create manual ones and keep them organised.', 'library|Lab report,Manual entry,Lab report|All reports'],
     ['Visual risk indications', 'Lab tests and risk levels are shown visually, so insight takes seconds.', 'gauge|Glucose,HbA1c,Lipids|Low risk'],
-    ['Glucose timeline', 'Track glucose levels across a timeline and see how they fluctuate.', 'glucose|Healthy range']
+    ['Glucose timeline', 'Track glucose levels across a timeline and see how they fluctuate.', 'glucose|Healthy range'],
+    ['Pill reminder', 'Set the time for each medicine and get a reminder when it is due, so doses are not missed.', 'reminder|Morning,Afternoon,Night|Time for your pill'],
+    ['BMI calculator', 'Work out your BMI and see at once which range it falls in.', 'bands|Your BMI|Underweight,Normal,Overweight']
   ],
   responsibilities: ['Full-stack development', 'Built from scratch to publishing', 'Managed releases on Google Play and the App Store'],
-  engineering: ['One React Native codebase shipped to iOS and Android', 'Visual risk indicators that turn lab values into at-a-glance insight', 'Node.js and MySQL back end', 'Design hand-off with Sketch and Zeplin'],
-  stack: { Mobile: ['React Native'], Backend: ['Node.js'], Data: ['MySQL'], Design: ['Sketch', 'Zeplin', 'Illustrator'] },
+  engineering: [
+    'One React Native codebase shipped to iOS and Android',
+    'Visual risk indicators that turn lab values into at-a-glance insight',
+    'Node.js and MySQL back end',
+    'Pill reminders that alert patients on their phone when a dose is due',
+    'Sign-in by mobile number with a one-time code',
+    'Live report status received from labs that run on Glukoin',
+    'Lab reports and manual entries kept in one record',
+    'Built with Xcode and Android Studio, and released on both stores',
+    'Design hand-off with Sketch and Zeplin'
+  ],
+  stack: {
+    Mobile: ['React Native', 'JavaScript'],
+    Backend: ['Node.js'],
+    Data: ['MySQL'],
+    Design: ['Sketch', 'Photoshop', 'Adobe XD', 'Zeplin', 'Illustrator'],
+    Tools: ['Xcode', 'Android Studio', 'Git', 'npm', 'Postman', 'VS Code']
+  },
   link: 'https://play.google.com/store/apps/details?id=com.strakin.glukoin', linkLabel: 'Get it on Google Play',
   altLink: 'https://apps.apple.com/in/app/glukoin/id1467328465', altLabel: 'Download on the App Store',
   cover: '2019/img/projects/glukoin-mobile-app/demo.jpg',
@@ -53,8 +89,26 @@ PROJECT_CATALOG.push({
     ['Multi-branch management', 'Run several branches from a single system.', 'community|HQ|places']
   ],
   responsibilities: ['Full-stack development', 'Production deployment'],
-  engineering: ['MariaDB Galera cluster for a highly available multi-node database', 'Role-based access control across staff and branches', 'Cloud hosting on DigitalOcean'],
-  stack: { Frontend: ['Angular'], Backend: ['Node.js'], Data: ['MySQL', 'MariaDB Galera Cluster'], Infrastructure: ['DigitalOcean'] },
+  engineering: [
+    'MariaDB Galera cluster for a highly available multi-node database',
+    'Role-based access control across staff and branches',
+    'Cloud hosting on DigitalOcean',
+    'Angular and TypeScript front end with Node.js services',
+    'Roles assembled from single actions, such as billing, barcodes and publishing',
+    'Report workflow that runs from billing to sample collection, testing and publishing',
+    'Investigation statuses that each lab can name for itself',
+    'Dashboard insight into income, report completion and top tests, by branch and date',
+    'Print layouts changed through configuration, not code',
+    'A web address for each lab, such as yourlab.glukoin.com'
+  ],
+  stack: {
+    Frontend: ['Angular', 'TypeScript', 'JavaScript', 'HTML5', 'CSS3'],
+    Backend: ['Node.js'],
+    Data: ['MySQL', 'MariaDB Galera Cluster'],
+    Infrastructure: ['DigitalOcean'],
+    Design: ['Sketch', 'Photoshop', 'Adobe XD', 'Zeplin'],
+    Tools: ['Angular CLI', 'Git', 'npm', 'Postman', 'VS Code']
+  },
   link: 'https://glukoin.com/#/lims', linkLabel: 'Visit Glukoin LIMS',
   cover: '2019/img/projects/glims/demo.jpg',
   images: ['stats.png', 'roles.png', 'help.png'].map(function (f) { return '2019/img/projects/glims/' + f; })
