@@ -6,7 +6,8 @@
  *   node tools/build.mjs --check  exit 1 if any generated file is stale (CI / pre-commit)
  *
  * Each folder lists its parts in bundle.json; ../tools/lib/bundle.mjs joins them. index.html also gets
- * its cards, filters, stats and JSON-LD from the catalogue (../assets/js/playgrounds/*).
+ * its cards, filters, stats and JSON-LD from the catalogue (../assets/js/playgrounds/*), and the site's own
+ * index.html gets the numbers under its hero from both catalogues (../tools/lib/numbers.mjs).
  * Generated files are committed, so the site works on GitHub Pages and from file:// as it is.
  */
 import { existsSync, readdirSync } from 'node:fs';
@@ -14,6 +15,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { outputsOf, save } from '../../tools/lib/bundle.mjs';
 import { squeeze } from '../../tools/lib/page.mjs';
+import { numberRegions } from '../../tools/lib/numbers.mjs';
 import { loadCatalog } from './lib/catalogue.mjs';
 import { cardHTML, filtersHTML, statsHTML, inject } from './lib/markup.mjs';
 import { jsonLd } from './lib/json-ld.mjs';
@@ -21,19 +23,19 @@ import { jsonLd } from './lib/json-ld.mjs';
 const EXP = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = join(EXP, '..');
 
-function fillIn(html, catalog) {
-  const regions = { jsonld: jsonLd(catalog), stats: statsHTML(catalog), filters: filtersHTML(catalog), cards: catalog.all().map(cardHTML).join('\n') };
-  return squeeze(Object.entries(regions).reduce((page, [name, content]) => inject(page, name, content), html));
-}
+const fillIn = (html, regions) => squeeze(Object.entries(regions).reduce((page, [name, content]) => inject(page, name, content), html));
+const labsRegions = (catalog) => ({ jsonld: jsonLd(catalog), stats: statsHTML(catalog), filters: filtersHTML(catalog), cards: catalog.all().map(cardHTML).join('\n') });
 
 /** Write (or, with check, compare) every generated file. Returns the stale ones and the catalogue. */
 export function build({ check = false, log } = {}) {
   const opts = { root: SITE, check, log };
-  const stale = save(outputsOf(SITE), opts); // first: the catalogue is one of them
+  const site = outputsOf(SITE), front = join(SITE, 'index.html'), script = (name) => site.get(join(SITE, `assets/dist/${name}.js`));
+  site.set(front, fillIn(site.get(front), numberRegions(script('projects'), script('playgrounds'))));
+  const stale = save(site, opts); // first: the catalogue is one of them
   for (const d of readdirSync(EXP).sort()) if (d !== 'home' && existsSync(join(EXP, d, 'bundle.json'))) stale.push(...save(outputsOf(join(EXP, d)), opts));
   const catalog = loadCatalog();
   const home = outputsOf(join(EXP, 'home')), index = join(EXP, 'index.html');
-  home.set(index, fillIn(home.get(index), catalog));
+  home.set(index, fillIn(home.get(index), labsRegions(catalog)));
   return { stale: [...stale, ...save(home, opts)], catalog };
 }
 

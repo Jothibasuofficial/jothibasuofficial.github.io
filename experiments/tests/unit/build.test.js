@@ -60,3 +60,14 @@ test('index.html JSON-LD lists exactly the live playgrounds', () => {
   const live = require('../helpers/jb') && globalThis.PLAYGROUND_CATALOG;
   assert.equal(ld.mainEntity.numberOfItems, live.filter((e) => e.status === 'live').length);
 });
+
+test('the numbers of the home page count every product and only the live labs, and link to each', async () => {
+  const { numberRegions } = await import(path.join(EXP, '..', 'tools', 'lib', 'numbers.mjs'));
+  const r = numberRegions("var PROJECT_CATALOG = [{ id: 'a', name: 'A & B', domain: 'Finance' }];",
+    "var PLAYGROUND_CATALOG = [{ name: 'One', path: 'one/', icon: 'fa-bolt', status: 'live' }, { name: 'Later', icon: 'fa-bolt', status: 'soon' }];");
+  assert.equal(r['product-count'], 1);
+  assert.equal(r['lab-count'], 1);
+  assert.match(r.products, /openCaseStudy\('a'\)[\s\S]*A &amp; B/);
+  assert.match(r.labs, /href="experiments\/one\/"/);
+  assert.doesNotMatch(r.labs, /Later/);
+});

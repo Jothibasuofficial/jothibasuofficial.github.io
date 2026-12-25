@@ -57,14 +57,6 @@ button:not(:disabled), [role="button"], summary, select { cursor: pointer; }
   border-color: var(--accent-pink) !important;
 }
 
-.brand-interactive-box { display: inline-block; position: relative; }
-.brand-char {
-  display: inline-block;
-  color: var(--text-main);
-  transition: all 0.35s cubic-bezier(0.215, 0.610, 0.355, 1);
-  will-change: color, transform;
-}
-
 @keyframes float-orb {
   0%, 100% { transform: translate(0, 0) scale(1); }
   50% { transform: translate(2%, 3%) scale(1.05); }

@@ -292,6 +292,10 @@ code, kbd, pre, samp { font-family: var(--jb-mono); }
 /* ---- css/components/theme-sky.css ---- */
 /* Theme change: a sunset or a sunrise from the button (js/services/theme-sky). */
 .theme-sky { position: fixed; inset: 0; z-index: 2147483000; width: 100%; height: 100%; pointer-events: none; }
+/* On touch screens: a small ring that is only scaled up (wave.js). will-change keeps the small picture; do not remove it. */
+.theme-wave { position: fixed; z-index: 2147483000; width: 240px; height: 240px; border-radius: 50%; pointer-events: none; will-change: transform, opacity;
+  background: radial-gradient(closest-side, transparent 52%, rgba(255,190,60,.2) 68%, rgba(255,120,90,.45) 82%, rgba(255,246,214,.95) 91%, rgba(255,170,40,0)); }
+.theme-wave.night { background: radial-gradient(closest-side, transparent 52%, rgba(110,150,255,.18) 68%, rgba(255,82,189,.42) 82%, rgba(255,226,247,.9) 91%, rgba(255,82,189,0)); }
 
 /* While it runs only two layers take part: the page and the light above it. Everything else changes at once. */
 .sky-change, .sky-change *:not(.theme-ico, .theme-ico *), .sky-change *::before, .sky-change *::after { transition: none !important; }

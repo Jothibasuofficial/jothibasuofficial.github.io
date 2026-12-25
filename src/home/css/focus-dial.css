@@ -1,0 +1,54 @@
+/* ===== The dial: four rings, each with a gap. js/focus-dial.js turns them; the light gets out when all four gaps face the words. ===== */
+.fo-dial { position: relative; width: min(31rem, 100%); aspect-ratio: 1; --notch: 4px; --reach: .345; container-type: inline-size; border-radius: 50%; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.fo-dial.held { cursor: grabbing; }
+.fo-dial > * { pointer-events: none; }
+.fo-ring, .fo-core { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.fo-ring { --c: color-mix(in srgb, var(--accent-blue) calc(100% - var(--i) * 18%), var(--bg-main)); transform: rotate(var(--from)); }
+.fo-ring .band { fill: none; stroke: color-mix(in srgb, var(--text-main) 22%, var(--bg-main)); stroke-width: 2; stroke-dasharray: calc(360 - var(--gap)) var(--gap); stroke-dashoffset: calc(var(--gap) / -2); transition: stroke .25s ease, stroke-width .25s ease; }
+.fo-ring .tick { fill: none; stroke: color-mix(in srgb, var(--text-main) 30%, transparent); stroke-width: 5; stroke-dasharray: .5 5.5; stroke-dashoffset: -2.75; }
+.fo-ring path { fill: none; }
+.fo-ring text { font-size: 16px; font-weight: 700; text-anchor: middle; fill: color-mix(in srgb, var(--text-main) 62%, var(--bg-main)); transition: fill .25s ease; }
+.fo-ring.on .band { stroke: var(--c); stroke-width: 4; }
+.fo-ring.on .tick { stroke: color-mix(in srgb, var(--c) 55%, transparent); }
+.fo-ring.on text { fill: var(--text-main); }
+
+.fo-core { inset: 38.5%; width: 23%; height: 23%; }
+.fo-core circle { fill: var(--accent-blue); transform-origin: 50% 50%; transform: scale(.42); transition: transform .8s cubic-bezier(.35, 1.4, .45, 1), fill .6s ease; }
+.fo-core path { fill: none; stroke: #fff; stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; transition: stroke-dashoffset .5s ease .1s, opacity .01s linear .1s; }
+.dark .fo-core path { stroke: #0b0b12; }
+.fo-dial[data-step="1"] .fo-core circle { transform: scale(.55); }
+.fo-dial[data-step="2"] .fo-core circle { transform: scale(.7); }
+.fo-dial[data-step="3"] .fo-core circle { transform: scale(.85); }
+.fo-dial[data-step="4"] .fo-core circle { transform: none; }
+.fo-dial[data-step="4"] .fo-core path { stroke-dashoffset: 0; opacity: 1; }
+
+/* The light: it reaches as far as the first ring that is still shut */
+.fo-beam { position: absolute; left: 50%; top: calc(50% - var(--notch) / 2); width: 50%; height: var(--notch); transform-origin: 0 50%; transform: scaleX(var(--reach)); transition: transform .3s cubic-bezier(.3, .8, .3, 1);
+  background: var(--brand-grad); }
+.fo-out { position: absolute; left: 100%; top: calc(50% - var(--notch) / 2); width: 7.5rem; height: var(--notch); opacity: 0; transform: scaleX(0); transform-origin: 0 50%; transition: transform .7s cubic-bezier(.2, .7, .2, 1), opacity .3s ease;
+  background: linear-gradient(90deg, var(--accent-pink), transparent); }
+.fo-dial[data-step="4"] .fo-out { opacity: 1; transform: none; transition-delay: .2s; }
+
+/* The ring under the pointer, and the spot where the light is held back */
+.fo-ring.hot .band { stroke: var(--accent-blue); stroke-width: 6; }
+.fo-ring.hot text { fill: var(--accent-blue); }
+.fo-hit { position: absolute; left: calc(50% + var(--reach) * 50%); top: 50%; width: 12px; height: 12px; margin: -6px; border-radius: 50%; background: var(--accent-pink); transition: left .3s cubic-bezier(.3, .8, .3, 1), opacity .2s ease; }
+.fo-hit::after { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--accent-pink); animation: fo-hit 1.6s ease-out infinite; }
+@keyframes fo-hit { from { transform: none; opacity: .9; } to { transform: scale(2.8); opacity: 0; } }
+.fo-dial[data-step="4"] .fo-hit { opacity: 0; }
+.fo-wave { position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--accent-blue); }
+.fo-spark { position: absolute; left: 50%; top: 50%; width: 22px; height: 3px; border-radius: 3px; background: var(--accent-blue); transform-origin: 0 50%; }
+.fo-spark.pink { background: var(--accent-pink); }
+
+.fo-play { display: flex; align-items: center; gap: 1rem; font-size: .92rem; color: var(--text-muted); }
+.fo-play button { padding: .45rem 1rem; border: 1px solid var(--border-color); border-radius: 999px; font-weight: 700; color: var(--text-main); transition: border-color .25s ease, color .25s ease; }
+.fo-play button:hover { border-color: var(--accent-blue); color: var(--accent-blue); }
+
+@media (max-width: 1023px) {
+  .fo-dial { width: 300px; margin-top: 14px; transform: rotate(-90deg); }
+  .fo-ring text { display: none; }
+  .fo-core path { transform: rotate(90deg); transform-origin: 50% 50%; }
+  .fo-play { position: absolute; inset: .7rem 1rem auto; z-index: 1; justify-content: space-between; align-items: flex-start; font-size: .78rem; line-height: 1.35; pointer-events: none; }
+  .fo-play span { max-width: 4.3rem; }
+  .fo-play button { padding: .4rem .8rem; pointer-events: auto; background: var(--bg-main); }
+}

@@ -6,7 +6,7 @@ body { -webkit-font-smoothing: antialiased; letter-spacing: -.005em; }
 #hero { position: relative; }
 #hero-bg { position: absolute; z-index: -1; top: -10rem; bottom: -3rem; left: 50%; width: 100vw; transform: translateX(-50%); overflow: hidden; pointer-events: none;
   -webkit-mask-image: linear-gradient(#000 75%, transparent); mask-image: linear-gradient(#000 75%, transparent); }
-#hero-bg::before { content: ''; position: absolute; inset: 0; opacity: .5;
+#hero-bg::before { content: ''; position: absolute; inset: 0; opacity: .22;
   background-image: linear-gradient(var(--border-color) 1px, transparent 1px), linear-gradient(90deg, var(--border-color) 1px, transparent 1px);
   background-size: 72px 72px; -webkit-mask-image: radial-gradient(ellipse 70% 55% at 50% 0%, #000 0%, transparent 75%); mask-image: radial-gradient(ellipse 70% 55% at 50% 0%, #000 0%, transparent 75%); }
 .animate-orb, .animate-orb-delayed { opacity: .55; }
@@ -25,8 +25,6 @@ section#hero { margin-bottom: 6rem !important; }
 [class*="hover:text-pink"]:hover { color: var(--accent-pink) !important; }
 [class*="hover:bg-pink"]:hover { background-color: var(--accent-pink) !important; color: #fff !important; }
 .brand-glow:hover { transform: translateY(-3px); border-color: var(--accent-pink) !important; box-shadow: var(--shadow-2); }
-.brand-char:hover, .brand-word { color: inherit; }
-#hero h1 { font-size: clamp(3rem, 9vw, 7rem) !important; letter-spacing: -.045em !important; line-height: 1 !important; }
 .theme-card { box-shadow: var(--shadow-1); }
 [class*="rounded-[40px]"], [class*="rounded-[32px]"] { border-radius: 20px !important; }
 [class*="rounded-3xl"] { border-radius: 12px !important; }
@@ -68,23 +66,5 @@ header nav a:hover::after { transform: scaleX(1); }
 /* Hero extras */
 .hero-role { display: inline-flex; align-items: center; gap: .6rem; padding: .4rem .95rem; border-radius: 999px; border: 1px solid var(--border-color); background: var(--bg-card); font-size: .78rem; font-weight: 700; color: var(--text-muted); margin-bottom: 2rem; box-shadow: var(--shadow-1); }
 .hero-role i { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 4px rgba(34,197,94,.18); }
-.stat-strip { display: grid; grid-template-columns: repeat(4, 1fr); width: 100%; max-width: 56rem; margin: 5rem auto 0; border: 1px solid var(--border-color); border-radius: 16px; background: var(--bg-card); box-shadow: var(--shadow-1); overflow: hidden; }
-.stat-strip div { padding: 1.4rem 1rem; text-align: center; border-left: 1px solid var(--border-color); }
-.stat-strip div:first-child { border-left: 0; }
-.stat-strip b { color: var(--text-main); display: block; font-size: 2rem; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; }
-.stat-strip span { font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--text-muted); }
-@media (max-width: 640px) { .stat-strip { grid-template-columns: 1fr 1fr; } .stat-strip div:nth-child(3) { border-left: 0; } .stat-strip div:nth-child(n+3) { border-top: 1px solid var(--border-color); } }
 
-/* Focus areas */
-.focus-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
-.focus-card { padding: 1.6rem; border-radius: 16px; background: var(--bg-card); border: 1px solid var(--border-color); box-shadow: var(--shadow-1); transition: all .4s cubic-bezier(.16,1,.3,1); }
-.focus-card:hover { transform: translateY(-3px); border-color: var(--accent-pink); box-shadow: var(--shadow-2); }
-.focus-card .ico { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; background: color-mix(in srgb, var(--accent-blue) 12%, transparent); color: var(--accent-blue); margin-bottom: 1.2rem; }
-.focus-card h3 { font-size: 1.02rem; font-weight: 800; letter-spacing: -.01em; margin-bottom: .55rem; }
-.focus-card p { font-size: .86rem; color: var(--text-muted); line-height: 1.6; }
-@media (max-width: 1024px) { .focus-grid { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 640px) { .focus-grid { grid-template-columns: 1fr; } }
-
-.pill-row { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 2.2rem; }
-.pill-row span { font-size: .78rem; font-weight: 700; padding: .4rem .85rem; border-radius: 999px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-muted); }
 h2 { letter-spacing: -.03em !important; }

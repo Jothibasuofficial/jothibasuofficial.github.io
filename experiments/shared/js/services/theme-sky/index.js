@@ -5,10 +5,11 @@
  *   JB.themeSky.run(change, { dark: true, from: button })   change() must switch the theme when called
  *
  * With reduced motion, in a hidden tab or outside a browser, change() simply runs. A browser without
- * View Transitions changes the colours at once and still gets the light passing over the page.
+ * View Transitions changes the colours at once and still gets the light passing over the page. A phone or
+ * tablet also changes at once and gets a much lighter ring of light (wave.js), so a tap never has to wait.
  */
 JB.module('themeSky', (JB) => {
-  const paint = JB.require('themeSkyPaint');
+  const paint = JB.require('themeSkyPaint'), wave = JB.require('themeSkyWave');
   const LENGTH = 1050, EASE = 'cubic-bezier(.55,0,.2,1)';
   const inPage = typeof document !== 'undefined' && typeof document.createElement === 'function' && typeof matchMedia === 'function';
   let tap = null, sky = null, turn = 0;
@@ -37,11 +38,20 @@ JB.module('themeSky', (JB) => {
     return () => removeEventListener('click', onClick, true);
   }
 
+  /** Colour fades of hundreds of elements are switched off (sky-change) while the page takes its new colours. */
+  function runOnTouch(change, at, far, dark, mine) {
+    const root = document.documentElement;
+    root.classList.add('sky-change'); change();
+    const ring = wave(at, far, dark); sky = ring;
+    ring.over.then(() => { if (mine === turn) root.classList.remove('sky-change'); });
+  }
+
   function run(change, { dark, from } = {}) {
     if (!inPage || document.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches) { change(); return; }
     const root = document.documentElement, mine = ++turn, at = origin(from);
     const far = Math.hypot(Math.max(at.x, innerWidth - at.x), Math.max(at.y, innerHeight - at.y)) + 20;
     if (sky) sky.end();
+    if (matchMedia('(pointer: coarse)').matches) { runOnTouch(change, at, far, dark, mine); return; }
     const mySky = sky = paint(at, far, dark);
     if (!document.startViewTransition) {
       change(); mySky.show();

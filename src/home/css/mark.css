@@ -1,0 +1,7 @@
+/* ===== The logo in the hero: js/mark.js draws its tiles. The canvas is larger than the mark, so flying tiles are never cut off. ===== */
+.mark { position: relative; width: min(26rem, 64vw); aspect-ratio: 835 / 685; cursor: pointer; touch-action: pan-y; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.mark canvas { position: absolute; left: -30%; top: -30%; width: 160%; height: 160%; pointer-events: none; }
+/* Butterflies fly here: over the whole hero, and never in the way of a click */
+.mark-sky { position: absolute; top: 0; z-index: 5; pointer-events: none; }
+.mark-say { position: absolute; left: 0; top: calc(100% + .7rem); font-size: .86rem; font-weight: 600; line-height: 1.3; letter-spacing: 0; white-space: nowrap; color: var(--text-muted); opacity: 0; transform: translateY(-4px); transition: opacity .35s ease, transform .35s ease; pointer-events: none; }
+.mark-say.on { opacity: 1; transform: none; }

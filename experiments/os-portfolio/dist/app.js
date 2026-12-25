@@ -163,6 +163,26 @@ JB.module('themeSkyPaint', () => {
   };
 });
 
+/* ---- shared/js/services/theme-sky/wave.js ---- */
+/**
+ * The theme change on a phone or tablet: one ring of light passes over a page that has already changed.
+ * It is a small picture that only grows and fades, so the graphics chip moves it alone. A page snapshot
+ * and a full-screen canvas (index.js, paint.js) froze phones for a moment, and nothing here can.
+ * `at` is where it starts and `far` how far it must travel.
+ */
+JB.module('themeSkyWave', () => {
+  const SIZE = 240, LENGTH = 720; // px of the picture (see .theme-wave), ms
+
+  return function wave(at, far, dark) {
+    const el = document.createElement('div');
+    el.className = 'theme-wave' + (dark ? ' night' : ''); el.setAttribute('aria-hidden', 'true');
+    el.style.left = at.x - SIZE / 2 + 'px'; el.style.top = at.y - SIZE / 2 + 'px';
+    document.body.appendChild(el);
+    const grow = el.animate([{ transform: 'scale(.1)', opacity: 1 }, { opacity: .9, offset: .55 }, { transform: `scale(${(far * 2.2 / SIZE).toFixed(2)})`, opacity: 0 }], { duration: LENGTH, easing: 'cubic-bezier(.3,.1,.3,1)', fill: 'both' });
+    return { over: grow.finished.catch(() => {}).then(() => el.remove()), end: () => grow.cancel() };
+  };
+});
+
 /* ---- shared/js/services/theme-sky/index.js ---- */
 /**
  * Changing the theme is a sunset or a sunrise: the new theme spreads over the page from the button.
@@ -171,10 +191,11 @@ JB.module('themeSkyPaint', () => {
  *   JB.themeSky.run(change, { dark: true, from: button })   change() must switch the theme when called
  *
  * With reduced motion, in a hidden tab or outside a browser, change() simply runs. A browser without
- * View Transitions changes the colours at once and still gets the light passing over the page.
+ * View Transitions changes the colours at once and still gets the light passing over the page. A phone or
+ * tablet also changes at once and gets a much lighter ring of light (wave.js), so a tap never has to wait.
  */
 JB.module('themeSky', (JB) => {
-  const paint = JB.require('themeSkyPaint');
+  const paint = JB.require('themeSkyPaint'), wave = JB.require('themeSkyWave');
   const LENGTH = 1050, EASE = 'cubic-bezier(.55,0,.2,1)';
   const inPage = typeof document !== 'undefined' && typeof document.createElement === 'function' && typeof matchMedia === 'function';
   let tap = null, sky = null, turn = 0;
@@ -203,11 +224,20 @@ JB.module('themeSky', (JB) => {
     return () => removeEventListener('click', onClick, true);
   }
 
+  /** Colour fades of hundreds of elements are switched off (sky-change) while the page takes its new colours. */
+  function runOnTouch(change, at, far, dark, mine) {
+    const root = document.documentElement;
+    root.classList.add('sky-change'); change();
+    const ring = wave(at, far, dark); sky = ring;
+    ring.over.then(() => { if (mine === turn) root.classList.remove('sky-change'); });
+  }
+
   function run(change, { dark, from } = {}) {
     if (!inPage || document.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches) { change(); return; }
     const root = document.documentElement, mine = ++turn, at = origin(from);
     const far = Math.hypot(Math.max(at.x, innerWidth - at.x), Math.max(at.y, innerHeight - at.y)) + 20;
     if (sky) sky.end();
+    if (matchMedia('(pointer: coarse)').matches) { runOnTouch(change, at, far, dark, mine); return; }
     const mySky = sky = paint(at, far, dark);
     if (!document.startViewTransition) {
       change(); mySky.show();

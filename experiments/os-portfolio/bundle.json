@@ -3,6 +3,7 @@
     "../shared/js/services/address.js",
     "../shared/js/services/small-screen.js",
     "../shared/js/services/theme-sky/paint.js",
+    "../shared/js/services/theme-sky/wave.js",
     "../shared/js/services/theme-sky/index.js",
     "js/data/portfolio-data.js",
     "js/data/portfolio-data/people.js",

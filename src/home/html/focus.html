@@ -1,0 +1,52 @@
+    <!-- FOCUS: four rings line up as the visitor scrolls (css/focus.css, css/focus-dial.css, js/focus.js) -->
+    <section id="focus" class="scroll-mt-32">
+      <div class="section-title reveal-slide-left"><i class="fa-solid fa-bullseye"></i><span>What I answer for</span></div>
+      <h2 class="text-4xl md:text-6xl font-black tracking-tighter mb-6 max-w-4xl reveal-slide-up">I build technology a board can sign off on.</h2>
+      <p class="max-w-3xl text-lg theme-text-muted font-medium reveal-slide-up">Speed, security and growth pull against each other in most companies. My job is to bring them into line.</p>
+
+      <div class="fo">
+        <div class="fo-side">
+          <div class="fo-dial" id="fo-dial" aria-hidden="true">
+            <!-- one ring per promise: a band with a gap, the edge of the band, tick marks, and its name -->
+            <svg class="fo-ring" style="--i:0;--from:-138deg;--gap:16.2" viewBox="0 0 520 520"><circle class="band" cx="260" cy="260" r="92" pathLength="360"/><circle class="tick" cx="260" cy="260" r="84" pathLength="360"/><path id="fo-a1" d="M160 260a100 100 0 0 1 200 0"/><text><textPath href="#fo-a1" startOffset="50%">AI in production</textPath></text></svg>
+            <svg class="fo-ring" style="--i:1;--from:96deg;--gap:10.7" viewBox="0 0 520 520"><circle class="band" cx="260" cy="260" r="140" pathLength="360"/><circle class="tick" cx="260" cy="260" r="132" pathLength="360"/><path id="fo-a2" d="M112 260a148 148 0 0 1 296 0"/><text><textPath href="#fo-a2" startOffset="50%">Security and risk</textPath></text></svg>
+            <svg class="fo-ring" style="--i:2;--from:-74deg;--gap:8" viewBox="0 0 520 520"><circle class="band" cx="260" cy="260" r="188" pathLength="360"/><circle class="tick" cx="260" cy="260" r="180" pathLength="360"/><path id="fo-a3" d="M64 260a196 196 0 0 1 392 0"/><text><textPath href="#fo-a3" startOffset="50%">Global scale</textPath></text></svg>
+            <svg class="fo-ring" style="--i:3;--from:154deg;--gap:6.4" viewBox="0 0 520 520"><circle class="band" cx="260" cy="260" r="236" pathLength="360"/><circle class="tick" cx="260" cy="260" r="228" pathLength="360"/><path id="fo-a4" d="M16 260a244 244 0 0 1 488 0"/><text><textPath href="#fo-a4" startOffset="50%">Business growth</textPath></text></svg>
+            <span class="fo-beam"></span><span class="fo-out"></span><span class="fo-hit"></span>
+            <svg class="fo-core" viewBox="0 0 120 120"><circle cx="60" cy="60" r="44"/><path d="M41 61l13 13 26-28" pathLength="1"/></svg>
+          </div>
+          <div class="fo-play"><span id="fo-say" role="status">Drag a ring to turn it</span><button type="button" id="fo-key">Shuffle</button></div>
+        </div>
+
+        <div class="fo-list">
+          <article class="fo-item">
+            <h3>AI has to earn its place.</h3>
+            <h4>AI strategy and production engineering</h4>
+            <p>I judge AI the way I judge any other product. Is it accurate, is it reliable, and does it return more than it costs? If it only makes a good demo, it stays a demo.</p>
+            <button type="button" class="fo-proof" onclick="openCaseStudy('smartaudit')"><b>Evidence</b><span>Smart Audit uses AI to map trial balances, score journal entries and read documents.</span></button>
+          </article>
+          <article class="fo-item">
+            <h3>If we can’t prove it’s secure, it isn’t.</h3>
+            <h4>AI governance, cybersecurity and risk</h4>
+            <p>Customer data, cloud and AI workflows are built to stand up to an audit, so the evidence is ready before anyone asks for it.</p>
+            <button type="button" class="fo-proof" onclick="openCaseStudy('smartaudit')"><b>Evidence</b><span>Smart Audit is ISO 27001 certified, and every signed-off file is archived and locked.</span></button>
+          </article>
+          <article class="fo-item">
+            <h3>Version one is built to travel.</h3>
+            <h4>0-to-1 global product scaling</h4>
+            <p>I take products from a blank page to platforms that run in many markets. Early architecture decides how far a company can go, so I treat it as a business decision.</p>
+            <button type="button" class="fo-proof" onclick="openCaseStudy('compliancebox')"><b>Evidence</b><span>Compliance Box went from scratch to production for six regulated professions.</span></button>
+          </article>
+          <article class="fo-item">
+            <h3>Every roadmap answers to the business.</h3>
+            <h4>Founder-to-boardroom leadership</h4>
+            <p>I have written the first lines of code and led at the executive level, so I can hold both ends of the conversation. Roadmap, security and AI spend all point at one thing: growth.</p>
+            <button type="button" class="fo-proof" onclick="openCaseStudy('smartaudit')"><b>Evidence</b><span>At Smart Audit I went from full-stack engineer to CTO, then Co-Founder &amp; CTSO.</span></button>
+          </article>
+          <div class="fo-item fo-end">
+            <p class="fo-rule">All four line up, or it doesn’t ship.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+

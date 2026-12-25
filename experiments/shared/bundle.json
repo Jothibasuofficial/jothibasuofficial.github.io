@@ -24,6 +24,7 @@
     "js/services/address.js",
     "js/services/small-screen.js",
     "js/services/theme-sky/paint.js",
+    "js/services/theme-sky/wave.js",
     "js/services/theme-sky/index.js",
     "js/services/theme.js",
     "js/services/toast.js",

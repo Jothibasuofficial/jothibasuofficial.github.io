@@ -60,14 +60,6 @@ button:not(:disabled), [role="button"], summary, select { cursor: pointer; }
   border-color: var(--accent-pink) !important;
 }
 
-.brand-interactive-box { display: inline-block; position: relative; }
-.brand-char {
-  display: inline-block;
-  color: var(--text-main);
-  transition: all 0.35s cubic-bezier(0.215, 0.610, 0.355, 1);
-  will-change: color, transform;
-}
-
 @keyframes float-orb {
   0%, 100% { transform: translate(0, 0) scale(1); }
   50% { transform: translate(2%, 3%) scale(1.05); }
@@ -401,13 +393,9 @@ html { -webkit-text-size-adjust: 100%; }
   header .max-w-7xl { padding-left: 1rem; padding-right: 1rem; }
   main { padding-left: 1rem !important; padding-right: 1rem !important; }
   section { margin-bottom: 5rem !important; }
-  #hero h1 { font-size: clamp(2.6rem, 14vw, 4rem) !important; }
-  #hero .btn-main, #hero .btn-cv { width: 100%; justify-content: center; text-align: center; }
-  #hero .flex.flex-wrap { width: 100%; gap: .75rem !important; }
   .magnetic-wrap { display: flex; width: 100%; justify-content: center; }
   header .magnetic-wrap { width: auto; }
   #theme-toggle-btn { width: 40px !important; height: 40px !important; flex: 0 0 40px; }
-  .stat-strip { margin-top: 3rem; }
   .pcard { padding: 1.1rem; }
   .proj-tools { gap: .6rem; } .chips { gap: .4rem; }
   .chip { padding: .45rem .8rem; }
@@ -526,7 +514,7 @@ body { -webkit-font-smoothing: antialiased; letter-spacing: -.005em; }
 #hero { position: relative; }
 #hero-bg { position: absolute; z-index: -1; top: -10rem; bottom: -3rem; left: 50%; width: 100vw; transform: translateX(-50%); overflow: hidden; pointer-events: none;
   -webkit-mask-image: linear-gradient(#000 75%, transparent); mask-image: linear-gradient(#000 75%, transparent); }
-#hero-bg::before { content: ''; position: absolute; inset: 0; opacity: .5;
+#hero-bg::before { content: ''; position: absolute; inset: 0; opacity: .22;
   background-image: linear-gradient(var(--border-color) 1px, transparent 1px), linear-gradient(90deg, var(--border-color) 1px, transparent 1px);
   background-size: 72px 72px; -webkit-mask-image: radial-gradient(ellipse 70% 55% at 50% 0%, #000 0%, transparent 75%); mask-image: radial-gradient(ellipse 70% 55% at 50% 0%, #000 0%, transparent 75%); }
 .animate-orb, .animate-orb-delayed { opacity: .55; }
@@ -545,8 +533,6 @@ section#hero { margin-bottom: 6rem !important; }
 [class*="hover:text-pink"]:hover { color: var(--accent-pink) !important; }
 [class*="hover:bg-pink"]:hover { background-color: var(--accent-pink) !important; color: #fff !important; }
 .brand-glow:hover { transform: translateY(-3px); border-color: var(--accent-pink) !important; box-shadow: var(--shadow-2); }
-.brand-char:hover, .brand-word { color: inherit; }
-#hero h1 { font-size: clamp(3rem, 9vw, 7rem) !important; letter-spacing: -.045em !important; line-height: 1 !important; }
 .theme-card { box-shadow: var(--shadow-1); }
 [class*="rounded-[40px]"], [class*="rounded-[32px]"] { border-radius: 20px !important; }
 [class*="rounded-3xl"] { border-radius: 12px !important; }
@@ -588,36 +574,13 @@ header nav a:hover::after { transform: scaleX(1); }
 /* Hero extras */
 .hero-role { display: inline-flex; align-items: center; gap: .6rem; padding: .4rem .95rem; border-radius: 999px; border: 1px solid var(--border-color); background: var(--bg-card); font-size: .78rem; font-weight: 700; color: var(--text-muted); margin-bottom: 2rem; box-shadow: var(--shadow-1); }
 .hero-role i { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 4px rgba(34,197,94,.18); }
-.stat-strip { display: grid; grid-template-columns: repeat(4, 1fr); width: 100%; max-width: 56rem; margin: 5rem auto 0; border: 1px solid var(--border-color); border-radius: 16px; background: var(--bg-card); box-shadow: var(--shadow-1); overflow: hidden; }
-.stat-strip div { padding: 1.4rem 1rem; text-align: center; border-left: 1px solid var(--border-color); }
-.stat-strip div:first-child { border-left: 0; }
-.stat-strip b { color: var(--text-main); display: block; font-size: 2rem; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; }
-.stat-strip span { font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--text-muted); }
-@media (max-width: 640px) { .stat-strip { grid-template-columns: 1fr 1fr; } .stat-strip div:nth-child(3) { border-left: 0; } .stat-strip div:nth-child(n+3) { border-top: 1px solid var(--border-color); } }
 
-/* Focus areas */
-.focus-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
-.focus-card { padding: 1.6rem; border-radius: 16px; background: var(--bg-card); border: 1px solid var(--border-color); box-shadow: var(--shadow-1); transition: all .4s cubic-bezier(.16,1,.3,1); }
-.focus-card:hover { transform: translateY(-3px); border-color: var(--accent-pink); box-shadow: var(--shadow-2); }
-.focus-card .ico { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; background: color-mix(in srgb, var(--accent-blue) 12%, transparent); color: var(--accent-blue); margin-bottom: 1.2rem; }
-.focus-card h3 { font-size: 1.02rem; font-weight: 800; letter-spacing: -.01em; margin-bottom: .55rem; }
-.focus-card p { font-size: .86rem; color: var(--text-muted); line-height: 1.6; }
-@media (max-width: 1024px) { .focus-grid { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 640px) { .focus-grid { grid-template-columns: 1fr; } }
-
-.pill-row { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 2.2rem; }
-.pill-row span { font-size: .78rem; font-weight: 700; padding: .4rem .85rem; border-radius: 999px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-muted); }
 h2 { letter-spacing: -.03em !important; }
 
 /* ---- src/home/css/refined-button-motion.css ---- */
-/* ===== Grid hover highlight ===== */
-#grid-glow { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; transition: opacity .6s ease;
-  background-image: linear-gradient(color-mix(in srgb, var(--accent-pink) 50%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--accent-blue) 55%, transparent) 1px, transparent 1px);
-  background-size: 72px 72px;
-  -webkit-mask-image: radial-gradient(circle 240px at var(--gx, -999px) var(--gy, -999px), #000 0%, rgba(0,0,0,.45) 45%, transparent 100%);
-  mask-image: radial-gradient(circle 240px at var(--gx, -999px) var(--gy, -999px), #000 0%, rgba(0,0,0,.45) 45%, transparent 100%); }
-body.glow-on #grid-glow { opacity: 1; }
-@media (hover: none), (prefers-reduced-motion: reduce) { #grid-glow { display: none; } }
+/* On touch screens the two hero glows are plain gradients: a 140px blur this large is repainted at every theme change. */
+@media (hover: none) { .animate-orb, .animate-orb-delayed { filter: none; background: radial-gradient(closest-side, var(--orbital-blue) 30%, transparent) !important; transform: scale(1.3); }
+  .animate-orb-delayed { background: radial-gradient(closest-side, var(--orbital-pink) 30%, transparent) !important; } }
 
 /* ===== Refined button motion ===== */
 :root { --ease-pro: cubic-bezier(.2, .8, .2, 1); }
@@ -637,9 +600,175 @@ body.glow-on #grid-glow { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition-duration: .01ms !important; } }
 :focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 3px; border-radius: 6px; }
 
+/* ---- src/home/css/mark.css ---- */
+/* ===== The logo in the hero: js/mark.js draws its tiles. The canvas is larger than the mark, so flying tiles are never cut off. ===== */
+.mark { position: relative; width: min(26rem, 64vw); aspect-ratio: 835 / 685; cursor: pointer; touch-action: pan-y; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.mark canvas { position: absolute; left: -30%; top: -30%; width: 160%; height: 160%; pointer-events: none; }
+/* Butterflies fly here: over the whole hero, and never in the way of a click */
+.mark-sky { position: absolute; top: 0; z-index: 5; pointer-events: none; }
+.mark-say { position: absolute; left: 0; top: calc(100% + .7rem); font-size: .86rem; font-weight: 600; line-height: 1.3; letter-spacing: 0; white-space: nowrap; color: var(--text-muted); opacity: 0; transform: translateY(-4px); transition: opacity .35s ease, transform .35s ease; pointer-events: none; }
+.mark-say.on { opacity: 1; transform: none; }
+
+/* ---- src/home/css/numbers.css ---- */
+/* ===== The numbers: one sentence, and the same blocks regrouped as years, companies, products or labs ===== */
+/* The hero is one layout: name and sentence stand side by side, the line below runs the full width */
+.nums { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 3rem 6rem; padding-top: 1rem; }
+.nums-line { max-width: 42rem; margin: 2.5rem 0 0; font-size: clamp(1.4rem, 2.9vw, 2.35rem); font-weight: 600; line-height: 1.5; letter-spacing: -.025em; text-wrap: balance; color: var(--text-muted); }
+.nums-line button { display: inline-block; padding: 0 .06em; font-size: 1.3em; font-weight: 800; line-height: 1.15; letter-spacing: -.045em; color: var(--text-main); background: linear-gradient(color-mix(in srgb, var(--text-muted) 50%, transparent) 0 0) 0 100% / 100% 2px no-repeat; transition: color .3s ease; }
+.nums-line button:hover { color: var(--accent-pink); }
+.nums-line button[aria-pressed="true"] { color: var(--accent-blue); background: linear-gradient(var(--accent-blue) 0 0) 0 100% / 100% 3px no-repeat; }
+
+/* All four sets share one place, so the page never jumps when they swap */
+.nums-stage { grid-column: 1 / -1; display: grid; height: 13rem; }
+.nums-set { grid-area: 1 / 1; display: grid; gap: 0 1.1rem; visibility: hidden; text-align: left; }
+.nums-set.on { visibility: visible; }
+/* No filled boxes: each piece is a fine line with its words under it. One blue, deeper towards today; pink marks only today and what is pointed at. */
+.nums-set > li { --c: color-mix(in srgb, var(--accent-blue) 38%, var(--bg-main)); min-width: 0; border-top: 2px solid var(--c); color: var(--text-main); font-size: .86rem; line-height: 1.3; transform-origin: 0 0; }
+.nums-set > li, .nums-set a, .nums-set li button { display: flex; flex-direction: column; justify-content: flex-start; }
+.nums-set > li, .nums-set a, .nums-set li button { padding: .8rem 0 0; }
+.nums-set li b { font-weight: 800; }
+.nums-set.on li > * { animation: nums-in .45s ease .3s backwards; }
+@keyframes nums-in { from { opacity: 0; } }
+
+.years { column-gap: 0; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: end; }
+.years > li { height: calc(45% + var(--p, 0) * 55%); padding: .6rem .5rem 0 0; }
+.years span { margin-top: .2rem; font-size: .78rem; font-weight: 500; color: var(--text-muted); overflow-wrap: break-word; }
+.years > li { --c: color-mix(in srgb, var(--accent-blue) calc(28% + var(--p, 0) * 72%), var(--bg-main)); }
+.years > li:last-child { --c: var(--accent-pink); }
+.years em { font-style: normal; }
+.founded { grid-template-columns: 1fr 1fr; }
+.founded > li { padding: 1.3rem 0 0; }
+.founded b { font-size: clamp(1.9rem, 5vw, 3.8rem); line-height: 1.05; letter-spacing: -.035em; }
+.founded { position: relative; }
+.founded .word { display: inline-block; white-space: nowrap; }
+.founded i { display: inline-block; font-style: normal; transition: transform .35s cubic-bezier(.215, .61, .355, 1), color .35s ease; }
+.founded > li > span { margin-top: .5rem; font-size: 1rem; font-weight: 500; color: var(--text-muted); }
+
+/* Products and labs: no lines, few to a row, large enough to read at a glance. Each is a button or a link. */
+.products { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.labs { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.products > li, .labs > li { padding: 0; border: 0; }
+.nums-set a, .nums-set li button { flex: 1; justify-content: center; width: 100%; padding: 0; text-align: left; font-weight: 700; transition: color .25s ease; }
+.nums-set a:hover, .nums-set li button:hover { color: var(--accent-pink); }
+.nums-set li button { font-size: 1.5rem; line-height: 1.2; letter-spacing: -.03em; }
+.nums-set li button small { order: 1; margin-top: .2rem; font-size: .86rem; font-weight: 500; letter-spacing: 0; color: var(--text-muted); }
+.nums-set a { flex-direction: row; justify-content: flex-start; align-items: center; gap: .75rem; font-size: 1rem; line-height: 1.25; }
+.nums-set a i { width: 1.4rem; text-align: center; font-size: 1.1rem; color: var(--accent-blue); }
+
+@media (max-width: 1023px) {
+  .nums { display: block; padding-top: 0; }
+  .nums-line { max-width: 36rem; margin: 1.8rem 0 2.4rem; }
+  .nums-stage { height: 25rem; }
+  .years > li { flex-direction: row; align-items: center; justify-content: flex-start; padding: .6rem 0 0; writing-mode: vertical-rl; }
+  .years span { margin: .5rem 0 0; white-space: nowrap; }
+  .years em { display: none; }
+  .founded { grid-template-columns: 1fr; }
+  .products { grid-template-columns: 1fr; gap: 0; }
+  .nums-set li button { flex-direction: row-reverse; justify-content: space-between; align-items: center; font-size: 1.15rem; }
+  .nums-set li button small { order: 0; margin: 0; }
+  .labs { grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+  .nums-set a { font-size: .92rem; }
+}
+
+/* ---- src/home/css/focus.css ---- */
+/* ===== Focus: what I answer for. The dial stays in view (focus-dial.css) while the four promises pass by. ===== */
+#focus h2 { text-wrap: balance; }
+.fo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 5.5rem; margin-top: 2rem; }
+.fo-side { position: sticky; top: calc(50vh - 17.5rem + 40px); height: 35rem; display: grid; place-items: center; align-content: center; gap: 1.6rem; }
+.fo-list { position: relative; z-index: 1; }
+.fo-item { min-height: 23rem; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+.fo-item:first-child { min-height: 35rem; }
+.fo-item h3, .fo-rule { font-size: clamp(1.9rem, 3.7vw, 3.1rem); font-weight: 800; line-height: 1.08; letter-spacing: -.035em; text-wrap: balance; color: color-mix(in srgb, var(--text-main) 42%, var(--bg-main)); transition: color .5s ease; }
+.fo-item.now h3, .fo-item.now .fo-rule { color: var(--text-main); }
+.fo-item h4 { margin: .9rem 0 .8rem; font-size: .95rem; font-weight: 700; color: var(--accent-blue); }
+.fo-item p:not(.fo-rule) { max-width: 34rem; font-size: 1.05rem; line-height: 1.65; color: var(--text-muted); }
+
+/* The evidence line opens the case study it comes from */
+.fo-proof { display: grid; grid-template-columns: auto 1fr; gap: .9rem; max-width: 34rem; margin-top: 1.3rem; padding: .85rem 0; border-top: 1px solid var(--border-color); text-align: left; font-size: .92rem; line-height: 1.5; }
+.fo-proof b { font-weight: 700; color: var(--text-muted); }
+.fo-proof span { font-weight: 600; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent-pink) 45%, transparent); text-decoration-thickness: 2px; text-underline-offset: 4px; transition: text-decoration-color .25s ease; }
+.fo-proof:hover span { text-decoration-color: var(--accent-pink); }
+
+.fo-end { min-height: 35rem; }
+.fo-end .fo-rule { font-size: clamp(2.3rem, 5vw, 4.2rem); line-height: 1.02; margin-bottom: 1.4rem; transition-delay: .7s; }
+
+/* Phones and tablets: the upper half of the dial rises above the words, and the gaps line up at the top.
+   The strip is solid and the rings fade into it, so the words never show through between them. */
+@media (max-width: 1023px) {
+  .fo { display: block; margin-top: 1rem; }
+  .fo-side { top: 143px; height: 192px; margin: 0 -1.5rem; z-index: 2; overflow: hidden; place-items: start center; align-content: start; background: var(--bg-main); box-shadow: 0 10px 12px -2px var(--bg-main); }
+  .fo-side::after { content: ''; position: absolute; inset: auto 0 0; height: 30px; pointer-events: none; background: linear-gradient(transparent, var(--bg-main)); }
+  .fo-list { max-width: 36rem; margin: 0 auto; }
+  .fo-item, .fo-item:first-child, .fo-end { min-height: 0; padding: 2.4rem 0 3.2rem; justify-content: flex-start; }
+  .fo-end { padding-bottom: 0; }
+}
+@media (max-width: 640px) { .fo-side { margin: 0 -1rem; } }
+/* Too little height to keep the dial on screen: a phone held sideways, or a very small one */
+@media (max-width: 1023px) and (max-height: 600px) { .fo-side { position: relative; top: 0; } }
+
+/* ---- src/home/css/focus-dial.css ---- */
+/* ===== The dial: four rings, each with a gap. js/focus-dial.js turns them; the light gets out when all four gaps face the words. ===== */
+.fo-dial { position: relative; width: min(31rem, 100%); aspect-ratio: 1; --notch: 4px; --reach: .345; container-type: inline-size; border-radius: 50%; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.fo-dial.held { cursor: grabbing; }
+.fo-dial > * { pointer-events: none; }
+.fo-ring, .fo-core { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.fo-ring { --c: color-mix(in srgb, var(--accent-blue) calc(100% - var(--i) * 18%), var(--bg-main)); transform: rotate(var(--from)); }
+.fo-ring .band { fill: none; stroke: color-mix(in srgb, var(--text-main) 22%, var(--bg-main)); stroke-width: 2; stroke-dasharray: calc(360 - var(--gap)) var(--gap); stroke-dashoffset: calc(var(--gap) / -2); transition: stroke .25s ease, stroke-width .25s ease; }
+.fo-ring .tick { fill: none; stroke: color-mix(in srgb, var(--text-main) 30%, transparent); stroke-width: 5; stroke-dasharray: .5 5.5; stroke-dashoffset: -2.75; }
+.fo-ring path { fill: none; }
+.fo-ring text { font-size: 16px; font-weight: 700; text-anchor: middle; fill: color-mix(in srgb, var(--text-main) 62%, var(--bg-main)); transition: fill .25s ease; }
+.fo-ring.on .band { stroke: var(--c); stroke-width: 4; }
+.fo-ring.on .tick { stroke: color-mix(in srgb, var(--c) 55%, transparent); }
+.fo-ring.on text { fill: var(--text-main); }
+
+.fo-core { inset: 38.5%; width: 23%; height: 23%; }
+.fo-core circle { fill: var(--accent-blue); transform-origin: 50% 50%; transform: scale(.42); transition: transform .8s cubic-bezier(.35, 1.4, .45, 1), fill .6s ease; }
+.fo-core path { fill: none; stroke: #fff; stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; transition: stroke-dashoffset .5s ease .1s, opacity .01s linear .1s; }
+.dark .fo-core path { stroke: #0b0b12; }
+.fo-dial[data-step="1"] .fo-core circle { transform: scale(.55); }
+.fo-dial[data-step="2"] .fo-core circle { transform: scale(.7); }
+.fo-dial[data-step="3"] .fo-core circle { transform: scale(.85); }
+.fo-dial[data-step="4"] .fo-core circle { transform: none; }
+.fo-dial[data-step="4"] .fo-core path { stroke-dashoffset: 0; opacity: 1; }
+
+/* The light: it reaches as far as the first ring that is still shut */
+.fo-beam { position: absolute; left: 50%; top: calc(50% - var(--notch) / 2); width: 50%; height: var(--notch); transform-origin: 0 50%; transform: scaleX(var(--reach)); transition: transform .3s cubic-bezier(.3, .8, .3, 1);
+  background: var(--brand-grad); }
+.fo-out { position: absolute; left: 100%; top: calc(50% - var(--notch) / 2); width: 7.5rem; height: var(--notch); opacity: 0; transform: scaleX(0); transform-origin: 0 50%; transition: transform .7s cubic-bezier(.2, .7, .2, 1), opacity .3s ease;
+  background: linear-gradient(90deg, var(--accent-pink), transparent); }
+.fo-dial[data-step="4"] .fo-out { opacity: 1; transform: none; transition-delay: .2s; }
+
+/* The ring under the pointer, and the spot where the light is held back */
+.fo-ring.hot .band { stroke: var(--accent-blue); stroke-width: 6; }
+.fo-ring.hot text { fill: var(--accent-blue); }
+.fo-hit { position: absolute; left: calc(50% + var(--reach) * 50%); top: 50%; width: 12px; height: 12px; margin: -6px; border-radius: 50%; background: var(--accent-pink); transition: left .3s cubic-bezier(.3, .8, .3, 1), opacity .2s ease; }
+.fo-hit::after { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--accent-pink); animation: fo-hit 1.6s ease-out infinite; }
+@keyframes fo-hit { from { transform: none; opacity: .9; } to { transform: scale(2.8); opacity: 0; } }
+.fo-dial[data-step="4"] .fo-hit { opacity: 0; }
+.fo-wave { position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--accent-blue); }
+.fo-spark { position: absolute; left: 50%; top: 50%; width: 22px; height: 3px; border-radius: 3px; background: var(--accent-blue); transform-origin: 0 50%; }
+.fo-spark.pink { background: var(--accent-pink); }
+
+.fo-play { display: flex; align-items: center; gap: 1rem; font-size: .92rem; color: var(--text-muted); }
+.fo-play button { padding: .45rem 1rem; border: 1px solid var(--border-color); border-radius: 999px; font-weight: 700; color: var(--text-main); transition: border-color .25s ease, color .25s ease; }
+.fo-play button:hover { border-color: var(--accent-blue); color: var(--accent-blue); }
+
+@media (max-width: 1023px) {
+  .fo-dial { width: 300px; margin-top: 14px; transform: rotate(-90deg); }
+  .fo-ring text { display: none; }
+  .fo-core path { transform: rotate(90deg); transform-origin: 50% 50%; }
+  .fo-play { position: absolute; inset: .7rem 1rem auto; z-index: 1; justify-content: space-between; align-items: flex-start; font-size: .78rem; line-height: 1.35; pointer-events: none; }
+  .fo-play span { max-width: 4.3rem; }
+  .fo-play button { padding: .4rem .8rem; pointer-events: auto; background: var(--bg-main); }
+}
+
 /* ---- experiments/shared/css/components/theme-sky.css ---- */
 /* Theme change: a sunset or a sunrise from the button (js/services/theme-sky). */
 .theme-sky { position: fixed; inset: 0; z-index: 2147483000; width: 100%; height: 100%; pointer-events: none; }
+/* On touch screens: a small ring that is only scaled up (wave.js). will-change keeps the small picture; do not remove it. */
+.theme-wave { position: fixed; z-index: 2147483000; width: 240px; height: 240px; border-radius: 50%; pointer-events: none; will-change: transform, opacity;
+  background: radial-gradient(closest-side, transparent 52%, rgba(255,190,60,.2) 68%, rgba(255,120,90,.45) 82%, rgba(255,246,214,.95) 91%, rgba(255,170,40,0)); }
+.theme-wave.night { background: radial-gradient(closest-side, transparent 52%, rgba(110,150,255,.18) 68%, rgba(255,82,189,.42) 82%, rgba(255,226,247,.9) 91%, rgba(255,82,189,0)); }
 
 /* While it runs only two layers take part: the page and the light above it. Everything else changes at once. */
 .sky-change, .sky-change *:not(.theme-ico, .theme-ico *), .sky-change *::before, .sky-change *::after { transition: none !important; }

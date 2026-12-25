@@ -1,0 +1,59 @@
+/* ===== The numbers: one sentence, and the same blocks regrouped as years, companies, products or labs ===== */
+/* The hero is one layout: name and sentence stand side by side, the line below runs the full width */
+.nums { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 3rem 6rem; padding-top: 1rem; }
+.nums-line { max-width: 42rem; margin: 2.5rem 0 0; font-size: clamp(1.4rem, 2.9vw, 2.35rem); font-weight: 600; line-height: 1.5; letter-spacing: -.025em; text-wrap: balance; color: var(--text-muted); }
+.nums-line button { display: inline-block; padding: 0 .06em; font-size: 1.3em; font-weight: 800; line-height: 1.15; letter-spacing: -.045em; color: var(--text-main); background: linear-gradient(color-mix(in srgb, var(--text-muted) 50%, transparent) 0 0) 0 100% / 100% 2px no-repeat; transition: color .3s ease; }
+.nums-line button:hover { color: var(--accent-pink); }
+.nums-line button[aria-pressed="true"] { color: var(--accent-blue); background: linear-gradient(var(--accent-blue) 0 0) 0 100% / 100% 3px no-repeat; }
+
+/* All four sets share one place, so the page never jumps when they swap */
+.nums-stage { grid-column: 1 / -1; display: grid; height: 13rem; }
+.nums-set { grid-area: 1 / 1; display: grid; gap: 0 1.1rem; visibility: hidden; text-align: left; }
+.nums-set.on { visibility: visible; }
+/* No filled boxes: each piece is a fine line with its words under it. One blue, deeper towards today; pink marks only today and what is pointed at. */
+.nums-set > li { --c: color-mix(in srgb, var(--accent-blue) 38%, var(--bg-main)); min-width: 0; border-top: 2px solid var(--c); color: var(--text-main); font-size: .86rem; line-height: 1.3; transform-origin: 0 0; }
+.nums-set > li, .nums-set a, .nums-set li button { display: flex; flex-direction: column; justify-content: flex-start; }
+.nums-set > li, .nums-set a, .nums-set li button { padding: .8rem 0 0; }
+.nums-set li b { font-weight: 800; }
+.nums-set.on li > * { animation: nums-in .45s ease .3s backwards; }
+@keyframes nums-in { from { opacity: 0; } }
+
+.years { column-gap: 0; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: end; }
+.years > li { height: calc(45% + var(--p, 0) * 55%); padding: .6rem .5rem 0 0; }
+.years span { margin-top: .2rem; font-size: .78rem; font-weight: 500; color: var(--text-muted); overflow-wrap: break-word; }
+.years > li { --c: color-mix(in srgb, var(--accent-blue) calc(28% + var(--p, 0) * 72%), var(--bg-main)); }
+.years > li:last-child { --c: var(--accent-pink); }
+.years em { font-style: normal; }
+.founded { grid-template-columns: 1fr 1fr; }
+.founded > li { padding: 1.3rem 0 0; }
+.founded b { font-size: clamp(1.9rem, 5vw, 3.8rem); line-height: 1.05; letter-spacing: -.035em; }
+.founded { position: relative; }
+.founded .word { display: inline-block; white-space: nowrap; }
+.founded i { display: inline-block; font-style: normal; transition: transform .35s cubic-bezier(.215, .61, .355, 1), color .35s ease; }
+.founded > li > span { margin-top: .5rem; font-size: 1rem; font-weight: 500; color: var(--text-muted); }
+
+/* Products and labs: no lines, few to a row, large enough to read at a glance. Each is a button or a link. */
+.products { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.labs { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.products > li, .labs > li { padding: 0; border: 0; }
+.nums-set a, .nums-set li button { flex: 1; justify-content: center; width: 100%; padding: 0; text-align: left; font-weight: 700; transition: color .25s ease; }
+.nums-set a:hover, .nums-set li button:hover { color: var(--accent-pink); }
+.nums-set li button { font-size: 1.5rem; line-height: 1.2; letter-spacing: -.03em; }
+.nums-set li button small { order: 1; margin-top: .2rem; font-size: .86rem; font-weight: 500; letter-spacing: 0; color: var(--text-muted); }
+.nums-set a { flex-direction: row; justify-content: flex-start; align-items: center; gap: .75rem; font-size: 1rem; line-height: 1.25; }
+.nums-set a i { width: 1.4rem; text-align: center; font-size: 1.1rem; color: var(--accent-blue); }
+
+@media (max-width: 1023px) {
+  .nums { display: block; padding-top: 0; }
+  .nums-line { max-width: 36rem; margin: 1.8rem 0 2.4rem; }
+  .nums-stage { height: 25rem; }
+  .years > li { flex-direction: row; align-items: center; justify-content: flex-start; padding: .6rem 0 0; writing-mode: vertical-rl; }
+  .years span { margin: .5rem 0 0; white-space: nowrap; }
+  .years em { display: none; }
+  .founded { grid-template-columns: 1fr; }
+  .products { grid-template-columns: 1fr; gap: 0; }
+  .nums-set li button { flex-direction: row-reverse; justify-content: space-between; align-items: center; font-size: 1.15rem; }
+  .nums-set li button small { order: 0; margin: 0; }
+  .labs { grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+  .nums-set a { font-size: .92rem; }
+}
