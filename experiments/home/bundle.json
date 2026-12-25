@@ -3,6 +3,7 @@
     "js/core/catalog-view.js",
     "js/core/fuzzy.js",
     "js/core/course-progress.js",
+    "js/core/hood-sim.js",
     "js/ui/card-grid.js",
     "js/ui/course-cards.js",
     "js/ui/command-palette/list.js",
@@ -10,6 +11,7 @@
     "js/ui/continue-strip.js",
     "js/ui/lab-bench/diagrams.js",
     "js/ui/lab-bench.js",
+    "js/ui/hood.js",
     "js/main/render.js",
     "js/main/surprise.js",
     "js/main/commands.js",
@@ -21,6 +23,8 @@
   "dist/app.css": [
     "css/hero.css",
     "css/cards.css",
+    "css/hood.css",
+    "css/footer.css",
     "css/command-palette.css"
   ],
   "../index.html": [

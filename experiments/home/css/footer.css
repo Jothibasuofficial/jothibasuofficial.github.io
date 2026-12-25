@@ -1,0 +1,14 @@
+/* ---------- Footer ---------- */
+.home-foot { position: relative; z-index: 1; margin-top: 96px; border-top: 1px solid var(--jb-line); }
+.home-foot-in { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 40px 64px; padding-block: 56px 28px; color: var(--jb-muted); }
+.home-foot-say { max-width: 24rem; font-size: clamp(1.7rem, 3.4vw, 2.6rem); font-weight: 800; line-height: 1.14; letter-spacing: -0.035em; color: var(--jb-text); text-wrap: balance; }
+.home-foot-say button { font: inherit; letter-spacing: inherit; color: var(--jb-accent); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; text-decoration-color: color-mix(in srgb, var(--jb-accent) 35%, transparent); transition: text-decoration-color var(--jb-t); }
+.home-foot-say button:hover { text-decoration-color: var(--jb-pink); }
+.home-foot nav { display: flex; gap: 20px 56px; }
+.home-foot ul { list-style: none; padding: 0; }
+.home-foot nav a { display: flex; align-items: center; gap: 11px; min-height: 36px; font-size: 0.95rem; font-weight: 600; transition: color var(--jb-t); }
+.home-foot nav a:hover { color: var(--jb-text); }
+.home-foot nav i { width: 1.2rem; text-align: center; color: var(--jb-accent); }
+.home-foot-end { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 32px; font-size: 0.88rem; }
+.home-visitors { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.home-visitors i { margin-right: 4px; color: var(--jb-accent); }

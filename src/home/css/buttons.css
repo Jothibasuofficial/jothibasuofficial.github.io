@@ -53,34 +53,6 @@
   filter: invert(1) brightness(100);
 }
 
-.testimonial-card {
-  position: relative;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  height: 100%;
-  opacity: 0;
-  transform: translateY(20px);
-  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.testimonial-card.reveal {
-  opacity: 1;
-  transform: translateY(0);
-}
-.testimonial-card::after {
-  content: '"';
-  position: absolute;
-  top: -10px;
-  right: 20px;
-  font-size: 80px;
-  background: linear-gradient(to bottom, var(--accent-blue), var(--accent-pink));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  opacity: 0.1;
-  font-family: serif;
-}
-
 .reveal-content {
   opacity: 0;
   transform: translateY(30px);

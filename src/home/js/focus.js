@@ -1,6 +1,6 @@
 // FOCUS: as each promise is reached, its ring turns into line. Visitors can also turn the rings themselves (focus-dial.js):
 // Shuffle starts a round against the clock. Reaching the next promise ends the round and puts the rings in their place.
-(function () {
+soon(function () {
   const el = document.getElementById('fo-dial'), say = document.getElementById('fo-say'), key = document.getElementById('fo-key');
   const items = [...document.querySelectorAll('.fo-item')], heads = items.map(i => i.querySelector('h3, .fo-rule'));
   const LINE = .6, AWAY = [-138, 96, -74, 154], HINT = 'Drag a ring to turn it';
@@ -31,4 +31,4 @@
   // It reports only when a heading crosses the reading line, so scrolling itself does no work
   const watch = new IntersectionObserver(sync, { rootMargin: `0px 0px -${Math.round((1 - LINE) * 100)}% 0px` });
   heads.forEach(h => watch.observe(h));
-})();
+});

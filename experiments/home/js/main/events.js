@@ -1,6 +1,6 @@
 /** Search, filters and topics. */
 JB.module('home.main.events', (JB) => (app) => {
-  const { qs, esc } = JB.dom;
+  const { qs, qsa, esc } = JB.dom;
   const catalog = JB.catalog.catalog;
 
   window.addEventListener('resize', app.moveThumb, { passive: true });
@@ -24,5 +24,5 @@ JB.module('home.main.events', (JB) => (app) => {
     qs('#playgrounds').scrollIntoView({ behavior: 'smooth' });
     JB.toast('Showing “' + b.dataset.topic + '”', { icon: 'fa-hashtag' });
   });
-  qs('[data-surprise]').addEventListener('click', app.surprise);
+  qsa('[data-surprise]').forEach((b) => b.addEventListener('click', app.surprise));
 });

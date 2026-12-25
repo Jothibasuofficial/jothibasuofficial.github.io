@@ -59,6 +59,8 @@
     "src/home/css/numbers.css",
     "src/home/css/focus.css",
     "src/home/css/focus-dial.css",
+    "src/home/css/voices.css",
+    "src/home/css/footer.css",
     "experiments/shared/css/components/theme-sky.css"
   ],
   "assets/dist/home.js": [
@@ -74,6 +76,7 @@
     "src/home/js/case-study-markup.js",
     "src/home/js/case-study.js",
     "src/home/js/case-study-events.js",
+    "src/home/js/letters.js",
     "src/home/js/hero.js",
     "src/home/js/mark-tiles.js",
     "src/home/js/mark-shapes.js",
@@ -83,6 +86,7 @@
     "src/home/js/numbers.js",
     "src/home/js/focus-dial.js",
     "src/home/js/focus.js",
+    "src/home/js/voices.js",
     "src/home/js/theme.js"
   ],
   "index.html": [

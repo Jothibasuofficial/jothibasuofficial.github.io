@@ -5,7 +5,7 @@
 .fo-list { position: relative; z-index: 1; }
 .fo-item { min-height: 23rem; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
 .fo-item:first-child { min-height: 35rem; }
-.fo-item h3, .fo-rule { font-size: clamp(1.9rem, 3.7vw, 3.1rem); font-weight: 800; line-height: 1.08; letter-spacing: -.035em; text-wrap: balance; color: color-mix(in srgb, var(--text-main) 42%, var(--bg-main)); transition: color .5s ease; }
+.fo-item h3, .fo-rule { font-size: clamp(1.9rem, 3.7vw, 3.1rem); font-weight: 800; line-height: 1.08; letter-spacing: -.035em; text-wrap: balance; color: color-mix(in srgb, var(--text-main) 56%, var(--bg-main)); transition: color .5s ease; }
 .fo-item.now h3, .fo-item.now .fo-rule { color: var(--text-main); }
 .fo-item h4 { margin: .9rem 0 .8rem; font-size: .95rem; font-weight: 700; color: var(--accent-blue); }
 .fo-item p:not(.fo-rule) { max-width: 34rem; font-size: 1.05rem; line-height: 1.65; color: var(--text-muted); }

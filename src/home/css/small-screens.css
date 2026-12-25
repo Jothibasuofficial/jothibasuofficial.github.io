@@ -19,8 +19,6 @@ html { -webkit-text-size-adjust: 100%; }
   .pcard { padding: 1.1rem; }
   .proj-tools { gap: .6rem; } .chips { gap: .4rem; }
   .chip { padding: .45rem .8rem; }
-  footer { padding-top: 3rem !important; padding-bottom: 3rem !important; text-align: center; }
-  footer > div { flex-wrap: wrap; justify-content: center; gap: 1.2rem !important; }
   .cs-bar-in { padding: 0 1rem; gap: .6rem; height: 58px; } .cs-crumb span { display: none; }
   .cs-wrap { padding: 2rem 1rem 4rem; }
   .cs-stage.mob { justify-content: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; padding: 1.2rem; gap: .9rem; -webkit-overflow-scrolling: touch; }

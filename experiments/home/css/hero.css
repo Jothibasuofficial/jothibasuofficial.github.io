@@ -58,3 +58,5 @@
 .home-tools { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }
 .home-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 16px; margin-bottom: 18px; }
 .home-count { font-size: 0.8rem; color: var(--jb-muted); font-weight: 600; min-height: 1.4em; }
+/* The hero is painted at once: it only settles into place, it never waits for a script. */
+.home-hero [data-reveal] { opacity: 1; }

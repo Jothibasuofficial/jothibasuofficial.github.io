@@ -55,13 +55,31 @@
       <div class="jb-empty" id="empty" hidden><i class="fa-regular fa-face-frown" aria-hidden="true"></i><p>No playground matches that search.</p><button type="button" class="jb-btn sm" id="reset">Clear filters</button></div>
     </section>
 
+    <!-- UNDER THE HOOD: a tiny playground in its three layers, to be pulled apart (css/hood.css, js/ui/hood.js, js/core/hood-sim.js) -->
     <section class="jb-wrap home-section" aria-labelledby="ab-h">
       <p class="jb-eyebrow" data-reveal="left"><i class="fa-solid fa-gears" aria-hidden="true"></i> Under the hood</p>
-      <h2 id="ab-h" data-reveal>How these are built</h2>
-      <div class="home-about" data-stagger>
-        <article class="jb-card home-about-card" data-reveal data-spotlight><span class="pg-ic" style="--c:var(--jb-blue)"><i class="fa-solid fa-bolt" aria-hidden="true"></i></span><h3>Runs in your browser</h3><p>Every playground is a static page: vanilla JavaScript on one shared design system, with D3, GSAP or WebGL only where a simulation needs them. Nothing is sent to a server.</p></article>
-        <article class="jb-card home-about-card" data-reveal data-spotlight><span class="pg-ic" style="--c:var(--jb-pink)"><i class="fa-solid fa-eye" aria-hidden="true"></i></span><h3>Made to be seen</h3><p>The goal is intuition: slow things down, animate them and let you change one thing at a time until the concept clicks. Press <kbd class="jb-kbd">?</kbd> on any page for its shortcuts.</p></article>
-        <article class="jb-card home-about-card" data-reveal data-spotlight><span class="pg-ic" style="--c:#10b981"><i class="fa-solid fa-user-gear" aria-hidden="true"></i></span><h3>By a working engineer</h3><p>Built by <a href="../">Jothibasu</a>, Co-Founder &amp; CTSO at Smart Audit, to teach the topics that matter in real production systems.</p></article>
+      <h2 id="ab-h" data-reveal>Lift the hood and look inside</h2>
+      <p class="hood-lead">Every playground is built in three layers. Here is a tiny one, running. Pull it apart, slow it down, and follow one tick from the bottom to the top.</p>
+      <div class="hood" id="hood">
+        <div class="hood-stage" data-stage aria-hidden="true">
+          <div class="hood-car">
+            <div class="hood-plate" data-plate="2"><svg viewBox="0 0 300 200" data-rows></svg></div>
+            <div class="hood-plate" data-plate="1"><svg viewBox="0 0 300 200"><g data-gear="1"></g><g data-gear="-1"></g></svg></div>
+            <div class="hood-plate" data-plate="0"><svg viewBox="0 0 300 200"><path class="hood-axis" d="M24 24v152h252"/><polyline data-line points=""/><circle data-dot r="8"/></svg></div>
+            <i class="hood-tick" data-tick></i>
+          </div>
+        </div>
+        <div class="hood-side">
+          <ol class="hood-layers" reversed>
+            <li data-layer="0"><h3>What you see</h3><p>Ideas drawn and moving, so you can change one thing at a time until it clicks.<span class="hood-key"> Press <kbd class="jb-kbd">?</kbd> on any page for its shortcuts.</span></p></li>
+            <li data-layer="1"><h3>What makes it run</h3><p>Plain JavaScript in your own browser. D3, GSAP or WebGL join only where a simulation needs them, and nothing you do is sent to a server.</p></li>
+            <li data-layer="2"><h3>What it is based on</h3><p>Topics that matter in real production systems, picked and built by <a href="../">Jothibasu</a>, Co-Founder &amp; CTSO at Smart Audit.</p></li>
+          </ol>
+          <div class="hood-knobs">
+            <label>Lift the hood <input type="range" class="jb-range" data-lift min="0" max="100" value="0" style="--fill:0%"></label>
+            <label>Speed <input type="range" class="jb-range" data-speed min="0" max="100" value="45" style="--fill:45%"></label>
+          </div>
+        </div>
       </div>
     </section>
   </main>

@@ -12,7 +12,7 @@ JB.module('home.CourseCards', (JB) => {
     init() {
       this.cards = JB.dom.qsa('[data-course]', this.el).map((bar) => {
         const card = bar.closest('.pg-card');
-        return { id: bar.closest('.pg-item').dataset.id, levels: JSON.parse(bar.dataset.course), bar, card, path: card.getAttribute('href'), cta: card.querySelector('.pg-cta'), first: { line: bar.querySelector('small').textContent, cta: card.querySelector('.pg-cta').innerHTML, label: card.getAttribute('aria-label') } };
+        return { id: bar.closest('.pg-item').dataset.id, levels: JSON.parse(bar.dataset.course), bar, card, path: card.getAttribute('href'), cta: card.querySelector('.pg-cta'), first: { line: bar.querySelector('small').textContent, cta: card.querySelector('.pg-cta').innerHTML } };
       });
       this.refresh();
       // Coming back with the browser's Back button, or finishing a lesson in another tab.
@@ -31,21 +31,19 @@ JB.module('home.CourseCards', (JB) => {
     refresh() {
       const esc = JB.dom.esc;
       this.cards.forEach((c) => {
-        const p = this.of(c.id), name = c.card.querySelector('h3').textContent;
+        const p = this.of(c.id);
         c.card.href = p.href;
         c.bar.dataset.state = p.state;
         c.bar.querySelectorAll('i').forEach((seg, i) => seg.style.setProperty('--v', (p.levels[i].done / p.levels[i].total) * 100 + '%'));
         const line = c.bar.querySelector('small'), arrow = ' <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>';
-        if (p.state === 'new') { line.textContent = c.first.line; c.cta.innerHTML = c.first.cta; c.card.setAttribute('aria-label', c.first.label); return; }
+        if (p.state === 'new') { line.textContent = c.first.line; c.cta.innerHTML = c.first.cta; return; }
         if (p.state === 'finished') {
           line.textContent = 'All ' + p.total + ' lessons done';
           c.cta.innerHTML = 'Go over it again' + arrow;
-          c.card.setAttribute('aria-label', name + ': all ' + p.total + ' lessons done. Go over it again');
           return;
         }
         line.innerHTML = '<b>' + p.done + ' of ' + p.total + '</b> lessons done. Next: ' + esc(p.next.title);
         c.cta.innerHTML = 'Continue the course' + arrow;
-        c.card.setAttribute('aria-label', name + ': ' + p.done + ' of ' + p.total + ' lessons done. Continue with ' + p.next.title);
       });
       this.emit('change');
     }

@@ -270,6 +270,12 @@ const themeToggleBtn = document.getElementById('theme-toggle-btn');
 const yearSpan = document.getElementById('year');
 yearSpan.textContent = new Date().getFullYear();
 
+// Work for parts further down the page waits its turn: each piece is its own small task, so the first screen
+// is painted and answers a tap in between, also on a slow phone.
+const waiting = [];
+function soon(work) { waiting.push(work); if (waiting.length === 1) requestAnimationFrame(() => setTimeout(nextJob)); }
+function nextJob() { waiting[0](); waiting.shift(); if (waiting.length) setTimeout(nextJob); }
+
 /* ---- src/home/js/layouts.js ---- */
 // LAYOUTS: visitors choose cards or a list for the projects and for the articles. Each section remembers its own choice.
 // A <div class="layout-switch" data-for="id"> becomes the switch for the element with that id. The looks are in css/layouts.css.
@@ -320,7 +326,7 @@ const KIND_ICON = { SaaS: 'fa-cloud', Mobile: 'fa-mobile-screen-button', Web: 'f
 const haystack = p => [p.name, p.category, p.summary, p.domain, p.platform, p.keywords.join(' '), techsOf(p).join(' ')].join(' ').toLowerCase();
 
 // Right-sized WebP copies made by tools/build.mjs. A new image without copies yet falls back to the original.
-const pic = (src, sizes) => `<img src="${webImage(src, 960)}" srcset="${webImage(src, 480)} 480w, ${webImage(src, 960)} 960w" sizes="${sizes}" data-src="${src}"${/\.gif$/.test(src) ? ` data-live="${webImage(src, "live")}"` : ""} alt="" loading="lazy" decoding="async" onerror="picFail(this)">`;
+const pic = (src, sizes) => `<img src="${webImage(src, 960)}" srcset="${webImage(src, 480)} 480w, ${webImage(src, 960)} 960w" sizes="${sizes}" data-src="${src}"${/\.gif$/.test(src) ? ` data-live="${webImage(src, "live")}"` : ""} width="960" height="600" alt="" loading="lazy" decoding="async" onerror="picFail(this)">`;
 function picFail(img) { img.onerror = null; img.removeAttribute('srcset'); img.src = img.dataset.src; }
 
 // GIFs start as a still frame; the animation is fetched once the picture is really on screen.
@@ -336,7 +342,7 @@ function renderProjects() {
   const list = P.filter(p => (view.domain === 'All' || p.domain === view.domain) && (!view.tech || techsOf(p).includes(view.tech)) && (!view.q || view.q.toLowerCase().split(/\s+/).every(w => haystack(p).includes(w))));
   const grid = document.getElementById('project-grid');
   grid.innerHTML = list.map((p, i) => `
-    <button type="button" class="theme-card brand-glow pcard group" style="animation-delay:${i * 70}ms" onclick="openCaseStudy('${p.id}')" aria-label="Open case study: ${esc(p.name)}">
+    <button type="button" class="theme-card brand-glow pcard group" style="animation-delay:${i * 70}ms" onclick="openCaseStudy('${p.id}')">
       <div class="cover">${pic(p.cover, "(max-width: 767px) 88vw, 380px")}<span class="kind"><i class="fa-solid ${KIND_ICON[p.kind] || 'fa-cube'}"></i> ${esc(p.kind)}</span></div>
       <h3>${esc(p.name)}</h3>
       <div class="cat">${esc(p.category)}</div>
@@ -353,7 +359,7 @@ function renderProjects() {
 }
 
 /* ---- src/home/js/project-filters.js ---- */
-(function initFilters() {
+soon(function initFilters() {
   const domains = ['All', ...new Set(P.map(p => p.domain))];
   const box = document.getElementById('proj-filters');
   box.innerHTML = domains.map(d => `<button type="button" class="chip" data-d="${esc(d)}"><i class="fa-solid ${DOM_ICON[d] || 'fa-tag'}"></i> ${esc(d)}</button>`).join('');
@@ -361,13 +367,13 @@ function renderProjects() {
   box.addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) { view.domain = b.dataset.d; renderProjects(); } });
   document.getElementById('tech-pill').addEventListener('click', () => { view.tech = null; renderProjects(); });
   renderProjects();
-})();
+});
 
 // Structured data for search engines (built from the catalogue)
-(function () {
+soon(function () {
   const ld = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Production ecosystems by Jothibasu', itemListElement: P.map((p, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': p.mobile ? 'MobileApplication' : 'SoftwareApplication', name: p.name, description: p.summary, applicationCategory: p.domain, operatingSystem: p.platform, keywords: p.keywords.join(', '), url: location.origin + location.pathname + '#project/' + p.id } })) };
   const el = document.createElement('script'); el.type = 'application/ld+json'; el.textContent = JSON.stringify(ld); document.head.appendChild(el);
-})();
+});
 
 /* ---- src/home/js/case-study-markup.js ---- */
 // --- Case study modal ---
@@ -573,8 +579,31 @@ function syncFromHash(fromHistory) { const m = location.hash.match(/^#project\/(
 window.addEventListener('popstate', () => syncFromHash(true));
 if (location.hash) syncFromHash(true);
 
+/* ---- src/home/js/letters.js ---- */
+// Words whose letters rise and turn pink near the pointer. Screen readers still get the whole word.
+// liftLetters(root, words, { reach, lift, when() }) returns near(x, y), to be called when the pointer has moved (hero.js).
+function liftLetters(root, words, { reach, lift, when }) {
+  words.forEach(b => {
+    const text = b.textContent;
+    b.innerHTML = `<span class="sr-only">${text}</span><span aria-hidden="true">${text.split(' ').map(w => `<span class="word">${[...w].map(l => `<i>${l}</i>`).join('')}</span>`).join(' ')}</span>`;
+  });
+  const chars = [...root.querySelectorAll('i')];
+  let lit = false;
+  return function near(x, y) {
+    const on = when(); if (!on && !lit) return;
+    const box = root.getBoundingClientRect(); if (!lit && (y < box.top - reach || y > box.bottom + reach)) return;
+    const spots = chars.map(c => [box.left + c.offsetLeft + c.offsetWidth / 2, box.top + c.offsetTop + c.offsetHeight / 2]); // read everything first, then write
+    lit = false;
+    chars.forEach((c, i) => {
+      const power = on ? (reach - Math.hypot(x - spots[i][0], y - spots[i][1])) / reach : 0;
+      if (power > 0) { lit = true; c.style.color = 'var(--accent-pink)'; c.style.transform = `translateY(${power * -lift}px) scale(${1 + power * .15})`; }
+      else if (c.style.transform) { c.style.color = ''; c.style.transform = ''; }
+    });
+  };
+}
+
 /* ---- src/home/js/hero.js ---- */
-// POINTER EFFECTS: the letters of the two companies, orbs in the hero, card glow, magnetic buttons.
+// POINTER EFFECTS: the letters of the two companies and of the footer, orbs in the hero, card glow, magnetic buttons.
 // One frame loop that runs only while something is moving, so an idle page does no work.
 (function () {
   if (matchMedia('(hover: none)').matches) return;
@@ -586,23 +615,8 @@ if (location.hash) syncFromHash(true);
 
   new IntersectionObserver(es => { hero = es[0].isIntersecting; document.body.classList.toggle('hero-away', !hero); }).observe(document.getElementById('hero-bg'));
 
-  // Each company name in letters: those near the pointer rise and turn pink. Screen readers still get the whole name.
-  const names = document.querySelector('.founded');
-  names.querySelectorAll('b').forEach(b => {
-    const name = b.textContent;
-    b.innerHTML = `<span class="sr-only">${name}</span><span aria-hidden="true">${name.split(' ').map(w => `<span class="word">${[...w].map(l => `<i>${l}</i>`).join('')}</span>`).join(' ')}</span>`;
-  });
-  const chars = [...names.querySelectorAll('i')], REACH = 130;
-  let lit = false;
-  function letters() {
-    const on = hero && names.classList.contains('on'); if (!on && !lit) return;
-    const box = names.getBoundingClientRect(), spots = chars.map(c => ({ x: c.offsetLeft + c.offsetWidth / 2, y: c.offsetTop + c.offsetHeight / 2 })); lit = false; // read everything first, then write
-    chars.forEach((c, i) => {
-      const dist = Math.hypot(mx - box.left - spots[i].x, my - box.top - spots[i].y);
-      if (on && dist < REACH) { const power = (REACH - dist) / REACH; lit = true; c.style.color = 'var(--accent-pink)'; c.style.transform = `translateY(${power * -10}px) scale(${1 + power * .15})`; }
-      else if (c.style.transform) { c.style.color = ''; c.style.transform = ''; }
-    });
-  }
+  const names = document.querySelector('.founded'), foot = document.getElementById('foot-name');
+  const words = [liftLetters(names, names.querySelectorAll('b'), { reach: 130, lift: 10, when: () => hero && names.classList.contains('on') }), liftLetters(foot, foot.querySelectorAll('span'), { reach: 230, lift: 26, when: () => !hero })];
   function cardGlow() {
     const card = target && target.closest && target.closest('.theme-card'); if (!card) return;
     const r = card.getBoundingClientRect();
@@ -619,7 +633,7 @@ if (location.hash) syncFromHash(true);
     let busy = false;
     if (moved) {
       moved = false; busy = true;
-      letters(); cardGlow(); if (!calm) aim();
+      words.forEach(near => near(mx, my)); cardGlow(); if (!calm) aim();
       if (hero) { const ox = (mx - innerWidth / 2) / innerWidth * 30, oy = (my - innerHeight / 2) / innerHeight * 30; orbs.forEach((orb, i) => { const d = i ? -1 : 1; orb.style.transform = `translate(${ox * d}px, ${oy * d}px)`; }); }
     }
     if (!calm) {
@@ -784,7 +798,7 @@ function markHold(box, { free, began, ended }) {
 /* ---- src/home/js/mark.js ---- */
 // THE LOGO, ALIVE: its own tiles fly in and build the J and the o. The loose ones at the two tips keep drifting, all of
 // them move away from a pointer, a tap bursts them apart, and holding
-// it turns them into butterflies (mark-flight.js). Drawn as two filled paths, so a thousand tiles stay cheap.
+// it turns them into butterflies (mark-flight.js). 
 (function () {
   const box = document.getElementById('mark'), canvas = box.querySelector('canvas'), c = canvas.getContext('2d');
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, W = 835, H = 685, PAD = .3;
@@ -798,30 +812,32 @@ function markHold(box, { free, began, ended }) {
   const HOLD = 1500, still = document.createElement('canvas'), touch = matchMedia('(pointer: coarse)').matches;
   let ink = [], scale = 1, rest = false, skip = 0, raf = 0, last = 0, seen = false, hand = null, held = 0, flight = null, flew = false, drift = 1;
 
-  const colours = () => { const s = getComputedStyle(document.documentElement); ink = ['--accent-blue', '--accent-pink'].map(v => s.getPropertyValue(v)); rest = false; if (flight) ghost(); else draw(0); };
+  const colours = () => { const s = getComputedStyle(document.documentElement); ink = ['--accent-blue', '--accent-pink'].map(v => s.getPropertyValue(v)); rest = false; if (flight) ghost(); else draw(0); wake(); };
   function size() {
     const r = canvas.getBoundingClientRect(), sharp = Math.min(devicePixelRatio || 1, touch ? 1.5 : 2);
     canvas.width = r.width * sharp; canvas.height = r.height * sharp; scale = canvas.width / (W * (1 + PAD * 2)); rest = false; if (!flight) draw(0);
   }
   /** Draws the tiles `pick` accepts. Once all are at rest only the drifting tips are drawn anew, over a picture of the others. */
   function draw(t, pick, to = c) {
+    if (!ink.length) return;
     const c = to; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, canvas.width, canvas.height);
     if (rest && to !== still.getContext('2d')) c.drawImage(still, 0, 0);
-    c.setTransform(scale, 0, 0, scale, W * PAD * scale, H * PAD * scale);
+    const ox = W * PAD * scale, oy = H * PAD * scale;
     letters.forEach((list, k) => {
-      c.fillStyle = ink[k]; c.beginPath();
+      c.fillStyle = ink[k];
       for (const p of list) {
         if (pick && !pick(p)) continue;
         const sway = calm ? 0 : p.loose * p.loose * drift, x = p.px + Math.sin(t * 1.1 + p.y * .02 + p.x * .012) * 15 * sway * p.side, y = p.py + Math.cos(t * .9 + p.x * .02) * 11 * sway;
-        const a = p.a + p.spin, cos = Math.cos(a), sin = Math.sin(a), w = p.w * p.grow, h = p.h * p.grow, ax = cos * w, ay = sin * w, bx = -sin * h, by = cos * h;
-        c.moveTo(x - ax - bx, y - ay - by); c.lineTo(x + ax - bx, y + ay - by); c.lineTo(x + ax + bx, y + ay + by); c.lineTo(x - ax + bx, y - ay + by); c.closePath();
+        const a = p.a + p.spin, w = p.w * p.grow, h = p.h * p.grow; // plain rectangles: far cheaper than one path of a thousand corners
+        if (!a) { c.setTransform(scale, 0, 0, scale, ox, oy); c.fillRect(x - w, y - h, w * 2, h * 2); continue; }
+        const cos = Math.cos(a) * scale, sin = Math.sin(a) * scale;
+        c.setTransform(cos, sin, -sin, cos, ox + x * scale, oy + y * scale); c.fillRect(-w, -h, w * 2, h * 2);
       }
-      c.fill();
     });
   }
   const drifts = p => p.loose > .12;
   function frame(now) {
-    if (flight) { raf = 0; return; }
+    if (flight || !ink.length) { raf = 0; return; }
     raf = seen ? requestAnimationFrame(frame) : 0;
     drift = Math.min(1, drift + (now - last) / 2500); // after a landing the tips start to sway again little by little
     if (rest && !hand && !held) { if (++skip % 2) draw(now / 1000, drifts); last = now; return; } // the slow drift needs only every other frame
@@ -848,7 +864,7 @@ function markHold(box, { free, began, ended }) {
     }
     draw(now / 1000, rest ? drifts : null);
   }
-  const wake = () => { if (!raf && seen && !calm) { last = performance.now(); raf = requestAnimationFrame(frame); } };
+  function wake() { if (!raf && seen && !calm) { last = performance.now(); raf = requestAnimationFrame(frame); } }
 
   const say = calm ? () => {} : markHold(box, { free: () => !flight, began: () => { flew = false; held = performance.now(); hand = null; rest = false; wake(); }, ended: () => { held = 0; } });
   function takeOff() {
@@ -877,7 +893,7 @@ function markHold(box, { free, began, ended }) {
   new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; wake(); }).observe(box);
   new MutationObserver(colours).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
   new ResizeObserver(size).observe(box);
-  colours();
+  soon(colours); // after the first paint: asking for a colour now would make the browser lay out the page an extra time
 })();
 
 /* ---- src/home/js/numbers.js ---- */
@@ -1019,7 +1035,7 @@ function ringDial(dial, { onMove, onOpen }) {
 /* ---- src/home/js/focus.js ---- */
 // FOCUS: as each promise is reached, its ring turns into line. Visitors can also turn the rings themselves (focus-dial.js):
 // Shuffle starts a round against the clock. Reaching the next promise ends the round and puts the rings in their place.
-(function () {
+soon(function () {
   const el = document.getElementById('fo-dial'), say = document.getElementById('fo-say'), key = document.getElementById('fo-key');
   const items = [...document.querySelectorAll('.fo-item')], heads = items.map(i => i.querySelector('h3, .fo-rule'));
   const LINE = .6, AWAY = [-138, 96, -74, 154], HINT = 'Drag a ring to turn it';
@@ -1050,7 +1066,35 @@ function ringDial(dial, { onMove, onOpen }) {
   // It reports only when a heading crosses the reading line, so scrolling itself does no work
   const watch = new IntersectionObserver(sync, { rootMargin: `0px 0px -${Math.round((1 - LINE) * 100)}% 0px` });
   heads.forEach(h => watch.observe(h));
-})();
+});
+
+/* ---- src/home/js/voices.js ---- */
+// ENDORSEMENTS: point at a name, press it, use the arrow keys, or swipe the words (html/testimonials.html, css/voices.css).
+soon(function () {
+  const box = document.getElementById('voices'), names = [...box.querySelectorAll('.voices-who button')], says = [...box.querySelectorAll('.voices-say figure')];
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let now = 0, wait = 0, from = null;
+
+  function show(i) {
+    i = (i + says.length) % says.length; if (i === now) return; now = i;
+    names.forEach((b, n) => b.setAttribute('aria-pressed', n === i));
+    says.forEach((s, n) => s.classList.toggle('on', n === i));
+    if (!calm) says[i].querySelector('blockquote').animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.2, .8, .2, 1)' });
+  }
+  names.forEach((b, i) => {
+    b.addEventListener('click', () => show(i));
+    b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { clearTimeout(wait); wait = setTimeout(() => show(i), 90); } });
+    b.addEventListener('pointerleave', () => clearTimeout(wait));
+    b.addEventListener('keydown', e => {
+      const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (!step) return;
+      e.preventDefault(); show(now + step); names[now].focus();
+    });
+  });
+  const words = box.querySelector('.voices-say');
+  words.addEventListener('pointerdown', e => { from = e.pointerType === 'mouse' ? null : e; });
+  words.addEventListener('pointerup', e => { if (from && Math.abs(e.clientX - from.clientX) > 45) show(now + (e.clientX < from.clientX ? 1 : -1)); from = null; });
+  words.addEventListener('pointercancel', () => { from = null; });
+});
 
 /* ---- src/home/js/theme.js ---- */
 // THEME: the page changes with a sunset or a sunrise from the button (experiments/shared/js/services/theme-sky)
@@ -1092,7 +1136,7 @@ const revealCallback = (entries, observer) => {
 
 const revealObserver = new IntersectionObserver(revealCallback, { threshold: 0.1 });
 
-document.querySelectorAll('.reveal-content, .reveal-slide-up, .reveal-slide-left, .reveal-slide-right, .reveal-zoom-in, .testimonial-card').forEach(el => {
+document.querySelectorAll('.reveal-content, .reveal-slide-up, .reveal-slide-left, .reveal-slide-right, .reveal-zoom-in').forEach(el => {
   revealObserver.observe(el);
 });
 

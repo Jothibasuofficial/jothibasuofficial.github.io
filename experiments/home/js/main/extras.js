@@ -25,6 +25,7 @@ JB.module('home.main.extras', (JB) => (app) => {
   qsa('[data-shortcuts]').forEach((b) => b.addEventListener('click', () => shortcuts.toggleHelp()));
 
   /* ---------- go ---------- */
+  new JB.home.Hood(qs('#hood')).mount();
   qs('#year').textContent = new Date().getFullYear();
   app.render({ skipUrl: !location.search });
   window.addEventListener('popstate', () => { app.view.set(CatalogView.fromQuery(location.search, app.categories)); app.render({ skipUrl: true }); });

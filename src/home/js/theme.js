@@ -37,7 +37,7 @@ const revealCallback = (entries, observer) => {
 
 const revealObserver = new IntersectionObserver(revealCallback, { threshold: 0.1 });
 
-document.querySelectorAll('.reveal-content, .reveal-slide-up, .reveal-slide-left, .reveal-slide-right, .reveal-zoom-in, .testimonial-card').forEach(el => {
+document.querySelectorAll('.reveal-content, .reveal-slide-up, .reveal-slide-left, .reveal-slide-right, .reveal-zoom-in').forEach(el => {
   revealObserver.observe(el);
 });
 

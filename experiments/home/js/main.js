@@ -6,5 +6,7 @@
 JB.dom.ready(() => {
   const app = {}; // what the parts share: views, state and actions
   const { main } = JB.home;
-  [main.render, main.surprise, main.commands, main.state, main.events, main.extras].forEach((install) => install(app));
+  // One after the other, each in its own task, so a slow phone can paint and answer a tap in between
+  const parts = [main.render, main.surprise, main.commands, main.state, main.events, main.extras];
+  (function next() { const install = parts.shift(); if (!install) return; install(app); setTimeout(next); })();
 });

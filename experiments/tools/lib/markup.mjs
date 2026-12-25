@@ -24,8 +24,8 @@ export function cardHTML(e) {
     <ul class="pg-tags" role="list">${e.tags.map((t) => `<li class="jb-tag">${esc(t)}</li>`).join('')}</ul>
     ${live && e.course ? courseHTML(e) : ''}${live ? `<span class="pg-cta">${esc(e.cta)} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>` : '<span class="pg-cta off"><i class="fa-solid fa-flask" aria-hidden="true"></i> In the lab</span>'}`;
   const body = live
-    ? `<a class="pg-card" href="${esc(e.path)}" data-spotlight data-tilt="3" aria-label="${esc(e.name)}: ${esc(e.cta)}">${inner}\n  </a>`
-    : `<div class="pg-card soon" data-spotlight aria-label="${esc(e.name)} (${label})">${inner}\n  </div>`;
+    ? `<a class="pg-card" href="${esc(e.path)}" data-spotlight data-tilt="3">${inner}\n  </a>`
+    : `<div class="pg-card soon" data-spotlight>${inner}\n  </div>`;
   return `<li class="pg-item" data-id="${esc(e.id)}" data-cat="${esc(e.category)}" data-status="${e.status}" style="--c:${esc(e.color)}" data-reveal>\n  ${body}\n</li>`;
 }
 
@@ -39,7 +39,7 @@ export function statsHTML(catalog) {
   const topics = catalog.categories().length - 1;
   const lab = catalog.all().length - live;
   return [[live, 'Live playgrounds'], [topics, 'Topic areas'], [0, 'Installs or sign-ups'], [lab, 'In the lab']]
-    .map(([n, l]) => `<div><b data-count-up="${n}">${n}</b><span>${l}</span></div>`).join('');
+    .map(([n, l]) => `<div role="listitem"><b data-count-up="${n}">${n}</b><span>${l}</span></div>`).join('');
 }
 
 /** Replace the text between <!-- gen:NAME --> and <!-- /gen:NAME --> markers. */

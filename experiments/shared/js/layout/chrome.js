@@ -17,7 +17,7 @@ JB.module('chrome', (JB) => {
     const link = (e, dir) => e ? '<a class="jb-icon-btn sm hide-sm" href="' + esc(up + e.path) + '" data-nav="' + dir + '" aria-label="' + (dir === 'prev' ? 'Previous' : 'Next') + ' playground: ' + esc(e.name) + '" data-tip="' + esc(e.name) + '"><i class="fa-solid fa-chevron-' + (dir === 'prev' ? 'left' : 'right') + '" aria-hidden="true"></i></a>' : '';
     return '' +
       '<div class="jb-top-in">' +
-        '<a class="jb-logo" href="' + site + '" aria-label="Jothibasu, portfolio home" data-magnetic="0.15"><img src="' + site + '2019/img/logo.png" alt="Jothibasu" width="94" height="30"></a>' +
+        '<a class="jb-logo" href="' + site + '" aria-label="Jothibasu, portfolio home" data-magnetic="0.15"><img src="' + site + 'assets/images/web/logo-96.webp" alt="Jothibasu" width="36" height="30"></a>' +
         '<nav class="jb-crumbs" aria-label="Breadcrumb">' +
           '<span class="sep hide-sm" aria-hidden="true">/</span>' +
           '<a href="' + up + '" class="hide-sm"><i class="fa-solid fa-flask" aria-hidden="true"></i> Playgrounds</a>' +

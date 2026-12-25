@@ -11,7 +11,7 @@ const KIND_ICON = { SaaS: 'fa-cloud', Mobile: 'fa-mobile-screen-button', Web: 'f
 const haystack = p => [p.name, p.category, p.summary, p.domain, p.platform, p.keywords.join(' '), techsOf(p).join(' ')].join(' ').toLowerCase();
 
 // Right-sized WebP copies made by tools/build.mjs. A new image without copies yet falls back to the original.
-const pic = (src, sizes) => `<img src="${webImage(src, 960)}" srcset="${webImage(src, 480)} 480w, ${webImage(src, 960)} 960w" sizes="${sizes}" data-src="${src}"${/\.gif$/.test(src) ? ` data-live="${webImage(src, "live")}"` : ""} alt="" loading="lazy" decoding="async" onerror="picFail(this)">`;
+const pic = (src, sizes) => `<img src="${webImage(src, 960)}" srcset="${webImage(src, 480)} 480w, ${webImage(src, 960)} 960w" sizes="${sizes}" data-src="${src}"${/\.gif$/.test(src) ? ` data-live="${webImage(src, "live")}"` : ""} width="960" height="600" alt="" loading="lazy" decoding="async" onerror="picFail(this)">`;
 function picFail(img) { img.onerror = null; img.removeAttribute('srcset'); img.src = img.dataset.src; }
 
 // GIFs start as a still frame; the animation is fetched once the picture is really on screen.
@@ -27,7 +27,7 @@ function renderProjects() {
   const list = P.filter(p => (view.domain === 'All' || p.domain === view.domain) && (!view.tech || techsOf(p).includes(view.tech)) && (!view.q || view.q.toLowerCase().split(/\s+/).every(w => haystack(p).includes(w))));
   const grid = document.getElementById('project-grid');
   grid.innerHTML = list.map((p, i) => `
-    <button type="button" class="theme-card brand-glow pcard group" style="animation-delay:${i * 70}ms" onclick="openCaseStudy('${p.id}')" aria-label="Open case study: ${esc(p.name)}">
+    <button type="button" class="theme-card brand-glow pcard group" style="animation-delay:${i * 70}ms" onclick="openCaseStudy('${p.id}')">
       <div class="cover">${pic(p.cover, "(max-width: 767px) 88vw, 380px")}<span class="kind"><i class="fa-solid ${KIND_ICON[p.kind] || 'fa-cube'}"></i> ${esc(p.kind)}</span></div>
       <h3>${esc(p.name)}</h3>
       <div class="cat">${esc(p.category)}</div>

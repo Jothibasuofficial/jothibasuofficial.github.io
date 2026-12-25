@@ -1,6 +1,6 @@
 // THE LOGO, ALIVE: its own tiles fly in and build the J and the o. The loose ones at the two tips keep drifting, all of
 // them move away from a pointer, a tap bursts them apart, and holding
-// it turns them into butterflies (mark-flight.js). Drawn as two filled paths, so a thousand tiles stay cheap.
+// it turns them into butterflies (mark-flight.js). 
 (function () {
   const box = document.getElementById('mark'), canvas = box.querySelector('canvas'), c = canvas.getContext('2d');
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, W = 835, H = 685, PAD = .3;
@@ -14,30 +14,32 @@
   const HOLD = 1500, still = document.createElement('canvas'), touch = matchMedia('(pointer: coarse)').matches;
   let ink = [], scale = 1, rest = false, skip = 0, raf = 0, last = 0, seen = false, hand = null, held = 0, flight = null, flew = false, drift = 1;
 
-  const colours = () => { const s = getComputedStyle(document.documentElement); ink = ['--accent-blue', '--accent-pink'].map(v => s.getPropertyValue(v)); rest = false; if (flight) ghost(); else draw(0); };
+  const colours = () => { const s = getComputedStyle(document.documentElement); ink = ['--accent-blue', '--accent-pink'].map(v => s.getPropertyValue(v)); rest = false; if (flight) ghost(); else draw(0); wake(); };
   function size() {
     const r = canvas.getBoundingClientRect(), sharp = Math.min(devicePixelRatio || 1, touch ? 1.5 : 2);
     canvas.width = r.width * sharp; canvas.height = r.height * sharp; scale = canvas.width / (W * (1 + PAD * 2)); rest = false; if (!flight) draw(0);
   }
   /** Draws the tiles `pick` accepts. Once all are at rest only the drifting tips are drawn anew, over a picture of the others. */
   function draw(t, pick, to = c) {
+    if (!ink.length) return;
     const c = to; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, canvas.width, canvas.height);
     if (rest && to !== still.getContext('2d')) c.drawImage(still, 0, 0);
-    c.setTransform(scale, 0, 0, scale, W * PAD * scale, H * PAD * scale);
+    const ox = W * PAD * scale, oy = H * PAD * scale;
     letters.forEach((list, k) => {
-      c.fillStyle = ink[k]; c.beginPath();
+      c.fillStyle = ink[k];
       for (const p of list) {
         if (pick && !pick(p)) continue;
         const sway = calm ? 0 : p.loose * p.loose * drift, x = p.px + Math.sin(t * 1.1 + p.y * .02 + p.x * .012) * 15 * sway * p.side, y = p.py + Math.cos(t * .9 + p.x * .02) * 11 * sway;
-        const a = p.a + p.spin, cos = Math.cos(a), sin = Math.sin(a), w = p.w * p.grow, h = p.h * p.grow, ax = cos * w, ay = sin * w, bx = -sin * h, by = cos * h;
-        c.moveTo(x - ax - bx, y - ay - by); c.lineTo(x + ax - bx, y + ay - by); c.lineTo(x + ax + bx, y + ay + by); c.lineTo(x - ax + bx, y - ay + by); c.closePath();
+        const a = p.a + p.spin, w = p.w * p.grow, h = p.h * p.grow; // plain rectangles: far cheaper than one path of a thousand corners
+        if (!a) { c.setTransform(scale, 0, 0, scale, ox, oy); c.fillRect(x - w, y - h, w * 2, h * 2); continue; }
+        const cos = Math.cos(a) * scale, sin = Math.sin(a) * scale;
+        c.setTransform(cos, sin, -sin, cos, ox + x * scale, oy + y * scale); c.fillRect(-w, -h, w * 2, h * 2);
       }
-      c.fill();
     });
   }
   const drifts = p => p.loose > .12;
   function frame(now) {
-    if (flight) { raf = 0; return; }
+    if (flight || !ink.length) { raf = 0; return; }
     raf = seen ? requestAnimationFrame(frame) : 0;
     drift = Math.min(1, drift + (now - last) / 2500); // after a landing the tips start to sway again little by little
     if (rest && !hand && !held) { if (++skip % 2) draw(now / 1000, drifts); last = now; return; } // the slow drift needs only every other frame
@@ -64,7 +66,7 @@
     }
     draw(now / 1000, rest ? drifts : null);
   }
-  const wake = () => { if (!raf && seen && !calm) { last = performance.now(); raf = requestAnimationFrame(frame); } };
+  function wake() { if (!raf && seen && !calm) { last = performance.now(); raf = requestAnimationFrame(frame); } }
 
   const say = calm ? () => {} : markHold(box, { free: () => !flight, began: () => { flew = false; held = performance.now(); hand = null; rest = false; wake(); }, ended: () => { held = 0; } });
   function takeOff() {
@@ -93,5 +95,5 @@
   new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; wake(); }).observe(box);
   new MutationObserver(colours).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
   new ResizeObserver(size).observe(box);
-  colours();
+  soon(colours); // after the first paint: asking for a colour now would make the browser lay out the page an extra time
 })();

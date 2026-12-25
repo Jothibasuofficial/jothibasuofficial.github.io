@@ -27,27 +27,32 @@
     <div class="lb-cap" id="lb-cap"></div>
   </div>
 
-  <footer class="border-t py-24 px-6 max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-16" style="border-color: var(--border-color);">
-    <div class="flex items-center space-x-10">
-      <a href="https://www.linkedin.com/in/jothibasuofficial/" title="LinkedIn" aria-label="LinkedIn" class="text-2xl opacity-30 hover:opacity-100 hover:text-pink-500 transition-all"><i class="fa-brands fa-linkedin"></i></a>
-      <a href="https://github.com/jothibasuofficial" title="GitHub" class="text-2xl opacity-30 hover:opacity-100 hover:text-pink-500 transition-all"><i class="fa-brands fa-github"></i></a>
-      <a href="https://github.com/jothibasu-smartaudit" title="GitHub · Smart Audit" class="text-2xl opacity-30 hover:opacity-100 hover:text-pink-500 transition-all"><i class="fa-brands fa-github-alt"></i></a>
-      <a href="https://medium.com/@jothibasuofficial" title="Medium" aria-label="Medium" class="text-2xl opacity-30 hover:opacity-100 hover:text-pink-500 transition-all"><i class="fa-brands fa-medium"></i></a>
-      <a href="https://www.facebook.com/Jothibasu.officialpage" title="Facebook" aria-label="Facebook" class="text-2xl opacity-30 hover:opacity-100 hover:text-pink-500 transition-all"><i class="fa-brands fa-facebook"></i></a>
+  <footer class="foot">
+    <div class="foot-in">
+      <p class="foot-say">Building something that has to be trusted? <a href="https://www.linkedin.com/in/jothibasuofficial/">Let’s talk.</a></p>
+      <nav class="foot-links" aria-label="Footer">
+        <ul>
+          <li><a href="experiments/"><i class="fa-solid fa-flask" aria-hidden="true"></i>Labs</a></li>
+          <li><a href="experiments/os-portfolio/" onclick="switchView('os'); return false"><i class="fa-brands fa-apple" aria-hidden="true"></i>macOS view</a></li>
+          <li><a href="2019/docs/Jothibasu_New.pdf" download="Jothibasu_CV.pdf"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i>Download CV</a></li>
+        </ul>
+        <ul>
+          <li><a href="https://www.linkedin.com/in/jothibasuofficial/"><i class="fa-brands fa-linkedin" aria-hidden="true"></i>LinkedIn</a></li>
+          <li><a href="https://github.com/jothibasuofficial"><i class="fa-brands fa-github" aria-hidden="true"></i>GitHub</a></li>
+          <li><a href="https://github.com/jothibasu-smartaudit"><i class="fa-brands fa-github-alt" aria-hidden="true"></i>GitHub, Smart Audit</a></li>
+          <li><a href="https://medium.com/@jothibasuofficial"><i class="fa-brands fa-medium" aria-hidden="true"></i>Medium</a></li>
+          <li><a href="https://www.facebook.com/Jothibasu.officialpage"><i class="fa-brands fa-facebook" aria-hidden="true"></i>Facebook</a></li>
+        </ul>
+        <ul>
+          <li><a href="2019/"><i class="fa-solid fa-box-archive" aria-hidden="true"></i>Site of 2019</a></li>
+          <li><a href="2018/"><i class="fa-solid fa-box-archive" aria-hidden="true"></i>Site of 2018</a></li>
+        </ul>
+      </nav>
     </div>
-    
-    <div class="flex flex-wrap justify-center items-center gap-x-12 gap-y-4 text-[10px] font-black uppercase tracking-widest">
-      <a href="experiments/" class="nav-labs text-indigo-600 dark:text-indigo-400"><i class="fa-solid fa-flask nav-i"></i>Labs<span class="labs-dot" aria-hidden="true"></span></a>
-      <a href="2019/" class="opacity-30 hover:opacity-100 transition-all"><i class="fa-solid fa-box-archive nav-i"></i>Archive 2019</a>
-      <a href="2018/" class="opacity-30 hover:opacity-100 transition-all"><i class="fa-solid fa-box-archive nav-i"></i>Archive 2018</a>
-    </div>
-    
-    <div class="text-[10px] font-black uppercase tracking-widest text-center md:text-right leading-[2.5]">
-      <p class="opacity-60" data-visitors hidden><i class="fa-solid fa-users nav-i"></i><span></span></p>
-      <p class="opacity-20">
-        &copy; <span id="year"></span> Jothibasu. All rights reserved.<br>
-        High-Impact Engineering Lifecycle
-      </p>
+    <p class="foot-name" id="foot-name" aria-hidden="true"><span>Jothibasu</span></p>
+    <div class="foot-end">
+      <span>&copy; <span id="year">2026</span> Jothibasu. All rights reserved.</span>
+      <span data-visitors hidden><i class="fa-solid fa-users" aria-hidden="true"></i> <span></span></span>
     </div>
   </footer>
 

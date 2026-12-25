@@ -23,7 +23,7 @@ JB.module('motion.ScrollProgress', (JB) => {
       const update = () => { this.el.style.transform = 'scaleX(' + ScrollProgress.ratio(src.scrollTop, src.scrollHeight, src.clientHeight).toFixed(4) + ')'; };
       this.listen(target, 'scroll', update, { passive: true });
       this.listen(window, 'resize', update, { passive: true });
-      update();
+      requestAnimationFrame(update); // measuring right now would lay the page out an extra time
     }
   }
   return ScrollProgress;

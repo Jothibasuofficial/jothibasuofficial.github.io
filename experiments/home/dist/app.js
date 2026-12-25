@@ -139,6 +139,37 @@ JB.module('home.courseProgress', () => {
   return courseProgress;
 });
 
+/* ---- js/core/hood-sim.js ---- */
+/**
+ * HoodSim: the tiny playground under the hood. One tick is read from the data (layer 2), worked on by the
+ * engine (1) and drawn on the screen (0). Pure state: step(dt) moves time on, the view reads the rest.
+ */
+JB.module('home.HoodSim', () => {
+  const DATA = [0.35, 0.8, 0.5, 0.95, 0.2, 0.65];
+  const KEEP = 8; // values the screen can show
+
+  class HoodSim {
+    constructor() { this.row = 0; this.phase = 0; this.turn = 0; this.shown = [0.5, 0.3, 0.6, 0.4, 0.7, 0.45, 0.6, 0.35]; }
+
+    /** Which layer has the tick now: 2 data, 1 engine, 0 screen. */
+    get layer() { return 2 - Math.min(2, Math.floor(this.phase * 3)); }
+    /** How far the tick has risen: 0 at the data, 1 at the screen. It rests at each layer before it moves on. */
+    get height() { const p = Math.min(1, this.phase * 1.5), a = p * 2, i = Math.min(1, Math.floor(a)), f = Math.min(1, a - i); return (i + f * f * (3 - 2 * f)) / 2; }
+    /** How much of the newest value is drawn, 0 to 1. */
+    get drawn() { return Math.max(0, Math.min(1, this.phase * 3 - 2)); }
+    get value() { return DATA[this.row]; }
+
+    step(dt) {
+      this.phase += dt;
+      if (this.layer === 1) this.turn += dt * 540;
+      while (this.phase >= 1) { this.phase -= 1; this.shown = this.shown.concat(this.value).slice(-KEEP); this.row = (this.row + 1) % DATA.length; }
+      return this;
+    }
+  }
+  HoodSim.DATA = DATA; HoodSim.KEEP = KEEP;
+  return HoodSim;
+});
+
 /* ---- js/ui/card-grid.js ---- */
 /**
  * CardGrid: shows / hides / re-orders the server-rendered cards with FLIP
@@ -234,7 +265,7 @@ JB.module('home.CourseCards', (JB) => {
     init() {
       this.cards = JB.dom.qsa('[data-course]', this.el).map((bar) => {
         const card = bar.closest('.pg-card');
-        return { id: bar.closest('.pg-item').dataset.id, levels: JSON.parse(bar.dataset.course), bar, card, path: card.getAttribute('href'), cta: card.querySelector('.pg-cta'), first: { line: bar.querySelector('small').textContent, cta: card.querySelector('.pg-cta').innerHTML, label: card.getAttribute('aria-label') } };
+        return { id: bar.closest('.pg-item').dataset.id, levels: JSON.parse(bar.dataset.course), bar, card, path: card.getAttribute('href'), cta: card.querySelector('.pg-cta'), first: { line: bar.querySelector('small').textContent, cta: card.querySelector('.pg-cta').innerHTML } };
       });
       this.refresh();
       // Coming back with the browser's Back button, or finishing a lesson in another tab.
@@ -253,21 +284,19 @@ JB.module('home.CourseCards', (JB) => {
     refresh() {
       const esc = JB.dom.esc;
       this.cards.forEach((c) => {
-        const p = this.of(c.id), name = c.card.querySelector('h3').textContent;
+        const p = this.of(c.id);
         c.card.href = p.href;
         c.bar.dataset.state = p.state;
         c.bar.querySelectorAll('i').forEach((seg, i) => seg.style.setProperty('--v', (p.levels[i].done / p.levels[i].total) * 100 + '%'));
         const line = c.bar.querySelector('small'), arrow = ' <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>';
-        if (p.state === 'new') { line.textContent = c.first.line; c.cta.innerHTML = c.first.cta; c.card.setAttribute('aria-label', c.first.label); return; }
+        if (p.state === 'new') { line.textContent = c.first.line; c.cta.innerHTML = c.first.cta; return; }
         if (p.state === 'finished') {
           line.textContent = 'All ' + p.total + ' lessons done';
           c.cta.innerHTML = 'Go over it again' + arrow;
-          c.card.setAttribute('aria-label', name + ': all ' + p.total + ' lessons done. Go over it again');
           return;
         }
         line.innerHTML = '<b>' + p.done + ' of ' + p.total + '</b> lessons done. Next: ' + esc(p.next.title);
         c.cta.innerHTML = 'Continue the course' + arrow;
-        c.card.setAttribute('aria-label', name + ': ' + p.done + ' of ' + p.total + ' lessons done. Continue with ' + p.next.title);
       });
       this.emit('change');
     }
@@ -560,6 +589,85 @@ JB.module('home.LabBench', (JB) => {
   return LabBench;
 });
 
+/* ---- js/ui/hood.js ---- */
+/**
+ * Hood: draws HoodSim on three plates that can be pulled apart (slider), turned (drag) and slowed down (slider).
+ * It opens by itself the first time it is seen, and only runs while it is on screen.
+ *   new JB.home.Hood(element).mount()
+ */
+JB.module('home.Hood', (JB) => {
+  const Component = JB.require('core.Component');
+  const HoodSim = JB.require('home.HoodSim');
+  const { DATA, KEEP } = HoodSim;
+  const OPEN = 0.72;
+
+  const gear = (x, y, r, teeth) => {
+    const at = (a, d) => (x + Math.cos(a) * d).toFixed(1) + ' ' + (y + Math.sin(a) * d).toFixed(1), one = Math.PI * 2 / teeth;
+    const rim = Array.from({ length: teeth }, (_, i) => [[0, r], [0.14, r + 11], [0.36, r + 11], [0.5, r]].map(([f, d]) => at((i + f) * one, d)).join('L')).join('L');
+    return '<path fill-rule="evenodd" d="M' + rim + 'ZM' + (x - r * 0.36) + ' ' + y + 'a' + r * 0.36 + ' ' + r * 0.36 + ' 0 1 0 ' + r * 0.72 + ' 0a' + r * 0.36 + ' ' + r * 0.36 + ' 0 1 0 ' + -r * 0.72 + ' 0Z"/>';
+  };
+
+  class Hood extends Component {
+    init() {
+      const one = (s) => this.el.querySelector(s), all = (s) => Array.from(this.el.querySelectorAll(s));
+      this.sim = new HoodSim(); this.car = one('.hood-car'); this.tick = one('[data-tick]'); this.line = one('[data-line]'); this.dot = one('[data-dot]');
+      this.gears = all('[data-gear]'); this.gears[0].innerHTML = gear(112, 100, 50, 12); this.gears[1].innerHTML = gear(214, 100, 34, 8);
+      one('[data-rows]').innerHTML = DATA.map((v, i) => '<rect x="24" y="' + (20 + i * 28) + '" width="' + (v * 252).toFixed(0) + '" height="18" rx="6"/>').join('');
+      this.rows = all('[data-rows] rect'); this.parts = all('[data-plate], [data-layer]');
+      this.lift = one('[data-lift]'); this.speed = one('[data-speed]');
+      this.turn = -38; this.lifted = 0; this.goal = 0; this.seen = false;
+      this.calm = JB.dom.prefersReducedMotion();
+
+      this.listen(this.lift, 'input', () => { this.goal = this.lifted = this.lift.value / 100; this.touched = true; this.draw(); });
+      this.listen(this.speed, 'input', () => this.fill(this.speed));
+      this.drag(one('[data-stage]'));
+      const io = this.observe(new IntersectionObserver((es) => {
+        this.seen = es[es.length - 1].isIntersecting;
+        if (this.seen && !this.touched) { this.touched = true; this.goal = OPEN; if (this.calm) { this.lifted = OPEN; this.lift.value = OPEN * 100; this.draw(); } }
+      }, { threshold: 0.35 }));
+      io.observe(this.el);
+      if (!this.calm) this.every((dt) => { if (this.seen) this.frame(dt); });
+      this.sim.step(0.8); this.draw();
+    }
+
+    drag(stage) {
+      let from = null;
+      this.listen(stage, 'pointerdown', (e) => { from = { x: e.clientX, turn: this.turn }; stage.setPointerCapture(e.pointerId); });
+      this.listen(stage, 'pointermove', (e) => { if (from) { this.turn = from.turn - (e.clientX - from.x) * 0.45; this.draw(); } });
+      ['pointerup', 'pointercancel'].forEach((t) => this.listen(stage, t, () => { from = null; }));
+    }
+
+    frame(dt) {
+      const speed = this.speed.value / 100;
+      if (Math.abs(this.goal - this.lifted) > 0.002) { this.lifted += (this.goal - this.lifted) * Math.min(1, dt * 3.2); this.lift.value = Math.round(this.lifted * 100); }
+      this.sim.step(dt * (speed * speed * 1.6 + (speed > 0.01 ? 0.05 : 0)));
+      this.draw();
+    }
+
+    /** The coloured part of a slider follows its knob. */
+    fill(range) { range.style.setProperty('--fill', range.value + '%'); }
+
+    draw() {
+      if (this.filled !== this.lift.value) { this.filled = this.lift.value; this.fill(this.lift); }
+      const s = this.sim, small = this.car.offsetWidth < 300, gap = small ? 112 : 150;
+      this.car.style.setProperty('--lift', this.lifted.toFixed(3)); this.car.style.setProperty('--turn', this.turn.toFixed(1) + 'deg');
+      this.tick.style.opacity = s.phase > 0.68 || this.calm ? 0 : 1;
+      this.tick.style.transform = 'translateZ(' + ((s.height * 2 - 1) * this.lifted * gap + 5).toFixed(1) + 'px)';
+      this.gears.forEach((g, i) => g.setAttribute('transform', i ? 'rotate(' + (-s.turn * 1.5 + 9) + ' 214 100)' : 'rotate(' + s.turn + ' 112 100)'));
+      const pts = s.shown.map((v, i) => [24 + (i - s.drawn) * 252 / (KEEP - 1), 168 - v * 136]), last = pts[KEEP - 1], y = 168 - s.value * 136;
+      const end = [last[0] + s.drawn * 252 / (KEEP - 1), last[1] + (y - last[1]) * s.drawn];
+      this.line.setAttribute('points', pts.filter((p) => p[0] >= 20).concat([end]).map((p) => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' '));
+      this.dot.setAttribute('cx', end[0].toFixed(1)); this.dot.setAttribute('cy', end[1].toFixed(1));
+      if (this.shownLayer !== s.layer || this.shownRow !== s.row) {
+        this.shownLayer = s.layer; this.shownRow = s.row;
+        this.parts.forEach((p) => p.classList.toggle('on', Number(p.dataset.plate || p.dataset.layer) === s.layer));
+        this.rows.forEach((r, i) => r.classList.toggle('now', i === s.row));
+      }
+    }
+  }
+  return Hood;
+});
+
 /* ---- js/main/render.js ---- */
 /** Drawing the catalogue. */
 JB.module('home.main.render', (JB) => (app) => {
@@ -659,7 +767,7 @@ JB.module('home.main.state', (JB) => (app) => {
 /* ---- js/main/events.js ---- */
 /** Search, filters and topics. */
 JB.module('home.main.events', (JB) => (app) => {
-  const { qs, esc } = JB.dom;
+  const { qs, qsa, esc } = JB.dom;
   const catalog = JB.catalog.catalog;
 
   window.addEventListener('resize', app.moveThumb, { passive: true });
@@ -683,7 +791,7 @@ JB.module('home.main.events', (JB) => (app) => {
     qs('#playgrounds').scrollIntoView({ behavior: 'smooth' });
     JB.toast('Showing “' + b.dataset.topic + '”', { icon: 'fa-hashtag' });
   });
-  qs('[data-surprise]').addEventListener('click', app.surprise);
+  qsa('[data-surprise]').forEach((b) => b.addEventListener('click', app.surprise));
 });
 
 /* ---- js/main/extras.js ---- */
@@ -714,6 +822,7 @@ JB.module('home.main.extras', (JB) => (app) => {
   qsa('[data-shortcuts]').forEach((b) => b.addEventListener('click', () => shortcuts.toggleHelp()));
 
   /* ---------- go ---------- */
+  new JB.home.Hood(qs('#hood')).mount();
   qs('#year').textContent = new Date().getFullYear();
   app.render({ skipUrl: !location.search });
   window.addEventListener('popstate', () => { app.view.set(CatalogView.fromQuery(location.search, app.categories)); app.render({ skipUrl: true }); });
@@ -729,5 +838,7 @@ JB.module('home.main.extras', (JB) => (app) => {
 JB.dom.ready(() => {
   const app = {}; // what the parts share: views, state and actions
   const { main } = JB.home;
-  [main.render, main.surprise, main.commands, main.state, main.events, main.extras].forEach((install) => install(app));
+  // One after the other, each in its own task, so a slow phone can paint and answer a tap in between
+  const parts = [main.render, main.surprise, main.commands, main.state, main.events, main.extras];
+  (function next() { const install = parts.shift(); if (!install) return; install(app); setTimeout(next); })();
 });
