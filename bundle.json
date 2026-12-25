@@ -71,6 +71,7 @@
     "experiments/shared/js/services/theme-sky/index.js",
     "src/home/js/page.js",
     "src/home/js/layouts.js",
+    "src/home/js/project-card.js",
     "src/home/js/projects.js",
     "src/home/js/project-filters.js",
     "src/home/js/case-study-markup.js",

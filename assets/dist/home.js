@@ -312,21 +312,34 @@ function initLayouts(box) {
 }
 document.querySelectorAll('.layout-switch').forEach(initLayouts);
 
+/* ---- src/home/js/project-card.js ---- */
+// One project card. The page draws it when a filter changes, and the build puts all of them into index.html, so search
+// engines and AI assistants see the products without running a script (tools/lib/project-cards.mjs). No page is needed here.
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const DOM_ICON = { All: 'fa-border-all', Finance: 'fa-chart-line', Healthcare: 'fa-heart-pulse', 'Event Management': 'fa-ticket', Fintech: 'fa-building-columns', 'Web Development': 'fa-code', Education: 'fa-graduation-cap' };
+const KIND_ICON = { SaaS: 'fa-cloud', Mobile: 'fa-mobile-screen-button', Web: 'fa-globe' };
+// Right-sized WebP copies made by tools/build.mjs. A new image without copies yet falls back to the original.
+const pic = (src, sizes) => `<img src="${webImage(src, 960)}" srcset="${webImage(src, 480)} 480w, ${webImage(src, 960)} 960w" sizes="${sizes}" data-src="${src}"${/\.gif$/.test(src) ? ` data-live="${webImage(src, "live")}"` : ""} width="960" height="600" alt="" loading="lazy" decoding="async" onerror="picFail(this)">`;
+const projectCard = (p, i) => `
+    <button type="button" class="theme-card brand-glow pcard group" style="animation-delay:${i * 70}ms" onclick="openCaseStudy('${p.id}')">
+      <div class="cover">${pic(p.cover, "(max-width: 767px) 88vw, 380px")}<span class="kind"><i class="fa-solid ${KIND_ICON[p.kind] || 'fa-cube'}"></i> ${esc(p.kind)}</span></div>
+      <h3>${esc(p.name)}</h3>
+      <div class="cat">${esc(p.category)}</div>
+      <p class="sum">${esc(p.summary)}</p>
+      <div class="mini"><span><i class="fa-solid ${DOM_ICON[p.domain] || 'fa-tag'}"></i> ${esc(p.domain)}</span>${p.keywords.slice(0, 2).map(k => `<span>${esc(k)}</span>`).join('')}</div>
+      <span class="go">Read case study <i class="fa-solid fa-arrow-right-long"></i></span>
+    </button>`;
+
 /* ---- src/home/js/projects.js ---- */
 // ===== PROJECTS + CASE STUDY (data: assets/js/projects/) =====
 const P = PROJECT_CATALOG;
 const byId = id => P.find(p => p.id === id);
-const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ICON_LEGACY = { 'React Native': 'react-native', 'Angular': 'angular', 'Node.js': 'nodejs', 'MySQL': 'mysql', 'MongoDB': 'mongodb', 'Redis': 'redis', 'Docker': 'docker', 'Kubernetes': 'kubernets', 'Google Cloud': 'google-cloud', 'AWS': 'aws', 'DigitalOcean': 'digitalocean', 'HTML5': 'html', 'CSS3': 'css', 'Bootstrap': 'bootstrap', 'jQuery': 'jquery', 'JavaScript': 'javascript', 'Java': 'java', 'Photoshop': 'photoshop', 'Illustrator': 'illustrator', 'Sketch': 'sketch', 'After Effects': 'after-effects', 'WebRTC': 'webrtc' };
 const techsOf = p => [].concat(...Object.values(p.stack));
 const usage = t => P.filter(p => techsOf(p).includes(t)).length;
 const view = { domain: 'All', tech: null, q: '' };
-const DOM_ICON = { All: 'fa-border-all', Finance: 'fa-chart-line', Healthcare: 'fa-heart-pulse', 'Event Management': 'fa-ticket', Fintech: 'fa-building-columns', 'Web Development': 'fa-code', Education: 'fa-graduation-cap' };
-const KIND_ICON = { SaaS: 'fa-cloud', Mobile: 'fa-mobile-screen-button', Web: 'fa-globe' };
 const haystack = p => [p.name, p.category, p.summary, p.domain, p.platform, p.keywords.join(' '), techsOf(p).join(' ')].join(' ').toLowerCase();
 
-// Right-sized WebP copies made by tools/build.mjs. A new image without copies yet falls back to the original.
-const pic = (src, sizes) => `<img src="${webImage(src, 960)}" srcset="${webImage(src, 480)} 480w, ${webImage(src, 960)} 960w" sizes="${sizes}" data-src="${src}"${/\.gif$/.test(src) ? ` data-live="${webImage(src, "live")}"` : ""} width="960" height="600" alt="" loading="lazy" decoding="async" onerror="picFail(this)">`;
 function picFail(img) { img.onerror = null; img.removeAttribute('srcset'); img.src = img.dataset.src; }
 
 // GIFs start as a still frame; the animation is fetched once the picture is really on screen.
@@ -338,18 +351,11 @@ function goLive(root) { if (!matchMedia('(prefers-reduced-motion: reduce)').matc
 goLive(document);
 
 // --- Project grid ---
-function renderProjects() {
+/** `ready`: the build has already put every card on the page (tools/lib/project-cards.mjs), so only the rest is set. */
+function renderProjects(ready) {
   const list = P.filter(p => (view.domain === 'All' || p.domain === view.domain) && (!view.tech || techsOf(p).includes(view.tech)) && (!view.q || view.q.toLowerCase().split(/\s+/).every(w => haystack(p).includes(w))));
   const grid = document.getElementById('project-grid');
-  grid.innerHTML = list.map((p, i) => `
-    <button type="button" class="theme-card brand-glow pcard group" style="animation-delay:${i * 70}ms" onclick="openCaseStudy('${p.id}')">
-      <div class="cover">${pic(p.cover, "(max-width: 767px) 88vw, 380px")}<span class="kind"><i class="fa-solid ${KIND_ICON[p.kind] || 'fa-cube'}"></i> ${esc(p.kind)}</span></div>
-      <h3>${esc(p.name)}</h3>
-      <div class="cat">${esc(p.category)}</div>
-      <p class="sum">${esc(p.summary)}</p>
-      <div class="mini"><span><i class="fa-solid ${DOM_ICON[p.domain] || 'fa-tag'}"></i> ${esc(p.domain)}</span>${p.keywords.slice(0, 2).map(k => `<span>${esc(k)}</span>`).join('')}</div>
-      <span class="go">Read case study <i class="fa-solid fa-arrow-right-long"></i></span>
-    </button>`).join('');
+  if (ready !== true) grid.innerHTML = list.map(projectCard).join('');
   relayout(grid);
   document.getElementById('proj-count').textContent = `${list.length} of ${P.length} projects` + (view.tech ? ` using ${view.tech}` : '') + (view.q ? ` matching “${view.q}”` : '');
   const pill = document.getElementById('tech-pill');
@@ -366,13 +372,7 @@ soon(function initFilters() {
   document.getElementById('proj-q').addEventListener('input', e => { view.q = e.target.value.trim(); renderProjects(); });
   box.addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) { view.domain = b.dataset.d; renderProjects(); } });
   document.getElementById('tech-pill').addEventListener('click', () => { view.tech = null; renderProjects(); });
-  renderProjects();
-});
-
-// Structured data for search engines (built from the catalogue)
-soon(function () {
-  const ld = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Production ecosystems by Jothibasu', itemListElement: P.map((p, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': p.mobile ? 'MobileApplication' : 'SoftwareApplication', name: p.name, description: p.summary, applicationCategory: p.domain, operatingSystem: p.platform, keywords: p.keywords.join(', '), url: location.origin + location.pathname + '#project/' + p.id } })) };
-  const el = document.createElement('script'); el.type = 'application/ld+json'; el.textContent = JSON.stringify(ld); document.head.appendChild(el);
+  renderProjects(true);
 });
 
 /* ---- src/home/js/case-study-markup.js ---- */

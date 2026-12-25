@@ -1,0 +1,6 @@
+# Everyone is welcome, search engines and AI assistants alike.
+# The site in plain text: https://jothibasuofficial.github.io/llms.txt (short) and https://jothibasuofficial.github.io/llms-full.txt (complete)
+User-agent: *
+Allow: /
+
+Sitemap: https://jothibasuofficial.github.io/sitemap.xml

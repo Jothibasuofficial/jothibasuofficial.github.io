@@ -1,0 +1,500 @@
+# Jothibasu
+
+> Co-Founder & CTSO at Smart Audit. AI Strategy, Enterprise Security, Cloud Architecture.
+
+Co-Founder & Chief Technology & Security Officer at Smart Audit, and a 2x tech founder. Most technology leaders either know how to innovate fast with AI and cloud, or how to govern and secure at enterprise scale. Having built two companies from the ground up, I bridge both. Over the past decade my career has evolved from writing the first lines of full-stack code to leading AI-driven product architecture, engineering execution and cybersecurity governance at the executive level.
+
+AI and infrastructure are never science experiments; they must be commercial engines that drive measurable customer value, operational speed and competitive advantage.
+
+## Focus
+
+- AI Strategy & Production Engineering: Embedding practical, scalable AI capabilities into core products while maintaining accuracy, reliability and ROI.
+- AI Governance, Cybersecurity & Risk: Securing enterprise data, cloud ecosystems and AI workflows to meet strict global compliance and audit standards.
+- 0-to-1 Global Product Scaling: Taking ambitious concepts from early architecture to resilient, multi-market software platforms.
+- Founder-to-Boardroom Leadership: Aligning technical roadmaps, security posture and AI investments directly with commercial growth.
+
+## Career
+
+- Chief Technology & Security Officer, Smart Audit (Jun 2025 – Present)
+- Chief Technology Officer, Smart Audit (Jul 2020 – Jun 2025)
+- Full Stack Engineer, Smart Audit (Sep 2019 – Jul 2020)
+- Founding Engineer, Strakin Technologies Pvt Ltd (Jun 2018 – Aug 2019)
+- Full Stack Engineer, Strakin Technologies Pvt Ltd (Oct 2017 – Feb 2018)
+- Founder & CEO, Search Anything (Jan 2016 – Apr 2022)
+
+## Products
+
+### Smart Audit
+
+Cloud audit software for accounting firms that runs the whole engagement (planning, risk, fieldwork, review and reporting) in one paperless file. ISA-aligned methodology, Smart AI for trial-balance mapping, journal-entry analytics and evidence review, and an archived, locked file at sign-off. ISO 27001 certified and used by audit firms, networks and institutes globally.
+
+- Type: AI-Powered Audit Software (Web · multi-tenant SaaS)
+- Field: Finance
+- Role: Full Stack Engineer → Co-Founder & CTSO
+- Website: https://smartaudit.co
+- Built with: React, Redux, React Native, JavaScript, Ant Design, EJS, jQuery, HTML5, CSS3, Sass, Bootstrap, Node.js, Express, MongoDB, Redis, AWS, Amazon EC2, Amazon S3, CloudFront, Amazon ECS, Elastic Load Balancing, Route 53, CloudWatch, Amazon SES, Docker, Kubernetes, Google Cloud, Compute Engine, App Engine, PayPal, Intercom, Google Drive, Dropbox, Sketch, Photoshop, Adobe XD, Zeplin, Illustrator, Git, GitHub, Postman, VS Code, Sublime Text, Sourcetree, Slack, Trello, Google Workspace, Gmail
+
+What it does:
+- ISA-aligned methodology: Customisable audit workflows and templates built around the International Standards on Auditing.
+- Smart AI trial-balance import: Bring in Excel, CSV, QuickBooks, Xero, Zoho Books or SAF-T and auto-map accounts using AI plus historical mapping.
+- Risk & controls assessment: Built-in risk library to assess risks and link them to responses.
+- AI-assisted data analytics: Journal-entry testing with risk scores, hit types and sampling, tied back to the trial balance.
+- AI-assisted substantive testing: Document analysis and evidence extraction to speed up testing.
+- Materiality & sampling: Materiality calculator and statistical or non-statistical sampling with system-calculated sizes.
+- Working trial balance to financials: Trial balance flows to lead schedules, financial statements and notes, with automated misstatement tracking.
+- Review & e-signature: Review management with raised and cleared points, plus integrated e-signature.
+- Client portal & confirmations: Request documents and manage confirmations with clients in one place.
+- Reporting & practice tools: Audit report and letter drafting, ISQM and ISCA content, internal audit module and practice management.
+
+Responsibilities:
+- Architecture, full-stack development and production deployment
+- Technology leadership as CTO (2020–2025)
+- Technology, AI and security leadership as Co-Founder & CTSO (2025–present)
+
+Engineering:
+- ISO 27001 certified, with SOC 2 controls, daily backups and redundant infrastructure
+- Hosted on AWS in isolated VPCs with role-based access control and a web application firewall
+- TLS everywhere with HSTS, plus multi-factor authentication
+- MongoDB Atlas with dual redundancy; Node.js services, Redis for caching
+- Smart AI features for mapping, analytics and evidence review
+- Secure-by-design and DevSecOps practices across the delivery pipeline
+- Services packaged with Docker, on Kubernetes and Amazon ECS
+- Route 53, CloudFront and Elastic Load Balancing in front of the application, with CloudWatch behind it
+- Integrations with QuickBooks, Xero and Zoho Books, plus Excel, CSV and SAF-T files
+- React, Redux and Ant Design for the audit workspace
+- Multi-tenant design that keeps the data of every firm separate
+- Audit files locked and archived at sign-off, so the record stays as it was signed
+
+### Compliance Box
+
+Customer due diligence software for regulated firms. It guides a team through KYC and KYB checks, AML screening, risk assessment and sign-off in one client file, then keeps watch as the client’s risk changes. Built from scratch to production on the MERN stack and AWS, for accountants, company secretaries, solicitors, fund administrators, real estate agents and jewellers.
+
+- Type: AML & Customer Due Diligence Software (Web · SaaS)
+- Field: Finance
+- Role: Full Stack Engineer
+- Website: https://compliancebox.co
+- Built with: React, JavaScript, HTML5, CSS3, Node.js, Express, MongoDB, AWS, Sketch, Photoshop, Adobe XD, Zeplin, Git, npm, Postman, VS Code
+
+What it does:
+- KYC and KYB onboarding: A guided workflow for individuals and companies, including identity checks and verification of ultimate owners.
+- AML screening: Screen clients against PEP, sanctions, regulatory watchlist and adverse-media data, as part of onboarding.
+- Smart match resolution: Work through possible matches quickly, with missed matches kept to a minimum.
+- Risk-based assessment: Rate each client high, medium or low across customer, geography, service, industry and delivery-channel risk.
+- Enhanced due diligence: Risk indicators raise alerts, so higher-risk clients get a closer look.
+- Ongoing monitoring: Continual screening, with alerts for new matches, checks that are due and IDs about to expire.
+- Supporting documents: Attach the evidence behind each detail and see what is still missing.
+- CDD reports and signature: Preview the full CDD form, download it as a PDF and send it for client signature.
+- Review and sign-off: Prepared, reviewed and signed-off stages, with a log of who did what.
+- Compliance dashboard: Clients, screenings, monitored cases and upcoming actions on one screen.
+
+Responsibilities:
+- Built from scratch to production
+- Architecture, full-stack development and AWS deployment
+- Product design in Sketch, handed off through Zeplin
+
+Engineering:
+- MERN stack end to end: MongoDB, Express, React and Node.js
+- Hosted on AWS and running in production
+- Refinitiv World-Check One integration for screening
+- Monitoring service that re-checks clients and raises alerts when something changes
+- Credit-based scanning, with a history of every search
+- CDD reports generated as PDF documents
+- Enterprise-ready workflow with review stages, sign-off and activity logs
+- Risk scoring across customer, geography, service, industry and delivery channel
+- Reminders ahead of ID expiry and checks that are due
+- Interface designed in Sketch and specified in Zeplin
+
+### Course Tracker
+
+A free app for students from humble village backgrounds who have finished school and have no financial support to study further. Built for Freshworks through Spinsoft, it lets students pick courses, track their learning and share their progress. Partner organisations get their own logins to follow how their students are doing, with a payment module for business customers.
+
+- Type: Learning & Progress Tracking (React Native app)
+- Field: Education
+- Role: Designer & React Native Developer
+- Built with: React Native, JavaScript, J2EE, Stripe, Sketch, Photoshop, Adobe XD, Zeplin, Android Studio, Git, npm, VS Code
+
+What it does:
+- Pick your courses: Browse subjects such as Programming Fundamentals, Core Java and Design Patterns, and choose what to learn.
+- Track your learning: Every course shows how far you have come and what is left.
+- Modules and topics: Each course is split into modules, with the number of topics shown before you start.
+- Share your progress: Students can share how they are doing with the people who support them.
+- Partner logins: Organisations sign in to their own space, separate from the student app.
+- Follow every student: Partners see the progress of their students in one place.
+- B2B payments: A Stripe payment module handles business customers, while the app stays free for students.
+
+Responsibilities:
+- Complete design, from the first screens to the store graphics
+- React Native development
+- Production releases
+
+Engineering:
+- React Native app taken from design to production releases
+- Payment integration for B2B customers, built on Stripe
+- J2EE back end behind the app
+- Separate logins for students and for partner organisations
+- Partner view that gives insight into the progress of each student
+- Courses broken into modules and topics, each with its own count
+- Progress sharing built into the app
+- Free for students, with everything for business customers kept in its own module
+- Screens designed in Sketch, Photoshop and Adobe XD, and specified in Zeplin
+
+### GLUKOIN® Web
+
+A health management platform that helps people with diabetes manage their health better. It tracks health constantly and keeps every record in one place, with visual reports, live lab status updates and a community of friends and family.
+
+- Type: Digital Health Platform (Web)
+- Field: Healthcare
+- Role: Full Stack Engineer
+- Website: https://glukoin.com
+- Built with: Angular, TypeScript, JavaScript, HTML5, CSS3, Node.js, WebRTC, MySQL, Redis, HAProxy, DigitalOcean, Sketch, Photoshop, Adobe XD, Zeplin, Illustrator, After Effects, Angular CLI, Git, npm, Postman, VS Code
+
+What it does:
+- Medical record management: Keep every medical record in a single, organised place.
+- Visual reports: Turn lab values into charts that are easy to read at a glance.
+- Family and community: Invite friends and family and build a supportive community.
+- Live lab status: Live updates on the status of your lab reports.
+- Secure sharing: Share reports with the people you choose.
+- Diabetes tracking: Track diabetic markers over time.
+
+Responsibilities:
+- Full-stack development
+- Production deployment
+
+Engineering:
+- Real-time communication with WebRTC
+- Redis for session and cache performance
+- HAProxy load balancing in front of the application tier
+- Hosted on DigitalOcean
+- Node.js services with MySQL behind them
+- Angular and TypeScript front end for the dashboard, reports and friends
+- Lab report status shown live, from sample to finished result
+- Lab values turned into visual reports and a diabetic trend
+- Report sharing limited to the friends and family a person invites
+- Motion and brand assets produced in After Effects and Illustrator
+
+### Glukoin Mobile App
+
+The mobile companion to Glukoin. Labs powered by Glukoin push live report status to patients, who can collect lab reports or create manual ones, get pill reminders and keep all of their health data organised in one app.
+
+- Type: Digital Health · Mobile (iOS & Android)
+- Field: Healthcare
+- Role: Full Stack Developer
+- Website: https://play.google.com/store/apps/details?id=com.strakin.glukoin
+- Built with: React Native, JavaScript, Node.js, MySQL, Sketch, Photoshop, Adobe XD, Zeplin, Illustrator, Xcode, Android Studio, Git, npm, Postman, VS Code
+
+What it does:
+- Live status from labs: Glukoin-powered labs push live report status so you can plan your day.
+- One place for every report: Collect lab reports or create manual ones and keep them organised.
+- Visual risk indications: Lab tests and risk levels are shown visually, so insight takes seconds.
+- Glucose timeline: Track glucose levels across a timeline and see how they fluctuate.
+- Pill reminder: Set the time for each medicine and get a reminder when it is due, so doses are not missed.
+- BMI calculator: Work out your BMI and see at once which range it falls in.
+
+Responsibilities:
+- Full-stack development
+- Built from scratch to publishing
+- Managed releases on Google Play and the App Store
+
+Engineering:
+- One React Native codebase shipped to iOS and Android
+- Visual risk indicators that turn lab values into at-a-glance insight
+- Node.js and MySQL back end
+- Pill reminders that alert patients on their phone when a dose is due
+- Sign-in by mobile number with a one-time code
+- Live report status received from labs that run on Glukoin
+- Lab reports and manual entries kept in one record
+- Built with Xcode and Android Studio, and released on both stores
+- Design hand-off with Sketch and Zeplin
+
+### Glukoin LIMS
+
+A simple, smart lab workflow management system. It handles billing, staff access, print layouts and revenue reporting for laboratories, including those that operate across multiple branches.
+
+- Type: Laboratory Information Management (Web · cloud-based)
+- Field: Healthcare
+- Role: Full Stack Engineer
+- Website: https://glukoin.com/#/lims
+- Built with: Angular, TypeScript, JavaScript, HTML5, CSS3, Node.js, MySQL, MariaDB Galera Cluster, DigitalOcean, Sketch, Photoshop, Adobe XD, Zeplin, Angular CLI, Git, npm, Postman, VS Code
+
+What it does:
+- Smart billing: Fast, accurate billing for every test and order.
+- Workflow management: Move samples and reports through the lab with less friction.
+- Role-based staff access: Give each person access to only what their role needs.
+- Dynamic print configuration: Configure report and invoice layouts to match the lab.
+- Revenue reports: Smart, easy revenue reporting for owners and managers.
+- Multi-branch management: Run several branches from a single system.
+
+Responsibilities:
+- Full-stack development
+- Production deployment
+
+Engineering:
+- MariaDB Galera cluster for a highly available multi-node database
+- Role-based access control across staff and branches
+- Cloud hosting on DigitalOcean
+- Angular and TypeScript front end with Node.js services
+- Roles assembled from single actions, such as billing, barcodes and publishing
+- Report workflow that runs from billing to sample collection, testing and publishing
+- Investigation statuses that each lab can name for itself
+- Dashboard insight into income, report completion and top tests, by branch and date
+- Print layouts changed through configuration, not code
+- A web address for each lab, such as yourlab.glukoin.com
+
+### 121Event
+
+A complete solution to automate conference booking and QR validation. The mobile app is designed for conference staff to monitor booking status, scan QR codes to validate tickets and get an instant attendance report.
+
+- Type: Event Booking & Attendance (iOS & Android)
+- Field: Event Management
+- Role: Front End Developer
+- Website: https://play.google.com/store/apps/details?id=com.one2one
+- Built with: React Native, JavaScript, Sketch, Photoshop, Adobe XD, Zeplin, Illustrator, Xcode, Android Studio, Git, npm, VS Code
+
+What it does:
+- Paperless QR ticketing: Go paperless with QR-based tickets and mobile validation.
+- Booking summary: See registrations and the total amount collected at a glance.
+- Booking history & invoices: Review past bookings and previous invoices.
+- Live ticket status: Know the status of every ticket in real time.
+- Instant attendance report: Scan on entry and get attendance reports straight away.
+- Ticket types and sales: Compare standard, gold and silver passes, and online with offline sales.
+- Event agenda: Sessions and speakers for every day of the event, hour by hour.
+
+Responsibilities:
+- Requirements gathering
+- Design and development of the React Native application
+- Managed releases on Google Play and the App Store
+
+Engineering:
+- Single React Native codebase for iOS and Android
+- On-device QR scanning for fast ticket validation at the door
+- Live ticket status that follows each guest from booking to check-in
+- Attendance report produced straight from the door scans
+- Booking totals split by ticket type, and by online or offline sale
+- Booking, scanning, agenda and feedback together in one tabbed layout
+- Built with Xcode and Android Studio, and released on both stores
+- UI assets created in Adobe Illustrator
+
+### EDI Client Portal
+
+A client portal for a financial data provider. Developers subscribe to the client’s different financial data products and see their API usage, while an admin portal lets the client manage every subscription.
+
+- Type: Developer & API Subscription Management (Web)
+- Field: Fintech
+- Role: Full Stack Engineer
+- Website: https://developer.exchange-data.com/
+- Built with: Handlebars, jQuery, JavaScript, HTML5, CSS3, Bootstrap, Node.js, Express, Java, Spring Boot, MongoDB, Tyk, Docker, Kubernetes, Google Cloud, Sketch, Photoshop, Adobe XD, Zeplin, Illustrator, After Effects, Git, npm, Postman, VS Code
+
+What it does:
+- Developer subscription management: Subscriptions for the client’s different financial data service products.
+- API usage statistics: Usage stats so developers can see how they consume each API.
+- Admin portal: The client manages developer subscriptions from one place.
+- API keys: Developers request and manage their own keys, and the client approves each request.
+- Policies and entitlements: Decide which data products each subscription can reach.
+- API catalogue and guides: Browse the data products, read the getting-started guide and see the full API list.
+
+Responsibilities:
+- Full-stack development
+- Delivered from scratch to deployment
+
+Engineering:
+- Tyk API gateway in front of the data products
+- Containerised with Docker and orchestrated on Kubernetes on Google Cloud
+- Java and Spring Boot services alongside the Node.js server
+- Express server with Handlebars pages and MongoDB for storage
+- API key requests reviewed and approved in the admin portal
+- Access policies that decide what each subscription can reach
+- Usage insight by product, exchange and format, over any date range
+- Successful and failed calls charted side by side for developers
+- Getting-started guide and API list built into the portal as documentation
+
+### Strakin.com
+
+The company website for Strakin Technologies, designed and developed end to end: brand-led visual design, a clear services story and a showcase of the company’s work.
+
+- Type: Corporate Website (Web)
+- Field: Web Development
+- Role: Front End Developer
+- Website: http://strakin.com
+- Built with: HTML5, CSS3, Bootstrap, JavaScript, Sketch, Photoshop, Adobe XD, Zeplin, Illustrator, Git, VS Code
+
+What it does:
+- Brand-led design: A visual identity carried consistently across the site.
+- Portfolio showcase: The company’s projects presented clearly.
+- Responsive layout: Built to work across screen sizes.
+- Services and clients: What the company does and who it works with, a click away from the home page.
+- Project pages: Every project has its own page with its category, status and description.
+
+Responsibilities:
+- Design and front-end development
+
+Engineering:
+- Responsive layout on Bootstrap
+- Graphics produced in Photoshop and Illustrator
+- One repeatable page structure for every project in the portfolio
+- Type, colour and illustration shared across every page to carry the brand
+- HTML5, CSS3 and JavaScript, with no application framework to load
+- Design and development handled together, from first layout to release
+
+## Interactive playgrounds
+
+Free, no sign-up, everything runs in the browser.
+
+### AI Agents Course
+
+Learn AI agents from zero in 17 short animated lessons, told with what you like: tools, memory, MCP, safety and testing, ending with a live team of agents in 3D.
+
+- Open: https://jothibasuofficial.github.io/experiments/ai-agents/
+- Topics: AI & ML, Course, AI agents, MCP, Evals
+
+Lessons, Basic:
+- What is an AI agent?
+- Give it hands
+- Think, act, look, repeat
+- Say what you mean
+
+Lessons, Intermediate:
+- A desk that fills up
+- Will it know you tomorrow?
+- One plug for everything
+- When should it ask?
+
+Lessons, Advanced:
+- Check before you send
+- When a tool is down
+- Big brain, small brain
+- A note from a stranger
+
+Lessons, Expert:
+- A team of agents
+- Too many cooks
+- Is it any good?
+- A room of its own
+- Run the team
+
+### Transformer Attention Map
+
+A tokenization and attention-weight visualizer: watch text split into tokens, map into vector space and compute self-attention in real time.
+
+- Open: https://jothibasuofficial.github.io/experiments/attention-sandbox/
+- Topics: AI & ML, Transformers, Tokenization, Self-attention, LLMs
+
+### Caching Course
+
+Learn caching from zero in 17 short animated lessons, told with what you like: everyday life, sports, movies, music or games. It ends with a busy live system in 3D.
+
+- Open: https://jothibasuofficial.github.io/experiments/caching/
+- Topics: Full-Stack, Course, CDN, Redis, Three.js
+
+Lessons, Basic:
+- What is a cache?
+- Hit or miss
+- Best before
+- Caches along the way
+
+Lessons, Intermediate:
+- Look, fetch, save
+- Has it changed?
+- When the truth changes
+- When the cupboard is full
+
+Lessons, Advanced:
+- Serve now, refresh behind
+- New version, new name
+- Save now or save later
+- Yours or everyone’s
+
+Lessons, Expert:
+- The crowd at the door
+- All at the same time
+- Asking for nothing
+- One cache is not enough
+- Run it live
+
+### MERN Lifecycle Map
+
+Follow a request end to end: React state change, Express API, down to the MongoDB document, and back to the UI.
+
+- Open: https://jothibasuofficial.github.io/experiments/mern-lifecycle-map/
+- Topics: Full-Stack, React, Express, MongoDB, Data flow
+
+### MongoQuery Architect
+
+A D3.js execution-plan mapper that draws the explain-plan tree so you can spot slow collection scans and fix missing indexes.
+
+- Open: https://jothibasuofficial.github.io/experiments/mongo-architect/
+- Topics: Databases, MongoDB, Explain plan, Indexing, D3.js
+
+### JS-Visualizer Pro
+
+A runtime analyzer that maps micro and macro task event loops, call stacks and heap updates, so you can step through asynchronous JavaScript one tick at a time.
+
+- Open: https://jothibasuofficial.github.io/experiments/js-visualize/
+- Topics: Runtime & Memory, Event loop, Call stack, Promises, Async JS
+
+### Stack vs Heap Arena
+
+A visual memory tracker showing how fixed values sit in the fast stack while complex objects get reference pointers into the dynamic heap.
+
+- Open: https://jothibasuofficial.github.io/experiments/stack-vs-heap/
+- Topics: Runtime & Memory, Stack, Heap, References, Memory model
+
+### OSI Model Explorer
+
+An interactive protocol stack that shows data encapsulation across the seven OSI layers, with animated packet flow between network nodes.
+
+- Open: https://jothibasuofficial.github.io/experiments/osi-model/
+- Topics: Networking & DevOps, OSI model, Encapsulation, Packets, TCP/IP
+
+### DevOps Load Simulator
+
+An SRE playground: simulate global traffic spikes, manage regional node capacity and run emergency infrastructure commands across a distributed system.
+
+- Open: https://jothibasuofficial.github.io/experiments/devops-tycoon/
+- Topics: Networking & DevOps, SRE, Load balancing, Capacity, Incident response
+
+### Earth Axis Explorer
+
+A 3D planetary simulation of geographic versus magnetic poles that explains axial tilt, magnetic drift and polar phenomena.
+
+- Open: https://jothibasuofficial.github.io/experiments/earth-axis/
+- Topics: Science, 3D, Geomagnetism, Axial tilt, Simulation
+
+### Handle Card
+
+Turn a username from GitHub, GitLab, DEV, Stack Overflow, Bluesky and more into a card with its own engraved seal, in eight patterns and finishes from obsidian to brushed titanium. Share it with one link that recreates it, or as an image.
+
+- Open: https://jothibasuofficial.github.io/experiments/handle-card/
+- Topics: Interface, Public APIs, Shareable links, Generative art, PNG export
+
+### macOS Desktop Portfolio
+
+This portfolio as a working macOS-style desktop: draggable and snappable windows, Finder with Quick Look, Safari, Messages, Mail, Notes, Terminal, System Settings, Spotlight search, Control Center, and light/dark themes.
+
+- Open: https://jothibasuofficial.github.io/experiments/os-portfolio/
+- Topics: Interface, Vanilla JS, Window manager, Spotlight, Dark mode
+
+### Kinetic XOX Arena
+
+An interaction study: a spring-physics grid that warps under the cursor, procedurally drawn vector marks and a custom Web Audio synth.
+
+- Open: https://jothibasuofficial.github.io/experiments/kinetic-xox/
+- Topics: Interface, Spring physics, Web Audio, Canvas, Motion design
+
+## Articles
+
+- [The Big Thirst: Is AI Taking Our Water?](https://medium.com/@jothibasuofficial/the-big-thirst-is-ai-taking-our-water-434f42b736a5): Every prompt has a water bill. Where data centers use it, and how smarter cooling can cut it.
+- [AI Prompt-to-Life: “Hey Omnitrix, Give Me the Perfect Alien for This Situation”](https://medium.com/@jothibasuofficial/ai-prompt-to-life-hey-omnitrix-give-me-the-perfect-alien-for-this-situation-9fda6e8b4c81): AI can help with almost anything, if you ask well. Why clear, specific prompts get better answers.
+- [Want to know about the year 2038?](https://medium.com/@jothibasuofficial/want-to-know-about-the-year-2038-af074b46d268): On 19 January 2038, many 32-bit clocks run out of numbers. What could break, and how it gets fixed.
+- [Engineering: Computer Science — Is it the right career?](https://www.linkedin.com/pulse/engineering-computer-science-what-good-choose-your-career-jothi-basu/): Application of scientific, economic, and practical knowledge in order to design and maintain structures.
+- [Why There Are 24 Hours In A Day And 60 Minutes In An Hour?](https://medium.com/@jothibasuofficial/why-there-are-24-hours-in-a-day-and-60-minutes-in-an-hour-b670879cbe99): Exploring how we organize our time and why it is the way it is.
+- [Why C Should be your First Programming Language?](https://learnfromzero.blogspot.com/2016/11/why-c-should-be-your-first-programming.html): The most beautiful and charming language that lays the foundation for all modern software engineering.
+- [Auto Scaling and Deployment of Node.js](https://medium.com/@jothibasuofficial/auto-scaling-and-deployment-of-node-js-327b381a95d8): Packing an Express app in Docker and scaling it on Google Kubernetes Engine with GitHub Actions.
+- [Can you program happiness?](https://medium.com/@jothibasuofficial/can-you-program-happiness-83ac440fac51): Why technology should serve people, not replace their judgment.
+- [Palindrome Linked List Check](https://welcometojothibasu.blogspot.com/2017/11/check-if-linked-list-of-integers-is.html): How to check whether a linked list of integers is a palindrome.
+- [Data Transfers at Gigabits to Terabits](https://smartupgradersontechnology.blogspot.com/2016/11/data-transfers-at-gigabits-to-terabits.html): Li-Fi and the road to terabit wireless data transfer.
+
+## Profiles
+
+- [LinkedIn](https://www.linkedin.com/in/jothibasuofficial/): work history and contact
+- [GitHub](https://github.com/jothibasuofficial): open source
+- [Medium](https://medium.com/@jothibasuofficial): articles

@@ -30,6 +30,10 @@ From then on, just commit. When a commit touches the home page, its scripts, Lab
     npm run check    # tells you if something is out of date
     git commit --no-verify    # skip the hook
 
+## Search, sharing and AI assistants
+
+A page only needs its `<title>`, a description, and `<!-- gen:seo --><!-- /gen:seo -->` in its `<head>`. The build fills in the rest from data the site already has (`tools/lib/seo/`): canonical address, preview tags, structured data, the preview picture in `assets/images/og/`, and `robots.txt`, `sitemap.xml`, `llms.txt` and `llms-full.txt`. A new playground or project gets all of it by being in its catalogue. The person, career and articles are read from `experiments/os-portfolio/js/data/`.
+
 ## Visitor count
 
 `assets/js/visitors.js` counts visits with [GoatCounter](https://www.goatcounter.com) (free, no cookies) and shows the number in the footer of the home page and Labs. The account code and the one setting it needs are at the top of that file. Local previews are not counted, and the number stays hidden until GoatCounter returns one.

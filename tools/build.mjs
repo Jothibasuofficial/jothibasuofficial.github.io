@@ -12,12 +12,14 @@
  *   ../index.html, ../assets/dist, ../experiments/<id>   the joined pages, scripts and styles (experiments/tools/build.mjs, needs no packages)
  *   ../assets/css/fonts-icons.css       fonts + every icon used on the site, for the Labs pages
  *   ../assets/fonts/*              the font files, shared by every page
+ *   ../assets/images/og/*          the picture shown when a page is shared (lib/seo/previews.mjs)
  *   ../assets/images/web/*         right-sized WebP copies (originals are never touched)
  *   images.json                    fingerprint of the original behind each copy, to notice a replaced image
  */
 import { build } from '../experiments/tools/build.mjs';
 import { CHECK, text, put, walk, stale, wrote } from './lib/site.mjs';
 import { images } from './lib/images.mjs';
+import { previews } from './lib/seo/previews.mjs';
 import { fonts, fontCss } from './lib/fonts.mjs';
 import { icons, iconsIn, iconCss, checkNames } from './lib/icons.mjs';
 import { tailwind } from './lib/tailwind.mjs';
@@ -25,6 +27,7 @@ import { tailwind } from './lib/tailwind.mjs';
 const labsBuild = build({ check: CHECK, log: () => {} });
 (CHECK ? stale : wrote).push(...labsBuild.stale);
 await images();
+await previews(labsBuild.pages);
 await fonts();
 
 const home = ['index.html', 'assets/dist/home.css', 'assets/dist/home.js'].map(text);

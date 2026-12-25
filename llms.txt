@@ -1,0 +1,57 @@
+# Jothibasu
+
+> Co-Founder & CTSO at Smart Audit. AI Strategy, Enterprise Security, Cloud Architecture.
+
+Co-Founder & Chief Technology & Security Officer at Smart Audit, and a 2x tech founder. Most technology leaders either know how to innovate fast with AI and cloud, or how to govern and secure at enterprise scale. Having built two companies from the ground up, I bridge both. Over the past decade my career has evolved from writing the first lines of full-stack code to leading AI-driven product architecture, engineering execution and cybersecurity governance at the executive level.
+
+## Products
+
+- [Smart Audit](https://smartaudit.co): AI-Powered Audit Software. Smart AI embedded audit workflow software.
+- [Compliance Box](https://compliancebox.co): AML & Customer Due Diligence Software. Smart customer due diligence (CDD) platform.
+- [Course Tracker](https://jothibasuofficial.github.io/#project/course-tracker): Learning & Progress Tracking. Free learning for students who can’t afford to study further.
+- [GLUKOIN® Web](https://glukoin.com): Digital Health Platform. Organize all your health reports in a single place.
+- [Glukoin Mobile App](https://play.google.com/store/apps/details?id=com.strakin.glukoin): Digital Health · Mobile. Organize all your health reports in a single place.
+- [Glukoin LIMS](https://glukoin.com/#/lims): Laboratory Information Management. Cloud-based lab management software.
+- [121Event](https://play.google.com/store/apps/details?id=com.one2one): Event Booking & Attendance. End-to-end conference booking solution.
+- [EDI Client Portal](https://developer.exchange-data.com/): Developer & API Subscription Management. Manage a client’s developer subscriptions.
+- [Strakin.com](http://strakin.com): Corporate Website. Company portfolio website.
+
+## Interactive playgrounds
+
+- [All playgrounds](https://jothibasuofficial.github.io/experiments/): the collection
+- [AI Agents Course](https://jothibasuofficial.github.io/experiments/ai-agents/): Learn AI agents from zero in 17 short animated lessons, told with what you like: tools, memory, MCP, safety and testing, ending with a live team of agents in 3D.
+- [Transformer Attention Map](https://jothibasuofficial.github.io/experiments/attention-sandbox/): A tokenization and attention-weight visualizer: watch text split into tokens, map into vector space and compute self-attention in real time.
+- [Caching Course](https://jothibasuofficial.github.io/experiments/caching/): Learn caching from zero in 17 short animated lessons, told with what you like: everyday life, sports, movies, music or games. It ends with a busy live system in 3D.
+- [MERN Lifecycle Map](https://jothibasuofficial.github.io/experiments/mern-lifecycle-map/): Follow a request end to end: React state change, Express API, down to the MongoDB document, and back to the UI.
+- [MongoQuery Architect](https://jothibasuofficial.github.io/experiments/mongo-architect/): A D3.js execution-plan mapper that draws the explain-plan tree so you can spot slow collection scans and fix missing indexes.
+- [JS-Visualizer Pro](https://jothibasuofficial.github.io/experiments/js-visualize/): A runtime analyzer that maps micro and macro task event loops, call stacks and heap updates, so you can step through asynchronous JavaScript one tick at a time.
+- [Stack vs Heap Arena](https://jothibasuofficial.github.io/experiments/stack-vs-heap/): A visual memory tracker showing how fixed values sit in the fast stack while complex objects get reference pointers into the dynamic heap.
+- [OSI Model Explorer](https://jothibasuofficial.github.io/experiments/osi-model/): An interactive protocol stack that shows data encapsulation across the seven OSI layers, with animated packet flow between network nodes.
+- [DevOps Load Simulator](https://jothibasuofficial.github.io/experiments/devops-tycoon/): An SRE playground: simulate global traffic spikes, manage regional node capacity and run emergency infrastructure commands across a distributed system.
+- [Earth Axis Explorer](https://jothibasuofficial.github.io/experiments/earth-axis/): A 3D planetary simulation of geographic versus magnetic poles that explains axial tilt, magnetic drift and polar phenomena.
+- [Handle Card](https://jothibasuofficial.github.io/experiments/handle-card/): Turn a username from GitHub, GitLab, DEV, Stack Overflow, Bluesky and more into a card with its own engraved seal, in eight patterns and finishes from obsidian to brushed titanium. Share it with one link that recreates it, or as an image.
+- [macOS Desktop Portfolio](https://jothibasuofficial.github.io/experiments/os-portfolio/): This portfolio as a working macOS-style desktop: draggable and snappable windows, Finder with Quick Look, Safari, Messages, Mail, Notes, Terminal, System Settings, Spotlight search, Control Center, and light/dark themes.
+- [Kinetic XOX Arena](https://jothibasuofficial.github.io/experiments/kinetic-xox/): An interaction study: a spring-physics grid that warps under the cursor, procedurally drawn vector marks and a custom Web Audio synth.
+
+## Articles
+
+- [The Big Thirst: Is AI Taking Our Water?](https://medium.com/@jothibasuofficial/the-big-thirst-is-ai-taking-our-water-434f42b736a5): Every prompt has a water bill. Where data centers use it, and how smarter cooling can cut it.
+- [AI Prompt-to-Life: “Hey Omnitrix, Give Me the Perfect Alien for This Situation”](https://medium.com/@jothibasuofficial/ai-prompt-to-life-hey-omnitrix-give-me-the-perfect-alien-for-this-situation-9fda6e8b4c81): AI can help with almost anything, if you ask well. Why clear, specific prompts get better answers.
+- [Want to know about the year 2038?](https://medium.com/@jothibasuofficial/want-to-know-about-the-year-2038-af074b46d268): On 19 January 2038, many 32-bit clocks run out of numbers. What could break, and how it gets fixed.
+- [Engineering: Computer Science — Is it the right career?](https://www.linkedin.com/pulse/engineering-computer-science-what-good-choose-your-career-jothi-basu/): Application of scientific, economic, and practical knowledge in order to design and maintain structures.
+- [Why There Are 24 Hours In A Day And 60 Minutes In An Hour?](https://medium.com/@jothibasuofficial/why-there-are-24-hours-in-a-day-and-60-minutes-in-an-hour-b670879cbe99): Exploring how we organize our time and why it is the way it is.
+- [Why C Should be your First Programming Language?](https://learnfromzero.blogspot.com/2016/11/why-c-should-be-your-first-programming.html): The most beautiful and charming language that lays the foundation for all modern software engineering.
+- [Auto Scaling and Deployment of Node.js](https://medium.com/@jothibasuofficial/auto-scaling-and-deployment-of-node-js-327b381a95d8): Packing an Express app in Docker and scaling it on Google Kubernetes Engine with GitHub Actions.
+- [Can you program happiness?](https://medium.com/@jothibasuofficial/can-you-program-happiness-83ac440fac51): Why technology should serve people, not replace their judgment.
+- [Palindrome Linked List Check](https://welcometojothibasu.blogspot.com/2017/11/check-if-linked-list-of-integers-is.html): How to check whether a linked list of integers is a palindrome.
+- [Data Transfers at Gigabits to Terabits](https://smartupgradersontechnology.blogspot.com/2016/11/data-transfers-at-gigabits-to-terabits.html): Li-Fi and the road to terabit wireless data transfer.
+
+## Profiles
+
+- [LinkedIn](https://www.linkedin.com/in/jothibasuofficial/): work history and contact
+- [GitHub](https://github.com/jothibasuofficial): open source
+- [Medium](https://medium.com/@jothibasuofficial): articles
+
+## Optional
+
+- [Everything in one file](https://jothibasuofficial.github.io/llms-full.txt): career, every product in detail, and course lessons

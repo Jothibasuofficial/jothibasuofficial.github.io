@@ -1,9 +1,8 @@
 /** Markup of the Labs home page that is made from the catalogue. */
+import { esc } from '../../../tools/lib/html.mjs';
 import { courseLevels } from './catalogue.mjs';
 
-export const SITE = 'https://jothibasuofficial.github.io/experiments/';
 const LABEL = { live: 'Live', soon: 'Coming soon', planned: 'Planned' };
-const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 /** Progress bar of a course card, as a first-time visitor sees it. home/js/ui/course-cards.js fills it in. */
 function courseHTML(e) {
@@ -40,11 +39,4 @@ export function statsHTML(catalog) {
   const lab = catalog.all().length - live;
   return [[live, 'Live playgrounds'], [topics, 'Topic areas'], [0, 'Installs or sign-ups'], [lab, 'In the lab']]
     .map(([n, l]) => `<div role="listitem"><b data-count-up="${n}">${n}</b><span>${l}</span></div>`).join('');
-}
-
-/** Replace the text between <!-- gen:NAME --> and <!-- /gen:NAME --> markers. */
-export function inject(html, name, content) {
-  const re = new RegExp(`(<!-- gen:${name} -->)[\\s\\S]*?(<!-- /gen:${name} -->)`);
-  if (!re.test(html)) throw new Error(`index.html is missing the <!-- gen:${name} --> region`);
-  return html.replace(re, `$1\n${content}\n$2`);
 }

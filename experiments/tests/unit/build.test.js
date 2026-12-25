@@ -40,7 +40,7 @@ test('cardHTML escapes content and renders live vs lab cards differently', async
 });
 
 test('inject() replaces only the marked region and fails on a missing marker', async () => {
-  const { inject } = await load();
+  const { inject } = await import(path.join(EXP, '..', 'tools', 'lib', 'html.mjs'));
   const html = 'a<!-- gen:x -->old<!-- /gen:x -->b';
   assert.equal(inject(html, 'x', 'NEW'), 'a<!-- gen:x -->\nNEW\n<!-- /gen:x -->b');
   assert.throws(() => inject(html, 'y', ''), /missing/);
@@ -54,20 +54,11 @@ test('squeeze() drops notes and spacing, and leaves scripts, <pre> and one space
   assert.equal(squeeze(out), out);
 });
 
-test('index.html JSON-LD lists exactly the live playgrounds', () => {
-  const html = fs.readFileSync(path.join(EXP, 'index.html'), 'utf8');
-  const ld = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
-  const live = require('../helpers/jb') && globalThis.PLAYGROUND_CATALOG;
-  assert.equal(ld.mainEntity.numberOfItems, live.filter((e) => e.status === 'live').length);
-});
-
-test('the numbers of the home page count every product and only the live labs, and link to each', async () => {
+test('the numbers of the home page count and link every product and lab', async () => {
   const { numberRegions } = await import(path.join(EXP, '..', 'tools', 'lib', 'numbers.mjs'));
-  const r = numberRegions("var PROJECT_CATALOG = [{ id: 'a', name: 'A & B', domain: 'Finance' }];",
-    "var PLAYGROUND_CATALOG = [{ name: 'One', path: 'one/', icon: 'fa-bolt', status: 'live' }, { name: 'Later', icon: 'fa-bolt', status: 'soon' }];");
+  const r = numberRegions({ products: [{ id: 'a', name: 'A & B', domain: 'Finance' }], live: [{ name: 'One', path: 'one/', icon: 'fa-bolt' }] });
   assert.equal(r['product-count'], 1);
   assert.equal(r['lab-count'], 1);
   assert.match(r.products, /openCaseStudy\('a'\)[\s\S]*A &amp; B/);
   assert.match(r.labs, /href="experiments\/one\/"/);
-  assert.doesNotMatch(r.labs, /Later/);
 });
